@@ -290,7 +290,7 @@ const TYPES = [
   what:"About 80–85% paraffinic petroleum oil plus 15–20% emulsifier/surfactant.",
   how:"The oil softens and dissolves cuticular waxes, slows droplet drying, and the surfactant fraction gives wetting. Stronger penetration than NIS.",
   short:"1% v/v",
-  rate:"1% v/v (10 mL per litre of spray; about 2.3–2.5 L/ha on many labels).",
+  rate:"1% v/v (10 mL per litre of spray; about 1 L per acre on many labels).",
   use:"Lipophilic herbicides: ACCase grass herbicides (e.g. clethodim, sethoxydim), PPO contact herbicides, HPPD inhibitors (e.g. mesotrione), atrazine post, many ALS products where allowed.",
   caution:"More crop injury than NIS in hot, humid weather; some herbicides are antagonised when COC is replaced by NIS (or the reverse). Follow the label.",
   refs:["penner2000","curran1999","hazen2000"]},
@@ -298,7 +298,7 @@ const TYPES = [
   what:"Seed oils (soybean, canola/rapeseed, sunflower) converted to fatty-acid methyl esters, plus emulsifier.",
   how:"The most aggressive oil: dissolves cuticular wax better than petroleum oils, giving the fastest, highest uptake — especially valuable when weeds have a thick cuticle after drought or heat.",
   short:"0.5–1% v/v",
-  rate:"0.5–1% v/v (5–10 mL per litre of spray; commonly about 1.8–2.3 L/ha).",
+  rate:"0.5–1% v/v (5–10 mL per litre of spray; commonly about 700–950 mL per acre).",
   use:"Same partners as COC (ACCase, HPPD, ALS, PPO) where the label allows, particularly on stressed or large weeds.",
   caution:"Highest crop-injury risk of the activators; may be too 'hot' on crops in warm, humid conditions. Do not swap COC for MSO without checking the label.",
   refs:["penner2000","young","curran1999"]},
@@ -306,8 +306,8 @@ const TYPES = [
   what:"Oil (petroleum or methylated seed oil) with a much larger surfactant share, roughly 25–50%.",
   how:"Combines oil penetration with stronger wetting, so it works at lower rates than COC/MSO.",
   short:"0.5–1% v/v",
-  rate:"0.5–1% v/v (5–10 mL per litre of spray; often about 1.2 L/ha).",
-  use:"Labels that allow 'COC or MSO' where a lower amount per hectare is wanted.",
+  rate:"0.5–1% v/v (5–10 mL per litre of spray; often about 470 mL per acre).",
+  use:"Labels that allow 'COC or MSO' where a lower amount per acre is wanted.",
   caution:"Composition varies widely between brands; check that a product meets the label's definition.",
   refs:["young","curran1999"]},
  {id:"vo",ic:"VOC",cls:"act",name:"Vegetable oil concentrate (non-methylated)",
@@ -330,7 +330,7 @@ const TYPES = [
   what:"Liquid nitrogen fertilizer used as an adjuvant.",
   how:"Ammonium nitrogen increases uptake of many herbicides; also partly conditions water.",
   short:"2.5–5% v/v",
-  rate:"Commonly 2.3–4.7 L/ha, or 2.5–5% v/v (25–50 mL per litre of spray), when used as an adjuvant.",
+  rate:"Commonly about 1–2 L per acre, or 2.5–5% v/v (25–50 mL per litre of spray), when used as an adjuvant.",
   use:"With COC/MSO for HPPD and ALS herbicides in corn, per label.",
   caution:"Heavy (specific gravity ~1.28–1.32), so nozzle flow changes — see the Density calculator. Can scorch leaves; check compatibility.",
   refs:["penner2000","curran1999","teejet"]},
@@ -353,8 +353,8 @@ const TYPES = [
  {id:"vra",ic:"VRA",cls:"util",name:"Volatility reduction agents (VRA)",
   what:"Buffering adjuvants (acetate- or carbonate-based) required with over-the-top dicamba to keep spray pH up and reduce vapour drift.",
   how:"Keep dicamba in its non-volatile salt form by preventing the spray solution from turning acidic.",
-  short:"About 2.9 L/ha (dicamba 2026–27)",
-  rate:"2026–27 US dicamba labels: about 2.9 L/ha of an EPA-approved VRA in every application (converted from the US label; double the earlier amount).",
+  short:"About 1.2 L per acre (dicamba 2026–27)",
+  rate:"2026–27 US dicamba labels: about 1.2 L per acre of an EPA-approved VRA in every application (converted from the US label; double the earlier amount).",
   use:"Only with products and labels that name them.",
   caution:"Only listed products count. Still must be combined with an approved drift reduction agent under the 2026 labels.",
   refs:["sdsu_dicamba","agripulse_dicamba","nalc_dicamba"]},
@@ -432,7 +432,7 @@ const COMPARE = [
 /* ============================== WHAT'S NEW ============================== */
 const NEWS = [
  {when:"Feb 2026",title:"Dicamba over-the-top returns for 2026–27, with double the VRA",
-  body:"EPA re-registered three dicamba products for over-the-top use on tolerant soybean and cotton for the 2026 and 2027 seasons. Every application needs about 2.9 L/ha of an approved volatility reduction agent (twice the earlier amount) plus an approved drift reduction agent; the maximum dicamba dose is about 1.1 kg/ha per year. Groups that sued over earlier registrations have challenged it again. (Amounts converted from the US labels.)",
+  body:"EPA re-registered three dicamba products for over-the-top use on tolerant soybean and cotton for the 2026 and 2027 seasons. Every application needs about 1.2 L per acre of an approved volatility reduction agent (twice the earlier amount) plus an approved drift reduction agent; the maximum dicamba dose is about 0.45 kg per acre per year. Groups that sued over earlier registrations have challenged it again. (Amounts converted from the US labels.)",
   refs:["sdsu_dicamba","agripulse_dicamba","nalc_dicamba"],tag:"Regulation"},
  {when:"Apr 2025",title:"ASTM E1519-25: updated adjuvant terminology",
   body:"The standard that defines adjuvant terms (activator, utility, surfactant, drift control agent, etc.) was revised; E1519-25 is the active edition, replacing the 2016/2020 and 2024 versions.",
@@ -485,7 +485,7 @@ function viewOverview(){
     <div class="kpi"><b>72 → 20</b><span>${t("mN/m: surface tension of water vs. with an organosilicone")}${c("knoche1994")}</span></div>
     <div class="kpi"><b>${t("2 classes")}</b><span>${t("activators and utility (special-purpose) adjuvants")}${c("hazen2000")}</span></div>
     <div class="kpi"><b>1–2%</b><span>${t("usual AMS rate with glyphosate (10–20 g per litre)")}${c("ndsu_water","unl_ams")}</span></div>
-    <div class="kpi"><b>2.9 L/ha</b><span>${t("VRA now required with over-the-top dicamba (2026–27)")}${c("sdsu_dicamba")}</span></div>
+    <div class="kpi"><b>1.2 L/acre</b><span>${t("VRA now required with over-the-top dicamba (2026–27)")}${c("sdsu_dicamba")}</span></div>
   </div>
   <div class="card">
     <h3>${t("The family tree")}</h3>
@@ -665,7 +665,7 @@ function recommend(q){
   if(p==="hppd"){ add(q.qWx==="humid"?"coc":"mso","Oil adjuvant + nitrogen is the standard system for HPPD herbicides; COC is milder than MSO in hot, humid weather.",["penner2000","curran1999"]); add("uan","UAN or AMS with the oil boosts activity.",["penner2000"]); }
   if(p==="ppo"){ add(q.qWx==="humid"?"nis":"coc","Contact PPO herbicides are usually used with COC or NIS; NIS lowers crop burn risk in hot, humid conditions.",["curran1999"]); W.push(t("Contact products need coverage: avoid very coarse droplets.")); }
   if(p==="aux"){ add("nis","Amine and choline formulations are often labelled with NIS; esters often need none.",["curran1999"]);
-     add("vra","Over-the-top dicamba (US 2026–27 labels) requires about 2.9 L/ha of an approved VRA; dicamba labels have also prohibited AMS (check the current label).",["sdsu_dicamba","nalc_dicamba"]);
+     add("vra","Over-the-top dicamba (US 2026–27 labels) requires about 1.2 L per acre of an approved VRA; dicamba labels have also prohibited AMS (check the current label).",["sdsu_dicamba","nalc_dicamba"]);
      add("dra","Auxins injure sensitive neighbours; use drift reduction (and DRAs where the label requires them).",["hilz2013","sdsu_dicamba"]);
      W.push(t("Clean the tank thoroughly afterwards — auxin residues injure sensitive crops.")); }
   if(p==="fung"){ add("dep","Protectant fungicides stay on the leaf surface; a sticker improves rainfastness.",["mcmullan2000"]); add("nis","A spreader improves coverage where the label allows.",["hazen2000"]); }
@@ -698,7 +698,7 @@ function rhoWater(tc){ // Tanaka et al. 2001, kg/m3, 0–40 °C
   const a1=-3.983035,a2=301.797,a3=522528.9,a4=69.34881,a5=999.974950;
   return a5*(1-((tc+a1)**2*(tc+a2))/(a3*(tc+a4)));
 }
-const waterState = {wCa:80,wMg:25,wNa:20,wK:5,wFe:0,wTank:200,tSlider:25,dCarrier:"1.00",dCustom:1.10,dPct:2,dSG:1.20,dFlow:0.80,mTank:16,mPct:0.25,mVol:200};
+const waterState = {wCa:80,wMg:25,wNa:20,wK:5,wFe:0,wTank:200,tSlider:25,dCarrier:"1.00",dCustom:1.10,dPct:2,dSG:1.20,dFlow:0.80,mTank:16,mPct:0.25,mVol:80,mArea:1000};
 function viewWater(){
   const S=waterState;
   const num=(id,lab,step,min,max)=>`<div><label for="${id}">${t(lab)}</label><input type="number" id="${id}" value="${S[id]}" step="${step}" min="${min}"${max!=null?` max="${max}"`:""}></div>`;
@@ -758,7 +758,7 @@ function viewWater(){
 
   <div class="card">
    <h3>${t("4 · Adjuvant amount for your tank")}</h3>
-   <div class="row">${num("mTank","Tank volume (L)",1,0)}${num("mPct","Rate (% v/v)",0.05,0)}${num("mVol","Spray volume (L/ha)",1,1)}</div>
+   <div class="row">${num("mTank","Tank volume (L)",1,0)}${num("mPct","Rate (% v/v)",0.05,0)}${num("mVol","Spray volume (L per acre)",1,1)}${num("mArea","Area to spray (acres)",1,0)}</div>
    <div id="mixOut"></div>
   </div>`;
 }
@@ -791,10 +791,12 @@ function renderWater(){
    <div><span class="small">${t("Actual nozzle flow")}</span><b class="big">${(flow/f).toFixed(3)} L/min</b><span class="small">${t("{p}% less than the water table",{p:((1-1/f)*100).toFixed(1)})}</span></div>
    </div></div>
    <p class="small muted">${t("To get the target rate, pick the nozzle by its <i>water</i> rate = target × {f}. Mix SG is a volume-weighted estimate; real mixtures can differ slightly.",{f:f.toFixed(3)})}</p>`;
-  const tv=v("mTank"),pc=v("mPct"),sv=v("mVol");
+  const tv=v("mTank"),pc=v("mPct"),sv=v("mVol"),area=v("mArea");
+  const vol=x=> x<1 ? `${(x*1000).toFixed(0)} mL` : `${x.toLocaleString("en",{maximumFractionDigits:x<100?2:0})} L`;
   $("#mixOut").innerHTML=`<div class="out"><div class="row">
    <div><span class="small">${t("Adjuvant for this tank")}</span><b class="big">${(tv*pc*10).toFixed(1)} mL</b></div>
-   <div><span class="small">${t("Per hectare")}</span><b class="big">${(sv*pc*10/1000).toFixed(2)} L/ha</b></div>
+   <div><span class="small">${t("Per acre")}</span><b class="big">${vol(sv*pc*10/1000)}</b></div>
+   <div><span class="small">${t("Total for {a} acres",{a:area.toLocaleString("en")})}</span><b class="big">${vol(sv*pc*10/1000*area)}</b><span class="small">${t("in {s} of spray",{s:vol(sv*area)})}</span></div>
    <div><span class="small">${t("Per 100 L of spray")}</span><b class="big">${(pc*1000).toFixed(0)} mL</b></div></div></div>
    <p class="small muted">${t("1% v/v = 10 mL per litre = 1 L per 100 L.")}</p>`;
 }

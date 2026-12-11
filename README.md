@@ -15,7 +15,7 @@
 | What's new | 2026 dicamba labels (about 2.9 L/ha of VRA plus a DRA), ASTM E1519-25, EPA drift reduction ratings, in-can adjuvants, bio-based surfactants, nano-formulations, drone spraying, CPDA certification, Malaysia's paraquat ban |
 | Sources | 34 numbered references (journals, extension guides, standards, regulators) |
 
-All amounts are metric (mL, L, g, kg, per litre or per hectare); US label amounts are converted. The ●●●○○ scores on the Compare tab summarise the cited reviews; they are not measured values. Brand names are left out on purpose. The pesticide label always decides the adjuvant and rate.
+Liquids are in mL and L, AMS in g per litre, and field rates per acre; US label amounts (gallons, fluid ounces, pounds) are converted. The ●●●○○ scores on the Compare tab summarise the cited reviews; they are not measured values. Brand names are left out on purpose. The pesticide label always decides the adjuvant and rate.
 
 ## Languages
 
