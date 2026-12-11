@@ -381,7 +381,7 @@ const REFS = [
  ["mullin2016","Mullin, C.A., Fine, J.D., Reynolds, R.D., Frazier, M.T. (2016). Toxicological risks of agrochemical spray adjuvants: organosilicone surfactants may not be safe. <i>Frontiers in Public Health</i> 4: 92.","https://doi.org/10.3389/fpubh.2016.00092"],
  ["li700_au","Nufarm Australia. <i>LI 700 Acidifying and Penetrating Surfactant</i>, product label (350 g/L soyal phospholipids, 350 g/L propionic acid). APVMA approval 41513.","https://gilbasolutions.com/wp-content/uploads/2022/03/LI-700-Label.pdf"],
  ["li700_ca","Loveland Products Canada (2017). <i>LI 700: non-ionic penetrating surfactant, pH adjuster, deposition aid and harvest aid</i>, product label, PMRA Reg. No. 23026.","https://assets.greenbook.net/18-48-26-27-06-2018-ld05R002.pdf"],
- ["li700_sds","LI 700 safety data sheet (German, v6.2.0, 2020): propionic acid 30–50%, fatty alcohol ethoxylate 1–10%, pH 3–4 (1% solution).","https://www.myagrar.de/pub/media/MyAGRAR/documents/63830-00/Sicherheitsdatenblatt_Li_700_2021-08-16.pdf"],
+ ["li700_sds","LI 700 safety data sheet (German, v6.2.0, 2020): propionic acid 30–50%, fatty alcohol ethoxylate 1–10%, pH 3–4 (1% solution); signal word Danger, H318 causes serious eye damage, H315 causes skin irritation.","https://www.myagrar.de/pub/media/MyAGRAR/documents/63830-00/Sicherheitsdatenblatt_Li_700_2021-08-16.pdf"],
  ["griesang2017","Griesang, F., Decaro, R.A., dos Santos, C.A.M., Santos, E.S., de Lima Roque, N.H., da Costa Ferreira, M. (2017). How much do adjuvant and nozzles models reduce the spraying drift? Drift in agricultural spraying. <i>American Journal of Plant Sciences</i> 8: 2785–2794.","https://doi.org/10.4236/ajps.2017.811188"],
  ["butler1997","Butler Ellis, M.C., Tuck, C.R., Miller, P.C.H. (1997). The effect of some adjuvants on sprays produced by agricultural flat fan nozzles. <i>Crop Protection</i> 16(1): 41–50.","https://doi.org/10.1016/S0261-2194(96)00065-8"],
  ["policello2020","Policello, G.A., Naue, J.A., Paccione, M.A., He, F., Mukherjee, N. (2020). <i>Lecithin-based spray adjuvant containing organosilicon wetting agents</i>. US Patent 10,542,746 B2 (Momentive Performance Materials).","https://patents.google.com/patent/US10542746B2/en"],
@@ -835,6 +835,13 @@ function viewOverview(){
     <p>${t("It does contain surfactants, so it lowers surface tension, but it is made for greasy plates, not for leaves or pesticides. Liquid detergents hold only about 10–20% surfactant, while herbicide labels usually ask for 75% or more. In hard water it forms scum that wastes the surfactant and blocks nozzles, and it foams in the tank.")}${c("jordan_ws7")}</p>
     <p>${t("Machine dishwasher detergent is worse: it is strongly alkaline and breaks down many pesticides in the tank. Use a labelled non-ionic surfactant at the label rate instead.")}${c("whitford_water","jordan_ws7")}</p>
     <a class="more" href="#types" data-go="nis">${t("More: why dish soap is not an adjuvant")} ›</a>
+  </div>
+  <div class="card myth">
+    <h3>${t("Myth: “a lecithin (卵磷脂) adjuvant is natural plant food”")}</h3>
+    <p>${t("Lecithin is sold as a health supplement and contains phosphorus, so it sounds like a nutrient. In a spray it is not: one widely registered product holds 350 g/L soy phospholipids, which are about 4% phosphorus, so 0.25% in 80 L of spray per acre carries only about 3 g of phosphorus. A fertilizer supplies kilograms. It helps the pesticide work; it does not feed the crop.")}${c("li700_au")}</p>
+    <p>${t("“Natural” does not mean harmless. The concentrate is acidic (pH 3–4 at 1%), causes serious eye damage and skin irritation (signal word: Danger), is dangerous to fish, contains soy, and must not be mixed with copper products. Wear gloves and eye protection.")}${c("li700_sds","li700_au","li700_ca")}</p>
+    <p>${t("Two more mix-ups: it is the surfactant that goes into the tank first, not last, because its acid conditions the water before the pesticide arrives; and only blends that contain an acid lower pH much.")}${c("li700_au","li700_ca")}</p>
+    <a class="more" href="#types" data-go="lec">${t("More: lecithin-based penetrants")} ›</a>
   </div>
   <div class="card">
     <h3>${t("Key terms")}</h3>
