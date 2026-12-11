@@ -1399,7 +1399,8 @@ function show(id,opts={}){
 }
 function openType(id){
   show("types",{});
-  const d=$("#type-"+id); if(!d) return; d.open=true;
+  const q=$("#typeSearch"); if(q&&q.value){ q.value=""; q.dispatchEvent(new Event("input")); $$("#typeList details[open]").forEach(o=>o.open=false); }
+  const d=$("#type-"+id); if(!d) return; $$("#typeList details[open]").forEach(o=>{ if(o!==d) o.open=false; }); d.open=true;
   setTimeout(()=>d.scrollIntoView({behavior:"smooth",block:"start"}),50);
 }
 function setLang(l){
@@ -1454,7 +1455,13 @@ function wireViews(){
     $$("#typeList details").forEach(d=>{const okC=f==="all"||d.dataset.cls===f; const okQ=!q||d.textContent.toLowerCase().includes(q); d.style.display=okC&&okQ?"":"none"; if(q&&okC&&okQ) d.open=true;});
     $$("#typeList .tgroup").forEach(g=>g.style.display=[...g.querySelectorAll("details")].some(d=>d.style.display!=="none")?"":"none");};
   /* an opened tile moves to a full row of its own: keep its title in view */
-  $$("#typeList details").forEach(d=>d.addEventListener("toggle",()=>{ if(d.open&&!$("#typeSearch").value) d.querySelector("summary").scrollIntoView({block:"nearest",behavior:"smooth"}); }));
+  /* one open at a time (except while searching, when every match opens): opening a type, by tap or from a
+     myth card's link, closes the one opened before, so the page never grows into a long stack of open cards */
+  $$("#typeList details").forEach(d=>d.addEventListener("toggle",()=>{
+    if(!d.open||$("#typeSearch").value) return;
+    $$("#typeList details[open]").forEach(o=>{ if(o!==d) o.open=false; });
+    d.querySelector("summary").scrollIntoView({block:"nearest",behavior:"smooth"});
+  }));
   $("#typeFilter").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;f=b.dataset.f;$$("#typeFilter .chip").forEach(x=>x.setAttribute("aria-pressed",x===b));filt();};
   $("#typeSearch").oninput=filt;
   const cmp=()=>{ $("#cmpOut").innerHTML=cmpHTML($("#cmpA").value,$("#cmpB").value); annotate($("#cmpOut")); };
