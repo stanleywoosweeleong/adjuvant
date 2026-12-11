@@ -432,7 +432,7 @@ const REFS = [
  ["epa_inert","U.S. Environmental Protection Agency. <i>Inert Ingredients Overview and Guidance</i>.","https://www.epa.gov/pesticide-registration/inert-ingredients-overview-and-guidance"],
  ["matthews2014","Matthews, G.A., Bateman, R., Miller, P. (2014). <i>Pesticide Application Methods</i>, 4th ed. Wiley-Blackwell. (Volume classes: ultra-low volume below 5 L/ha for field crops, below 50 L/ha for tree and bush crops.)"],
  ["aeru_pfc","University of Hertfordshire AERU. <i>Pesticide Formulations Catalogue: formulation types</i> (ULV concentrate: applied at about 0.5–5 L/ha with specialised ULV equipment).","https://sitem.herts.ac.uk/aeru/pfc/docs/PFC_FormTypes.pdf"],
- ["cipac_codes","CIPAC. Formulation codes (CropLife International Technical Monograph No. 2, 7th ed., 2017): UL, ultra-low volume (ULV) liquid.","https://www.cipac.org/index.php/m-p/further-information/formulation-codes"],
+ ["cipac_codes","CIPAC. Formulation codes (CropLife International Technical Monograph No. 2, 7th ed., 2017): e.g. OD, oil dispersion; UL, ultra-low volume (ULV) liquid.","https://www.cipac.org/index.php/m-p/further-information/formulation-codes"],
  ["fao_ulv","FAO Locust Watch. Ultra-low volume spraying (ULV formulations do not need to be mixed with water).","https://www.fao.org/locust-watch/activities/environment-and-human-health/ultra-low-volume-spraying/en"],
  ["chen2022","Chen, P., Douzals, J.P., Lan, Y., et al. (2022). Characteristics of unmanned aerial spraying systems and related spray drift: a review. <i>Frontiers in Plant Science</i> 13: 870956.","https://doi.org/10.3389/fpls.2022.870956"],
  ["wangl2024","Wang, L., Xia, S., Zhang, H., et al. (2024). Tank-mix adjuvants improved spray performance and biological efficacy in rice insecticide application with unmanned aerial vehicle sprayer. <i>Pest Management Science</i> 80: 4371–4385.","https://doi.org/10.1002/ps.8143"],
@@ -475,6 +475,8 @@ const REFS = [
  ["uconn_oil","University of Connecticut, Home & Garden Education Center. <i>Horticultural oils</i>.","https://homegarden.cahnr.uconn.edu/factsheets/horticultural-oils"],
  ["agnello2002","Agnello, A.M. (2002). Petroleum-derived spray oils: chemistry, history, refining and formulation. In <i>Spray Oils Beyond 2000</i>, University of Western Sydney, pp. 2–18.","https://blogs.cornell.edu/agnello/files/2014/02/Agnello.Spray-Oils.2002-12uekbq.pdf"],
  ["schreinemachers2017","Schreinemachers, P., et al. (2017). Too much to handle? Pesticide dependence of smallholder vegetable farmers in Southeast Asia. <i>Science of the Total Environment</i> 593–594: 470–477.","https://worldveg.tind.io/record/57641/files/too%20hot%20to%20handle-main.pdf"],
+ ["ppp122","Whitford, F., Olds, M., et al. (2018). <i>Avoid tank mixing errors: a guide to applying the principles of compatibility and mixing sequence</i>. Purdue Extension PPP-122.","https://ag.purdue.edu/department/extension/ppp/resources/ppp-publications/ppp-122.html"],
+ ["cornell_psep","Cornell Cooperative Extension Pesticide Safety Education Program (2024). <i>General pesticide tank mixing order</i> (handout, based on Purdue PPP-86 and PPP-122).","https://uvm.edu/d10-files/documents/2024-11/PSEP_VTPA23CentrellaMixingOrderHandout.pdf"],
  ["purdue_mix","Purdue University. <i>Tank mixes</i>. Facts for Fancy Fruit, Purdue Horticulture.","https://fff.hort.purdue.edu/article/tank-mixes/"],
 ];
 const REFIDX = {}; REFS.forEach((r,i)=>REFIDX[r[0]]=i+1);
@@ -733,7 +735,8 @@ const TYPES = [
     ["<b>Malaysian rules.</b> Agricultural drone operations need a CAAM aerial work certificate; pesticides must be registered and used as described on the label, and not for a use other than the one registered.",["caam2021"]],
     ["<b>Do not cut the dose on your own.</b> Trials that used 20–30% less pesticide with an adjuvant tested specific products under trial conditions. Stay at the label rate.",["hu2024","wangx2023"]],
     ["<b>Do not add water to ULV products.</b> True ULV formulations are oil-based and used undiluted; follow their label.",["fao_ulv","cipac_codes"]],
-    ["<b>Mixing.</b> Drone tanks are small and the mix is strong. Pre-mix in a separate container with water first, add products in the usual order (solids before liquids), and add the drone adjuvant last unless its own label says otherwise.",["whitford_adj","mcmullan2000"]]]}
+    ["<b>Mixing.</b> Drone tanks are small and the mix is strong. Pre-mix in a separate container with water first, add products in the usual order (solids before liquids), and add the drone adjuvant last unless its own label says otherwise.",["whitford_adj","mcmullan2000"]],
+    ["<b>Drone adjuvants are not ordinary spray oils.</b> They are made and tested for drone volumes. Use only an adjuvant whose label covers drone use, at the drone rate.",["hu2024","wangl2024"]]]}
   ]},
  {id:"mark",ic:"MRK",cls:"util",name:"Spray markers & tank cleaners",
   what:"Dyes and foam markers to see coverage/passes; cleaners (ammonia, detergents) to remove residues.",
@@ -821,6 +824,10 @@ const ABBR = {
  "CPDA":["Council of Producers & Distributors of Agrotechnology (US)","美国农业技术生产商与经销商协会","美國農業技術生產商與經銷商協會","Majlis Pengeluar & Pengedar Agroteknologi (AS)"],
  "NDSU":["North Dakota State University","北达科他州立大学","北達科他州立大學","Universiti Negeri North Dakota"],
  "USGS":["US Geological Survey","美国地质调查局","美國地質調查所","Kajian Geologi AS"],
+ "OD":["oil dispersion (active ingredient carried in oil)","可分散油悬浮剂（有效成分分散在油里）","可分散油懸浮劑（有效成分分散在油裡）","serakan minyak (bahan aktif dibawa dalam minyak)"],
+ "EW":["emulsion in water","水乳剂","水基乳劑","emulsi dalam air"],
+ "SE":["suspo-emulsion","悬乳剂","懸乳劑","suspo-emulsi"],
+ "CS":["capsule suspension","微囊悬浮剂","微膠囊懸浮劑","ampaian kapsul"],
  "SC":["suspension concentrate","悬浮剂","水懸劑","pekat ampaian"],
  "EC":["emulsifiable concentrate","乳油","乳劑","pekat boleh emulsi"],
  "SL":["soluble liquid","水剂","溶液","cecair larut"],
@@ -1101,7 +1108,7 @@ const QUESTIONS = [
  ["qCrop","Crop",[["durian","Durian"],["palm","Oil palm"],["chilli","Chilli and vegetables"],["paddy","Paddy (rice)"],["other","Other crop"]],"crop"],
  ["qStage","Crop stage",[["mature","Mature, hardened leaves"],["flush","Young flush or new leaves"],["flower","Flowering"],["fruit","Young fruit"]],"crop"],
  ["qWhere","Where is the pest or disease?",[["top","On the upper leaf surface"],["under","Under the leaves (thrips, mites, whitefly)"],["canopy","Inside a tall or dense canopy"]],"pest"],
- ["qEC","Does the product already contain an adjuvant?",[["no","No, or not sure"],["yes","Yes: an EC (turns milky in water), or the label says so"]],"pest"],
+ ["qForm","What type of product is it? (code after the name on the label)",[["unk","Not sure"],["ec","EC, EW or ME (turns milky in water)"],["od","OD (oil dispersion)"],["part","WP, WG, SC or CS (powder, granules or particles)"],["sl","SL, SP or SG (dissolves clear)"],["built","Any type, but the label says it already contains an adjuvant"]],"pest"],
  ["qWeed","Weed leaf surface",[["norm","Normal leaves"],["wax","Waxy or hairy (e.g. grasses, lambsquarters, tough broadleaves)"]],"herb"],
  ["qWx","Weather / plant stress",[["ok","Good growing conditions"],["dry","Hot (above about 32 °C), dry, or plants wilting"],["humid","Hot & humid (crop injury risk)"]]],
  ["qMix","How many products in the tank?",[["one","Just this one"],["two","Two"],["many","Three or more"]]],
@@ -1138,7 +1145,7 @@ function recommend(q){
   if(p==="ins_c") add("nis","Contact insecticides work only where they touch the pest: a spreader helps the spray cover the leaf, where the label allows.",["hazen2000","whitford_adj"]);
   if(p==="ins_s") add("nis","Systemic and translaminar insecticides must get into the leaf: a spreader helps cover it, where the label allows. If the label names a penetrant or oil, use that one.",["hazen2000","whitford_adj"]);
   if(p==="mite"){ add("nis","Mites live under the leaves, so the spray must reach there: a spreader helps cover the leaf, where the label allows.",["hazen2000"]);
-     if(q.qWhere==="under"&&!young&&!hot&&q.qEC!=="yes") add("oss","Organosilicones carry spray into hidden places and can kill some mites by themselves, but they raise the risk of leaf burn: lowest label rate only.",["cowles2000","pnw_adj"]); }
+     if(q.qWhere==="under"&&!young&&!hot&&!["ec","od","built"].includes(q.qForm)) add("oss","Organosilicones carry spray into hidden places and can kill some mites by themselves, but they raise the risk of leaf burn: lowest label rate only.",["cowles2000","pnw_adj"]); }
   if(p==="oil"){ burn("White oil is already a spreader and penetrant. Do not add organosilicone, a penetrant blend or another oil on top: stacking them raises the risk of leaf burn.","pnw_adj","agnello2002");
  }
   if(p==="bio"){ add("uv","Sunlight inactivates many biologicals; a UV protectant extends activity.",["hazen2000"]);
@@ -1197,12 +1204,16 @@ function recommend(q){
   }
   /* ---------- leaf burn: these remove strong adjuvants from the list ---------- */
   const dropStrong=()=>{ for(let i=R.length-1;i>=0;i--) if(STRONG.includes(R[i].id)) R.splice(i,1); };
-  if(pest && q.qEC==="yes"){ burn("Your product already carries its own solvents or surfactants (an EC, or the label says so). Adding organosilicone or oil on top stacks penetrants and raises the risk of leaf burn: add no extra activator unless the label asks for it.","pnw_adj","quadris_top");
+  if(pest && (q.qForm==="ec"||q.qForm==="built")){ burn("Your product already carries its own solvents or surfactants (an EC, or the label says so). Adding organosilicone or oil on top stacks penetrants and raises the risk of leaf burn: add no extra activator unless the label asks for it.","pnw_adj","quadris_top");
+     for(let i=R.length-1;i>=0;i--) if([...STRONG,"nis",...(q.qForm==="ec"?["dep"]:[])].includes(R[i].id)) R.splice(i,1);
+     if(q.qForm==="ec") warn("A sticker gives no benefit to an EC.","pnw_adj"); }
+  if(pest && q.qForm==="od"){ burn("An OD product is already oil-based: the active ingredient is carried in oil. Do not add crop oil, MSO, white oil or organosilicone on top unless the label asks for it: stacked oils and penetrants raise the risk of leaf burn.","cipac_codes","pnw_adj");
      for(let i=R.length-1;i>=0;i--) if([...STRONG,"nis"].includes(R[i].id)) R.splice(i,1); }
   if(young){ burn("Young flush, flowers and young fruit burn easily. Leave out strong adjuvants (organosilicone, oils, penetrant blends), or use the lowest label rate, and try the mix on a few plants first.","johnson2013","mcgrath2022","pnw_adj","uconn_oil"); dropStrong(); }
   if(!herb && hot){ burn("Hot weather or wilting plants: oils and strong adjuvants burn leaves more. Do not spray oils above about 32 °C or on drought-stressed plants; spray in the cool part of the day.","uconn_oil","quadris_top","mcgrath2022"); dropStrong(); }
   /* ---------- everything ---------- */
-  if(q.qPh==="alk" && R.some(r=>r.id==="oss")) warn("Organosilicones hydrolyse above pH ~8 — mix and spray promptly.","knoche1994");
+  if(q.qPh==="alk" && R.some(r=>r.id==="oss") && !R.some(r=>r.id==="ph")) warn("Organosilicones hydrolyse above pH ~8 — mix and spray promptly.","knoche1994");
+  if(R.some(r=>r.id==="ph") && R.some(r=>r.id==="oss")) warn("An acidifier and organosilicone work against each other: organosilicone breaks down outside about pH 6–8. Bring the water only to about pH 6–7, then mix and spray promptly.","knoche1994");
   if((hot || q.qApp==="uav") && p!=="oil") add("hum","Humectants slow droplet drying in hot, dry air or with the fine droplets of low-volume drone spraying.",["hazen2000","wang2019"]);
   if(q.qDrift==="high" && !R.some(r=>r.id==="dra")) add("dra","Increases droplet size and cuts driftable fines; choose a nozzle that works with it.",["hilz2013","epa_drt"]);
   if(q.qApp==="uav") warn("Drone sprays use very low volumes; deposition depends strongly on volume and droplet size. Use products the label allows for aerial/UAV application.","wang2019");
@@ -1226,7 +1237,7 @@ function renderChoose(){
       :`<div class="okbox">${t("No extra adjuvant: use the product as its label says.")}</div>`)
     + (W.length?`<h3 style="margin-top:14px">${t("Watch out")}</h3>`+W.map(w=>`<div class="cautionbox">${w}</div>`).join(""):"")
     + (q.qProd==="oil"?go("whiteoil","White oil (矿物油) with other adjuvants"):"")
-    + (prodKind(q.qProd)==="pest"&&q.qEC==="yes"?go("builtin","When the product already contains an adjuvant"):"")
+    + (prodKind(q.qProd)==="pest"&&["ec","od","built"].includes(q.qForm)?go("builtin","When the product already contains an adjuvant"):"")
     + (q.qMix==="many"?go("cocktail","Mixing many products in one tank"):"")
     + `<div class="note">${t("Read the label first. If the label names an adjuvant type or rate, that is what to use.")}</div>`;
   annotate($("#chooseOut"));
@@ -1345,49 +1356,53 @@ function rhoChart(tSel){
 /* ---------- Mixing ---------- */
 // [step, note, rank]. Steps with the same rank may go in either order.
 const ORDER = [
- ["Fill the tank ½–¾ with clean water; start agitation","Agitation runs the whole time.",1],
+ ["Fill the tank half full of clean water; start agitation","Agitation runs the whole time.",1],
  ["Adjuvant whose label says \"add first\"","Some adjuvants are made to go in early; their own label wins over the general order.",2],
- ["Water conditioner (AMS), defoamer and pH buffer","Dissolve AMS fully before any herbicide — the sulfate must meet the hard-water cations first.",2],
- ["Compatibility agent (if needed)","",3],
- ["Water-soluble bags, wettable powders (WP), water-dispersible granules (WG/DF)","Dry products need time and water to disperse.",4],
- ["Suspension concentrates / flowables (SC)","",5],
- ["Emulsifiable concentrates (EC)","",6],
- ["Soluble liquids (SL) — e.g. glyphosate, 2,4-D amine","",7],
- ["Other surfactants, oils (COC/MSO) and drift agents","Usually last, unless their own label says to add them first. Oils can coat dry particles if added early; polymer drift agents are broken down by long pumping.",8],
- ["Top up with water and keep agitating","",9],
+ ["Water-soluble bags, then dry products one at a time (WG, WP, soluble granules)","Wait 3–5 minutes after each, until it has dispersed.",3],
+ ["Ammonium sulfate (AMS), then compatibility agent and defoamer if needed","AMS must dissolve before the liquid pesticides go in.",4],
+ ["Suspensions and emulsions in water: SC, SE, EW, CS","",5],
+ ["Liquid drift reduction agent","Pumps break the polymers apart, so keep the pumping short.",6],
+ ["EC, OD and SL, e.g. glufosinate-ammonium (GA)","",7],
+ ["Other adjuvants: surfactants, oils, stickers","Unless their own label says to add them first. Oil added early can coat dry particles.",8],
+ ["Foliar fertilizer and micronutrients","",9],
+ ["Top up with water, then check the pH and adjust it if needed","Adjust the pH at the end, to the range on the label.",10],
 ];
 const RANKS = ORDER.map(o=>o[2]).sort((a,b)=>a-b);
 const inPlace = (i,k) => ORDER[i][2]===RANKS[k];
 const FIRST_LAST = {
- first:[["label","Some drift-control, deposition-aid and multi-purpose adjuvant blends are made to go in early. Example: lecithin-based penetrants (lecithin + alcohol ethoxylate + propionic acid), whose labels say to add them to the water before the pesticide. The adjuvant's own label wins over the general order.",["whitford_adj","mcmullan2000","li700_au"]],
-        ["wc","Sulfate and chelators must bind the calcium and magnesium in hard water before the pesticide arrives. Dissolve AMS completely first.",["thelen1995","unl_ams"]],
-        ["def","Prevents foam from forming; it works poorly once foam is already there.",["mcmullan2000"]],
-        ["ph","The pesticide should go into water that is already at the right pH.",["whitford_water"]],
-        ["comp","Must be in the carrier before the products it keeps mixed, especially with liquid fertilizer.",["mcmullan2000","whitford_adj"]]],
- mid:["Dry products: water-soluble bags, WP, WG/DF","Suspension concentrates / flowables (SC)","Emulsifiable concentrates (EC)","Soluble liquids (SL), e.g. glufosinate-ammonium (GA)"],
- last:[["nis","Surfactants foam when agitated; adding them last keeps foam down.",["whitford_adj"]],
+ first:[["label","Some drift-control, deposition-aid and multi-purpose adjuvant blends are made to go in early. Example: lecithin-based penetrants (lecithin + alcohol ethoxylate + propionic acid), whose labels say to add them to the water before the pesticide. The adjuvant's own label wins over the general order.",["whitford_adj","mcmullan2000","li700_au"]]],
+ mid:["Dry products: water-soluble bags, then WG, WP and soluble granules one at a time. Wait 3–5 minutes after each.",
+      ["wc","After the dry products and before the liquid pesticides, so the sulfate meets the calcium and magnesium in hard water before a pesticide such as glufosinate does. Dissolve AMS completely.",["cornell_psep","thelen1995","unl_ams"]],
+      ["comp","Before the liquid pesticides, especially when mixing with liquid fertilizer.",["cornell_psep","mcmullan2000"]],
+      ["def","Add part of it here and the rest near the end: it prevents foam better than it removes it.",["ppp122","mcmullan2000"]],
+      "Suspensions and emulsions in water: SC, SE, EW, CS.",
+      ["dra","After the suspensions and emulsions, and before EC, OD and SL. Pumps break the polymers apart, so keep the pumping short.",["cornell_psep","hilz2013"]],
+      "EC, OD and SL, e.g. glufosinate-ammonium (GA)."],
+ last:[["nis","Adjuvants go in after the pesticides. Surfactants foam when agitated, so adding them late keeps foam down.",["cornell_psep","whitford_adj"]],
        ["oss","A surfactant too: add near the end, then spray promptly, since it breaks down outside pH 6–8.",["knoche1994"]],
        ["coc","Oil added early can coat dry particles so they do not disperse.",["whitford_adj","mcmullan2000"]],
-       ["dra","Pumps break the polymers apart (shear), and a thickened mix slows the dispersal of other products.",["hilz2013","mcmullan2000"]],
-       ["dep","Usually added at the end, once the pesticides are fully mixed in.",["mcmullan2000"]]],
+       ["dep","Usually added at the end, once the pesticides are fully mixed in.",["mcmullan2000"]],
+       ["ff","Foliar fertilizer and micronutrients go in last of all, after the adjuvants.",["cornell_psep"],"Foliar fertilizer and micronutrients"],
+       ["ph","Measure the pH of the full tank, then adjust it to the label's range: acidifiers can push it too low. If a label says to buffer the water before adding that product, do so.",["ppp122","whitford_water"]]],
 };
 function firstLastCard(){
-  const item=([id,why,refs])=>{
+  const item=([id,why,refs,label])=>{
     if(id==="label") return `<details class="it label fold"><summary><span class="ic">!</span><b>${t("Any adjuvant whose label says \"add first\"")}</b></summary><p class="r">${t(why)}${c(...refs)}</p></details>`;
     const x=TYPES.find(y=>y.id===id);
+    if(!x) return `<details class="it fold"><summary><span class="ic">+</span><b>${t(label)}</b></summary><p class="r">${t(why)}${c(...refs)}</p></details>`;
     return `<details class="it fold"><summary><span class="ic">${x.ic}</span><b>${t(x.name)}</b></summary><p class="r">${t(why)}${c(...refs)} <a class="more" href="#types" data-go="${id}">${t("More about it")} ›</a></p></details>`; };
   return `<div class="card">
    <h3>${t("Which adjuvants go in first, and which last")}</h3>
-   <p class="small muted">${t("Start with the tank ½–¾ full of clean water and the agitator running. Tap a name to see why.")}</p>
+   <p class="small muted">${t("Start with the tank half full of clean water and the agitator running. Tap a name to see why.")}</p>
    <div class="fl">
     <div class="col first"><h4><span class="n">1</span>${t("Goes in first")}</h4>${FIRST_LAST.first.map(item).join("")}</div>
     <div class="arrow" aria-hidden="true">→</div>
-    <div class="col mid"><h4><span class="n">2</span>${t("Then the pesticides")}</h4><ol>${FIRST_LAST.mid.map(m=>`<li>${t(m)}</li>`).join("")}</ol>
+    <div class="col mid"><h4><span class="n">2</span>${t("Then the pesticides, in this order")}</h4><ol>${FIRST_LAST.mid.map(m=>`<li>${typeof m==="string"?t(m):item(m)}</li>`).join("")}</ol>
       <p class="small muted" style="margin:10px 0 0">${t("Let each product disperse before adding the next.")}</p></div>
     <div class="arrow" aria-hidden="true">→</div>
     <div class="col last"><h4><span class="n">3</span>${t("Goes in last")}</h4><p class="small muted" style="margin:-4px 0 8px">${t("…unless the adjuvant's own label says to add it first.")}</p>${FIRST_LAST.last.map(item).join("")}</div>
    </div>
-   <div class="note small">${t("<b>The label decides.</b> Some products state their own order on the label. An adjuvant already built into a product goes in with that product.")}${c("sdsu_dicamba","green2007")}</div>
+   <div class="note small">${t("<b>The label decides.</b> Some products state their own order on the label. An adjuvant already built into a product goes in with that product.")}${c("ppp122","green2007")}</div>
   </div>`;
 }
 /* the 有机硅 (organosilicone) myth card (Overview only: one copy of each myth) */
@@ -1455,6 +1470,7 @@ const SAFE_MIX=[
   more:[
    {kind:"note",h:"Products that already work like an adjuvant",items:[
     ["<b>EC (emulsifiable concentrate, turns milky in water):</b> its solvents and emulsifiers already carry it into the leaf. Tank adjuvants are meant to complement these, not repeat them, and a sticker gives no benefit to an EC.",["pnw_adj"]],
+    ["<b>OD (oil dispersion):</b> the active ingredient is carried in oil, so adding crop oil, MSO or white oil stacks oil on oil.",["cipac_codes","pnw_adj"]],
     ["<b>Crop oil concentrate (COC)</b> is already oil plus about 15–20% surfactant, and <b>white oil</b> is itself a spreader and penetrant.",["pnw_adj","agnello2002"]],
     ["<b>Ready-made blends</b>, such as organosilicone + methylated seed oil, are already two activators in one bottle.",["pnw_adj"]],
     ["<b>Some foliar fertilizers and biostimulant blends</b> already contain surfactants, lecithin or humectants.",["ifa2013"]],
@@ -1483,7 +1499,10 @@ const SAFE_MIX=[
    {kind:"ok",h:"Safe habits",items:[
     ["Mix products only when every label allows it; otherwise spray them separately.",["whitford_adj"]],
     ["Use as few products as possible. Jar-test first, then add one product at a time with the tank at least half full of water and the agitator running.",["purdue_mix","dipel2010","whitford_adj"]],
-    ["Mix only what you will spray the same day.",["dipel2010"]]]}]},
+    ["Mix only what you will spray the same day.",["dipel2010"]]]},
+   {kind:"myth",h:"Pairs that do not go together",items:[
+    ["<b>Only one oil or solvent carrier per tank:</b> an EC, an OD, white oil or crop oil. Two of them stack oils and solvents and raise the risk of leaf burn.",["pnw_adj"]],
+    ["<b>An acidifier and organosilicone</b> work against each other: organosilicone breaks down outside about pH 6–8.",["knoche1994"]]]}]},
 ];
 function safeCards(){
   return `<h3 class="myths-h" id="safe">${t("Mixing safely")}</h3>`+SAFE_MIX.map(x=>`<details class="card safe" id="${x.id}">

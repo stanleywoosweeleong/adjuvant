@@ -50,7 +50,8 @@ const check = (ok, what) => { if (!ok) { fails++; console.log('FAIL', what); } }
       return {
         copperYoung: q({ qProd: 'cu', qStage: 'flush' }).D.length > 0,           // copper on young flush warns of leaf burn
         oilHotNoAdd: q({ qProd: 'oil', qWx: 'dry' }).R.length === 0,             // white oil in heat: add nothing
-        ecNoStrong: !q({ qProd: 'ins_c', qEC: 'yes' }).R.some(r => ['oss', 'mso', 'coc', 'hsoc', 'lec', 'nis'].includes(r.id)),
+        ecNoStrong: !q({ qProd: 'ins_c', qForm: 'ec' }).R.some(r => ['oss', 'mso', 'coc', 'hsoc', 'lec', 'nis', 'dep'].includes(r.id)),
+        odNoOil: (r => r.D.length > 0 && !r.R.some(x => ['oss', 'mso', 'coc', 'hsoc', 'lec', 'nis'].includes(x.id)))(q({ qProd: 'ins_c', qForm: 'od' })),
         gaAms: q({ qProd: 'glu' }).R.some(r => r.id === 'ams'),                  // glufosinate gets AMS
       };
     });
