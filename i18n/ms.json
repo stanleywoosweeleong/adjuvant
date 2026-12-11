@@ -40,7 +40,6 @@
  "Add a little at a time to a target pH, measured with a meter or strips.": "Tambah sedikit demi sedikit hingga pH sasaran, diukur dengan meter atau jalur ujian.",
  "Add each product in proportion, in the tank order above; cap and invert 10 times after each.": "Tambah setiap produk secara berkadar, mengikut tertib tangki di atas; tutup dan terbalikkan 10 kali selepas setiap satu.",
  "Add the carrier in proportion to the spray volume, and scale every product the same way.": "Tambah pembawa secara berkadar dengan isi padu semburan, dan skalakan setiap produk dengan cara yang sama.",
- "Adjuvant Atlas": "Atlas Adjuvan",
  "Adjuvant classification tree": "Pokok klasifikasi adjuvan",
  "Adjuvants": "Adjuvan",
  "Adjuvants for drone (UAV) spraying": "Adjuvan untuk semburan dron (UAV)",
@@ -775,5 +774,10 @@
  "White oil (矿物油, petroleum spray oil)": "Minyak putih (矿物油, minyak semburan petroleum)",
  "White oil is itself a spray oil, so any adjuvant added on top stacks with it.": "Minyak putih itu sendiri ialah minyak semburan, jadi sebarang adjuvan yang ditambah akan bertindih dengannya.",
  "Your water is acidic. A copper label warns that spray water below pH 6.5 can burn the crop: raise it to about pH 6.5–7 with a buffer, as the label says, before spraying copper.": "Air anda berasid. Label kuprum memberi amaran bahawa air semburan di bawah pH 6.5 boleh mencederakan tanaman: naikkan kepada kira-kira pH 6.5–7 dengan penimbal, seperti yang dinyatakan label, sebelum menyembur kuprum.",
- "organosilicone above this often damages leaves": "organosilikon melebihi kadar ini sering merosakkan daun"
+ "organosilicone above this often damages leaves": "organosilikon melebihi kadar ini sering merosakkan daun",
+ "Adjuvant": "Adjuvan",
+ "Theme: automatic": "Tema: automatik",
+ "Theme: light": "Tema: cerah",
+ "Theme: dark": "Tema: gelap",
+ "Adjuvant: everything about spray adjuvants (the types, how they differ, water quality, density and tank-mix order), with sources.": "Adjuvan: segala-galanya tentang adjuvan semburan (jenis, perbezaannya, kualiti air, ketumpatan dan susunan bancuhan tangki), dengan sumber."
 }

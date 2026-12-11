@@ -11,7 +11,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Adjuvant">
-<title>Adjuvant Atlas</title>
+<title>Adjuvant</title>
+<script>try{var m=localStorage.getItem("adjuvant.theme");if(m==="light"||m==="dark")document.documentElement.setAttribute("data-theme",m)}catch(e){}</script>
 <style>
 :root{
   --bg:#EEF2EF; --surface:#FBFCFA; --sunk:#E3E9E5; --ink:#14211F; --muted:#4D5E5A; --line:#CBD6D1;
@@ -23,11 +24,17 @@
   --f-mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
   --r:14px;
 }
-@media (prefers-color-scheme:dark){:root{
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0E1514; --surface:#151F1D; --sunk:#111A18; --ink:#E3ECE9; --muted:#A3B5B0; --line:#2A3A37;
   --band:#08201F; --band-ink:#E3F1ED; --band-muted:#8FB0A8;
   --accent:#4CC2B9; --accent-soft:#163533; --drop:#7FA8F0; --drop-soft:#1A2740; --amber:#E2A84A; --amber-soft:#3A2C14;
   --good:#6CC98A; --warn:#E9A94A; --bad:#F08A80; --good-bg:#1B3323; --warn-bg:#3A2A12; --bad-bg:#3D1C1A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1514; --surface:#151F1D; --sunk:#111A18; --ink:#E3ECE9; --muted:#A3B5B0; --line:#2A3A37;
+  --band:#08201F; --band-ink:#E3F1ED; --band-muted:#8FB0A8;
+  --accent:#4CC2B9; --accent-soft:#163533; --drop:#7FA8F0; --drop-soft:#1A2740; --amber:#E2A84A; --amber-soft:#3A2C14;
+  --good:#6CC98A; --warn:#E9A94A; --bad:#F08A80; --good-bg:#1B3323; --warn-bg:#3A2A12; --bad-bg:#3D1C1A; color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-body)}
@@ -262,7 +269,7 @@ details.card.fold>summary{min-height:44px}details.card.fold[open]>summary{margin
 @media(max-width:400px){
   header{padding-left:12px;padding-right:12px}
   .brand svg{width:34px;height:34px}
-  .brand #shareBtn{margin-left:0}
+  .brand #themeBtn,.brand #shareBtn{margin-left:0}
 }
 @media(min-width:561px){#langcur .short{display:none}}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 16px}
@@ -270,7 +277,7 @@ details.card.fold>summary{min-height:44px}details.card.fold[open]>summary{margin
 .kpi b{font:800 22px var(--f-display);display:block}
 .kpi span{font-size:13px;color:var(--muted)}
 /* Woo Brothers share box (app-share-box skill) */
-#shareBtn{align-self:flex-start;flex:none;margin-left:8px;width:38px;height:38px;border-radius:50%;border:1px solid var(--band-muted);background:transparent;color:var(--band-ink);display:grid;place-items:center;cursor:pointer;padding:0}
+#themeBtn,#shareBtn{align-self:flex-start;flex:none;margin-left:8px;width:38px;height:38px;border-radius:50%;border:1px solid var(--band-muted);background:transparent;color:var(--band-ink);display:grid;place-items:center;cursor:pointer;padding:0}
 #shareBtn svg{width:20px;height:20px}
 #shareBtn:focus-visible,.sheet-x:focus-visible,.btn-wa:focus-visible,.btn-sec:focus-visible,.wb-link:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.45);display:grid;align-items:end;justify-items:center}
@@ -313,11 +320,12 @@ details.card.fold>summary{min-height:44px}details.card.fold[open]>summary{margin
     <div class="brand">
       <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5C32 5 12 28 12 41a20 20 0 0 0 40 0C52 28 32 5 32 5Z" fill="#4CC2B9"/><path d="M22 42c4 6 14 8 20 2" stroke="#0F3B3A" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="25" cy="33" r="3.2" fill="#EAF3F0"/></svg>
       <div>
-        <h1 id="appname">Adjuvant Atlas</h1>
+        <h1 id="appname">Adjuvant</h1>
         <p class="tag" id="tagline"></p>
       </div>
       <button type="button" id="langbtn" aria-haspopup="true" aria-expanded="false">🌐 <span id="langcur">English</span></button>
       <div id="langmenu" hidden></div>
+      <button type="button" id="themeBtn"></button>
       <button type="button" id="shareBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></svg></button>
     </div>
     <nav class="tabs" role="tablist" id="tabs"></nav>
@@ -356,7 +364,7 @@ details.card.fold>summary{min-height:44px}details.card.fold[open]>summary{margin
 <div id="toast" role="status" aria-live="polite" hidden><span id="toastmsg"></span><button type="button" id="toastgo"></button><button type="button" id="toastx" aria-label="✕">✕</button></div>
 <div id="langpick" role="dialog" aria-modal="true" tabindex="-1" aria-label="English · 简体中文 · 繁體中文 · Bahasa Melayu" hidden>
   <img src="icons/icon-192.png" alt="">
-  <p class="lptitle">Adjuvant Atlas</p>
+  <p class="lptitle">Adjuvant</p>
   <button type="button" data-lang="en" lang="en">English</button>
   <button type="button" data-lang="zh-Hans" lang="zh-Hans">简体中文</button>
   <button type="button" data-lang="zh-Hant" lang="zh-Hant">繁體中文</button>
@@ -1546,7 +1554,7 @@ function viewSources(){
 const APP_URL="https://stanleywoosweeleong.github.io/adjuvant/";
 let shareBack=null;
 function shareSay(m,err){ const s=$("#shareStatus"); s.classList.toggle("err",!!err); s.textContent=m; }
-function shareMsg(){ return t("Adjuvant Atlas: everything about spray adjuvants (the types, how they differ, water quality, density and tank-mix order), with sources."); }
+function shareMsg(){ return t("Adjuvant: everything about spray adjuvants (the types, how they differ, water quality, density and tank-mix order), with sources."); }
 function openShare(){
   shareBack=document.activeElement; dkSheet(false);
   $("#shareUrl").textContent=APP_URL;
@@ -1562,6 +1570,7 @@ function closeShare(){
   if(shareBack&&shareBack.focus) shareBack.focus();
 }
 function wireShare(){
+  $("#themeBtn").onclick=()=>applyTheme({auto:"light",light:"dark",dark:"auto"}[THEME]);
   $("#shareBtn").onclick=openShare; $("#shareClose").onclick=closeShare;
   $("#shareDlg").addEventListener("click",e=>{ if(e.target===$("#shareDlg")) closeShare(); });
   document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeShare(); });
@@ -1571,19 +1580,31 @@ function wireShare(){
       let ok=false; try{ ok=document.execCommand("copy"); }catch(e){} shareSay(ok?t("Link copied"):t("Couldn't copy automatically. The link is selected; copy it from there."),!ok); };
     try{ navigator.clipboard.writeText(APP_URL).then(()=>shareSay(t("Link copied")),fallback); }catch(e){ fallback(); }
   };
-  $("#shareMore").onclick=()=>{ navigator.share({title:t("Adjuvant Atlas"),text:shareMsg(),url:APP_URL}).catch(()=>{}); };
+  $("#shareMore").onclick=()=>{ navigator.share({title:t("Adjuvant"),text:shareMsg(),url:APP_URL}).catch(()=>{}); };
 }
 
 /* ============================== ROUTER ============================== */
 const RENDER={overview:viewOverview,types:viewTypes,compare:viewCompare,choose:viewChoose,water:viewWater,mix:viewMix,new:viewNew,sources:viewSources};
 let cur=0;
+/* Theme: automatic (follows the phone), light or dark; the choice is remembered. */
+let THEME=["light","dark"].includes(store.get("theme"))?store.get("theme"):"auto";
+const THEME_ICON={auto:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg>',
+ light:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>',
+ dark:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'};
+const THEME_LABEL={auto:"Theme: automatic",light:"Theme: light",dark:"Theme: dark"};
+function paintTheme(){ const b=$("#themeBtn"); b.innerHTML=THEME_ICON[THEME]; b.setAttribute("aria-label",t(THEME_LABEL[THEME])); b.title=t(THEME_LABEL[THEME]); }
+function applyTheme(m){ THEME=m; const r=document.documentElement;
+  if(m==="auto") r.removeAttribute("data-theme"); else r.setAttribute("data-theme",m);
+  try{ if(m==="auto") localStorage.removeItem("adjuvant.theme"); else store.set("theme",m); }catch(e){}
+  paintTheme(); }
 function chrome(){
   document.documentElement.lang = LANG;
-  document.title = t("Adjuvant Atlas");
-  $("#appname").textContent = t("Adjuvant Atlas");
+  document.title = t("Adjuvant");
+  $("#appname").textContent = t("Adjuvant");
   $("#tagline").textContent = t("Everything about spray adjuvants · types, water, density, mixing, what's new · with citations");
   $("#langcur").innerHTML = `<span class="long">${LANGS[LANG]}</span><span class="short">${LANGS_SHORT[LANG]}</span>`;
   $("#langbtn").setAttribute("aria-label", t("Language"));
+  paintTheme();
   $("#langmenu").innerHTML = Object.keys(LANGS).map(l=>`<button type="button" data-lang="${l}" lang="${l}" aria-current="${l===LANG}">${LANGS[l]}</button>`).join("");
   $("#dkPrev").setAttribute("aria-label",t("Previous section")); $("#dkPrev").title=t("Previous section");
   $("#dkNext").setAttribute("aria-label",t("Next section")); $("#dkNext").title=t("Next section");

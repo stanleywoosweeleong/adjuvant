@@ -22,6 +22,8 @@ const path = require('path'), fs = require('fs');
     // Choose: shown only when a warning or an empty list appears
     ['Risk of leaf burn', 'Why strong adjuvants burn leaves', 'No extra adjuvant: use the product as its label says.'].forEach(s => t(s));
     // strings shown only after a tap (share box status)
+    ['Theme: automatic', 'Theme: light', 'Theme: dark'].forEach(s => t(s));
+    shareMsg();
     ['Link copied', "Couldn't copy automatically. The link is selected; copy it from there."].forEach(s => t(s));
     for (const st of [20, 30, 40, 72]) dropSVG(st);
     COMPARE.forEach(r => cmpHTML(r.k, r.k));

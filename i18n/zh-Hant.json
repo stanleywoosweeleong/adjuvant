@@ -40,7 +40,6 @@
  "Add a little at a time to a target pH, measured with a meter or strips.": "少量逐次加入，以 pH 計或試紙測量至目標 pH。",
  "Add each product in proportion, in the tank order above; cap and invert 10 times after each.": "依上方入桶順序，按比例加入各產品；每加一項後蓋緊並倒轉 10 次。",
  "Add the carrier in proportion to the spray volume, and scale every product the same way.": "依噴霧量按比例加入稀釋液，並以相同比例調整每項產品用量。",
- "Adjuvant Atlas": "助劑圖鑑",
  "Adjuvant classification tree": "助劑分類樹",
  "Adjuvants": "助劑",
  "Adjuvants for drone (UAV) spraying": "無人機（UAV）噴藥用助劑",
@@ -775,5 +774,10 @@
  "White oil (矿物油, petroleum spray oil)": "礦物油（白油，石油噴霧油）",
  "White oil is itself a spray oil, so any adjuvant added on top stacks with it.": "礦物油本身就是噴霧油，再加任何助劑都會和它疊加。",
  "Your water is acidic. A copper label warns that spray water below pH 6.5 can burn the crop: raise it to about pH 6.5–7 with a buffer, as the label says, before spraying copper.": "你的水是酸性的。銅製劑標籤警告，pH 低於 6.5 的水會傷害作物：噴銅之前，請按標籤用緩衝劑把 pH 調到約 6.5–7。",
- "organosilicone above this often damages leaves": "有機矽超過這個濃度常會傷葉"
+ "organosilicone above this often damages leaves": "有機矽超過這個濃度常會傷葉",
+ "Adjuvant": "助劑",
+ "Theme: automatic": "主題：自動",
+ "Theme: light": "主題：淺色",
+ "Theme: dark": "主題：深色",
+ "Adjuvant: everything about spray adjuvants (the types, how they differ, water quality, density and tank-mix order), with sources.": "助劑：噴霧助劑的一切（種類、區別、水質、密度和桶混順序），附出處。"
 }

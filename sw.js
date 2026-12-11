@@ -1,4 +1,4 @@
-/* Adjuvant Atlas — self-updating service worker.
+/* Adjuvant — self-updating service worker.
 
    No version number to bump. The app opens instantly from the cache, then the
    page sends "check": every shell file is re-fetched, the cache is refreshed,

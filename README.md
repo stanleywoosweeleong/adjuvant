@@ -1,4 +1,4 @@
-# Adjuvant Atlas
+# Adjuvant
 
 **Everything about spray adjuvants** in one offline web app, in **English, 简体中文, 繁體中文 and Bahasa Melayu**: what they are, every main type, how they differ, water quality, the density of water and of spray mixes, tank-mix order, and what is new up to December 2026. Every fact carries a numbered citation that links to the full source list.
 
@@ -18,6 +18,8 @@
 Liquids are in mL and L, AMS in g per litre, and field rates per acre; US label amounts (gallons, fluid ounces, pounds) are converted. The ●●●○○ scores on the Compare tab summarise the cited reviews; they are not measured values. Brand names are left out on purpose. The pesticide label always decides the adjuvant and rate.
 
 ## Getting around
+
+The header holds the language button, a theme button (tap to cycle automatic, which follows the phone, then light, then dark; the choice is remembered) and the share button.
 
 The bar at the bottom works like a music player: it shows the section you are on (**3. Compare**), with **previous** and **next** buttons beside it and a thin progress line above. Tap the section name to open the list of all sections and jump to any one; **Sources** sits below a divider. A quick double tap still moves only one section. On wide screens the section tabs are also shown at the top, wrapping onto a second row when needed; on phones they are hidden to leave room for the content, and the tagline under the title is hidden too.
 
