@@ -892,12 +892,7 @@ function viewOverview(){
     <p>${t("Crops green up when it is mixed with a foliar fertilizer because the fertilizer spreads and enters better, not because 有机硅 feeds them. The fertilizer company is right.")}${c("stock1993")}</p>
     <a class="more" href="#types" data-go="oss">${t("More: why it is not a fertilizer, and when not to use it")} ›</a>
   </details>
-  <details class="card myth">
-    <summary><h3>${t("Myth: “dish soap (洗洁精) works as an adjuvant”")}</h3></summary>
-    <p>${t("It does contain surfactants, so it lowers surface tension, but it is made for greasy plates, not for leaves or pesticides. Liquid detergents hold only about 10–20% surfactant, while herbicide labels usually ask for 75% or more. In hard water it forms scum that wastes the surfactant and blocks nozzles, and it foams in the tank.")}${c("jordan_ws7")}</p>
-    <p>${t("Machine dishwasher detergent is worse: it is strongly alkaline and breaks down many pesticides in the tank. Use a labelled non-ionic surfactant at the label rate instead.")}${c("whitford_water","jordan_ws7")}</p>
-    <a class="more" href="#types" data-go="nis">${t("More: why dish soap is not an adjuvant")} ›</a>
-  </details>
+${mythSoap()}
   <details class="card myth">
     <summary><h3>${t("Myth: “a lecithin (卵磷脂) adjuvant is natural plant food”")}</h3></summary>
     <p>${t("Lecithin is sold as a health supplement and contains phosphorus, so it sounds like a nutrient. In a spray it is not: one widely registered product holds 350 g/L soy phospholipids, which are about 4% phosphorus, so 0.25% in 80 L of spray per acre carries only about 3 g of phosphorus. A fertilizer supplies kilograms. It helps the pesticide work; it does not feed the crop.")}${c("li700_au")}</p>
@@ -1257,6 +1252,13 @@ function firstLastCard(){
    <div class="note small">${t("<b>The label decides.</b> Some products state their own order: dicamba labels, for example, say exactly when to add the volatility reduction agent and the drift reduction agent. An adjuvant already built into a product goes in with that product.")}${c("sdsu_dicamba","green2007")}</div>
   </div>`;
 }
+/* the dish soap myth card: on the Overview and on the Mixing tab */
+function mythSoap(){ return `<details class="card myth">
+    <summary><h3>${t("Myth: “dish soap (洗洁精) works as an adjuvant”")}</h3></summary>
+    <p>${t("It does contain surfactants, so it lowers surface tension, but it is made for greasy plates, not for leaves or pesticides. Liquid detergents hold only about 10–20% surfactant, while herbicide labels usually ask for 75% or more. In hard water it forms scum that wastes the surfactant and blocks nozzles, and it foams in the tank.")}${c("jordan_ws7")}</p>
+    <p>${t("Machine dishwasher detergent is worse: it is strongly alkaline and breaks down many pesticides in the tank. Use a labelled non-ionic surfactant at the label rate instead.")}${c("whitford_water","jordan_ws7")}</p>
+    <a class="more" href="#types" data-go="nis">${t("More: why dish soap is not an adjuvant")} ›</a>
+  </details>`; }
 /* the ULV myth card: on the Overview with the other myths, and on the Mixing tab */
 function mythUlv(){ return `<details class="card myth">
     <summary><h3>${t("Myth: “drone spraying is ULV, so any pesticide works with less water”")}</h3></summary>
@@ -1289,6 +1291,7 @@ function viewMix(){
    </ol>
    <p class="small muted">${c("whitford_adj","mcmullan2000")}</p>
   </div>
+  ${mythSoap()}
   ${mythUlv()}
   <div class="warnbox">${t("Wear the PPE on the label while mixing. Never mix concentrates together without water.")}</div>`;
 }
