@@ -7,13 +7,13 @@
 | Tab | Contents |
 |---|---|
 | Overview | What an adjuvant is, the two classes (activators and utility adjuvants), a clickable family tree, a droplet slider (plain water on the left, organosilicone on the right) that shows how surface tension changes spreading, key terms |
-| Types | 20 adjuvant types (NIS, cationic, anionic, organosilicone, COC, MSO, HSOC, vegetable oil, AMS, UAN, water conditioners, acidifiers and buffers, VRAs, drift reduction agents, stickers, humectants, defoamers, compatibility agents, UV protectants, markers and cleaners), with what each is, how it works, typical rate, partners, cautions and sources; search and filter |
+| Types | 21 adjuvant types (NIS, cationic, anionic, organosilicone, lecithin-based penetrant, COC, MSO, HSOC, vegetable oil, AMS, UAN, water conditioners, acidifiers and buffers, VRAs, drift reduction agents, stickers, humectants, defoamers, compatibility agents, UV protectants, markers and cleaners), with what each is, how it works, typical rate, partners, cautions and sources; search and filter. Organosilicone adds why it is not a fertilizer, when not to use it (plant stage and situation) and when it suits; the lecithin-based penetrant adds why it goes in first, the evidence and what is new |
 | Compare | Table of surface tension, rate, wetting, cuticle penetration, rainfastness and crop safety; a two-way comparison; COC vs MSO, NIS vs organosilicone, AMS vs UAN |
 | Choose | Questions (product, leaf, weather, rain, hardness, pH, drift, drone or boom) that return the adjuvant types that usually fit, with reasons and warnings |
 | Water & density | Water hardness and AMS calculator (NDSU equation), water density by temperature (Tanaka et al. 2001 reference equation), spray-mix specific gravity and nozzle-flow correction (√SG), pH and turbidity effects |
 | Mixing | Which adjuvants go in first (water conditioners, defoamers, pH buffers, compatibility agents) and which last (surfactants, oils, drift agents, stickers), with reasons; tank-mix order as a tap-in-order game; jar-test steps |
 | What's new | 2026 dicamba labels (about 1.2 L per acre of VRA plus a DRA), ASTM E1519-25, EPA drift reduction ratings, in-can adjuvants, bio-based surfactants, nano-formulations, drone spraying, CPDA certification, Malaysia's paraquat ban |
-| Sources | 34 numbered references (journals, extension guides, standards, regulators) |
+| Sources | 45 numbered references (journals, extension guides, standards, regulators) |
 
 Liquids are in mL and L, AMS in g per litre, and field rates per acre; US label amounts (gallons, fluid ounces, pounds) are converted. The ●●●○○ scores on the Compare tab summarise the cited reviews; they are not measured values. Brand names are left out on purpose. The pesticide label always decides the adjuvant and rate.
 

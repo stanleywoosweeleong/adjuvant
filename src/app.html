@@ -233,6 +233,12 @@ abbr.ab:focus-visible{outline:2px solid var(--accent);border-radius:3px}
 .wb-row{margin:-4px 0 4px;color:var(--muted);font-size:.92rem}
 .wb-link{font-weight:700;color:var(--accent);white-space:nowrap}
 .wb-foot{max-width:1080px;margin:0 auto;padding:0 16px 24px;text-align:center}
+.deep{margin-top:14px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--sunk)}
+.deep h4{margin:0 0 6px;font-size:15px}
+.deep ul{margin:0;padding-left:20px}.deep li{margin:6px 0}
+.deep.myth{background:var(--drop-soft);border-color:var(--drop)}
+.deep.warn{background:var(--amber-soft);border-color:var(--amber)}
+.deep.ok{background:var(--accent-soft);border-color:var(--accent)}
 .st-ends{display:flex;justify-content:space-between;gap:12px;margin-top:2px}
 @media print{header nav,#shareBtn,.sheet,.dock,.dk-sheet,.dk-back{display:none!important}body{padding-bottom:0}section.view{display:block!important}}
 </style>
@@ -352,6 +358,17 @@ const REFS = [
  ["kah2018","Kah, M., Kookana, R.S., Gogos, A., Bucheli, T.D. (2018). A critical evaluation of nanopesticides and nanofertilizers against their conventional analogues. <i>Nature Nanotechnology</i> 13: 677–684."],
  ["wang2019","Wang, G., Lan, Y., Qi, H., Chen, P., Hewitt, A., Han, Y. (2019). Field evaluation of an unmanned aerial vehicle (UAV) sprayer: effect of spray volume on deposition and the control of pests and disease in wheat. <i>Pest Management Science</i> 75: 1546–1555."],
  ["star_paraquat","The Star (9 Nov 2019). Sale of paraquat illegal from January.","https://www.thestar.com.my/news/nation/2019/11/09/sale-of-paraquat-illegal-from-january"],
+ ["ma2006","Ma, J.F., Yamaji, N. (2006). Silicon uptake and accumulation in higher plants. <i>Trends in Plant Science</i> 11(8): 392–397.","https://doi.org/10.1016/j.tplants.2006.06.007"],
+ ["ciarlo2012","Ciarlo, T.J., Mullin, C.A., Frazier, J.L., Schmehl, D.R. (2012). Learning impairment in honey bees caused by agricultural spray adjuvants. <i>PLoS ONE</i> 7(7): e40848.","https://doi.org/10.1371/journal.pone.0040848"],
+ ["mullin2016","Mullin, C.A., Fine, J.D., Reynolds, R.D., Frazier, M.T. (2016). Toxicological risks of agrochemical spray adjuvants: organosilicone surfactants may not be safe. <i>Frontiers in Public Health</i> 4: 92.","https://doi.org/10.3389/fpubh.2016.00092"],
+ ["li700_au","Nufarm Australia. <i>LI 700 Acidifying and Penetrating Surfactant</i>, product label (350 g/L soyal phospholipids, 350 g/L propionic acid). APVMA approval 41513.","https://gilbasolutions.com/wp-content/uploads/2022/03/LI-700-Label.pdf"],
+ ["li700_ca","Loveland Products Canada (2017). <i>LI 700: non-ionic penetrating surfactant, pH adjuster, deposition aid and harvest aid</i>, product label, PMRA Reg. No. 23026.","https://assets.greenbook.net/18-48-26-27-06-2018-ld05R002.pdf"],
+ ["li700_sds","LI 700 safety data sheet (German, v6.2.0, 2020): propionic acid 30–50%, fatty alcohol ethoxylate 1–10%, pH 3–4 (1% solution).","https://www.myagrar.de/pub/media/MyAGRAR/documents/63830-00/Sicherheitsdatenblatt_Li_700_2021-08-16.pdf"],
+ ["griesang2017","Griesang, F., Decaro, R.A., dos Santos, C.A.M., Santos, E.S., de Lima Roque, N.H., da Costa Ferreira, M. (2017). How much do adjuvant and nozzles models reduce the spraying drift? Drift in agricultural spraying. <i>American Journal of Plant Sciences</i> 8: 2785–2794.","https://doi.org/10.4236/ajps.2017.811188"],
+ ["butler1997","Butler Ellis, M.C., Tuck, C.R., Miller, P.C.H. (1997). The effect of some adjuvants on sprays produced by agricultural flat fan nozzles. <i>Crop Protection</i> 16(1): 41–50.","https://doi.org/10.1016/S0261-2194(96)00065-8"],
+ ["policello2020","Policello, G.A., Naue, J.A., Paccione, M.A., He, F., Mukherjee, N. (2020). <i>Lecithin-based spray adjuvant containing organosilicon wetting agents</i>. US Patent 10,542,746 B2 (Momentive Performance Materials).","https://patents.google.com/patent/US10542746B2/en"],
+ ["naue2018","Naue, J. (2018). New organosilicon- and lecithin-based adjuvant: effect of lecithin HLB on adjuvant properties. In <i>Pesticide Formulation and Delivery Systems</i>, ASTM STP 1602.","https://store.astm.org/stp160220160137.html"],
+ ["sexton2023","Sexton, F.E., O'Connell, T.J., Strash, R. (2023). <i>Compositions comprising ethoxylated lecithin and methods of making and using the same</i>. US Patent 11,553,711 B2.","https://patents.google.com/patent/US11553711B2/en"],
  ["sun_paraquat","The Sun Daily (2019). Total ban on paraquat from 2020 — Salahuddin.","https://www.thesundaily.my/local/total-ban-on-paraquat-from-2020-salahuddin-XF698356"],
 ];
 const REFIDX = {}; REFS.forEach((r,i)=>REFIDX[r[0]]=i+1);
@@ -396,7 +413,52 @@ const TYPES = [
   rate:"0.0625–0.25% v/v (some labels to 0.5%).",
   use:"Hard-to-wet, hairy or waxy weeds; when rain is expected soon; fungicides/insecticides that need full coverage; often blended with NIS or MSO.",
   caution:"Trisiloxanes break down (hydrolyse) in spray water below pH ~6 or above ~8, so mix and spray promptly. Too much can make spray run off the leaf, and fast spreading can raise crop injury.",
-  refs:["knoche1994","field1988","stock1993","zabkiewicz2000"]},
+  refs:["knoche1994","field1988","stock1993","zabkiewicz2000"],
+  more:[
+   {kind:"myth",h:"Is organosilicone (有机硅) a fertilizer? No.",items:[
+    ["The Chinese name 有机硅 (“organic silicon”) sounds like 有机肥 (organic fertilizer) or 硅肥 (silicon fertilizer), so many growers believe it feeds the crop. It does not. In chemistry, “organo-” only means the silicon atoms carry carbon groups. It has nothing to do with organic farming or organic fertilizer."],
+    ["Plants take up silicon only as dissolved silicic acid, Si(OH)₄, through root transporters. In an organosilicone the silicon is locked in a stable silicon–oxygen chain (siloxane) that the plant cannot use as a nutrient.",["ma2006"]],
+    ["The amount is tiny. At 0.1% in 80 L of spray per acre you apply about 80 mL of product, of which only around 10 g is silicon. A silicon fertilizer supplies silicon by the kilogram."],
+    ["Why it looks like a fertilizer: shops sell it in the fertilizer aisle, often as a “foliar fertilizer booster” (叶面肥增效剂), or already mixed into foliar feeds. It makes the feed spread and enter the leaf faster, so the crop greens up, but the nutrients came from the fertilizer.",["knoche1994","stock1993"]],
+    ["So the fertilizer company is right: organosilicone is an activator adjuvant (a surfactant). On its own it adds no nutrition, costs money and can scorch leaves.",["hazen2000"]]]},
+   {kind:"warn",h:"When not to use it: plant stage and situation",items:[
+    ["<b>Seedlings, new flush and young, soft leaves.</b> The wax layer (cuticle) is thin and the stomata are many, so far more spray floods in. Partner products then reach injurious doses: leaf burn, spotting, crinkling.",["knoche1994","stock1993"]],
+    ["<b>Flowering, open blooms.</b> Spray floods into flowers. In laboratory studies organosilicone adjuvants impaired honey bee learning, and they are toxic to bee larvae, so keep them out of sprays during bloom and away from foraging bees.",["ciarlo2012","mullin2016"]],
+    ["<b>Fruit set and young fruit.</b> The skin is thin and still expanding; faster uptake of the tank partners raises the risk of marks and burn. Follow the crop stages on the label.",["knoche1994"]],
+    ["<b>Hot midday, drought stress, wilting plants, or at night.</b> Its main advantage, flooding through open stomata, needs open stomata. When they are closed the benefit is lost and only the scorch risk remains.",["field1988","stock1993"]],
+    ["<b>Protectant (contact) fungicides</b> such as copper, mancozeb and chlorothalonil are meant to stay as a film on the leaf surface. Super-spreading thins the film and makes run-off more likely.",["knoche1994"]],
+    ["<b>Selective herbicides sprayed over the crop.</b> More uptake into the weed also means more uptake into the crop, so crop safety (selectivity) can be lost.",["penner2000","zabkiewicz2000"]],
+    ["<b>High spray volumes.</b> Organosilicones lower the point at which spray runs off the leaf; a full-cover, high-volume spray drips to the ground. They suit low-volume spraying (drones, mist blowers).",["knoche1994"]],
+    ["<b>Acidic or alkaline water, or a tank left standing.</b> Trisiloxanes break down below about pH 6–6.5 and above about pH 8. Mix it last and spray within a few hours. Do not pair it with an acidifier, such as a lecithin–propionic acid blend that brings water to pH 4–5, unless the label allows it.",["knoche1994","policello2020","li700_au"]],
+    ["<b>Near water.</b> Organosilicones are toxic to aquatic life: avoid drift into drains, paddy fields and ponds.",["mullin2016"]],
+    ["<b>Overdosing.</b> Stay at the label rate; most scorch comes from using more than needed.",["knoche1994"]]]},
+   {kind:"ok",h:"When it does suit",items:[
+    ["Mature, hardened leaves of hard-to-wet, hairy or waxy weeds; mild weather with open stomata (morning); systemic products; low spray volumes; and when rain is expected soon, since stomatal entry makes the spray rainfast within minutes.",["field1988","knoche1994","zabkiewicz2000"]]]}
+  ]},
+ {id:"lec",ic:"LEC",cls:"act",name:"Lecithin-based penetrant (lecithin + alcohol ethoxylate)",
+  what:"A blend of soy lecithin (natural phospholipids such as phosphatidylcholine) with a fatty alcohol ethoxylate (alkyl polyoxyethylene ether, 脂肪醇聚氧乙烯醚, a non-ionic surfactant), usually with propionic acid. One widely registered product contains 350 g/L soy phospholipids and 350 g/L propionic acid; its safety data sheet lists the fatty alcohol ethoxylate at 1–10%.",
+  how:"Several jobs in one product: the lecithin and the ethoxylate wet and spread the spray and help it through the waxy cuticle; the acid lowers and buffers spray-water pH, in most cases to 4–5; and the lecithin turns the spray into an emulsion that cuts the share of fine, drift-prone droplets (below 150 µm) without adding many very large ones.",
+  short:"250–500 mL per 100 L",
+  rate:"Herbicides: 250–500 mL per 100 L of spray (0.25–0.5% v/v). To lower pH: about 30–60 mL per 100 L for water at pH 6.5–8, and 60–125 mL per 100 L for water at pH 8 or above. Droplet management: 300–500 mL per 100 L. The label decides.",
+  use:"Herbicides such as glyphosate where the label asks for a non-ionic surfactant; insecticides that break down in alkaline water; foliar fertilizers; sprays where drift is a concern.",
+  caution:"Goes into the tank first, before the pesticide. Do not use with copper products. Contains soy (an allergen). Dangerous to fish. Tank mixes can raise the risk of crop damage: jar-test new mixes.",
+  refs:["li700_au","li700_ca","li700_sds","griesang2017"],
+  more:[
+   {kind:"note",h:"Why it goes into the tank first",items:[
+    ["Its first job is to condition the water: it neutralises alkalinity and lowers pH before the pesticide arrives. Many pesticides, especially some insecticides, break down quickly in alkaline water (alkaline hydrolysis), so the water must be fixed first.",["li700_ca","whitford_water"]],
+    ["The labels say so directly: half-fill the tank with water and start agitation, add the lecithin blend, then add the herbicide, insecticide or foliar fertilizer.",["li700_au","li700_ca"]],
+    ["That is why it breaks the usual rule that surfactants go in last: its label calls it a pH adjuster and deposition aid as well as a penetrating surfactant."]]},
+   {kind:"note",h:"What the evidence shows",items:[
+    ["<b>Drift.</b> In a wind-tunnel study with glyphosate, a lecithin-based adjuvant at 0.125% cut drift by up to 39%; combined with a twin flat-fan nozzle, drift fell by up to 80%. The cut was statistically significant only with the twin-jet nozzle; with hollow-cone and air-induction nozzles it was smaller and not significant.",["griesang2017"]],
+    ["<b>Why droplets get bigger.</b> The lecithin makes the spray an emulsion, so the liquid sheet leaving the nozzle breaks up sooner, into larger droplets.",["butler1997","hilz2013"]],
+    ["<b>Uptake.</b> In the manufacturer’s laboratory tests published in a patent, glyphosate uptake into barnyardgrass after 2 hours was about 1% with no adjuvant and 31% with a lecithin-based adjuvant at 0.5%. These are company data, not an independent study.",["policello2020"]],
+    ["<b>pH.</b> A 1% solution has a pH of about 3–4. In spray water it brings pH down, in most cases to 4–5.",["li700_sds","li700_au"]]]},
+   {kind:"ok",h:"What is new",items:[
+    ["<b>Lecithin + organosilicone.</b> Newer patented adjuvants combine lecithin with hydrolysis-stabilised organosilicones, aiming for super-spreading, faster uptake, better foam control and drift reduction in one product. Ordinary trisiloxanes break down below about pH 6.5, which is why an acidifying lecithin blend and a standard organosilicone are a poor pair in one tank.",["policello2020","naue2018"]],
+    ["<b>Ethoxylated lecithin.</b> Lecithin reacted with ethylene oxide, patented as a drift reduction agent and as a soil or foliage penetrant.",["sexton2023"]],
+    ["<b>Bio-based.</b> Lecithin is a by-product of soybean-oil refining, in line with the move toward bio-based, biodegradable adjuvants.",["castro2014"]],
+    ["<b>Check your own product.</b> Some blends sold in Asia list only lecithin and a fatty alcohol ethoxylate, with no acid. Without the acid it works mainly as a penetrant and spreader and will not lower pH much. Whatever the blend, follow its label on mixing order and rate."]]}
+  ]},
  {id:"coc",ic:"COC",cls:"act",name:"Crop oil concentrate (COC)",
   what:"About 80–85% paraffinic petroleum oil plus 15–20% emulsifier/surfactant.",
   how:"The oil softens and dissolves cuticular waxes, slows droplet drying, and the surfactant fraction gives wetting. Stronger penetration than NIS.",
@@ -816,7 +878,7 @@ function typeCard(x){
      <dt>${t("Used with")}</dt><dd>${t(x.use)}</dd>
      <dt>${t("Cautions")}</dt><dd>${t(x.caution)}</dd>
      <dt>${t("Sources")}</dt><dd>${c(...x.refs)}</dd>
-   </dl></div></details>`;
+   </dl>${(x.more||[]).map(m=>`<div class="deep ${m.kind}"><h4>${t(m.h)}</h4><ul>${m.items.map(([txt,refs])=>`<li>${t(txt)}${refs?c(...refs):""}</li>`).join("")}</ul></div>`).join("")}</div></details>`;
 }
 
 function viewCompare(){
@@ -1046,7 +1108,7 @@ const ORDER = [
 const RANKS = ORDER.map(o=>o[2]).sort((a,b)=>a-b);
 const inPlace = (i,k) => ORDER[i][2]===RANKS[k];
 const FIRST_LAST = {
- first:[["label","Some drift-control, deposition-aid and multi-purpose adjuvant blends are made to go in early. The adjuvant's own label wins over the general order.",["whitford_adj","mcmullan2000"]],
+ first:[["label","Some drift-control, deposition-aid and multi-purpose adjuvant blends are made to go in early. Example: lecithin-based penetrants (lecithin + alcohol ethoxylate + propionic acid), whose labels say to add them to the water before the pesticide. The adjuvant's own label wins over the general order.",["whitford_adj","mcmullan2000","li700_au"]],
         ["wc","Sulfate and chelators must bind the calcium and magnesium in hard water before the herbicide arrives. Dissolve AMS completely first.",["thelen1995","unl_ams"]],
         ["def","Prevents foam from forming; it works poorly once foam is already there.",["mcmullan2000"]],
         ["ph","The pesticide should go into water that is already at the right pH.",["whitford_water"]],
