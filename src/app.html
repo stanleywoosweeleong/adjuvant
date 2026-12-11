@@ -60,7 +60,16 @@ h3{font:700 18px/1.3 var(--f-display);margin:0 0 6px}
 h4{font:700 15px/1.3 var(--f-body);margin:12px 0 4px}
 .lede{color:var(--muted);margin:0 0 18px;max-width:70ch}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:0 0 14px}
-.card.myth{background:var(--drop-soft);border-color:var(--drop)}.card.myth p{margin:0 0 8px}
+.card.myth{background:var(--drop-soft);border-color:var(--drop);padding:0 18px;margin-bottom:8px}.card.myth p{margin:0 0 8px}
+.myths-h{margin:22px 0 10px}
+details.card.myth summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:6px 0}
+details.card.myth summary::-webkit-details-marker{display:none}
+details.card.myth summary h3{margin:0;font-size:16px;line-height:1.35}
+details.card.myth summary::after{content:"";flex:none;width:9px;height:9px;border-right:2.5px solid var(--drop);border-bottom:2.5px solid var(--drop);transform:rotate(45deg);margin:0 4px 4px 0}
+@media (prefers-reduced-motion:no-preference){details.card.myth summary::after{transition:transform .2s}}
+details.card.myth[open] summary::after{transform:rotate(-135deg);margin:4px 4px 0 0}
+details.card.myth[open]{padding-bottom:8px}
+details.card.myth summary:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
 .card.myth .more{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 .grid{display:grid;gap:14px}
 @media(min-width:720px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}}
@@ -80,7 +89,17 @@ th{font-weight:700;background:var(--sunk);position:sticky;top:0}
 .tscroll table th:first-child{background:var(--sunk)}
 label{font-weight:600;font-size:14px;display:block;margin:10px 0 4px}
 input[type=number],select,input[type=text]{font:16px var(--f-body);padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
-input[type=range]{width:100%;accent-color:var(--accent)}
+/* sliders drawn by hand: iOS Safari ignores accent-color, and its default handle is white on a pale track,
+   which looks see-through. Solid accent handle with a white ring and shadow; the track fills up to the handle (--p). */
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;margin:4px 0;background:transparent;cursor:pointer}
+input[type=range]:focus{outline:none}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:linear-gradient(var(--accent),var(--accent)) 0 0/var(--p,0%) 100% no-repeat,var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:var(--accent);border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.4)}
+input[type=range]::-moz-range-track{height:8px;border-radius:99px;background:var(--line)}
+input[type=range]::-moz-range-progress{height:8px;border-radius:99px;background:var(--accent)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--accent);border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.4)}
+input[type=range]:focus-visible::-webkit-slider-thumb{outline:3px solid var(--amber);outline-offset:2px}
+input[type=range]:focus-visible::-moz-range-thumb{outline:3px solid var(--amber);outline-offset:2px}
 .row{display:flex;gap:10px;flex-wrap:wrap}
 .row>*{flex:1 1 140px}
 .out{background:var(--accent-soft);border-radius:12px;padding:12px 14px;margin-top:12px}
@@ -865,31 +884,32 @@ function viewOverview(){
     <div class="st-ends small muted"><span>${t("Plain water")} · 72</span><span>${t("Organosilicone")} · 20</span></div>
     <div id="dropViz"></div>
   </div>
-  <div class="card myth">
-    <h3>${t("Myth: “organosilicone (有机硅) is a fertilizer”")}</h3>
+  <h3 class="myths-h">${t("Common myths")}</h3>
+  <details class="card myth">
+    <summary><h3>${t("Myth: “organosilicone (有机硅) is a fertilizer”")}</h3></summary>
     <p>${t("It is not. 有机硅 is the organosilicone super-spreader on the slider above: a surfactant that helps a spray spread and get into the leaf. The name misleads: in chemistry “organo-” (有机) only means carbon groups on the silicon, nothing to do with organic fertilizer (有机肥). Plants can use silicon only as dissolved silicic acid, not the silicon locked in an organosilicone, and a spray at 0.1% carries only about 10 g of silicon per acre.")}${c("ma2006","knoche1994")}</p>
     <p>${t("Crops green up when it is mixed with a foliar fertilizer because the fertilizer spreads and enters better, not because 有机硅 feeds them. The fertilizer company is right.")}${c("stock1993")}</p>
     <a class="more" href="#types" data-go="oss">${t("More: why it is not a fertilizer, and when not to use it")} ›</a>
-  </div>
-  <div class="card myth">
-    <h3>${t("Myth: “dish soap (洗洁精) works as an adjuvant”")}</h3>
+  </details>
+  <details class="card myth">
+    <summary><h3>${t("Myth: “dish soap (洗洁精) works as an adjuvant”")}</h3></summary>
     <p>${t("It does contain surfactants, so it lowers surface tension, but it is made for greasy plates, not for leaves or pesticides. Liquid detergents hold only about 10–20% surfactant, while herbicide labels usually ask for 75% or more. In hard water it forms scum that wastes the surfactant and blocks nozzles, and it foams in the tank.")}${c("jordan_ws7")}</p>
     <p>${t("Machine dishwasher detergent is worse: it is strongly alkaline and breaks down many pesticides in the tank. Use a labelled non-ionic surfactant at the label rate instead.")}${c("whitford_water","jordan_ws7")}</p>
     <a class="more" href="#types" data-go="nis">${t("More: why dish soap is not an adjuvant")} ›</a>
-  </div>
-  <div class="card myth">
-    <h3>${t("Myth: “a lecithin (卵磷脂) adjuvant is natural plant food”")}</h3>
+  </details>
+  <details class="card myth">
+    <summary><h3>${t("Myth: “a lecithin (卵磷脂) adjuvant is natural plant food”")}</h3></summary>
     <p>${t("Lecithin is sold as a health supplement and contains phosphorus, so it sounds like a nutrient. In a spray it is not: one widely registered product holds 350 g/L soy phospholipids, which are about 4% phosphorus, so 0.25% in 80 L of spray per acre carries only about 3 g of phosphorus. A fertilizer supplies kilograms. It helps the pesticide work; it does not feed the crop.")}${c("li700_au")}</p>
     <p>${t("“Natural” does not mean harmless. The concentrate is acidic (pH 3–4 at 1%), causes serious eye damage and skin irritation (signal word: Danger), is dangerous to fish, contains soy, and must not be mixed with copper products. Wear gloves and eye protection.")}${c("li700_sds","li700_au","li700_ca")}</p>
     <p>${t("Two more mix-ups: it is the surfactant that goes into the tank first, not last, because its acid conditions the water before the pesticide arrives; and only blends that contain an acid lower pH much.")}${c("li700_au","li700_ca")}</p>
     <a class="more" href="#types" data-go="lec">${t("More: lecithin-based penetrants")} ›</a>
-  </div>
-  <div class="card myth">
-    <h3>${t("Myth: “drone spraying is ULV, so any pesticide works with less water”")}</h3>
+  </details>
+  <details class="card myth">
+    <summary><h3>${t("Myth: “drone spraying is ULV, so any pesticide works with less water”")}</h3></summary>
     <p>${t("Most farm drones spray about 4–11 L per acre. That is low volume, not ultra-low volume, which is below about 2 L per acre and uses special oil-based ULV products sprayed undiluted. Cutting the water for an ordinary product gives small droplets that evaporate and drift; in a wheat trial the lowest drone volume gave poorer deposition and control.")}${c("matthews2014","wang2019","fao_ulv")}</p>
     <p>${t("A suitable drone adjuvant (飞防助剂) can slow evaporation, cut drift and improve deposition, but not every product does. In Malaysia, drone sprays must use registered pesticides exactly as the label describes.")}${c("wangl2024","liu2022","caam2021")}</p>
     <a class="more" href="#types" data-go="ulv">${t("More: ULV and drone adjuvants")} ›</a>
-  </div>
+  </details>
   <div class="card">
     <h3>${t("Key terms")}</h3>
     <dl class="small terms">
@@ -1358,7 +1378,7 @@ function chrome(){
 function build(){
   chrome();
   $("#main").innerHTML=VIEWS.map(v=>`<section class="view" role="tabpanel" id="view-${v.id}" aria-labelledby="tab-${v.id}">${RENDER[v.id]()}</section>`).join("");
-  wireViews();
+  wireViews(); rangeFill();
   annotate($("#main"));
   show(VIEWS[cur].id,{keepScroll:true,noHash:true});
 }
@@ -1388,6 +1408,9 @@ function dkSheet(open){
   if(open){ const a=$('#dkList [aria-current="page"]'); if(a){ a.scrollIntoView({block:"nearest"}); a.focus(); } }
   else if(sh.contains(document.activeElement)) $("#dkWhere").focus();
 }
+/* paint each slider's filled part up to the handle */
+function rangeFill(){ $$('input[type=range]').forEach(el=>{ const mn=+el.min||0, mx=+el.max||100; el.style.setProperty("--p",((el.value-mn)/(mx-mn)*100)+"%"); }); }
+document.addEventListener("input",e=>{ if(e.target.type==="range") rangeFill(); });
 function show(id,opts={}){
   const i=VIEWS.findIndex(v=>v.id===id); if(i<0) return; cur=i;
   $$("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===id));
@@ -1454,6 +1477,8 @@ function wireViews(){
     $$("#typeList details").forEach(d=>{const okC=f==="all"||d.dataset.cls===f; const okQ=!q||d.textContent.toLowerCase().includes(q); d.style.display=okC&&okQ?"":"none"; if(q&&okC&&okQ) d.open=true;});
     $$("#typeList .tgroup").forEach(g=>g.style.display=[...g.querySelectorAll("details")].some(d=>d.style.display!=="none")?"":"none");};
   /* an opened tile moves to a full row of its own: keep its title in view */
+  /* myth cards on the Overview: one open at a time */
+  $$("details.card.myth").forEach(d=>d.addEventListener("toggle",()=>{ if(d.open) $$("details.card.myth[open]").forEach(o=>{ if(o!==d) o.open=false; }); }));
   /* one open at a time (except while searching, when every match opens): opening a type, by tap or from a
      myth card's link, closes the one opened before, so the page never grows into a long stack of open cards */
   $$("#typeList details").forEach(d=>d.addEventListener("toggle",()=>{
