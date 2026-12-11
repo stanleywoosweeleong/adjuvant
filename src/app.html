@@ -892,13 +892,7 @@ function viewOverview(){
     <a class="more" href="#types" data-go="oss">${t("More: why it is not a fertilizer, and when not to use it")} ›</a>
   </details>
 ${mythSoap()}
-  <details class="card myth">
-    <summary><h3>${t("Myth: “a lecithin (卵磷脂) adjuvant is natural plant food”")}</h3></summary>
-    <p>${t("Lecithin is sold as a health supplement and contains phosphorus, so it sounds like a nutrient. In a spray it is not: one widely registered product holds 350 g/L soy phospholipids, which are about 4% phosphorus, so 0.25% in 80 L of spray per acre carries only about 3 g of phosphorus. A fertilizer supplies kilograms. It helps the pesticide work; it does not feed the crop.")}${c("li700_au")}</p>
-    <p>${t("“Natural” does not mean harmless. The concentrate is acidic (pH 3–4 at 1%), causes serious eye damage and skin irritation (signal word: Danger), is dangerous to fish, contains soy, and must not be mixed with copper products. Wear gloves and eye protection.")}${c("li700_sds","li700_au","li700_ca")}</p>
-    <p>${t("Two more mix-ups: it is the surfactant that goes into the tank first, not last, because its acid conditions the water before the pesticide arrives; and only blends that contain an acid lower pH much.")}${c("li700_au","li700_ca")}</p>
-    <a class="more" href="#types" data-go="lec">${t("More: lecithin-based penetrants")} ›</a>
-  </details>
+${mythLec()}
 ${mythUlv()}
   <div class="card">
     <h3>${t("Key terms")}</h3>
@@ -1251,6 +1245,14 @@ function firstLastCard(){
    <div class="note small">${t("<b>The label decides.</b> Some products state their own order: dicamba labels, for example, say exactly when to add the volatility reduction agent and the drift reduction agent. An adjuvant already built into a product goes in with that product.")}${c("sdsu_dicamba","green2007")}</div>
   </div>`;
 }
+/* the lecithin myth card: on the Overview and on the Mixing tab */
+function mythLec(){ return `<details class="card myth">
+    <summary><h3>${t("Myth: “a lecithin (卵磷脂) adjuvant is natural plant food”")}</h3></summary>
+    <p>${t("Lecithin is sold as a health supplement and contains phosphorus, so it sounds like a nutrient. In a spray it is not: one widely registered product holds 350 g/L soy phospholipids, which are about 4% phosphorus, so 0.25% in 80 L of spray per acre carries only about 3 g of phosphorus. A fertilizer supplies kilograms. It helps the pesticide work; it does not feed the crop.")}${c("li700_au")}</p>
+    <p>${t("“Natural” does not mean harmless. The concentrate is acidic (pH 3–4 at 1%), causes serious eye damage and skin irritation (signal word: Danger), is dangerous to fish, contains soy, and must not be mixed with copper products. Wear gloves and eye protection.")}${c("li700_sds","li700_au","li700_ca")}</p>
+    <p>${t("Two more mix-ups: it is the surfactant that goes into the tank first, not last, because its acid conditions the water before the pesticide arrives; and only blends that contain an acid lower pH much.")}${c("li700_au","li700_ca")}</p>
+    <a class="more" href="#types" data-go="lec">${t("More: lecithin-based penetrants")} ›</a>
+  </details>`; }
 /* the dish soap myth card: on the Overview and on the Mixing tab */
 function mythSoap(){ return `<details class="card myth">
     <summary><h3>${t("Myth: “dish soap (洗洁精) works as an adjuvant”")}</h3></summary>
@@ -1290,6 +1292,7 @@ function viewMix(){
    </ol>
    <p class="small muted">${c("whitford_adj","mcmullan2000")}</p>
   </div>
+  ${mythLec()}
   ${mythSoap()}
   ${mythUlv()}
   <div class="warnbox">${t("Wear the PPE on the label while mixing. Never mix concentrates together without water.")}</div>`;
