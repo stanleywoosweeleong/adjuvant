@@ -12,10 +12,14 @@
 | Choose | Questions (product, leaf, weather, rain, hardness, pH, drift, drone or boom) that return the adjuvant types that usually fit, with reasons and warnings |
 | Water & density | Water hardness and AMS calculator (NDSU equation), water density by temperature (Tanaka et al. 2001 reference equation), spray-mix specific gravity and nozzle-flow correction (√SG), pH and turbidity effects |
 | Mixing | Which adjuvants go in first (water conditioners, defoamers, pH buffers, compatibility agents) and which last (surfactants, oils, drift agents, stickers), with reasons; tank-mix order as a tap-in-order game; jar-test steps |
-| What's new | 2026 dicamba labels (about 2.9 L/ha of VRA plus a DRA), ASTM E1519-25, EPA drift reduction ratings, in-can adjuvants, bio-based surfactants, nano-formulations, drone spraying, CPDA certification, Malaysia's paraquat ban |
+| What's new | 2026 dicamba labels (about 1.2 L per acre of VRA plus a DRA), ASTM E1519-25, EPA drift reduction ratings, in-can adjuvants, bio-based surfactants, nano-formulations, drone spraying, CPDA certification, Malaysia's paraquat ban |
 | Sources | 34 numbered references (journals, extension guides, standards, regulators) |
 
 Liquids are in mL and L, AMS in g per litre, and field rates per acre; US label amounts (gallons, fluid ounces, pounds) are converted. The ●●●○○ scores on the Compare tab summarise the cited reviews; they are not measured values. Brand names are left out on purpose. The pesticide label always decides the adjuvant and rate.
+
+## Getting around
+
+The bar at the bottom works like a music player: it shows the section you are on (**3. Compare**), with **previous** and **next** buttons beside it and a thin progress line above. Tap the section name to open the list of all sections and jump to any one; **Sources** sits below a divider. A quick double tap still moves only one section. On wide screens the section tabs are also shown at the top, wrapping onto a second row when needed; on phones they are hidden to leave room for the content, and the tagline under the title is hidden too.
 
 ## Abbreviations
 

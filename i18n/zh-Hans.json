@@ -489,5 +489,8 @@
  "This is the general order. An adjuvant whose own label says to add it first goes in at the start, before the pesticides: the label wins.": "这是一般顺序。若助剂自身标签注明要先加入，就应在开始时、农药之前加入：以标签为准。",
  "Any adjuvant whose label says \"add first\"": "任何标签注明“先加入”的助剂",
  "Some drift-control, deposition-aid and multi-purpose adjuvant blends are made to go in early. The adjuvant's own label wins over the general order.": "部分防飘移剂、沉积助剂和多功能复配助剂设计为提早加入。以助剂自身标签为准，优先于一般顺序。",
- "…unless the adjuvant's own label says to add it first.": "……除非助剂自身标签注明要先加入。"
+ "…unless the adjuvant's own label says to add it first.": "……除非助剂自身标签注明要先加入。",
+ "All sections": "全部章节",
+ "Close": "关闭",
+ "section {n} of {t}": "第 {n} 节，共 {t} 节"
 }
