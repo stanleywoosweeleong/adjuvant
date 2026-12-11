@@ -444,12 +444,11 @@ const REFS = [
  ["sun_paraquat","The Sun Daily (2019). Total ban on paraquat from 2020 — Salahuddin.","https://www.thesundaily.my/local/total-ban-on-paraquat-from-2020-salahuddin-XF698356"],
  ["johnson2013","Johnson, G. (2013). Caution with copper fungicides and spray surfactants in vegetables and fruits. <i>Weekly Crop Update</i>, University of Delaware Cooperative Extension.","https://sites.udel.edu/weeklycropupdate/?p=5884"],
  ["mcgrath2022","McGrath, M.T. (2022). <i>Copper fungicides: minimizing injury</i>. Cornell University, Cornell Vegetable Program.","https://www.vegetables.cornell.edu/files/2022/08/Copper-Fungicides-Minimizing-Injury_McGrath-2022.pdf"],
- ["cu_label","Copper hydroxide fungicide, product label, US EPA Reg. No. 42750-218 (2025): warns of crop injury when the spray solution is outside pH 6.5–9.0.","https://www3.epa.gov/pesticides/chem_search/ppls/042750-00218-20250912.pdf"],
+ ["cu_label","Copper hydroxide fungicide, product label, US EPA Reg. No. 42750-218 (2025): spray water below pH 6.5 may cause phytotoxicity; use a buffering agent to raise it to pH 6.5–7.0.","https://www3.epa.gov/pesticides/chem_search/ppls/042750-00218-20250912.pdf"],
  ["ifa2013","Fernández, V., Sotiropoulos, T., Brown, P. (2013). <i>Foliar Fertilization: Scientific Principles and Field Practices</i>. International Fertilizer Industry Association (IFA), Paris.","https://www.fertilizer.org/wp-content/uploads/2023/01/2013_foliar_fertilization_HR.pdf"],
  ["deputter2016","de Putter, H., Schepers, H., Topper, C., Evenhuis, A. (2016). <i>Effect of adjuvant and spray volume on mancozeb residue on potato and onion leaves</i>. Wageningen UR (vegIMPACT).","https://agris.fao.org/search/en/records/66d9bcf2f995ef9c0425b315"],
  ["quadris_top","Syngenta. <i>Quadris Top</i> (azoxystrobin + difenoconazole) fungicide label, US EPA Reg. No. 100-1313: silicone or oil adjuvants may cause crop injury, particularly at high temperatures.","https://www3.epa.gov/pesticides/chem_search/ppls/000100-01313-20180215.pdf"],
  ["cowles2000","Cowles, R.S., Cowles, E.A., McDermott, A.M., Ramoutar, D. (2000). “Inert” formulation ingredients with activity: toxicity of trisiloxane surfactant solutions to twospotted spider mites. <i>Journal of Economic Entomology</i> 93(2): 180–188.","https://doi.org/10.1603/0022-0493-93.2.180"],
- ["ucipm_oil","University of California IPM. <i>Precautions for using petroleum oil sprays</i> (citrus). UC Agriculture and Natural Resources.","https://ipm.ucanr.edu/agriculture/citrus/precautions-for-using-petroleum-oil-sprays/"],
  ["missouri_ph","Fishel, F., rev. Bradley, K. (2017). <i>Effects of water pH on the stability of pesticides</i>. University of Missouri Extension IPM1017.","https://extension.missouri.edu/publications/ipm1017"],
  ["dipel2010","Valent BioSciences (2010). <i>DiPel mixing guidelines</i>. Technical Bulletin AG 5423/R1.","https://www.valentbiosciences.com/wp-content/uploads/2022/06/dipel-mixing-guidelines-technical-bulletin-ag-5423.pdf"],
  ["psu_rain","Fronk, L. (2026). <i>Fungicides and rain</i>. Penn State Extension.","https://extension.psu.edu/fungicides-and-rain"],
@@ -459,7 +458,6 @@ const REFS = [
  ["dujardin2015","du Jardin, P. (2015). Plant biostimulants: definition, concept, main categories and regulation. <i>Scientia Horticulturae</i> 196: 3–14.","https://doi.org/10.1016/j.scienta.2015.09.021"],
  ["li2022","Li, J., Van Gerrewey, T., Geelen, D. (2022). A meta-analysis of biostimulant yield effectiveness in field trials. <i>Frontiers in Plant Science</i> 13: 836702.","https://doi.org/10.3389/fpls.2022.836702"],
  ["pnw_adj","Pscheidt, J.W., Rinehold, J., Jenkins, J. (reviewed 2023). Spray-tank adjuvants. <i>Pacific Northwest Plant Disease Management Handbook</i>, Oregon State University.","https://pnwhandbooks.org/plantdisease/pesticide-articles/spray-tank-adjuvants"],
- ["msu_oil","Michigan State University Extension. <i>Early insect control with horticultural oils</i>: oil is not compatible with captan, sulfur or other sulfur-containing compounds.","https://www.canr.msu.edu/news/early_insect_control_with_horticultural_oils"],
  ["uconn_oil","University of Connecticut, Home & Garden Education Center. <i>Horticultural oils</i>.","https://homegarden.cahnr.uconn.edu/factsheets/horticultural-oils"],
  ["agnello2002","Agnello, A.M. (2002). Petroleum-derived spray oils: chemistry, history, refining and formulation. In <i>Spray Oils Beyond 2000</i>, University of Western Sydney, pp. 2–18.","https://blogs.cornell.edu/agnello/files/2014/02/Agnello.Spray-Oils.2002-12uekbq.pdf"],
  ["schreinemachers2017","Schreinemachers, P., et al. (2017). Too much to handle? Pesticide dependence of smallholder vegetable farmers in Southeast Asia. <i>Science of the Total Environment</i> 593–594: 470–477.","https://worldveg.tind.io/record/57641/files/too%20hot%20to%20handle-main.pdf"],
@@ -588,6 +586,16 @@ const TYPES = [
   use:"Mainly herbicides, where a seed-based oil is preferred and the label allows 'crop oil'.",
   caution:"Generally weaker than MSO on difficult weeds.",
   refs:["penner2000","hazen2000"]},
+ {id:"woil",ic:"WO",cls:"act",name:"White oil (矿物油, petroleum spray oil)",
+  what:"A highly refined petroleum (mineral) oil. It is a pesticide in its own right, and spray oils are also used as tank adjuvants.",
+  how:"Kills scale insects, aphids, mites and other small soft-bodied pests that it covers. Added to another pesticide, it acts like other spray oils.",
+  short:"Per label",
+  rate:"Use the rate on the oil's own label; as an adjuvant, only where the pesticide label allows oil.",
+  use:"Scale insects, aphids, mites and other soft-bodied pests, where the label lists them.",
+  caution:"Burns leaves in the heat, on stressed plants, near sulfur sprays, and when another adjuvant is added on top: see “White oil (矿物油) with other adjuvants” on the Mixing tab.",
+  more:[{kind:"ok",h:"Choosing it",items:[
+    ["Choose oil with an unsulfonated residue (UR) of 92% or more: below 92 it is more likely to burn.",["agnello2002"]]]}],
+  refs:["agnello2002","pnw_adj","uconn_oil"]},
  {id:"ams",ic:"AMS",cls:"act",name:"Ammonium sulfate (AMS)",
   what:"A nitrogen fertilizer salt used in spray grade (fine, pure) form; also sold as liquid AMS.",
   how:"Two jobs: (1) sulfate ties up hard-water cations (Ca²⁺, Mg²⁺, Fe³⁺, Na⁺) before they bind to weak-acid herbicides; (2) ammonium boosts herbicide uptake into the plant.",
@@ -898,7 +906,7 @@ function viewOverview(){
     <div class="kpi"><b>72 → 20</b><span>${t("mN/m: surface tension of water vs. with an organosilicone")}${c("knoche1994")}</span></div>
     <div class="kpi"><b>${t("2 classes")}</b><span>${t("activators and utility (special-purpose) adjuvants")}${c("hazen2000")}</span></div>
     <div class="kpi"><b>1–2%</b><span>${t("usual AMS rate with glyphosate (10–20 g per litre)")}${c("ndsu_water","unl_ams")}</span></div>
-    <div class="kpi"><b>1.2 L/acre</b><span>${t("VRA now required with over-the-top dicamba (2026–27)")}${c("sdsu_dicamba")}</span></div>
+    <div class="kpi"><b>0.1%</b><span>${t("organosilicone above this often damages leaves")}${c("pnw_adj")}</span></div>
   </div>
   <div class="card">
     <h3>${t("The family tree")}</h3>
@@ -969,7 +977,7 @@ function treeSVG(){
   s+=node(572,170,96,t("Deposition"),"amber","dep");
   s+=node(672,170,84,t("Others"),"amber","def");
   s+=node(4,250,52,"NIS","accent","nis")+node(60,250,52,"OSS","accent","oss")+node(116,250,64,t("Cationic"),"accent","cat");
-  s+=`<text x="190" y="270" font-size="12" fill="var(--muted)">COC · MSO · HSOC</text>`;
+  s+=`<text x="190" y="270" font-size="12" fill="var(--muted)">${t("COC · MSO · white oil")}</text>`;
   s+=`<text x="372" y="225" font-size="12" fill="var(--muted)">${t("AMS, chelators, buffers")}</text>`;
   s+=`<text x="560" y="225" font-size="12" fill="var(--muted)">${t("stickers, humectants")}</text>`;
   s+=`<text x="560" y="243" font-size="12" fill="var(--muted)">${t("defoamers, compatibility, UV, markers")}</text>`;
@@ -1125,9 +1133,9 @@ function recommend(q){
   /* ---------- fungicides ---------- */
   if(p==="cu"){ add("dep","Copper is a protectant that sits on the leaf: a sticker helps it stay on in rain.",["deputter2016","psu_rain"]);
      burn("Do not add an acidifier, a lecithin blend with acid, or a strong surfactant to copper. Acid water dissolves more copper, and surfactants push it into the leaf: both cause copper burn, worst on young leaves and in slow-drying weather.","johnson2013","mcgrath2022");
-     if(q.qPh==="acid") burn("Your water is acidic. A copper label warns of injury when the spray is outside about pH 6.5–9: raise the pH as the label says before spraying copper.","cu_label","mcgrath2022"); }
+     if(q.qPh==="acid") burn("Your water is acidic. A copper label warns that spray water below pH 6.5 can burn the crop: raise it to about pH 6.5–7 with a buffer, as the label says, before spraying copper.","cu_label","mcgrath2022"); }
   if(p==="fp"){ add("dep","Mancozeb and chlorothalonil protect as a film on the leaf: a sticker helps the film survive rain.",["deputter2016","psu_rain"]);
-     warn("Do not add a super-spreader (organosilicone): it thins the protective film and makes more spray run off the leaf.","ifa2013","pnw_adj"); }
+     warn("Do not add a super-spreader (organosilicone): it thins the protective film and makes more spray run off the leaf.","ifa2013"); }
   if(p==="fs"){ add("nis","Many systemic fungicides need no extra adjuvant: add a non-ionic surfactant only if the label asks for one.",["quadris_top","pnw_adj"]);
      burn("Some systemic fungicide labels (for example azoxystrobin) warn that silicone or oil adjuvants can injure the crop, especially in high temperatures, and limit the adjuvant rate. Do not add organosilicone or oil unless the label allows it.","quadris_top"); }
   /* ---------- nutrition ---------- */
@@ -1177,15 +1185,15 @@ function recommend(q){
   const dropStrong=()=>{ for(let i=R.length-1;i>=0;i--) if(STRONG.includes(R[i].id)) R.splice(i,1); };
   if(pest && q.qEC==="yes"){ burn("Your product already carries its own solvents or surfactants (an EC, or the label says so). Adding organosilicone or oil on top stacks penetrants and raises the risk of leaf burn: add no extra activator unless the label asks for it.","pnw_adj","quadris_top");
      for(let i=R.length-1;i>=0;i--) if([...STRONG,"nis"].includes(R[i].id)) R.splice(i,1); }
-  if(young){ burn("Young flush, flowers and young fruit burn easily. Leave out strong adjuvants (organosilicone, oils, penetrant blends), or use the lowest label rate, and try the mix on a few plants first.","johnson2013","ifa2013","pnw_adj"); dropStrong(); }
-  if(!herb && hot){ burn("Hot weather or wilting plants: oils and strong adjuvants burn leaves. Do not spray oils above about 32 °C or on drought-stressed plants; spray in the cool part of the day.","ucipm_oil","pnw_adj"); dropStrong(); }
+  if(young){ burn("Young flush, flowers and young fruit burn easily. Leave out strong adjuvants (organosilicone, oils, penetrant blends), or use the lowest label rate, and try the mix on a few plants first.","johnson2013","mcgrath2022","pnw_adj","uconn_oil"); dropStrong(); }
+  if(!herb && hot){ burn("Hot weather or wilting plants: oils and strong adjuvants burn leaves more. Do not spray oils above about 32 °C or on drought-stressed plants; spray in the cool part of the day.","uconn_oil","quadris_top","mcgrath2022"); dropStrong(); }
   /* ---------- everything ---------- */
   if(q.qPh==="alk" && R.some(r=>r.id==="oss")) warn("Organosilicones hydrolyse above pH ~8 — mix and spray promptly.","knoche1994");
   if((hot || q.qApp==="uav") && p!=="oil") add("hum","Humectants slow droplet drying in hot, dry air or with the fine droplets of low-volume drone spraying.",["hazen2000","wang2019"]);
   if(q.qDrift==="high" && !R.some(r=>r.id==="dra")) add("dra","Increases droplet size and cuts driftable fines; choose a nozzle that works with it.",["hilz2013","epa_drt"]);
   if(q.qApp==="uav") warn("Drone sprays use very low volumes; deposition depends strongly on volume and droplet size. Use products the label allows for aerial/UAV application.","wang2019");
   if(q.qCrop==="paddy" && !herb) warn("Paddy: in a Kelantan survey each farmer used 4–12 liquid products, several sprayed on the same day. Mix only what the labels allow.","wong2025");
-  if(q.qMix==="many") warn("Three or more products in one tank raise the risk of sludge, leaf burn and products working against each other. Jar-test first and add one product at a time.","purdue_mix","ifa2013");
+  if(q.qMix==="many") warn("The more products in one tank, the higher the risk of sludge, leaf burn and products working against each other. Jar-test first and add one product at a time.","purdue_mix","dipel2010");
   const seen=new Set(); const uniq=R.filter(r=>!seen.has(r.id)&&seen.add(r.id));
   return {R:uniq,W,D};
 }
@@ -1265,7 +1273,8 @@ function viewWater(){
      <li>${t("Most pesticides are most stable around pH 5–7.")}${c("whitford_water")}</li>
      <li>${t("<b>Alkaline (&gt; 7.5):</b> alkaline hydrolysis of many organophosphate and carbamate insecticides; use a buffer if the label allows.")}${c("whitford_water","mcmullan2000")}</li>
      <li>${t("<b>Acidic (&lt; 6):</b> sulfonylurea herbicides break down faster; organosilicones hydrolyse outside pH ~6–8.")}${c("knoche1994")}</li>
-     <li>${t("<b>Dicamba:</b> low pH increases volatility — labels require pH-raising VRAs.")}${c("nalc_dicamba")}</li></ul></div>
+     <li>${t("<b>Copper fungicides:</b> acid water dissolves more copper and burns leaves. One copper label says not to spray water below pH 6.5.")}${c("mcgrath2022","cu_label")}</li>
+     <li>${t("<b>Bt (biological):</b> keep the tank between pH 4.5 and 8, and spray within 24 hours of mixing.")}${c("dipel2010")}</li></ul></div>
    <div class="card"><h3>${t("Dirty water (turbidity)")}</h3>
     <p class="small">${t("Suspended clay and organic matter bind glyphosate, paraquat and diquat and inactivate them. Use clean water; muddy pond or ditch water can cut control.")}${c("whitford_water")}</p>
     <h3>${t("Water hardness classes")}</h3>
@@ -1415,19 +1424,18 @@ const SAFE_MIX=[
   more:[
    {kind:"warn",h:"Most likely to burn",items:[
     ["Organosilicone (super-spreader) above 0.1%: it carries chemicals in through the leaf pores (stomata) and often damages the leaf.",["pnw_adj"]],
-    ["Methylated seed oil (MSO), crop oil concentrate (COC) and tallowamine surfactants damage the waxy cuticle, and so do most spreaders at high rates.",["pnw_adj"]]]},
+    ["Methylated seed oil (MSO) and other seed-oil esters, crop oil concentrate (COC) and tallowamine surfactants damage the waxy cuticle, and so do most spreaders at high rates.",["pnw_adj"]]]},
    {kind:"ok",h:"Gentler at or below the label rate",items:[
-    ["Alkyl polyglucoside, lecithin, sorbitan, linear alcohol, latex, pinolene, drying oil and wax adjuvants should not burn the crop in most situations.",["pnw_adj"]]]},
+    ["At or below the label rate, polyglucoside, lecithin (a phospholipid), sorbitan, linear alcohol, latex, pinolene, drying oil and wax adjuvants should not burn the crop in most situations.",["pnw_adj"]]]},
    {kind:"myth",h:"Known trouble",items:[
     ["<b>Copper + surfactant or acidifier:</b> copper burn, worst on young leaves and in slow-drying weather.",["johnson2013","mcgrath2022"]],
     ["<b>Systemic fungicide + organosilicone or oil:</b> some labels (for example azoxystrobin) warn of crop injury, especially in heat.",["quadris_top"]],
-    ["<b>Oil + sulfur or captan:</b> do not mix them, and leave at least 2 weeks between sprays.",["msu_oil","uconn_oil"]],
-    ["<b>Oil in the heat:</b> do not spray oil above about 32 °C or on drought-stressed plants.",["ucipm_oil","uconn_oil"]],
+    ["<b>White oil in the heat, on stressed plants or near a sulfur spray:</b> see “White oil (矿物油) with other adjuvants” below.",["uconn_oil"]],
     ["<b>Foliar fertilizer + organosilicone:</b> leaf burn was common in studies; strong salt solutions also burn in hot, dry air.",["ifa2013"]],
     ["<b>Young flush and new leaves</b> take up more and burn more easily.",["johnson2013","ifa2013"]]]},
    {kind:"note",h:"Safe habits",items:[
-    ["Use the lowest label rate, and spray in the cool part of the day, not on stressed or wilting plants.",["pnw_adj","uconn_oil"]],
-    ["Try a new mix on a few plants and wait a few days before spraying the whole crop. A jar test shows sludge and separation, not leaf burn.",["uconn_oil","dipel2010"]]]}]},
+    ["Stay at or below the label rate, and do not spray in the heat of the day or on stressed or wilting plants.",["pnw_adj","uconn_oil","quadris_top"]],
+    ["Try a new mix on a few plants before spraying the whole crop. A jar test shows sludge and separation, not leaf burn.",["uconn_oil","dipel2010"]]]}]},
  {id:"builtin",h:"When the product already contains an adjuvant",
   lede:["Many products already carry their own adjuvants. Adding another activator on top stacks them: little extra benefit, and more risk of burn.",["pnw_adj"]],
   more:[
@@ -1441,16 +1449,15 @@ const SAFE_MIX=[
     ["Read the label. If it says no adjuvant is needed, or names one, follow it.",["pnw_adj"]],
     ["If the label is silent, start with no extra activator, or the mildest one at the lowest rate, and try it on a few plants first.",["pnw_adj","uconn_oil"]]]}]},
  {id:"whiteoil",h:"White oil (矿物油) with other adjuvants",
-  lede:["White oil (petroleum spray oil) is a highly refined mineral oil, used against scale insects, mites, whitefly and other soft-bodied pests. It is also an adjuvant in its own right: it spreads the spray and helps it into the leaf.",["agnello2002","pnw_adj"]],
+  lede:["White oil is itself a spray oil, so any adjuvant added on top stacks with it.",["pnw_adj"]],go:"woil",
   more:[
    {kind:"warn",h:"Adding another adjuvant to white oil",items:[
     ["Organosilicone, a non-ionic surfactant, MSO or a penetrant blend on top of white oil stacks two penetrants. Oils and strong surfactants both damage the leaf wax, so the risk of burn rises. No trial has measured this exact mix: if you must, use the lowest rates and try it on a few plants first.",["pnw_adj"]],
     ["Adding white oil to an EC insecticide does the same: the EC already carries its own solvents.",["pnw_adj"]]]},
    {kind:"myth",h:"Never",items:[
-    ["Never with sulfur or captan, and not within 2 weeks of them (longer for sensitive plants).",["msu_oil","uconn_oil"]],
-    ["Not above about 32 °C, not on drought-stressed plants, and take care in very humid, slow-drying weather.",["ucipm_oil","uconn_oil"]]]},
-   {kind:"ok",h:"Choosing and using it",items:[
-    ["Choose oil with an unsulfonated residue (UR) of 92% or more: below 92 it is more likely to burn. Newer oils above 98% are safer.",["agnello2002","ucipm_oil"]],
+    ["Never with sulfur, and not within 2 weeks of a sulfur spray (longer for some plants).",["uconn_oil"]],
+    ["Not above about 32 °C, and not on drought-stressed plants: they burn more easily.",["uconn_oil","agnello2002"]]]},
+   {kind:"ok",h:"Using it",items:[
     ["Use the label rate, and check the pesticide's own label: some fungicide labels warn against oil adjuvants.",["quadris_top"]]]}]},
  {id:"cocktail",h:"Mixing many products in one tank",
   lede:["Many farmers put several products in one tank. In a Kelantan rice survey each farmer used 4–12 liquid products, several sprayed on the same day. In Southeast Asia, farmers advised by pesticide shops used far more pesticide than others.",["wong2025","schreinemachers2017"]],
@@ -1458,10 +1465,10 @@ const SAFE_MIX=[
    {kind:"warn",h:"What goes wrong",items:[
     ["<b>Physical:</b> sludge, gel, layers and blocked nozzles. The more products, the more chance of trouble.",["purdue_mix"]],
     ["<b>Chemical:</b> fertilizers and acidifiers change the pH; alkaline water breaks down many insecticides; copper burns more in acid water; calcium forms sludge with sulfate or phosphate; Bt loses activity outside pH 4.5–8.",["missouri_ph","mcgrath2022","ucanr_ppt","dipel2010"]],
-    ["<b>On the crop:</b> products can work against each other, and leaf burn becomes more likely. Several EC products plus an adjuvant pile up solvents and surfactants. Nobody can predict how a mix of nutrients, adjuvants and pesticides will behave.",["pnw_adj","ifa2013","purdue_mix"]]]},
+    ["<b>On the crop:</b> products can work against each other, and leaf burn becomes more likely. Many products, foliar fertilizers included, already contain adjuvants, so adding more can cause extra burn. Several EC products plus an adjuvant pile up surfactants.",["purdue_mix","ifa2013","pnw_adj"]]]},
    {kind:"ok",h:"Safe habits",items:[
     ["Mix products only when every label allows it; otherwise spray them separately.",["whitford_adj"]],
-    ["Use as few products as possible. Jar-test first, then add one product at a time with the tank about two-thirds full and the agitator running.",["purdue_mix","dipel2010"]],
+    ["Use as few products as possible. Jar-test first, then add one product at a time with the tank at least half full of water and the agitator running.",["purdue_mix","dipel2010","whitford_adj"]],
     ["Mix only what you will spray the same day.",["dipel2010"]]]}]},
 ];
 function safeCards(){
@@ -1469,6 +1476,7 @@ function safeCards(){
     <summary><h3>${t(x.h)}</h3></summary>
     <p>${t(x.lede[0])}${c(...x.lede[1])}</p>
     ${deepBoxes(x.more)}
+    ${x.go?`<a class="more" href="#types" data-go="${x.go}">${t("More: what white oil is and how to choose it")} ›</a>`:""}
   </details>`).join("");
 }
 function viewMix(){
