@@ -611,5 +611,18 @@
  "Read the “other ingredients” and directions before adding a tank-mix adjuvant. If the product already contains a surfactant and the label does not call for more, an extra one wastes money and can raise the risk of crop injury.": "加桶混助劑之前，先看標籤上的「其他成分」和使用說明。如果產品已含界面活性劑、標籤也沒要求再加，多加一種既浪費錢，又可能增加藥害風險。",
  "The labels say so directly: half-fill the tank with water and start agitation, add the lecithin blend, then add the one pesticide or foliar fertilizer you are spraying. Put two products in the same tank only when both labels allow it.": "標籤寫得很清楚：藥桶加水至一半並開始攪拌，加入卵磷脂混劑，然後再加入你這次要噴的那一種農藥或葉面肥。只有兩種產品的標籤都允許混用時，才能放進同一個藥桶。",
  "Mix two or more products in one tank only when every product’s label allows that mix. If a label does not allow it, spray the products separately. The order below is for mixes the labels allow.": "只有當每一種產品的標籤都允許這樣混用時，才能把兩種或以上的產品放進同一個藥桶。如果有標籤不允許，就分開噴。下面的順序只適用於標籤允許的混用。",
- "Every abbreviation used in this app. Elsewhere, the first use in each card is spelled out in full.": "本應用使用的所有縮寫詞。在其他頁面中，每張卡片第一次出現縮寫時會寫出全稱。"
+ "Every abbreviation used in this app. Elsewhere, the first use in each card is spelled out in full.": "本應用使用的所有縮寫詞。在其他頁面中，每張卡片第一次出現縮寫時會寫出全稱。",
+ "Acidifier, buffer or water conditioner?": "酸化劑、緩衝劑還是水質調理劑？",
+ "Lowers pH": "降低 pH",
+ "Holds pH steady": "穩住 pH",
+ "Fixes hard water": "解決硬水",
+ "Acidifier": "酸化劑",
+ "Buffer": "緩衝劑",
+ "Often": "多數會",
+ "Water conditioner": "水質調理劑",
+ "Acidifier: an acid (for example phosphoric, citric, or the propionic acid in some lecithin penetrants). It pushes the pH down, but the pH can still drift when other products go in, and it is easy to add too much.": "酸化劑：一種酸（例如磷酸、檸檬酸，或某些卵磷脂滲透劑裡的丙酸）。它把 pH 壓低，但加入其他產品後 pH 仍可能漂移，而且很容易加過量。",
+ "Buffer: a weak acid with its salt. It holds the pH in a set range even when other products are added. Most buffer products sold for spraying also lower the pH. A dicamba VRA is a buffer that holds the pH up, not down.": "緩衝劑：弱酸加上它的鹽。即使加入其他產品，它也能把 pH 穩在一個範圍內。市面上大多數噴霧用緩衝劑同時也會降低 pH。麥草畏的 VRA 也是緩衝劑，但它是把 pH 穩在高處，而不是壓低。",
+ "Water conditioner: ties up the calcium, magnesium and iron in hard water (AMS, EDTA, citric acid). It is for hard water, not for high pH: AMS hardly changes the pH. Citric acid is the exception that does both.": "水質調理劑：把硬水裡的鈣、鎂、鐵鎖住（AMS、EDTA、檸檬酸）。它是用來處理硬水的，不是處理高 pH：AMS 幾乎不改變 pH。檸檬酸是例外，兩樣都能做。",
+ "How to choose: test the water first. High pH with an insecticide or fungicide that breaks down in alkaline water: acidifier or buffer. Hard water with glyphosate, glufosinate or 2,4-D: water conditioner. Water that is both: a product that does both, only if the pesticide label allows it.": "怎麼選：先測水。pH 高，又用在鹼性水中容易分解的殺蟲劑或殺菌劑：用酸化劑或緩衝劑。硬水配嘉磷塞、固殺草或 2,4-D：用水質調理劑。水又硬又鹼：用兩樣都能做的產品，但前提是農藥標籤允許。",
+ "有机硅 as fertilizer, dish soap, lecithin as plant food, drone spraying as ULV: see the Overview": "有機矽當肥料、洗潔精、卵磷脂當養分、無人機噴灑當超低容量：見概覽"
 }
