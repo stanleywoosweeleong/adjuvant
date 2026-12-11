@@ -275,6 +275,8 @@ abbr.ab:focus-visible{outline:2px solid var(--accent);border-radius:3px}
 .deep.myth{background:var(--drop-soft);border-color:var(--drop)}
 .deep.warn{background:var(--amber-soft);border-color:var(--amber)}
 .deep.ok{background:var(--accent-soft);border-color:var(--accent)}
+.ai3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 10px}.ai3>div{margin:0}
+@media(max-width:760px){.ai3{grid-template-columns:1fr}}
 .st-ends{display:flex;justify-content:space-between;gap:12px;margin-top:2px}
 @media print{header nav,#shareBtn,.sheet,.dock,.dk-sheet,.dk-back{display:none!important}body{padding-bottom:0}section.view{display:block!important}}
 </style>
@@ -394,6 +396,7 @@ const REFS = [
  ["kah2018","Kah, M., Kookana, R.S., Gogos, A., Bucheli, T.D. (2018). A critical evaluation of nanopesticides and nanofertilizers against their conventional analogues. <i>Nature Nanotechnology</i> 13: 677–684."],
  ["wang2019","Wang, G., Lan, Y., Qi, H., Chen, P., Hewitt, A., Han, Y. (2019). Field evaluation of an unmanned aerial vehicle (UAV) sprayer: effect of spray volume on deposition and the control of pests and disease in wheat. <i>Pest Management Science</i> 75: 1546–1555."],
  ["star_paraquat","The Star (9 Nov 2019). Sale of paraquat illegal from January.","https://www.thestar.com.my/news/nation/2019/11/09/sale-of-paraquat-illegal-from-january"],
+ ["epa_inert","U.S. Environmental Protection Agency. <i>Inert Ingredients Overview and Guidance</i>.","https://www.epa.gov/pesticide-registration/inert-ingredients-overview-and-guidance"],
  ["matthews2014","Matthews, G.A., Bateman, R., Miller, P. (2014). <i>Pesticide Application Methods</i>, 4th ed. Wiley-Blackwell. (Volume classes: ultra-low volume below 5 L/ha for field crops, below 50 L/ha for tree and bush crops.)"],
  ["aeru_pfc","University of Hertfordshire AERU. <i>Pesticide Formulations Catalogue: formulation types</i> (ULV concentrate: applied at about 0.5–5 L/ha with specialised ULV equipment).","https://sitem.herts.ac.uk/aeru/pfc/docs/PFC_FormTypes.pdf"],
  ["cipac_codes","CIPAC. Formulation codes (CropLife International Technical Monograph No. 2, 7th ed., 2017): UL, ultra-low volume (ULV) liquid.","https://www.cipac.org/index.php/m-p/further-information/formulation-codes"],
@@ -882,6 +885,16 @@ function viewOverview(){
       <p>${t("Increase the biological activity of the pesticide: better wetting, spreading, penetration of the cuticle, and uptake. Surfactants, oils (COC, MSO, HSOC) and nitrogen fertilizers (AMS, UAN).")}${c("penner2000")}</p></div>
     <div class="card"><h3><span class="pill util">${t("Utility / special-purpose")}</span></h3>
       <p>${t("Change the physical properties of the spray mix or fix problems in it: water conditioners, buffers, drift control, deposition aids, defoamers, compatibility agents, humectants, markers.")}${c("mcmullan2000")}</p></div>
+  </div>
+  <div class="card">
+    <h3>${t("Adjuvant or inert ingredient?")}</h3>
+    <p>${t("A pesticide product is its active ingredient plus other ingredients. The label calls these “other ingredients” or “inert ingredients”: any substance other than the active ingredient that is intentionally included in the product, such as emulsifiers, solvents, carriers, aerosol propellants, fragrances and dyes.")}${c("epa_inert")}</p>
+    <div class="ai3">
+      <div class="okbox"><b>${t("Built-in (in-can) adjuvant")}</b> · ${t("is an adjuvant")}<br>${t("A surfactant, oil or wetter put into the product to make the spray work better, such as the surfactant in many glyphosate products.")}${c("hazen2000","green2007")}</div>
+      <div class="okbox"><b>${t("Tank-mix adjuvant")}</b> · ${t("is an adjuvant")}<br>${t("Bought separately and added to the spray tank: AMS, NIS, MSO, buffers, drift agents and so on.")}${c("hazen2000","astm")}</div>
+      <div class="note"><b>${t("Other formulants")}</b> · ${t("not adjuvants")}<br>${t("Solvents, carriers, fillers, dyes, fragrances and propellants make the product a stable, usable liquid or powder, but do not change how the spray works on the target.")}${c("epa_inert","hazen2000")}</div>
+    </div>
+    <p class="small">${t("Read the “other ingredients” and directions before adding a tank-mix adjuvant. If the product already contains a surfactant and the label does not call for more, an extra one wastes money and can raise the risk of crop injury.")}${c("curran1999","penner2000")}</p>
   </div>
   <div class="card">
     <h3>${t("Why droplets need help — try it")}</h3>
