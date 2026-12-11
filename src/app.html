@@ -155,6 +155,8 @@ abbr.ab:focus-visible{outline:2px solid var(--accent);border-radius:3px}
 @media(max-width:819px){.fl .arrow{transform:rotate(90deg);height:18px}}
 .fl .it{background:var(--surface);border-radius:10px;padding:8px 10px;margin:0 0 8px;display:flex;gap:10px;align-items:flex-start;cursor:pointer;border:1px solid transparent}
 .fl .it:hover{border-color:var(--line)}
+.fl .it.label{cursor:default;border:1.5px dashed var(--good)}
+.fl .it.label .ic{background:var(--good);color:#fff}
 .fl .it .ic{flex:none;min-width:38px;height:28px;border-radius:8px;display:grid;place-items:center;font:800 12px var(--f-mono);background:var(--accent-soft);color:var(--accent)}
 .fl .it b{display:block;font-size:14.5px}
 .fl .it span.r{font-size:13.5px;color:var(--muted)}
@@ -943,19 +945,24 @@ function rhoChart(tSel){
 }
 
 /* ---------- Mixing ---------- */
+// [step, note, rank]. Steps with the same rank may go in either order.
 const ORDER = [
- ["Fill the tank ½–¾ with clean water; start agitation","Agitation runs the whole time."],
- ["Water conditioner (AMS) and defoamer","Dissolve AMS fully before any herbicide — the sulfate must meet the hard-water cations first."],
- ["Compatibility agent (if needed)",""],
- ["Water-soluble bags, wettable powders (WP), water-dispersible granules (WG/DF)","Dry products need time and water to disperse."],
- ["Suspension concentrates / flowables (SC)",""],
- ["Emulsifiable concentrates (EC)",""],
- ["Soluble liquids (SL) — e.g. glyphosate, 2,4-D amine",""],
- ["Surfactants, oils (COC/MSO) and drift agents","Usually last; oils can coat dry particles if added early. DRAs last to limit pump shear."],
- ["Top up with water and keep agitating",""],
+ ["Fill the tank ½–¾ with clean water; start agitation","Agitation runs the whole time.",1],
+ ["Adjuvant whose label says \"add first\"","Some adjuvants are made to go in early; their own label wins over the general order.",2],
+ ["Water conditioner (AMS), defoamer and pH buffer","Dissolve AMS fully before any herbicide — the sulfate must meet the hard-water cations first.",2],
+ ["Compatibility agent (if needed)","",3],
+ ["Water-soluble bags, wettable powders (WP), water-dispersible granules (WG/DF)","Dry products need time and water to disperse.",4],
+ ["Suspension concentrates / flowables (SC)","",5],
+ ["Emulsifiable concentrates (EC)","",6],
+ ["Soluble liquids (SL) — e.g. glyphosate, 2,4-D amine","",7],
+ ["Other surfactants, oils (COC/MSO) and drift agents","Usually last, unless their own label says to add them first. Oils can coat dry particles if added early; polymer drift agents are broken down by long pumping.",8],
+ ["Top up with water and keep agitating","",9],
 ];
+const RANKS = ORDER.map(o=>o[2]).sort((a,b)=>a-b);
+const inPlace = (i,k) => ORDER[i][2]===RANKS[k];
 const FIRST_LAST = {
- first:[["wc","Sulfate and chelators must bind the calcium and magnesium in hard water before the herbicide arrives. Dissolve AMS completely first.",["thelen1995","unl_ams"]],
+ first:[["label","Some drift-control, deposition-aid and multi-purpose adjuvant blends are made to go in early. The adjuvant's own label wins over the general order.",["whitford_adj","mcmullan2000"]],
+        ["wc","Sulfate and chelators must bind the calcium and magnesium in hard water before the herbicide arrives. Dissolve AMS completely first.",["thelen1995","unl_ams"]],
         ["def","Prevents foam from forming; it works poorly once foam is already there.",["mcmullan2000"]],
         ["ph","The pesticide should go into water that is already at the right pH.",["whitford_water"]],
         ["comp","Must be in the carrier before the products it keeps mixed, especially with liquid fertilizer.",["mcmullan2000","whitford_adj"]]],
@@ -967,7 +974,9 @@ const FIRST_LAST = {
        ["dep","Usually added at the end, once the pesticides are fully mixed in.",["mcmullan2000"]]],
 };
 function firstLastCard(){
-  const item=([id,why,refs])=>{ const x=TYPES.find(y=>y.id===id);
+  const item=([id,why,refs])=>{
+    if(id==="label") return `<div class="it label"><span class="ic">!</span><div><b>${t("Any adjuvant whose label says \"add first\"")}</b><span class="r">${t(why)}${c(...refs)}</span></div></div>`;
+    const x=TYPES.find(y=>y.id===id);
     return `<div class="it" data-go="${id}" role="link" tabindex="0"><span class="ic">${x.ic}</span><div><b>${t(x.name)}</b><span class="r">${t(why)}${c(...refs)}</span></div></div>`; };
   return `<div class="card">
    <h3>${t("Which adjuvants go in first, and which last")}</h3>
@@ -978,7 +987,7 @@ function firstLastCard(){
     <div class="col mid"><h4><span class="n">2</span>${t("Then the pesticides")}</h4><ol>${FIRST_LAST.mid.map(m=>`<li>${t(m)}</li>`).join("")}</ol>
       <p class="small muted" style="margin:10px 0 0">${t("Let each product disperse before adding the next.")}</p></div>
     <div class="arrow" aria-hidden="true">→</div>
-    <div class="col last"><h4><span class="n">3</span>${t("Goes in last")}</h4>${FIRST_LAST.last.map(item).join("")}</div>
+    <div class="col last"><h4><span class="n">3</span>${t("Goes in last")}</h4><p class="small muted" style="margin:-4px 0 8px">${t("…unless the adjuvant's own label says to add it first.")}</p>${FIRST_LAST.last.map(item).join("")}</div>
    </div>
    <div class="note small">${t("<b>The label decides.</b> Some products state their own order: dicamba labels, for example, say exactly when to add the volatility reduction agent and the drift reduction agent. An adjuvant already built into a product goes in with that product.")}${c("sdsu_dicamba","green2007")}</div>
   </div>`;
@@ -991,6 +1000,7 @@ function viewMix(){
   <div class="card">
    <h3>${t("Put them in order — try it")}</h3>
    <p class="small muted">${t("Tap the steps in the order you would add them.")}</p>
+   <div class="note small">${t("This is the general order. An adjuvant whose own label says to add it first goes in at the start, before the pesticides: the label wins.")}</div>
    <div class="pool" id="pool"></div>
    <ol class="order" id="picked" style="list-style:none;padding:0"></ol>
    <div class="row" style="flex:0"><button class="btn ghost" id="mixReset" style="flex:0 0 auto">${t("Reset")}</button><button class="btn" id="mixShow" style="flex:0 0 auto">${t("Show answer")}</button></div>
@@ -1014,9 +1024,9 @@ function renderMix(){
   const pool=$("#pool"); if(!pool) return;
   if(!shuffled) shuffled=[...ORDER.keys()].sort(()=>Math.random()-.5);
   pool.innerHTML=shuffled.filter(i=>!picked.includes(i)).map(i=>`<button class="chip" data-i="${i}">${t(ORDER[i][0])}</button>`).join("");
-  $("#picked").innerHTML=picked.map((i,k)=>`<li><span class="n">${k+1}</span><span>${t(ORDER[i][0])}${ORDER[i][1]?`<br><span class="small muted">${t(ORDER[i][1])}</span>`:""}</span><span style="margin-left:auto">${i===k?"✅":"↺"}</span></li>`).join("");
+  $("#picked").innerHTML=picked.map((i,k)=>`<li><span class="n">${k+1}</span><span>${t(ORDER[i][0])}${ORDER[i][1]?`<br><span class="small muted">${t(ORDER[i][1])}</span>`:""}</span><span style="margin-left:auto">${inPlace(i,k)?"✅":"↺"}</span></li>`).join("");
   const msg=$("#mixMsg");
-  if(picked.length===ORDER.length){ const ok=picked.filter((i,k)=>i===k).length;
+  if(picked.length===ORDER.length){ const ok=picked.filter((i,k)=>inPlace(i,k)).length;
     msg.innerHTML=`<div class="${ok===ORDER.length?"okbox":"note"}">${t("{ok} of {n} in the usual position.",{ok,n:ORDER.length})} ${ok<ORDER.length?t("Rows with ↺ are out of the usual order."):t("Well done!")}</div>`; }
   else msg.innerHTML="";
   annotate($("#picked")); annotate($("#mixMsg"));

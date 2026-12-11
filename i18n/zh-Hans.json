@@ -480,5 +480,14 @@
  "Abbreviations": "缩写词",
  "Every abbreviation used in this app. Elsewhere, the first use in each card is spelled out, and you can tap any dotted-underlined abbreviation to see what it means.": "本应用使用的所有缩写词。在其他页面中，每张卡片第一次出现缩写时会写出全称；点击任何带虚线下划线的缩写，即可查看其含义。",
  "Abbreviation": "缩写",
- "Meaning": "含义"
+ "Meaning": "含义",
+ "Adjuvant whose label says \"add first\"": "标签注明“先加入”的助剂",
+ "Some adjuvants are made to go in early; their own label wins over the general order.": "有些助剂设计为提早加入；以其自身标签为准，优先于一般顺序。",
+ "Water conditioner (AMS), defoamer and pH buffer": "水质调理剂（AMS）、消泡剂和 pH 缓冲剂",
+ "Other surfactants, oils (COC/MSO) and drift agents": "其他表面活性剂、油类（COC/MSO）和防飘移剂",
+ "Usually last, unless their own label says to add them first. Oils can coat dry particles if added early; polymer drift agents are broken down by long pumping.": "通常最后加入，除非其自身标签注明要先加入。油类过早加入会包裹干剂颗粒；聚合物类防飘移剂经长时间泵送会被打断。",
+ "This is the general order. An adjuvant whose own label says to add it first goes in at the start, before the pesticides: the label wins.": "这是一般顺序。若助剂自身标签注明要先加入，就应在开始时、农药之前加入：以标签为准。",
+ "Any adjuvant whose label says \"add first\"": "任何标签注明“先加入”的助剂",
+ "Some drift-control, deposition-aid and multi-purpose adjuvant blends are made to go in early. The adjuvant's own label wins over the general order.": "部分防飘移剂、沉积助剂和多功能复配助剂设计为提早加入。以助剂自身标签为准，优先于一般顺序。",
+ "…unless the adjuvant's own label says to add it first.": "……除非助剂自身标签注明要先加入。"
 }
