@@ -135,6 +135,22 @@ footer.pager .prog{position:absolute;top:-1px;left:0;height:3px;background:var(-
 #langpick button{width:min(18rem,84vw);height:58px;border-radius:14px;border:1px solid var(--band-muted);background:#ffffff12;color:var(--band-ink);font:700 19px var(--f-body);cursor:pointer}
 #langpick button:hover,#langpick button:focus-visible{background:#ffffff26}
 body.picking{overflow:hidden}
+.fl{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:820px){.fl{grid-template-columns:1fr 26px 1fr 26px 1fr;align-items:stretch}}
+.fl .col{border-radius:12px;padding:12px;border:1px solid var(--line)}
+.fl .col.first{background:var(--good-bg);border-color:var(--good)}
+.fl .col.mid{background:var(--sunk)}
+.fl .col.last{background:var(--amber-soft);border-color:var(--amber)}
+.fl .col h4{margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.fl .col h4 .n{font:800 13px var(--f-mono);background:var(--surface);border-radius:99px;padding:2px 8px}
+.fl .arrow{display:grid;place-items:center;color:var(--muted);font-size:22px}
+@media(max-width:819px){.fl .arrow{transform:rotate(90deg);height:18px}}
+.fl .it{background:var(--surface);border-radius:10px;padding:8px 10px;margin:0 0 8px;display:flex;gap:10px;align-items:flex-start;cursor:pointer;border:1px solid transparent}
+.fl .it:hover{border-color:var(--line)}
+.fl .it .ic{flex:none;min-width:38px;height:28px;border-radius:8px;display:grid;place-items:center;font:800 12px var(--f-mono);background:var(--accent-soft);color:var(--accent)}
+.fl .it b{display:block;font-size:14.5px}
+.fl .it span.r{font-size:13.5px;color:var(--muted)}
+.fl ol{margin:0;padding-left:1.2em;font-size:14.5px}
 .treewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .treewrap svg{min-width:640px}
 @media(max-width:560px){
@@ -826,10 +842,40 @@ const ORDER = [
  ["Surfactants, oils (COC/MSO) and drift agents","Usually last; oils can coat dry particles if added early. DRAs last to limit pump shear."],
  ["Top up with water and keep agitating",""],
 ];
+const FIRST_LAST = {
+ first:[["wc","Sulfate and chelators must bind the calcium and magnesium in hard water before the herbicide arrives. Dissolve AMS completely first.",["thelen1995","unl_ams"]],
+        ["def","Prevents foam from forming; it works poorly once foam is already there.",["mcmullan2000"]],
+        ["ph","The pesticide should go into water that is already at the right pH.",["whitford_water"]],
+        ["comp","Must be in the carrier before the products it keeps mixed, especially with liquid fertilizer.",["mcmullan2000","whitford_adj"]]],
+ mid:["Dry products: water-soluble bags, WP, WG/DF","Suspension concentrates / flowables (SC)","Emulsifiable concentrates (EC)","Soluble liquids (SL), e.g. glyphosate"],
+ last:[["nis","Surfactants foam when agitated; adding them last keeps foam down.",["whitford_adj"]],
+       ["oss","A surfactant too: add near the end, then spray promptly, since it breaks down outside pH 6–8.",["knoche1994"]],
+       ["coc","Oil added early can coat dry particles so they do not disperse.",["whitford_adj","mcmullan2000"]],
+       ["dra","Pumps break the polymers apart (shear), and a thickened mix slows the dispersal of other products.",["hilz2013","mcmullan2000"]],
+       ["dep","Usually added at the end, once the pesticides are fully mixed in.",["mcmullan2000"]]],
+};
+function firstLastCard(){
+  const item=([id,why,refs])=>{ const x=TYPES.find(y=>y.id===id);
+    return `<div class="it" data-go="${id}" role="link" tabindex="0"><span class="ic">${x.ic}</span><div><b>${t(x.name)}</b><span class="r">${t(why)}${c(...refs)}</span></div></div>`; };
+  return `<div class="card">
+   <h3>${t("Which adjuvants go in first, and which last")}</h3>
+   <p class="small muted">${t("Start with the tank ½–¾ full of clean water and the agitator running. Tap an adjuvant to read more about it.")}</p>
+   <div class="fl">
+    <div class="col first"><h4><span class="n">1</span>${t("Goes in first")}</h4>${FIRST_LAST.first.map(item).join("")}</div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="col mid"><h4><span class="n">2</span>${t("Then the pesticides")}</h4><ol>${FIRST_LAST.mid.map(m=>`<li>${t(m)}</li>`).join("")}</ol>
+      <p class="small muted" style="margin:10px 0 0">${t("Let each product disperse before adding the next.")}</p></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="col last"><h4><span class="n">3</span>${t("Goes in last")}</h4>${FIRST_LAST.last.map(item).join("")}</div>
+   </div>
+   <div class="note small">${t("<b>The label decides.</b> Some products state their own order: dicamba labels, for example, say exactly when to add the volatility reduction agent and the drift reduction agent. An adjuvant already built into a product goes in with that product.")}${c("sdsu_dicamba","green2007")}</div>
+  </div>`;
+}
 function viewMix(){
   return `
   <h2>${t("Tank-mixing order & jar test")}</h2>
   <p class="lede">${t("The order products go into the tank affects whether they mix. A common sequence follows formulation type (often remembered as \"W-A-L-E-S\": wettable powders, agitate, liquid flowables, emulsifiables, solutions/surfactants). Labels can specify a different order — follow them.")}${c("whitford_adj","mcmullan2000")}</p>
+  ${firstLastCard()}
   <div class="card">
    <h3>${t("Put them in order — try it")}</h3>
    <p class="small muted">${t("Tap the steps in the order you would add them.")}</p>
@@ -941,6 +987,7 @@ function wireOnce(){
     const g=e.target.closest("[data-go]"); if(g){ e.preventDefault(); openType(g.dataset.go); return; }
     if(!e.target.closest("#langmenu,#langbtn")){ $("#langmenu").hidden=true; $("#langbtn").setAttribute("aria-expanded","false"); }
   });
+  document.addEventListener("keydown",e=>{ if(e.key==="Enter"){ const g=e.target.closest&&e.target.closest("div[data-go]"); if(g){ e.preventDefault(); openType(g.dataset.go); } } });
   $("#langbtn").onclick=()=>{ const m=$("#langmenu"); m.hidden=!m.hidden; $("#langbtn").setAttribute("aria-expanded",String(!m.hidden)); };
   $("#langmenu").onclick=e=>{ const b=e.target.closest("[data-lang]"); if(!b) return; $("#langmenu").hidden=true; setLang(b.dataset.lang); };
   $("#langpick").onclick=e=>{ if(setLang(e.target.getAttribute("data-lang"))){ showLangPick(false); window.scrollTo(0,0); } };
