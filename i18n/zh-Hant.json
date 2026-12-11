@@ -449,5 +449,10 @@
  "{p}% less than the water table": "比噴頭表水量少 {p}%",
  "{p}% lighter than at 4 °C": "比 4 °C 時輕 {p}%",
  "{st} mN/m · contact angle ≈ {ang}°": "{st} mN/m · 接觸角 ≈ {ang}°",
- "● scores are a qualitative summary of the cited reviews, not measured data, and depend on product, rate, weed and weather.": "● 評分為所引用回顧文獻的定性摘要，並非實測數據，且會因產品、用量、雜草及天候而異。"
+ "● scores are a qualitative summary of the cited reviews, not measured data, and depend on product, rate, weed and weather.": "● 評分為所引用回顧文獻的定性摘要，並非實測數據，且會因產品、用量、雜草及天候而異。",
+ "Agitation runs the whole time.": "全程持續攪拌。",
+ "Dissolve AMS fully before any herbicide — the sulfate must meet the hard-water cations first.": "先讓 AMS 完全溶解，再加入任何除草劑——硫酸根必須先與硬水中的陽離子結合。",
+ "Dry products need time and water to disperse.": "乾劑需要時間和水才能分散。",
+ "Usually last; oils can coat dry particles if added early. DRAs last to limit pump shear.": "通常最後加入；油類若太早加入會包覆乾劑顆粒。DRA 最後加入，以減少幫浦的剪切破壞。",
+ "On a phone, swipe sideways to see it all.": "在手機上可左右滑動查看全圖。"
 }

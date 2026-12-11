@@ -135,6 +135,16 @@ footer.pager .prog{position:absolute;top:-1px;left:0;height:3px;background:var(-
 #langpick button{width:min(18rem,84vw);height:58px;border-radius:14px;border:1px solid var(--band-muted);background:#ffffff12;color:var(--band-ink);font:700 19px var(--f-body);cursor:pointer}
 #langpick button:hover,#langpick button:focus-visible{background:#ffffff26}
 body.picking{overflow:hidden}
+.treewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.treewrap svg{min-width:640px}
+@media(max-width:560px){
+  h1{font-size:22px}
+  .tag{font-size:12.5px;line-height:1.35}
+  #langbtn{padding:6px 10px}
+  #langcur .long{display:none}
+  #view-choose .row>*{flex-basis:100%}
+}
+@media(min-width:561px){#langcur .short{display:none}}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 16px}
 .kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}
 .kpi b{font:800 22px var(--f-display);display:block}
@@ -180,6 +190,7 @@ body.picking{overflow:hidden}
    below by tools/build_i18n.py. Reference entries (REFS) stay in their original language. */
 const I18N = /*I18N*/{}/*/I18N*/;
 const LANGS = {"en":"English","zh-Hans":"简体中文","zh-Hant":"繁體中文","ms":"Bahasa Melayu"};
+const LANGS_SHORT = {"en":"EN","zh-Hans":"简","zh-Hant":"繁","ms":"BM"};
 const store = (()=>{ const mem={}; return {
   get:k=>{ try{ return localStorage.getItem("adjuvant."+k); }catch(e){ return mem[k]||null; } },
   set:(k,v)=>{ try{ localStorage.setItem("adjuvant."+k,v); }catch(e){ mem[k]=v; } } }; })();
@@ -478,7 +489,7 @@ function viewOverview(){
   </div>
   <div class="card">
     <h3>${t("The family tree")}</h3>
-    <p class="small muted">${t("Tap a box to open that type.")}</p>
+    <p class="small muted">${t("Tap a box to open that type.")} ${t("On a phone, swipe sideways to see it all.")}</p>
     ${treeSVG()}
   </div>
   <div class="grid g2">
@@ -513,7 +524,7 @@ function treeSVG(){
   const W=760,H=300;
   const node=(x,y,w,txt,cls,id)=>`<g class="tn" ${id?`data-go="${id}" style="cursor:pointer"`:""}><rect x="${x}" y="${y}" width="${w}" height="34" rx="9" fill="var(--${cls}-soft)" stroke="var(--${cls})"/><text x="${x+w/2}" y="${y+22}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">${txt}</text></g>`;
   const line=(x1,y1,x2,y2)=>`<path d="M${x1} ${y1} C ${x1} ${(y1+y2)/2}, ${x2} ${(y1+y2)/2}, ${x2} ${y2}" stroke="var(--line)" stroke-width="2" fill="none"/>`;
-  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${t("Adjuvant classification tree")}" style="max-height:340px">`;
+  let s=`<div class="treewrap"><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${t("Adjuvant classification tree")}" style="max-height:340px">`;
   s+=line(380,44,190,90)+line(380,44,570,90);
   for(let i=0;i<3;i++) s+=line(190,124,70+i*120,170);
   for(let i=0;i<4;i++) s+=line(570,124,420+i*100,170);
@@ -533,7 +544,7 @@ function treeSVG(){
   s+=`<text x="372" y="225" font-size="12" fill="var(--muted)">${t("AMS, chelators, buffers")}</text>`;
   s+=`<text x="560" y="225" font-size="12" fill="var(--muted)">${t("stickers, humectants")}</text>`;
   s+=`<text x="560" y="243" font-size="12" fill="var(--muted)">${t("defoamers, compatibility, UV, markers")}</text>`;
-  return s+"</svg>";
+  return s+"</svg></div>";
 }
 
 function dropSVG(st){
@@ -873,7 +884,7 @@ function chrome(){
   document.title = t("Adjuvant Atlas");
   $("#appname").textContent = t("Adjuvant Atlas");
   $("#tagline").textContent = t("Everything about spray adjuvants · types, water, density, mixing, what's new · with citations");
-  $("#langcur").textContent = LANGS[LANG];
+  $("#langcur").innerHTML = `<span class="long">${LANGS[LANG]}</span><span class="short">${LANGS_SHORT[LANG]}</span>`;
   $("#langbtn").setAttribute("aria-label", t("Language"));
   $("#langmenu").innerHTML = Object.keys(LANGS).map(l=>`<button type="button" data-lang="${l}" lang="${l}" aria-current="${l===LANG}">${LANGS[l]}</button>`).join("");
   $("#prev").textContent = "‹ "+t("Prev"); $("#prev").setAttribute("aria-label",t("Previous section"));
