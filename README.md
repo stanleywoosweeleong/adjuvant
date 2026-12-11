@@ -17,6 +17,10 @@
 
 Liquids are in mL and L, AMS in g per litre, and field rates per acre; US label amounts (gallons, fluid ounces, pounds) are converted. The ●●●○○ scores on the Compare tab summarise the cited reviews; they are not measured values. Brand names are left out on purpose. The pesticide label always decides the adjuvant and rate.
 
+## Abbreviations
+
+Every abbreviation (AMS, NIS, COC, MSO, VRA, ppm …) is spelled out in the reader's language the first time it appears in each card, for example 硫酸铵（AMS） or ammonium sulfat (AMS). Any abbreviation with a dotted underline can be tapped to show its full name in that language and in English. The full list is on the Overview tab; the names are in `ABBR` in `src/app.html`.
+
 ## Languages
 
 On first launch the app asks for a language (English, 简体中文, 繁體中文, Bahasa Melayu) and remembers it on that device. Change it any time with the 🌐 button in the header. References stay in their original language. The Chinese and Malay text was machine-assisted; a review by a native-speaking agronomist is recommended, especially for the safety warnings.

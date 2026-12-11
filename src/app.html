@@ -135,6 +135,14 @@ footer.pager .prog{position:absolute;top:-1px;left:0;height:3px;background:var(-
 #langpick button{width:min(18rem,84vw);height:58px;border-radius:14px;border:1px solid var(--band-muted);background:#ffffff12;color:var(--band-ink);font:700 19px var(--f-body);cursor:pointer}
 #langpick button:hover,#langpick button:focus-visible{background:#ffffff26}
 body.picking{overflow:hidden}
+abbr.ab{text-decoration:underline dotted;text-decoration-color:var(--accent);text-underline-offset:3px;cursor:help;border:0}
+abbr.ab:focus-visible{outline:2px solid var(--accent);border-radius:3px}
+.abx{font-weight:inherit}
+#abpop{position:fixed;z-index:60;background:var(--band);color:var(--band-ink);border-radius:12px;padding:10px 14px;box-shadow:0 8px 28px #0006;font-size:14.5px;line-height:1.4}
+#abpop[hidden]{display:none}
+#abpop b{font:800 16px var(--f-mono);display:block;margin-bottom:2px;color:#7fe0d6}
+#abpop span{display:block}
+#abpop .en{color:var(--band-muted);font-size:13.5px;margin-top:3px}
 .fl{display:grid;gap:12px;grid-template-columns:1fr}
 @media(min-width:820px){.fl{grid-template-columns:1fr 26px 1fr 26px 1fr;align-items:stretch}}
 .fl .col{border-radius:12px;padding:12px;border:1px solid var(--line)}
@@ -189,6 +197,7 @@ body.picking{overflow:hidden}
   <div class="where" id="where"></div>
   <button class="btn ghost" id="next"></button>
 </div></footer>
+<div id="abpop" role="tooltip" hidden></div>
 <div id="toast" role="status" aria-live="polite" hidden><span id="toastmsg"></span><button type="button" class="btn" id="toastgo"></button><button type="button" class="x" id="toastx" aria-label="✕">✕</button></div>
 <div id="langpick" role="dialog" aria-modal="true" tabindex="-1" aria-label="English · 简体中文 · 繁體中文 · Bahasa Melayu" hidden>
   <img src="icons/icon-192.png" alt="">
@@ -476,6 +485,119 @@ const NEWS = [
   refs:["star_paraquat","sun_paraquat","thelen1995"],tag:"Regional"},
 ];
 
+/* ============================== ABBREVIATIONS ==============================
+   Every abbreviation the app uses, with its full name in each language. In the
+   rendered pages the first use in each card is spelled out ("硫酸铵（AMS）") and
+   every use can be tapped for its meaning. Order: [en, zh-Hans, zh-Hant, ms]. */
+const ABBR = {
+ "AMS":["ammonium sulfate","硫酸铵","硫酸銨","ammonium sulfat"],
+ "NIS":["non-ionic surfactant","非离子表面活性剂","非離子型界面活性劑","surfaktan bukan ionik"],
+ "COC":["crop oil concentrate","作物油浓缩剂","作物油濃縮劑","pekat minyak tanaman"],
+ "MSO":["methylated seed oil","甲酯化植物油","甲酯化植物油","minyak biji bermetil"],
+ "HSOC":["high-surfactant oil concentrate","高表面活性剂油浓缩剂","高界面活性劑油濃縮劑","pekat minyak tinggi surfaktan"],
+ "OSS":["organosilicone surfactant","有机硅表面活性剂","有機矽界面活性劑","surfaktan organosilikon"],
+ "UAN":["urea ammonium nitrate (liquid nitrogen fertilizer)","尿素硝酸铵溶液（液态氮肥）","尿素硝酸銨溶液（液態氮肥）","urea ammonium nitrat (baja nitrogen cecair)"],
+ "VRA":["volatility reduction agent","挥发抑制剂","揮發抑制劑","agen pengurangan kemeruapan"],
+ "DRA":["drift reduction agent","防飘移剂","減少飄散劑","agen pengurangan hanyutan"],
+ "DRT":["Drift Reduction Technology","减飘移技术","減少飄散技術","Teknologi Pengurangan Hanyutan"],
+ "SG":["specific gravity (density compared with water)","比重（与水相比的密度）","比重（與水相比的密度）","graviti tentu (ketumpatan berbanding air)"],
+ "SU":["sulfonylurea herbicides","磺酰脲类除草剂","磺醯尿類除草劑","racun rumpai sulfonilurea"],
+ "ALS":["acetolactate synthase inhibitor","乙酰乳酸合成酶抑制剂","乙醯乳酸合成酶抑制劑","perencat asetolaktat sintase"],
+ "ACCase":["acetyl-CoA carboxylase inhibitor (grass killer)","乙酰辅酶A羧化酶抑制剂（杀禾本科杂草）","乙醯輔酶A羧化酶抑制劑（殺禾本科雜草）","perencat asetil-KoA karboksilase (pembunuh rumput)"],
+ "HPPD":["4-hydroxyphenylpyruvate dioxygenase inhibitor (bleaching herbicide)","对羟基苯丙酮酸双加氧酶抑制剂（白化型除草剂）","對羥基苯丙酮酸雙加氧酶抑制劑（白化型除草劑）","perencat HPPD (racun rumpai pemutih)"],
+ "PPO":["protoporphyrinogen oxidase inhibitor (contact herbicide)","原卟啉原氧化酶抑制剂（触杀型除草剂）","原紫質原氧化酶抑制劑（接觸型除草劑）","perencat protoporfirinogen oksidase (racun rumpai sentuh)"],
+ "UAV":["unmanned aerial vehicle (drone)","无人机","無人機","pesawat tanpa pemandu (dron)"],
+ "PPE":["personal protective equipment","个人防护装备","個人防護裝備","kelengkapan pelindung diri"],
+ "SDS":["safety data sheet","安全技术说明书","安全資料表","helaian data keselamatan"],
+ "EPA":["US Environmental Protection Agency","美国环境保护署","美國環境保護署","Agensi Perlindungan Alam Sekitar AS"],
+ "EU":["European Union","欧盟","歐盟","Kesatuan Eropah"],
+ "ASTM":["ASTM International (standards body)","美国材料与试验协会（标准组织）","美國材料試驗協會（標準組織）","ASTM International (badan piawaian)"],
+ "ASABE":["American Society of Agricultural and Biological Engineers","美国农业与生物工程师学会","美國農業與生物工程師學會","Persatuan Jurutera Pertanian dan Biologi Amerika"],
+ "CPDA":["Council of Producers & Distributors of Agrotechnology (US)","美国农业技术生产商与经销商协会","美國農業技術生產商與經銷商協會","Majlis Pengeluar & Pengedar Agroteknologi (AS)"],
+ "NDSU":["North Dakota State University","北达科他州立大学","北達科他州立大學","Universiti Negeri North Dakota"],
+ "USGS":["US Geological Survey","美国地质调查局","美國地質調查所","Kajian Geologi AS"],
+ "SC":["suspension concentrate","悬浮剂","水懸劑","pekat ampaian"],
+ "EC":["emulsifiable concentrate","乳油","乳劑","pekat boleh emulsi"],
+ "SL":["soluble liquid","水剂","溶液","cecair larut"],
+ "WP":["wettable powder","可湿性粉剂","可濕性粉劑","serbuk boleh basah"],
+ "WG":["water-dispersible granules","水分散粒剂","水分散性粒劑","granul boleh serak air"],
+ "DF":["dry flowable","干悬浮剂","乾懸劑","bahan alir kering"],
+ "APG":["alkyl polyglucoside (sugar-based surfactant)","烷基糖苷（糖基表面活性剂）","烷基多醣苷（醣基界面活性劑）","alkil poliglukosida (surfaktan berasaskan gula)"],
+ "POEA":["polyethoxylated tallow amine","聚氧乙烯牛脂胺","聚氧乙烯牛脂胺","amina lemak haiwan polietoksilat"],
+ "EDTA":["ethylenediaminetetraacetic acid (chelating agent)","乙二胺四乙酸（螯合剂）","乙二胺四乙酸（螯合劑）","asid etilenadiamina tetraasetik (agen pengkelat)"],
+ "Bt":["Bacillus thuringiensis (biological insecticide)","苏云金芽孢杆菌（生物杀虫剂）","蘇力菌（生物殺蟲劑）","Bacillus thuringiensis (racun serangga biologi)"],
+ "UV":["ultraviolet (sunlight)","紫外线","紫外線","ultraungu (cahaya matahari)"],
+ "v/v":["volume per volume: 1% v/v = 10 mL per litre","体积比：1% v/v = 每升 10 mL","體積比：1% v/v = 每公升 10 mL","isi padu per isi padu: 1% v/v = 10 mL seliter"],
+ "w/v":["weight per volume: 1% w/v = 10 g per litre","质量体积比：1% w/v = 每升 10 g","重量體積比：1% w/v = 每公升 10 g","berat per isi padu: 1% w/v = 10 g seliter"],
+ "ppm":["parts per million (= mg per litre)","百万分之一（= 每升毫克数）","百萬分之一（= 每公升毫克數）","bahagian per sejuta (= mg seliter)"],
+ "mN/m":["millinewtons per metre (unit of surface tension)","毫牛/米（表面张力单位）","毫牛頓/公尺（表面張力單位）","milinewton per meter (unit tegangan permukaan)"],
+ "CaCO₃":["calcium carbonate (how hardness is reported)","碳酸钙（硬度的表示方式）","碳酸鈣（硬度的表示方式）","kalsium karbonat (cara kekerasan dilaporkan)"],
+};
+const LANGIDX = {"en":0,"zh-Hans":1,"zh-Hant":2,"ms":3};
+const abName = k => ABBR[k][LANGIDX[LANG]];
+const AB_RE = new RegExp("(?<![A-Za-z0-9/])(" + Object.keys(ABBR).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\\/]/g,"\\$&")).join("|") + ")(?![A-Za-z0-9])","g");
+const AB_TAP_ONLY = new Set(["v/v","w/v"]);  // long formulas: explained on tap, not inline
+const AB_SKIP = "svg,select,option,button,input,textarea,sup,a,abbr,script,style,.ic,ol.refs,.noab,h1,#langpick,#langmenu";
+const AB_BLOCK = ".kpi,.rec,.ev,details.type,.it,.warnbox,.note,.okbox,.card,section.view";
+/* Spell out the first use of each abbreviation in every block; make every use tappable. */
+function annotate(root){
+  if(!root) return;
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{
+    const p=n.parentElement; if(!p||p.closest(AB_SKIP)) return NodeFilter.FILTER_REJECT;
+    AB_RE.lastIndex=0; return AB_RE.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT; }});
+  const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
+  const zh=LANG.startsWith("zh");
+  for(const n of nodes){
+    const block=n.parentElement.closest(AB_BLOCK)||root;
+    const seen=new Set((block.dataset.ab||"").split(",").filter(Boolean));
+    const txt=n.nodeValue, frag=document.createDocumentFragment(); let last=0;
+    AB_RE.lastIndex=0; let m;
+    while((m=AB_RE.exec(txt))){
+      const k=m[1], i=m.index;
+      frag.append(txt.slice(last,i));
+      const full=abName(k);
+      const before=txt.slice(Math.max(0,i-1),i), inParens=/[(（]/.test(before);
+      const named=block.textContent.toLowerCase().includes(full.split(" (")[0].split("（")[0].toLowerCase());
+      const ab=document.createElement("abbr"); ab.className="ab"; ab.dataset.ab=k; ab.tabIndex=0; ab.textContent=k;
+      ab.setAttribute("aria-label",`${k}: ${full}`);
+      const compact=AB_TAP_ONLY.has(k)||n.parentElement.closest(".big,th,.kpi>b,.dots");  // numbers and headers: tap only, never spelled out
+      if(!compact && !seen.has(k) && !inParens && !named){
+        const x=document.createElement("span"); x.className="abx"; x.textContent=full.split(" (")[0].split("（")[0];
+        if(zh){ // the full-width brackets already separate it from Chinese text: drop the spaces around it
+          const lastNode=frag.lastChild;
+          if(lastNode&&lastNode.nodeType===3&&/[\u3000-\u9fff\uff00-\uffef] $/.test(lastNode.nodeValue)) lastNode.nodeValue=lastNode.nodeValue.slice(0,-1);
+        }
+        frag.append(x, zh?"（":" (", ab, zh?"）":")");
+        if(zh && /^ [\u3000-\u9fff\uff00-\uffef]/.test(txt.slice(i+k.length))){ seen.add(k); last=i+k.length+1; continue; }
+      } else frag.append(ab);
+      if(!compact) seen.add(k); last=i+k.length;
+    }
+    frag.append(txt.slice(last));
+    n.replaceWith(frag);
+    block.dataset.ab=[...seen].join(",");
+  }
+}
+function abPop(el){
+  const k=el.dataset.ab, pop=$("#abpop");
+  const local=abName(k), en=ABBR[k][0];
+  pop.innerHTML=`<b>${k}</b><span>${local}</span>${LANG!=="en"?`<span class="en" lang="en">${en}</span>`:""}`;
+  pop.hidden=false; window.__popY=scrollY;
+  const r=el.getBoundingClientRect(), w=Math.min(300,innerWidth-16);
+  pop.style.width=w+"px";
+  pop.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+"px";
+  const below=r.bottom+8, h=pop.offsetHeight;
+  pop.style.top=(below+h>innerHeight-70? r.top-h-8 : below)+"px";
+}
+function abbrCard(){
+  const keys=Object.keys(ABBR);
+  return `<div class="card noab" id="abbr-list">
+   <h3>${t("Abbreviations")}</h3>
+   <p class="small muted">${t("Every abbreviation used in this app. Elsewhere, the first use in each card is spelled out, and you can tap any dotted-underlined abbreviation to see what it means.")}</p>
+   <div class="tscroll"><table><thead><tr><th>${t("Abbreviation")}</th><th>${t("Meaning")}</th>${LANG!=="en"?`<th>English</th>`:""}</tr></thead>
+   <tbody>${keys.map(k=>`<tr><td><b>${k}</b></td><td>${abName(k)}</td>${LANG!=="en"?`<td lang="en">${ABBR[k][0]}</td>`:""}</tr>`).join("")}</tbody></table></div>
+  </div>`;
+}
+
 /* ============================== VIEWS ============================== */
 const VIEWS = [
  {id:"overview",label:"Overview"},
@@ -533,6 +655,7 @@ function viewOverview(){
       <dt>${t("Carrier")}</dt><dd>${t("The liquid the pesticide is diluted in — usually water, sometimes liquid fertilizer.")}</dd>
     </dl>
   </div>
+  ${abbrCard()}
   <div class="note"><b>${t("The label is the law.")}</b> ${t("Always use the adjuvant type and rate the pesticide label names. This app summarises general research and extension guidance.")}${c("curran1999","whitford_adj")}</div>`;
 }
 
@@ -707,6 +830,7 @@ function renderChoose(){
     <div class="small muted">${t("Typical rate")}: ${t(T(r.id).rate)} · <a href="#" data-go="${r.id}">${t("details")}</a></div></div>`).join("")
     + (W.length?`<h3 style="margin-top:14px">${t("Watch out")}</h3>`+W.map(w=>`<div class="warnbox">${w}</div>`).join(""):"")
     + `<div class="note">${t("Read the label first. If the label names an adjuvant type or rate, that is what to use.")}</div>`;
+  annotate($("#chooseOut"));
 }
 
 /* ---------- Water & density ---------- */
@@ -792,6 +916,7 @@ function renderWater(){
   const r=rhoWater(tc);
   $("#rhoOut").innerHTML=`<div class="out"><b class="big">${(r/1000).toFixed(5)} g/mL</b><span class="small">${r.toFixed(2)} kg/m³ · ${t("{p}% lighter than at 4 °C",{p:Math.max(0,(1-r/rhoWater(4))*100).toFixed(2)})}</span></div>`;
   $("#rhoChart").innerHTML=rhoChart(tc);
+  ["#hardOut","#rhoOut","#densOut"].forEach(id=>{ const el=$(id); delete el.dataset.ab; annotate(el); });
   const car=$("#dCarrier").value; $("#dCustom").disabled=car!=="custom";
   const sgC=car==="custom"?(parseFloat($("#dCustom").value)||1):parseFloat(car);
   const pct=Math.min(100,v("dPct"))/100, sgP=parseFloat($("#dSG").value)||1, flow=v("dFlow");
@@ -894,6 +1019,7 @@ function renderMix(){
   if(picked.length===ORDER.length){ const ok=picked.filter((i,k)=>i===k).length;
     msg.innerHTML=`<div class="${ok===ORDER.length?"okbox":"note"}">${t("{ok} of {n} in the usual position.",{ok,n:ORDER.length})} ${ok<ORDER.length?t("Rows with ↺ are out of the usual order."):t("Well done!")}</div>`; }
   else msg.innerHTML="";
+  annotate($("#picked")); annotate($("#mixMsg"));
 }
 
 function viewNew(){
@@ -932,6 +1058,7 @@ function build(){
   chrome();
   $("#main").innerHTML=VIEWS.map(v=>`<section class="view" role="tabpanel" id="view-${v.id}" aria-labelledby="tab-${v.id}">${RENDER[v.id]()}</section>`).join("");
   wireViews();
+  annotate($("#main"));
   show(VIEWS[cur].id,{keepScroll:true,noHash:true});
 }
 function show(id,opts={}){
@@ -975,6 +1102,10 @@ function wireOnce(){
     if(!e.target.closest("#langmenu,#langbtn")){ $("#langmenu").hidden=true; $("#langbtn").setAttribute("aria-expanded","false"); }
   });
   document.addEventListener("keydown",e=>{ if(e.key==="Enter"){ const g=e.target.closest&&e.target.closest("div[data-go]"); if(g){ e.preventDefault(); openType(g.dataset.go); } } });
+  const closePop=()=>{ $("#abpop").hidden=true; };
+  document.addEventListener("click",e=>{ const ab=e.target.closest("abbr.ab"); if(ab){ e.stopPropagation(); abPop(ab); } else if(!e.target.closest("#abpop")) closePop(); },true);
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape") closePop(); if(e.key==="Enter"&&e.target.matches&&e.target.matches("abbr.ab")) abPop(e.target); });
+  window.addEventListener("scroll",()=>{ if(Math.abs(scrollY-(window.__popY||0))>40) closePop(); },{passive:true}); window.addEventListener("resize",closePop);
   $("#langbtn").onclick=()=>{ const m=$("#langmenu"); m.hidden=!m.hidden; $("#langbtn").setAttribute("aria-expanded",String(!m.hidden)); };
   $("#langmenu").onclick=e=>{ const b=e.target.closest("[data-lang]"); if(!b) return; $("#langmenu").hidden=true; setLang(b.dataset.lang); };
   $("#langpick").onclick=e=>{ if(setLang(e.target.getAttribute("data-lang"))){ showLangPick(false); window.scrollTo(0,0); } };
@@ -990,7 +1121,7 @@ function wireViews(){
     $$("#typeList details").forEach(d=>{const okC=f==="all"||d.dataset.cls===f; const okQ=!q||d.textContent.toLowerCase().includes(q); d.style.display=okC&&okQ?"":"none"; if(q&&okC&&okQ) d.open=true;});};
   $("#typeFilter").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;f=b.dataset.f;$$("#typeFilter .chip").forEach(x=>x.setAttribute("aria-pressed",x===b));filt();};
   $("#typeSearch").oninput=filt;
-  const cmp=()=>$("#cmpOut").innerHTML=cmpHTML($("#cmpA").value,$("#cmpB").value);
+  const cmp=()=>{ $("#cmpOut").innerHTML=cmpHTML($("#cmpA").value,$("#cmpB").value); annotate($("#cmpOut")); };
   $("#cmpA").onchange=cmp;$("#cmpB").onchange=cmp;cmp();
   $$("#view-choose select").forEach(s=>s.onchange=renderChoose); renderChoose();
   $$("#view-water input,#view-water select").forEach(s=>s.addEventListener("input",renderWater)); renderWater();

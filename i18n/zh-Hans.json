@@ -476,5 +476,9 @@
  "Let each product disperse before adding the next.": "每加入一种产品，待其分散后再加下一种。",
  "Goes in last": "最后加入",
  "<b>The label decides.</b> Some products state their own order: dicamba labels, for example, say exactly when to add the volatility reduction agent and the drift reduction agent. An adjuvant already built into a product goes in with that product.": "<b>以标签为准。</b>有些产品规定了自己的加入顺序：例如麦草畏标签明确规定何时加入挥发抑制剂和减飘移剂。已内含于产品中的助剂随该产品一起加入。",
- "of spray": "喷液"
+ "of spray": "喷液",
+ "Abbreviations": "缩写词",
+ "Every abbreviation used in this app. Elsewhere, the first use in each card is spelled out, and you can tap any dotted-underlined abbreviation to see what it means.": "本应用使用的所有缩写词。在其他页面中，每张卡片第一次出现缩写时会写出全称；点击任何带虚线下划线的缩写，即可查看其含义。",
+ "Abbreviation": "缩写",
+ "Meaning": "含义"
 }
