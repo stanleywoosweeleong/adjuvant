@@ -373,6 +373,7 @@ const REFS = [
  ["kah2018","Kah, M., Kookana, R.S., Gogos, A., Bucheli, T.D. (2018). A critical evaluation of nanopesticides and nanofertilizers against their conventional analogues. <i>Nature Nanotechnology</i> 13: 677–684."],
  ["wang2019","Wang, G., Lan, Y., Qi, H., Chen, P., Hewitt, A., Han, Y. (2019). Field evaluation of an unmanned aerial vehicle (UAV) sprayer: effect of spray volume on deposition and the control of pests and disease in wheat. <i>Pest Management Science</i> 75: 1546–1555."],
  ["star_paraquat","The Star (9 Nov 2019). Sale of paraquat illegal from January.","https://www.thestar.com.my/news/nation/2019/11/09/sale-of-paraquat-illegal-from-january"],
+ ["jordan_ws7","Jordan, T.N. (1994, reviewed 2001). <i>Adjuvant Use With Herbicides: Factors to Consider</i>. Purdue University Cooperative Extension Service, WS-7.","https://www.extension.purdue.edu/extmedia/WS/WS-7.html"],
  ["ma2006","Ma, J.F., Yamaji, N. (2006). Silicon uptake and accumulation in higher plants. <i>Trends in Plant Science</i> 11(8): 392–397.","https://doi.org/10.1016/j.tplants.2006.06.007"],
  ["ciarlo2012","Ciarlo, T.J., Mullin, C.A., Frazier, J.L., Schmehl, D.R. (2012). Learning impairment in honey bees caused by agricultural spray adjuvants. <i>PLoS ONE</i> 7(7): e40848.","https://doi.org/10.1371/journal.pone.0040848"],
  ["mullin2016","Mullin, C.A., Fine, J.D., Reynolds, R.D., Frazier, M.T. (2016). Toxicological risks of agrochemical spray adjuvants: organosilicone surfactants may not be safe. <i>Frontiers in Public Health</i> 4: 92.","https://doi.org/10.3389/fpubh.2016.00092"],
@@ -404,7 +405,22 @@ const TYPES = [
   rate:"0.25–0.5% v/v (2.5–5 mL per litre of spray). Choose products with ≥80% active surfactant.",
   use:"Many post-emergence herbicides (e.g. many sulfonylureas, 2,4-D, glyphosate products that carry no built-in surfactant), and many fungicides and insecticides where the label allows.",
   caution:"Lowest crop-injury risk among activators, but weaker cuticle penetration than oils. Products differ widely in quality; 'NIS' on a label does not tell you the % active.",
-  refs:["hazen2000","penner2000","curran1999","stock1993"]},
+  refs:["hazen2000","penner2000","curran1999","stock1993"],
+  more:[
+   {kind:"myth",h:"Why dish soap (洗洁精) is not an adjuvant",items:[
+    ["Dish soap does contain surfactants, mostly anionic (negatively charged) ones, so it does lower surface tension. That is why people try it. But it is made for greasy plates, not for leaves or pesticides, and extension guides say not to use products made for household use.",["jordan_ws7"]],
+    ["<b>Too weak, and the strength is unknown.</b> Most liquid detergents contain only about 10–20% surfactant, and the bottle does not say how much. Herbicide labels that ask for a surfactant usually want one with 75% or more active ingredient.",["jordan_ws7"]],
+    ["<b>Scum in hard water.</b> Household soaps and detergents combine with the calcium and magnesium in hard water to form a precipitate or scum. That wastes the surfactant and can block filters and nozzles; agricultural surfactants do not do this.",["jordan_ws7","whitford_water"]],
+    ["<b>Foam.</b> Anionic surfactants foam strongly: the tank overflows, measuring is poor and the pump draws in air.",["jordan_ws7","mcmullan2000"]],
+    ["<b>Extra ingredients.</b> Salt (added as a thickener), fragrance, dye, preservatives and sometimes antibacterial agents, none of them tested on crops."],
+    ["<b>It strips leaf wax.</b> A grease cutter can damage the waxy cuticle of crop leaves, causing scorch and letting the herbicide into the crop as well as the weed.",["stock1993"]],
+    ["<b>Charge clash.</b> Negatively charged surfactants can pair with positively charged herbicides such as diquat and reduce their activity.",["hazen2000"]],
+    ["<b>Off-label.</b> When a label names the adjuvant type and quality, dish soap does not meet it, so a failed spray or crop injury is at your own risk.",["jordan_ws7"]]]},
+   {kind:"warn",h:"Dishwasher (machine) detergent is worse",items:[
+    ["Machine dishwasher detergent is strongly alkaline (soda ash, silicates, sometimes bleach). In the tank it speeds up the breakdown of many pesticides (alkaline hydrolysis), and it can burn leaves. Never use it.",["whitford_water"]]]},
+   {kind:"ok",h:"What to use instead",items:[
+    ["A labelled non-ionic surfactant at the label rate, often 0.25% v/v (250 mL per 100 L of spray). Per acre it costs far less than one failed herbicide spray.",["jordan_ws7","curran1999"]]]}
+  ]},
  {id:"cat",ic:"CAT",cls:"act",name:"Cationic surfactant",
   what:"Positively charged surfactants, mainly ethoxylated fatty amines such as POE-tallowamine (POEA), long used inside glyphosate formulations.",
   how:"Strong wetting and uptake enhancement, especially for weak-acid herbicides like glyphosate.",

@@ -546,5 +546,18 @@
  "When it does suit": "什么时候适合用",
  "When not to use it: plant stage and situation": "什么时候不宜使用：植株时期与情况",
  "Why it goes into the tank first": "为什么要先加入药桶",
- "Why it looks like a fertilizer: shops sell it in the fertilizer aisle, often as a “foliar fertilizer booster” (叶面肥增效剂), or already mixed into foliar feeds. It makes the feed spread and enter the leaf faster, so the crop greens up, but the nutrients came from the fertilizer.": "为什么它看起来像肥料：农资店把它放在肥料区卖，常标为“叶面肥增效剂”，或已经混在叶面肥里。它让叶面肥展布得更好、更快进入叶片，作物因此转绿，但养分来自肥料本身。"
+ "Why it looks like a fertilizer: shops sell it in the fertilizer aisle, often as a “foliar fertilizer booster” (叶面肥增效剂), or already mixed into foliar feeds. It makes the feed spread and enter the leaf faster, so the crop greens up, but the nutrients came from the fertilizer.": "为什么它看起来像肥料：农资店把它放在肥料区卖，常标为“叶面肥增效剂”，或已经混在叶面肥里。它让叶面肥展布得更好、更快进入叶片，作物因此转绿，但养分来自肥料本身。",
+ "<b>Charge clash.</b> Negatively charged surfactants can pair with positively charged herbicides such as diquat and reduce their activity.": "<b>电荷相冲。</b>带负电的表面活性剂可能与带正电的除草剂（如敌草快）结合，降低药效。",
+ "<b>Extra ingredients.</b> Salt (added as a thickener), fragrance, dye, preservatives and sometimes antibacterial agents, none of them tested on crops.": "<b>其他成分。</b>盐（用作增稠剂）、香精、色素、防腐剂，有时还有抗菌剂，没有一样在作物上测试过。",
+ "<b>Foam.</b> Anionic surfactants foam strongly: the tank overflows, measuring is poor and the pump draws in air.": "<b>泡沫。</b>阴离子表面活性剂起泡很强：药桶溢出、计量不准、水泵吸入空气。",
+ "<b>It strips leaf wax.</b> A grease cutter can damage the waxy cuticle of crop leaves, causing scorch and letting the herbicide into the crop as well as the weed.": "<b>会剥掉叶面蜡质。</b>去油剂可能破坏作物叶片的蜡质角质层，造成灼伤，并让除草剂进入作物，而不只是杂草。",
+ "<b>Off-label.</b> When a label names the adjuvant type and quality, dish soap does not meet it, so a failed spray or crop injury is at your own risk.": "<b>不符合标签。</b>标签指定了助剂类型和质量时，洗洁精达不到要求，喷药失败或作物受害都要自己承担。",
+ "<b>Scum in hard water.</b> Household soaps and detergents combine with the calcium and magnesium in hard water to form a precipitate or scum. That wastes the surfactant and can block filters and nozzles; agricultural surfactants do not do this.": "<b>硬水中形成皂垢。</b>家用肥皂和洗涤剂会与硬水中的钙、镁结合，形成沉淀或皂垢，浪费了表面活性剂，还可能堵塞过滤网和喷头；农用表面活性剂不会这样。",
+ "<b>Too weak, and the strength is unknown.</b> Most liquid detergents contain only about 10–20% surfactant, and the bottle does not say how much. Herbicide labels that ask for a surfactant usually want one with 75% or more active ingredient.": "<b>太弱，而且浓度不明。</b>大多数液体洗涤剂只含约 10–20% 的表面活性剂，瓶子上也不写含量。要求加表面活性剂的除草剂标签，通常要求有效成分 75% 或以上。",
+ "A labelled non-ionic surfactant at the label rate, often 0.25% v/v (250 mL per 100 L of spray). Per acre it costs far less than one failed herbicide spray.": "按标签用量使用登记的非离子表面活性剂，常为 0.25% v/v（每 100 L 药液 250 mL）。每英亩的成本远低于一次除草失败的损失。",
+ "Dish soap does contain surfactants, mostly anionic (negatively charged) ones, so it does lower surface tension. That is why people try it. But it is made for greasy plates, not for leaves or pesticides, and extension guides say not to use products made for household use.": "洗洁精确实含有表面活性剂，大多是阴离子型（带负电），所以能降低表面张力，这就是有人拿来用的原因。但它是为油腻的碗碟设计的，不是为叶片或农药；推广指南明确说不要使用家用产品。",
+ "Dishwasher (machine) detergent is worse": "洗碗机（机用）洗涤剂更糟",
+ "Machine dishwasher detergent is strongly alkaline (soda ash, silicates, sometimes bleach). In the tank it speeds up the breakdown of many pesticides (alkaline hydrolysis), and it can burn leaves. Never use it.": "机用洗碗粉/洗碗块碱性很强（纯碱、硅酸盐，有时含漂白剂）。在药桶里它会加速许多农药分解（碱性水解），还可能灼伤叶片。绝对不要用。",
+ "What to use instead": "应该用什么",
+ "Why dish soap (洗洁精) is not an adjuvant": "为什么洗洁精不是助剂"
 }
