@@ -477,7 +477,7 @@ const TYPES = [
   short:"0.0625–0.25% v/v",
   rate:"0.0625–0.25% v/v (some labels to 0.5%).",
   use:"Hard-to-wet, hairy or waxy weeds; when rain is expected soon; fungicides/insecticides that need full coverage; often blended with NIS or MSO.",
-  caution:"Trisiloxanes break down (hydrolyse) in spray water below pH ~6 or above ~8, so mix and spray promptly. Too much can make spray run off the leaf, and fast spreading can raise crop injury.",
+  caution:"Plant stage, water pH, spray volume and dose all matter: see “When not to use it” below.",
   refs:["knoche1994","field1988","stock1993","zabkiewicz2000"],
   more:[
    {kind:"myth",h:"Is organosilicone (有机硅) a fertilizer? No.",items:[
@@ -509,6 +509,9 @@ const TYPES = [
   caution:"Goes into the tank first, before the pesticide. Do not use with copper products. Contains soy (an allergen). Dangerous to fish. Tank mixes can raise the risk of crop damage: jar-test new mixes.",
   refs:["li700_au","li700_ca","li700_sds","griesang2017"],
   more:[
+   {kind:"myth",h:"Is it natural plant food? No.",items:[
+    ["Lecithin is sold as a health supplement and contains phosphorus, so it sounds like a nutrient. In a spray it is not: one widely registered product holds 350 g/L soy phospholipids, which are about 4% phosphorus, so 0.25% in 80 L of spray per acre carries only about 3 g of phosphorus. A fertilizer supplies kilograms. It helps the pesticide work; it does not feed the crop.",["li700_au"]],
+    ["“Natural” does not mean harmless. The concentrate is acidic (pH 3–4 at 1%), causes serious eye damage and skin irritation (signal word: Danger), is dangerous to fish, contains soy, and must not be mixed with copper products. Wear gloves and eye protection.",["li700_sds","li700_au","li700_ca"]]]},
    {kind:"note",h:"Why it goes into the tank first",items:[
     ["Its first job is to condition the water: it neutralises alkalinity and lowers pH before the pesticide arrives. Many pesticides, especially some insecticides, break down quickly in alkaline water (alkaline hydrolysis), so the water must be fixed first.",["li700_ca","whitford_water"]],
     ["The labels say so directly: half-fill the tank with water and start agitation, add the lecithin blend, then add the one pesticide or foliar fertilizer you are spraying. Put two products in the same tank only when both labels allow it.",["li700_au","li700_ca"]],
@@ -661,7 +664,7 @@ const TYPES = [
   short:"Per label (trials 0.05–1%)",
   rate:"Per the adjuvant label. In published drone trials: 0.05% of the tank in citrus, 0.5% in rice, and 1% for a lecithin adjuvant.",
   use:"Drone spraying of rice, cotton, wheat and fruit trees such as citrus, mango and litchi; hot weather, when droplets evaporate fast; spraying near areas where drift must be kept down.",
-  caution:"Not every adjuvant helps: one that did not enlarge droplets did not cut evaporation or drift. In Malaysia, agricultural drone operators need a CAAM aerial work certificate and must use registered pesticides exactly as the label describes. Jar-test new mixes.",
+  caution:"Not every adjuvant helps, and Malaysian drone rules apply: see below. Jar-test new mixes.",
   refs:["chen2022","wangl2024","hu2024","liu2022","caam2021"],
   more:[
    {kind:"note",h:"What “ultra-low volume” really means",items:[
@@ -911,7 +914,6 @@ ${mythUlv()}
       <dt>${t("Sticker")}</dt><dd>${t("Helps residues stay on the leaf and resist rain.")}</dd>
       <dt>${t("Humectant")}</dt><dd>${t("Slows drying of droplets.")}</dd>
       <dt>${t("Antagonism")}</dt><dd>${t("When something in the tank (e.g. Ca²⁺ in hard water) lowers pesticide activity.")}${c("thelen1995")}</dd>
-      <dt>% v/v</dt><dd>${t("Volume of adjuvant per volume of spray: 1% v/v = 10 mL per litre = 1 L per 100 L.")}</dd>
       <dt>${t("Carrier")}</dt><dd>${t("The liquid the pesticide is diluted in — usually water, sometimes liquid fertilizer.")}</dd>
     </dl>
   </div>
@@ -1256,30 +1258,25 @@ function firstLastCard(){
 /* the 有机硅 (organosilicone) myth card (Overview only: one copy of each myth) */
 function mythOss(){ return `<details class="card myth">
     <summary><h3>${t("Myth: “organosilicone (有机硅) is a fertilizer”")}</h3></summary>
-    <p>${t("It is not. 有机硅 is the organosilicone super-spreader: a surfactant that helps a spray spread and get into the leaf. The name misleads: in chemistry “organo-” (有机) only means carbon groups on the silicon, nothing to do with organic fertilizer (有机肥). Plants can use silicon only as dissolved silicic acid, not the silicon locked in an organosilicone, and a spray at 0.1% carries only about 10 g of silicon per acre.")}${c("ma2006","knoche1994")}</p>
-    <p>${t("Crops green up when it is mixed with a foliar fertilizer because the fertilizer spreads and enters better, not because 有机硅 feeds them. The fertilizer company is right.")}${c("stock1993")}</p>
+    <p>${t("No. 有机硅 is the organosilicone super-spreader, a surfactant that helps a spray spread and get into the leaf. Crops green up only because the fertilizer it is mixed with spreads and enters better.")}${c("knoche1994")}</p>
     <a class="more" href="#types" data-go="oss">${t("More: why it is not a fertilizer, and when not to use it")} ›</a>
   </details>`; }
 /* the lecithin myth card (Overview only: one copy of each myth) */
 function mythLec(){ return `<details class="card myth">
     <summary><h3>${t("Myth: “a lecithin (卵磷脂) adjuvant is natural plant food”")}</h3></summary>
-    <p>${t("Lecithin is sold as a health supplement and contains phosphorus, so it sounds like a nutrient. In a spray it is not: one widely registered product holds 350 g/L soy phospholipids, which are about 4% phosphorus, so 0.25% in 80 L of spray per acre carries only about 3 g of phosphorus. A fertilizer supplies kilograms. It helps the pesticide work; it does not feed the crop.")}${c("li700_au")}</p>
-    <p>${t("“Natural” does not mean harmless. The concentrate is acidic (pH 3–4 at 1%), causes serious eye damage and skin irritation (signal word: Danger), is dangerous to fish, contains soy, and must not be mixed with copper products. Wear gloves and eye protection.")}${c("li700_sds","li700_au","li700_ca")}</p>
-    <p>${t("Two more mix-ups: it is the surfactant that goes into the tank first, not last, because its acid conditions the water before the pesticide arrives; and only blends that contain an acid lower pH much.")}${c("li700_au","li700_ca")}</p>
+    <p>${t("No. It helps the pesticide work, but it carries only a few grams of phosphorus per acre. And “natural” does not mean harmless: the concentrate can seriously damage eyes.")}${c("li700_au","li700_sds")}</p>
     <a class="more" href="#types" data-go="lec">${t("More: lecithin-based penetrants")} ›</a>
   </details>`; }
 /* the dish soap myth card (Overview only: one copy of each myth) */
 function mythSoap(){ return `<details class="card myth">
     <summary><h3>${t("Myth: “dish soap (洗洁精) works as an adjuvant”")}</h3></summary>
-    <p>${t("It does contain surfactants, so it lowers surface tension, but it is made for greasy plates, not for leaves or pesticides. Liquid detergents hold only about 10–20% surfactant, while herbicide labels usually ask for 75% or more. In hard water it forms scum that wastes the surfactant and blocks nozzles, and it foams in the tank.")}${c("jordan_ws7")}</p>
-    <p>${t("Machine dishwasher detergent is worse: it is strongly alkaline and breaks down many pesticides in the tank. Use a labelled non-ionic surfactant at the label rate instead.")}${c("whitford_water","jordan_ws7")}</p>
+    <p>${t("No. It is too weak, forms scum in hard water and foams in the tank, and machine dishwasher detergent even breaks pesticides down. Use a labelled non-ionic surfactant.")}${c("jordan_ws7")}</p>
     <a class="more" href="#types" data-go="nis">${t("More: why dish soap is not an adjuvant")} ›</a>
   </details>`; }
 /* the ULV myth card (Overview only: one copy of each myth) */
 function mythUlv(){ return `<details class="card myth">
     <summary><h3>${t("Myth: “drone spraying is ULV, so any pesticide works with less water”")}</h3></summary>
-    <p>${t("Most farm drones spray about 4–11 L per acre. That is low volume, not ultra-low volume, which is below about 2 L per acre and uses special oil-based ULV products sprayed undiluted. Cutting the water for an ordinary product gives small droplets that evaporate and drift; in a wheat trial the lowest drone volume gave poorer deposition and control.")}${c("matthews2014","wang2019","fao_ulv")}</p>
-    <p>${t("A suitable drone adjuvant (飞防助剂) can slow evaporation, cut drift and improve deposition, but not every product does. In Malaysia, drone sprays must use registered pesticides exactly as the label describes.")}${c("wangl2024","liu2022","caam2021")}</p>
+    <p>${t("No. Most farm drones spray about 4–11 L per acre: low volume, not ultra-low volume. True ULV products are special oil-based products sprayed undiluted; cutting the water for an ordinary product makes it evaporate and drift.")}${c("matthews2014","fao_ulv")}</p>
     <a class="more" href="#types" data-go="ulv">${t("More: ULV and drone adjuvants")} ›</a>
   </details>`; }
 function viewMix(){
