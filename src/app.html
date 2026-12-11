@@ -375,6 +375,19 @@ const REFS = [
  ["kah2018","Kah, M., Kookana, R.S., Gogos, A., Bucheli, T.D. (2018). A critical evaluation of nanopesticides and nanofertilizers against their conventional analogues. <i>Nature Nanotechnology</i> 13: 677–684."],
  ["wang2019","Wang, G., Lan, Y., Qi, H., Chen, P., Hewitt, A., Han, Y. (2019). Field evaluation of an unmanned aerial vehicle (UAV) sprayer: effect of spray volume on deposition and the control of pests and disease in wheat. <i>Pest Management Science</i> 75: 1546–1555."],
  ["star_paraquat","The Star (9 Nov 2019). Sale of paraquat illegal from January.","https://www.thestar.com.my/news/nation/2019/11/09/sale-of-paraquat-illegal-from-january"],
+ ["matthews2014","Matthews, G.A., Bateman, R., Miller, P. (2014). <i>Pesticide Application Methods</i>, 4th ed. Wiley-Blackwell. (Volume classes: ultra-low volume below 5 L/ha for field crops, below 50 L/ha for tree and bush crops.)"],
+ ["aeru_pfc","University of Hertfordshire AERU. <i>Pesticide Formulations Catalogue: formulation types</i> (ULV concentrate: applied at about 0.5–5 L/ha with specialised ULV equipment).","https://sitem.herts.ac.uk/aeru/pfc/docs/PFC_FormTypes.pdf"],
+ ["cipac_codes","CIPAC. Formulation codes (CropLife International Technical Monograph No. 2, 7th ed., 2017): UL, ultra-low volume (ULV) liquid.","https://www.cipac.org/index.php/m-p/further-information/formulation-codes"],
+ ["fao_ulv","FAO Locust Watch. Ultra-low volume spraying (ULV formulations do not need to be mixed with water).","https://www.fao.org/locust-watch/activities/environment-and-human-health/ultra-low-volume-spraying/en"],
+ ["chen2022","Chen, P., Douzals, J.P., Lan, Y., et al. (2022). Characteristics of unmanned aerial spraying systems and related spray drift: a review. <i>Frontiers in Plant Science</i> 13: 870956.","https://doi.org/10.3389/fpls.2022.870956"],
+ ["wangl2024","Wang, L., Xia, S., Zhang, H., et al. (2024). Tank-mix adjuvants improved spray performance and biological efficacy in rice insecticide application with unmanned aerial vehicle sprayer. <i>Pest Management Science</i> 80: 4371–4385.","https://doi.org/10.1002/ps.8143"],
+ ["hu2024","Hu, H., Ma, Y., Song, X., et al. (2024). Tank-mix adjuvants for cotton aphid control with unmanned aerial vehicles. <i>ACS Omega</i> 9: 31011–31025.","https://doi.org/10.1021/acsomega.4c04301"],
+ ["baek2024","Baek, J.W., et al. (2024). Lecithin as a spray adjuvant for unmanned aerial vehicle application in rice. <i>Pest Management Science</i> (online 2024; 82: 7204–7217).","https://doi.org/10.1002/ps.8551"],
+ ["pan2025","Pan, B., et al. (2025). A fatty acid ester-based aerial spray adjuvant for unmanned aerial vehicle spraying in mango. <i>Pest Management Science</i> 81: 4690–4704.","https://doi.org/10.1002/ps.8828"],
+ ["wangx2023","Wang, X., et al. (2023). Effect of a special adjuvant for UAV sprayers on deposition and control in rice. <i>Journal of Pesticide Science</i> 48: 78–85.","https://doi.org/10.1584/jpestics.d22-048"],
+ ["meng2022","Meng, Y., et al. (2022). Effects of a tank-mix adjuvant on UAV spraying in citrus. <i>PeerJ</i> 10: e13064.","https://doi.org/10.7717/peerj.13064"],
+ ["liu2022","Liu, Y., Xiao, Q., et al. (2022). Effects of adjuvants on droplet evaporation and drift in UAV spraying. <i>Frontiers in Plant Science</i> 13: 917462.","https://doi.org/10.3389/fpls.2022.917462"],
+ ["caam2021","Civil Aviation Authority of Malaysia (2021). <i>Civil Aviation Directive 6011 Part (II): Agricultural Unmanned Aircraft System Operations</i>, Issue 01 (revised from 1 Nov 2025 by CAC 01/2025).","https://www.caam.gov.my/wp-content/uploads/2022/04/CAD-6011-Part-II-AGR-ISS01_REV00.pdf"],
  ["jordan_ws7","Jordan, T.N. (1994, reviewed 2001). <i>Adjuvant Use With Herbicides: Factors to Consider</i>. Purdue University Cooperative Extension Service, WS-7.","https://www.extension.purdue.edu/extmedia/WS/WS-7.html"],
  ["ma2006","Ma, J.F., Yamaji, N. (2006). Silicon uptake and accumulation in higher plants. <i>Trends in Plant Science</i> 11(8): 392–397.","https://doi.org/10.1016/j.tplants.2006.06.007"],
  ["ciarlo2012","Ciarlo, T.J., Mullin, C.A., Frazier, J.L., Schmehl, D.R. (2012). Learning impairment in honey bees caused by agricultural spray adjuvants. <i>PLoS ONE</i> 7(7): e40848.","https://doi.org/10.1371/journal.pone.0040848"],
@@ -612,6 +625,32 @@ const TYPES = [
   use:"Biologicals such as <i>Bacillus thuringiensis</i> and insect viruses.",
   caution:"Check that the protectant does not harm the living organism.",
   refs:["hazen2000"]},
+ {id:"ulv",ic:"ULV",cls:"util",name:"ULV & drone (飞防) adjuvants",
+  what:"Adjuvants made for sprays applied at very low volumes per acre, mainly by drones and ultra-low volume (ULV) sprayers. In Chinese they are often sold as 飞防助剂 (drone-spraying adjuvants). Most are based on plant oils or fatty-acid esters, mineral oil, alcohols and esters, polymers, surfactants or lecithin.",
+  how:"Drone droplets are small and the mix is concentrated, so droplets evaporate and drift before they land, and the rotor downwash spreads them unevenly. These adjuvants slow evaporation, make droplets a little larger, help them stick and spread on the leaf, and carry more spray into the canopy.",
+  short:"Per label (trials 0.05–1%)",
+  rate:"Per the adjuvant label. In published drone trials: 0.05% of the tank in citrus, 0.5% in rice, and 1% for a lecithin adjuvant.",
+  use:"Drone spraying of rice, cotton, wheat and fruit trees such as citrus, mango and litchi; hot weather, when droplets evaporate fast; spraying near areas where drift must be kept down.",
+  caution:"Not every adjuvant helps: one that did not enlarge droplets did not cut evaporation or drift. In Malaysia, agricultural drone operators need a CAAM aerial work certificate and must use registered pesticides exactly as the label describes. Jar-test new mixes.",
+  refs:["chen2022","wangl2024","hu2024","liu2022","caam2021"],
+  more:[
+   {kind:"note",h:"What “ultra-low volume” really means",items:[
+    ["<b>Volume classes, per acre.</b> Ultra-low volume (ULV) is below about 2 L of spray per acre for field crops (below about 20 L per acre for tree crops); aerial ULV is typically 0.1–0.8 L per acre. Between about 2 and 8 L per acre is “very low volume”.",["matthews2014","aeru_pfc"]],
+    ["<b>True ULV uses special products.</b> ULV formulations (code UL) are oil-based liquids sprayed undiluted, with no water, through ULV equipment, and they are made to resist evaporation.",["cipac_codes","fao_ulv","aeru_pfc"]],
+    ["<b>Most farm drones are not ULV.</b> In a wheat trial drones sprayed about 3.6, 6.8 and 11.4 L per acre. The lowest volume gave poorer deposition and control; about 7 L per acre or more worked best for a systemic insecticide, and about 11 L per acre for contact products. A knapsack sprayer used about 90 L per acre.",["wang2019"]]]},
+   {kind:"ok",h:"What the evidence shows",items:[
+    ["<b>Rice.</b> Tank-mix adjuvants in drone sprays lowered surface tension, cut drift and improved deposition and penetration; at 0.5%, planthopper control was 20–35% better than without an adjuvant.",["wangl2024"]],
+    ["<b>Cotton.</b> Aphid control rose from about 65–67% to as much as 77–88%, even with 20% less pesticide. An alcohol/ester type resisted evaporation best; a mineral oil made droplets larger and increased deposition.",["hu2024"]],
+    ["<b>Lecithin in rice.</b> 1% lecithin with 75% of the pesticide dose cut drift 2.6–3.2 times and raised deposition by up to 155%.",["baek2024"]],
+    ["<b>Mango, tropical heat and humidity.</b> A fatty-acid-ester adjuvant cut drift by 31–67%, shrank the buffer zone from about 8.5 m to about 5 m, and caused no crop injury.",["pan2025"]],
+    ["<b>Citrus.</b> At 0.05%, an adjuvant increased droplet size and coverage inside the canopy, including the lower and inner layers.",["meng2022"]],
+    ["<b>Not every product works.</b> An adjuvant that did not make droplets larger did not reduce evaporation or drift.",["liu2022"]]]},
+   {kind:"warn",h:"Cautions for drone spraying",items:[
+    ["<b>Malaysian rules.</b> Agricultural drone operations need a CAAM aerial work certificate; pesticides must be registered and used as described on the label, and not for a use other than the one registered.",["caam2021"]],
+    ["<b>Do not cut the dose on your own.</b> Trials that used 20–30% less pesticide with an adjuvant tested specific products under trial conditions. Stay at the label rate.",["hu2024","wangx2023"]],
+    ["<b>Do not add water to ULV products.</b> True ULV formulations are oil-based and used undiluted; follow their label.",["fao_ulv","cipac_codes"]],
+    ["<b>Mixing.</b> Drone tanks are small and the mix is strong. Pre-mix in a separate container with water first, add products in the usual order (solids before liquids), and add the drone adjuvant last unless its own label says otherwise.",["whitford_adj","mcmullan2000"]]]}
+  ]},
  {id:"mark",ic:"MRK",cls:"util",name:"Spray markers & tank cleaners",
   what:"Dyes and foam markers to see coverage/passes; cleaners (ammonia, detergents) to remove residues.",
   how:"Markers reduce overlap and skips; cleaners strip residues from tanks, hoses and screens.",
@@ -676,6 +715,8 @@ const ABBR = {
  "COC":["crop oil concentrate","作物油浓缩剂","作物油濃縮劑","pekat minyak tanaman"],
  "MSO":["methylated seed oil","甲酯化植物油","甲酯化植物油","minyak biji bermetil"],
  "HSOC":["high-surfactant oil concentrate","高表面活性剂油浓缩剂","高界面活性劑油濃縮劑","pekat minyak tinggi surfaktan"],
+ "ULV":["ultra-low volume","超低容量","超低容量","isi padu ultra rendah"],
+ "CAAM":["Civil Aviation Authority of Malaysia","马来西亚民航局","馬來西亞民航局","Pihak Berkuasa Penerbangan Awam Malaysia"],
  "OSS":["organosilicone surfactant","有机硅表面活性剂","有機矽界面活性劑","surfaktan organosilikon"],
  "UAN":["urea ammonium nitrate (liquid nitrogen fertilizer)","尿素硝酸铵溶液（液态氮肥）","尿素硝酸銨溶液（液態氮肥）","urea ammonium nitrat (baja nitrogen cecair)"],
  "VRA":["volatility reduction agent","挥发抑制剂","揮發抑制劑","agen pengurangan kemeruapan"],
@@ -842,6 +883,12 @@ function viewOverview(){
     <p>${t("“Natural” does not mean harmless. The concentrate is acidic (pH 3–4 at 1%), causes serious eye damage and skin irritation (signal word: Danger), is dangerous to fish, contains soy, and must not be mixed with copper products. Wear gloves and eye protection.")}${c("li700_sds","li700_au","li700_ca")}</p>
     <p>${t("Two more mix-ups: it is the surfactant that goes into the tank first, not last, because its acid conditions the water before the pesticide arrives; and only blends that contain an acid lower pH much.")}${c("li700_au","li700_ca")}</p>
     <a class="more" href="#types" data-go="lec">${t("More: lecithin-based penetrants")} ›</a>
+  </div>
+  <div class="card myth">
+    <h3>${t("Myth: “drone spraying is ULV, so any pesticide works with less water”")}</h3>
+    <p>${t("Most farm drones spray about 4–11 L per acre. That is low volume, not ultra-low volume, which is below about 2 L per acre and uses special oil-based ULV products sprayed undiluted. Cutting the water for an ordinary product gives small droplets that evaporate and drift; in a wheat trial the lowest drone volume gave poorer deposition and control.")}${c("matthews2014","wang2019","fao_ulv")}</p>
+    <p>${t("A suitable drone adjuvant (飞防助剂) can slow evaporation, cut drift and improve deposition, but not every product does. In Malaysia, drone sprays must use registered pesticides exactly as the label describes.")}${c("wangl2024","liu2022","caam2021")}</p>
+    <a class="more" href="#types" data-go="ulv">${t("More: ULV and drone adjuvants")} ›</a>
   </div>
   <div class="card">
     <h3>${t("Key terms")}</h3>
