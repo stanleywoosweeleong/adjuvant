@@ -714,7 +714,7 @@ function rhoWater(tc){ // Tanaka et al. 2001, kg/m3, 0–40 °C
   const a1=-3.983035,a2=301.797,a3=522528.9,a4=69.34881,a5=999.974950;
   return a5*(1-((tc+a1)**2*(tc+a2))/(a3*(tc+a4)));
 }
-const waterState = {wCa:80,wMg:25,wNa:20,wK:5,wFe:0,wTank:200,tSlider:25,dCarrier:"1.00",dCustom:1.10,dPct:2,dSG:1.20,dFlow:0.80,mTank:16,mPct:0.25,mVol:80,mArea:1000};
+const waterState = {wCa:80,wMg:25,wNa:20,wK:5,wFe:0,tSlider:25,dCarrier:"1.00",dCustom:1.10,dPct:2,dSG:1.20,dFlow:0.80};
 function viewWater(){
   const S=waterState;
   const num=(id,lab,step,min,max)=>`<div><label for="${id}">${t(lab)}</label><input type="number" id="${id}" value="${S[id]}" step="${step}" min="${min}"${max!=null?` max="${max}"`:""}></div>`;
@@ -729,7 +729,7 @@ function viewWater(){
    <p class="small">${t("Enter your water test. Hardness as CaCO₃ = 2.497 × Ca + 4.118 × Mg (mg/L).")}${c("usgs")} ${t("The AMS rate uses the NDSU equation (Purdue adds an iron term).")}${c("ndsu_water","purdue_ams")}</p>
    <div class="row">
     ${num("wCa","Calcium (ppm)",1,0)}${num("wMg","Magnesium (ppm)",1,0)}${num("wNa","Sodium (ppm)",1,0)}
-    ${num("wK","Potassium (ppm)",1,0)}${num("wFe","Iron (ppm, optional)",0.1,0)}${num("wTank","Tank size (L)",1,1)}
+    ${num("wK","Potassium (ppm)",1,0)}${num("wFe","Iron (ppm, optional)",0.1,0)}
    </div>
    <div id="hardOut"></div>
   </div>
@@ -771,17 +771,12 @@ function viewWater(){
     <table class="small"><tr><th>${t("mg/L as CaCO₃")}</th><th>${t("Class")}</th></tr><tr><td>0–60</td><td>${t("Soft")}</td></tr><tr><td>61–120</td><td>${t("Moderately hard")}</td></tr><tr><td>121–180</td><td>${t("Hard")}</td></tr><tr><td>&gt; 180</td><td>${t("Very hard")}</td></tr></table>
     <p class="small muted">${t("USGS classification.")}${c("usgs")}</p></div>
   </div>
-
-  <div class="card">
-   <h3>${t("4 · Adjuvant amount for your tank")}</h3>
-   <div class="row">${num("mTank","Tank volume (L)",1,0)}${num("mPct","Rate (% v/v)",0.05,0)}${num("mVol","Spray volume (L per acre)",1,1)}${num("mArea","Area to spray (acres)",1,0)}</div>
-   <div id="mixOut"></div>
   </div>`;
 }
 function renderWater(){
   $$("#view-water input,#view-water select").forEach(el=>{ if(el.id in waterState) waterState[el.id]=el.value; });
   const v=id=>Math.max(0,parseFloat($("#"+id).value)||0);
-  const Ca=v("wCa"),Mg=v("wMg"),Na=v("wNa"),K=v("wK"),Fe=v("wFe"),tank=v("wTank");
+  const Ca=v("wCa"),Mg=v("wMg"),Na=v("wNa"),K=v("wK"),Fe=v("wFe");
   const hard=2.497*Ca+4.118*Mg;
   const cls=hard<=60?["Soft","good"]:hard<=120?["Moderately hard","good"]:hard<=180?["Hard","warn"]:["Very hard","bad"];
   const lb=0.005*Na+0.002*K+0.009*Ca+0.014*Mg+0.042*Fe;
@@ -789,8 +784,8 @@ function renderWater(){
   const minLb=Math.max(lb,8.5); // NDSU minimum, 8.5 lb/100 gal ≈ 10.2 g/L
   $("#hardOut").innerHTML=`<div class="out"><div class="row">
     <div><span class="small">${t("Hardness")}</span><b class="big">${hard.toFixed(0)} ppm</b><span class="pill" style="background:var(--${cls[1]}-bg);color:var(--${cls[1]})">${t(cls[0])}</span></div>
-    <div><span class="small">${t("AMS to neutralise cations")}</span><b class="big">${gL.toFixed(1)} g/L</b><span class="small">${t("{kg} kg for {tank} L",{kg:(gL*tank/1000).toFixed(2),tank})}</span></div>
-    <div><span class="small">${t("Practical rate (at least 10 g/L)")}</span><b class="big">${(minLb*1.19826*tank/1000).toFixed(2)} kg</b><span class="small">${t("for {tank} L ({g} g/L)",{tank,g:(minLb*1.19826).toFixed(1)})}</span></div>
+    <div><span class="small">${t("AMS to neutralise cations")}</span><b class="big">${gL.toFixed(1)} g/L</b><span class="small">${t("of spray")}</span></div>
+    <div><span class="small">${t("Practical rate (at least 10 g/L)")}</span><b class="big">${(minLb*1.19826).toFixed(1)} g/L</b><span class="small">${t("of spray")}</span></div>
    </div></div>
    <p class="small muted">${t("NDSU advises at least about 10 g per litre unless the water needs more; many glyphosate labels say about 10–20 g per litre. (The NDSU equation is in US units; the app converts it to g/L.)")}${c("ndsu_water","unl_ams")} ${t("Dissolve AMS completely before adding the herbicide. Some dicamba labels forbid AMS.")}</p>`;
   const tc=+$("#tSlider").value; $("#tVal").textContent=tc;
@@ -807,14 +802,6 @@ function renderWater(){
    <div><span class="small">${t("Actual nozzle flow")}</span><b class="big">${(flow/f).toFixed(3)} L/min</b><span class="small">${t("{p}% less than the water table",{p:((1-1/f)*100).toFixed(1)})}</span></div>
    </div></div>
    <p class="small muted">${t("To get the target rate, pick the nozzle by its <i>water</i> rate = target × {f}. Mix SG is a volume-weighted estimate; real mixtures can differ slightly.",{f:f.toFixed(3)})}</p>`;
-  const tv=v("mTank"),pc=v("mPct"),sv=v("mVol"),area=v("mArea");
-  const vol=x=> x<1 ? `${(x*1000).toFixed(0)} mL` : `${x.toLocaleString("en",{maximumFractionDigits:x<100?2:0})} L`;
-  $("#mixOut").innerHTML=`<div class="out"><div class="row">
-   <div><span class="small">${t("Adjuvant for this tank")}</span><b class="big">${(tv*pc*10).toFixed(1)} mL</b></div>
-   <div><span class="small">${t("Per acre")}</span><b class="big">${vol(sv*pc*10/1000)}</b></div>
-   <div><span class="small">${t("Total for {a} acres",{a:area.toLocaleString("en")})}</span><b class="big">${vol(sv*pc*10/1000*area)}</b><span class="small">${t("in {s} of spray",{s:vol(sv*area)})}</span></div>
-   <div><span class="small">${t("Per 100 L of spray")}</span><b class="big">${(pc*1000).toFixed(0)} mL</b></div></div></div>
-   <p class="small muted">${t("1% v/v = 10 mL per litre = 1 L per 100 L.")}</p>`;
 }
 function rhoChart(tSel){
   const W=600,H=200,pl=58,pb=30,pt=12,pr=12;
