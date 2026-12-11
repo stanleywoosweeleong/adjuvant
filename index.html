@@ -779,7 +779,7 @@ const LANGIDX = {"en":0,"zh-Hans":1,"zh-Hant":2,"ms":3};
 const abName = k => ABBR[k][LANGIDX[LANG]];
 const AB_RE = new RegExp("(?<![A-Za-z0-9/])(" + Object.keys(ABBR).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\\/]/g,"\\$&")).join("|") + ")(?![A-Za-z0-9])","g");
 const AB_TAP_ONLY = new Set(["v/v","w/v"]);  // long formulas: explained on tap, not inline
-const AB_SKIP = "svg,select,option,button,input,textarea,sup,a,abbr,script,style,.ic,ol.refs,.noab,h1,#langpick,#langmenu";
+const AB_SKIP = "svg,select,option,button,input,textarea,sup,a,abbr,script,style,.ic,ol.refs,.noab,h1,#langpick,#langmenu,summary";
 const AB_BLOCK = ".kpi,.rec,.ev,details.type,.it,.warnbox,.note,.okbox,.card,section.view";
 /* Spell out the first use of each abbreviation in every block; make every use tappable. */
 function annotate(root){
