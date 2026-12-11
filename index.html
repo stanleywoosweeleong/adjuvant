@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Everything about spray adjuvants: types, how they differ, water quality, water and spray-mix density, tank-mix order and the latest developments, with citations. Works offline.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0F3B3A">
+<link rel="icon" href="icons/icon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Adjuvant">
+<title>Adjuvant Atlas</title>
+<style>
+:root{
+  --bg:#EEF2EF; --surface:#FBFCFA; --sunk:#E3E9E5; --ink:#14211F; --muted:#4D5E5A; --line:#CBD6D1;
+  --band:#0F3B3A; --band-ink:#EAF3F0; --band-muted:#A9C6BF;
+  --accent:#0B7A75; --accent-soft:#D5EDEA; --drop:#2F6FD0; --drop-soft:#DCE7F8; --amber:#B9770E; --amber-soft:#F6E8CF;
+  --good:#1F7A3E; --warn:#A66300; --bad:#B3261E; --good-bg:#E1F2E6; --warn-bg:#FBEBD2; --bad-bg:#F9E0DE;
+  --f-body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-display:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --r:14px;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0E1514; --surface:#151F1D; --sunk:#111A18; --ink:#E3ECE9; --muted:#A3B5B0; --line:#2A3A37;
+  --band:#08201F; --band-ink:#E3F1ED; --band-muted:#8FB0A8;
+  --accent:#4CC2B9; --accent-soft:#163533; --drop:#7FA8F0; --drop-soft:#1A2740; --amber:#E2A84A; --amber-soft:#3A2C14;
+  --good:#6CC98A; --warn:#E9A94A; --bad:#F08A80; --good-bg:#1B3323; --warn-bg:#3A2A12; --bad-bg:#3D1C1A; color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-body)}
+a{color:var(--accent)}
+header{background:var(--band);color:var(--band-ink);padding:calc(env(safe-area-inset-top) + 18px) 18px 0}
+.hwrap{max-width:1080px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{flex:none}
+h1{font:800 26px/1.1 var(--f-display);margin:0;letter-spacing:-.01em}
+.tag{color:var(--band-muted);font-size:14px;margin:4px 0 0}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:16px;scrollbar-width:none;padding-bottom:0}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:none;border:0;background:transparent;color:var(--band-muted);font:600 14.5px var(--f-body);padding:11px 13px 12px;border-radius:10px 10px 0 0;cursor:pointer;white-space:nowrap}
+nav.tabs button[aria-selected="true"]{background:var(--bg);color:var(--ink)}
+nav.tabs button:focus-visible{outline:2px solid var(--amber);outline-offset:-2px}
+main{max-width:1080px;margin:0 auto;padding:22px 16px 120px}
+section.view{display:none}
+section.view.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+h2{font:800 24px/1.2 var(--f-display);margin:0 0 6px;letter-spacing:-.01em}
+h3{font:700 18px/1.3 var(--f-display);margin:0 0 6px}
+h4{font:700 15px/1.3 var(--f-body);margin:12px 0 4px}
+.lede{color:var(--muted);margin:0 0 18px;max-width:70ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:0 0 14px}
+.grid{display:grid;gap:14px}
+@media(min-width:720px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}}
+.pill{display:inline-block;font:600 12px var(--f-body);padding:3px 9px;border-radius:99px;background:var(--sunk);color:var(--muted);margin:0 4px 4px 0}
+.pill.act{background:var(--accent-soft);color:var(--accent)}
+.pill.util{background:var(--amber-soft);color:var(--amber)}
+.pill.new{background:var(--drop-soft);color:var(--drop)}
+sup.cite a{font:600 11px var(--f-mono);text-decoration:none;color:var(--accent);padding:0 1px}
+sup.cite a:hover{text-decoration:underline}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;background:var(--sunk);position:sticky;top:0}
+.tscroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.tscroll table th:first-child,.tscroll table td:first-child{position:sticky;left:0;background:var(--surface);z-index:1}
+.tscroll table th:first-child{background:var(--sunk)}
+label{font-weight:600;font-size:14px;display:block;margin:10px 0 4px}
+input[type=number],select,input[type=text]{font:16px var(--f-body);padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1 1 140px}
+.out{background:var(--accent-soft);border-radius:12px;padding:12px 14px;margin-top:12px}
+.out b.big{font:800 24px var(--f-display);display:block}
+@media(max-width:560px){.out b.big{font-size:20px}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 14px var(--f-body);padding:7px 12px;border-radius:99px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn{border:0;background:var(--accent);color:#fff;font:700 15px var(--f-body);padding:10px 16px;border-radius:10px;cursor:pointer}
+.btn.ghost{background:var(--sunk);color:var(--ink)}
+details.type{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin:0 0 10px}
+details.type summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+details.type summary::-webkit-details-marker{display:none}
+details.type summary .ic{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font:800 13px var(--f-mono)}
+details.type[open] summary{border-bottom:1px solid var(--line)}
+details.type .body{padding:12px 16px 16px}
+details.type dl{display:grid;grid-template-columns:130px 1fr;gap:6px 12px;margin:0}
+@media(max-width:560px){details.type dl{grid-template-columns:1fr}details.type dt{margin-top:6px}}
+dt{font-weight:700;color:var(--muted);font-size:14px}
+dd{margin:0}
+.terms{display:grid;grid-template-columns:minmax(110px,160px) 1fr;gap:6px 14px}
+@media(max-width:560px){.terms{grid-template-columns:1fr;gap:2px}.terms dd{margin-bottom:8px}}
+.search{margin:0 0 12px}
+.bar{height:12px;border-radius:6px;background:var(--sunk);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--accent);border-radius:6px}
+.dots{font:700 13px var(--f-mono);color:var(--accent);letter-spacing:2px;white-space:nowrap}
+.note{border-left:4px solid var(--amber);background:var(--amber-soft);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0;font-size:15px}
+.warnbox{border-left:4px solid var(--bad);background:var(--bad-bg);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0;font-size:15px}
+.okbox{border-left:4px solid var(--good);background:var(--good-bg);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0;font-size:15px}
+ol.refs{padding-left:2.4em}
+ol.refs li{margin:0 0 10px;scroll-margin-top:80px}
+ol.refs li:target,ol.refs li.flash{background:var(--amber-soft);border-radius:8px;outline:6px solid var(--amber-soft)}
+.timeline{border-left:3px solid var(--line);margin-left:8px;padding-left:18px}
+.timeline .ev{position:relative;margin-bottom:16px}
+.timeline .ev::before{content:"";position:absolute;left:-26px;top:5px;width:13px;height:13px;border-radius:50%;background:var(--drop);border:3px solid var(--bg)}
+.timeline .when{font:700 13px var(--f-mono);color:var(--drop)}
+.order li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:0 0 6px;display:flex;gap:10px;align-items:center}
+.order .n{font:800 14px var(--f-mono);color:var(--accent);min-width:22px}
+.pool button{margin:0 6px 6px 0}
+.rec{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;background:var(--surface)}
+.rec h4{margin:0 0 4px}
+.stars{color:var(--amber)}
+svg text{font-family:var(--f-body)}
+footer.pager{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom));z-index:10}
+footer.pager .in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:10px}
+footer.pager .where{flex:1;text-align:center;font:600 14px var(--f-body);color:var(--muted)}
+footer.pager .prog{position:absolute;top:-1px;left:0;height:3px;background:var(--accent);transition:width .25s}
+#toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--band);color:var(--band-ink);padding:10px 14px;border-radius:12px;display:none;gap:10px;align-items:center;z-index:20;box-shadow:0 6px 24px #0004}
+#toast.on{display:flex}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 16px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpi b{font:800 22px var(--f-display);display:block}
+.kpi span{font-size:13px;color:var(--muted)}
+@media print{header nav,footer.pager{display:none}section.view{display:block!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <div class="brand">
+      <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5C32 5 12 28 12 41a20 20 0 0 0 40 0C52 28 32 5 32 5Z" fill="#4CC2B9"/><path d="M22 42c4 6 14 8 20 2" stroke="#0F3B3A" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="25" cy="33" r="3.2" fill="#EAF3F0"/></svg>
+      <div>
+        <h1>Adjuvant Atlas</h1>
+        <p class="tag">Everything about spray adjuvants · types, water, density, mixing, what's new · with citations</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" id="tabs"></nav>
+  </div>
+</header>
+<main id="main"></main>
+<footer class="pager"><div class="prog" id="prog"></div><div class="in">
+  <button class="btn ghost" id="prev" aria-label="Previous section">‹ Prev</button>
+  <div class="where" id="where"></div>
+  <button class="btn ghost" id="next" aria-label="Next section">Next ›</button>
+</div></footer>
+<div id="toast" role="status"><span>A new version is available.</span><button class="btn" id="reload">Update</button></div>
+
+<script>
+"use strict";
+/* ============================== REFERENCES ============================== */
+const REFS = [
+ ["hazen2000","Hazen, J.L. (2000). Adjuvants — terminology, classification, and chemistry. <i>Weed Technology</i> 14(4): 773–784."],
+ ["astm","ASTM International (2025). <i>ASTM E1519-25, Standard Terminology Relating to Agricultural Tank Mix Adjuvants</i>. West Conshohocken, PA.","https://store.astm.org/e1519-25.html"],
+ ["penner2000","Penner, D. (2000). Activator adjuvants. <i>Weed Technology</i> 14(4): 785–791."],
+ ["mcmullan2000","McMullan, P.M. (2000). Utility adjuvants. <i>Weed Technology</i> 14(4): 792–797."],
+ ["curran1999","Curran, W.S., McGlamery, M.D., Liebl, R.A., Lingenfelter, D.D. (1999). <i>Adjuvants for Enhancing Herbicide Performance</i>. Penn State Extension, Agronomy Facts 37."],
+ ["young","Young, B.G., Matthews, J.L., Whitford, F. (eds.). <i>Compendium of Herbicide Adjuvants</i>. Purdue University / Southern Illinois University (periodically updated).","https://www.herbicide-adjuvants.com"],
+ ["whitford_adj","Whitford, F., Lindner, G., Young, B., Penner, D., Deveau, J., et al. (2014). <i>Adjuvants and the Power of the Spray Droplet</i>. Purdue Extension PPP-107."],
+ ["whitford_water","Whitford, F., Penner, D., Johnson, B., Bledsoe, L., Wagoner, N., et al. (2009). <i>The Impact of Water Quality on Pesticide Performance</i>. Purdue Extension PPP-86."],
+ ["stock1993","Stock, D., Holloway, P.J. (1993). Possible mechanisms for surfactant-induced foliar uptake of agrochemicals. <i>Pesticide Science</i> 38: 165–177."],
+ ["knoche1994","Knoche, M. (1994). Organosilicone surfactant performance in agricultural spray application: a review. <i>Weed Research</i> 34: 221–239."],
+ ["field1988","Field, R.J., Bishop, N.G. (1988). Promotion of stomatal infiltration of glyphosate by an organosilicone surfactant reduces the critical rainfall period. <i>Pesticide Science</i> 24: 55–62."],
+ ["zabkiewicz2000","Zabkiewicz, J.A. (2000). Adjuvants and herbicidal efficacy — present status and future prospects. <i>Weed Research</i> 40: 139–149."],
+ ["thelen1995","Thelen, K.D., Jackson, E.P., Penner, D. (1995). The basis for the hard-water antagonism of glyphosate activity. <i>Weed Science</i> 43: 541–548."],
+ ["nalewaja1993","Nalewaja, J.D., Matysiak, R. (1993). Optimizing adjuvants to overcome glyphosate antagonistic salts. <i>Weed Technology</i> 7: 337–342."],
+ ["ndsu_water","North Dakota State University Extension. Water quality analysis and AMS rate equation. <i>North Dakota Weed Control Guide</i>.","https://www.ag.ndsu.edu/PUBLICATIONS/crops/north-dakota-weed-control-guide/resources/149-water-qual-analysis.pdf"],
+ ["purdue_ams","Purdue University Pest&amp;Crop Newsletter. How much AMS do I need to combat hard water antagonism of postemergence herbicides?","https://extension.entm.purdue.edu/newsletters/pestandcrop/article/how-much-ams-do-i-need-to-combat-hard-water-antagonism-of-postemergence-herbicides"],
+ ["unl_ams","University of Nebraska–Lincoln CropWatch. AMS — What is it doing in my tank?","https://cropwatch.unl.edu/ams-what-it-doing-my-tank/"],
+ ["usgs","U.S. Geological Survey, Water Science School. Hardness of water.","https://www.usgs.gov/special-topics/water-science-school/science/hardness-water"],
+ ["tanaka2001","Tanaka, M., Girard, G., Davis, R., Peuto, A., Bignell, N. (2001). Recommended table for the density of water between 0 °C and 40 °C based on recent experimental reports. <i>Metrologia</i> 38: 301–309."],
+ ["teejet","TeeJet Technologies. <i>Catalog 51A</i>, Technical Information: conversion factors for spraying solutions other than water (factor = √specific gravity)."],
+ ["green2007","Green, J.M., Beestman, G.B. (2007). Recently patented and commercialized formulation and adjuvant technology. <i>Crop Protection</i> 26: 320–327."],
+ ["castro2014","Castro, M.J.L., Ojeda, C., Cirelli, A.F. (2014). Advances in surfactants for agrochemicals. <i>Environmental Chemistry Letters</i> 12: 85–95."],
+ ["hilz2013","Hilz, E., Vermeer, A.W.P. (2013). Spray drift review: the extent to which a formulation can contribute to spray drift reduction. <i>Crop Protection</i> 44: 75–83."],
+ ["asabe572","ASABE (2020). <i>ANSI/ASABE S572.3, Spray Nozzle Classification by Droplet Spectra</i>. American Society of Agricultural and Biological Engineers."],
+ ["epa_drt","U.S. Environmental Protection Agency. Drift Reduction Technology (DRT) program.","https://www.epa.gov/reducing-pesticide-drift/drift-reduction-technology-drt"],
+ ["sdsu_dicamba","South Dakota State University Extension (2026). EPA approves dicamba for over-the-top applications in tolerant soybean in 2026 and 2027.","https://extension.sdstate.edu/epa-approves-dicamba-over-top-applications-tolerant-soybean-2026-and-2027"],
+ ["agripulse_dicamba","Agri-Pulse (2026). EPA approves over-the-top use of dicamba for two years.","https://www.agri-pulse.com/articles/24182-epa-approves-over-the-top-use-of-dicamba-for-two-years"],
+ ["nalc_dicamba","National Agricultural Law Center. The deal with dicamba: products registered, lawsuit filed.","https://nationalaglawcenter.org/the-deal-with-dicamba-products-registered-lawsuit-filed/"],
+ ["cpda","Council of Producers &amp; Distributors of Agrotechnology (CPDA). Adjuvant Certification Program.","https://www.cpda.com"],
+ ["sachdev2013","Sachdev, D.P., Cameotra, S.S. (2013). Biosurfactants in agriculture. <i>Applied Microbiology and Biotechnology</i> 97: 1005–1016."],
+ ["kah2018","Kah, M., Kookana, R.S., Gogos, A., Bucheli, T.D. (2018). A critical evaluation of nanopesticides and nanofertilizers against their conventional analogues. <i>Nature Nanotechnology</i> 13: 677–684."],
+ ["wang2019","Wang, G., Lan, Y., Qi, H., Chen, P., Hewitt, A., Han, Y. (2019). Field evaluation of an unmanned aerial vehicle (UAV) sprayer: effect of spray volume on deposition and the control of pests and disease in wheat. <i>Pest Management Science</i> 75: 1546–1555."],
+ ["star_paraquat","The Star (9 Nov 2019). Sale of paraquat illegal from January.","https://www.thestar.com.my/news/nation/2019/11/09/sale-of-paraquat-illegal-from-january"],
+ ["sun_paraquat","The Sun Daily (2019). Total ban on paraquat from 2020 — Salahuddin.","https://www.thesundaily.my/local/total-ban-on-paraquat-from-2020-salahuddin-XF698356"],
+];
+const REFIDX = {}; REFS.forEach((r,i)=>REFIDX[r[0]]=i+1);
+function c(...keys){
+  return '<sup class="cite">'+keys.map(k=>{
+    if(!REFIDX[k]) { console.warn('missing ref',k); return ''; }
+    return `<a href="#ref-${k}" data-ref="${k}" title="Source ${REFIDX[k]}">[${REFIDX[k]}]</a>`;
+  }).join('')+'</sup>';
+}
+
+/* ============================== ADJUVANT TYPES ============================== */
+// cls: act = activator, util = utility / special purpose. ic = 2–4 letter code.
+const TYPES = [
+ {id:"nis",ic:"NIS",cls:"act",name:"Non-ionic surfactant (NIS)",
+  what:"The most widely used spray adjuvant. A surfactant molecule with no electrical charge: an oil-loving tail and a water-loving head, typically alcohol ethoxylates, alkyl polyglucosides or (older) alkylphenol ethoxylates.",
+  how:"Lowers the surface tension of spray water (about 72 mN/m) to roughly 30–35 mN/m, so droplets spread over the leaf instead of beading, and helps the active ingredient move into the waxy cuticle.",
+  rate:"0.25–0.5% v/v (1–2 qt per 100 gal; 2.5–5 mL per L). Choose products with ≥80% active surfactant.",
+  use:"Many post-emergence herbicides (e.g. many sulfonylureas, 2,4-D, glyphosate products that carry no built-in surfactant), and many fungicides and insecticides where the label allows.",
+  caution:"Lowest crop-injury risk among activators, but weaker cuticle penetration than oils. Products differ widely in quality; 'NIS' on a label does not tell you the % active.",
+  refs:["hazen2000","penner2000","curran1999","stock1993"]},
+ {id:"cat",ic:"CAT",cls:"act",name:"Cationic surfactant",
+  what:"Positively charged surfactants, mainly ethoxylated fatty amines such as POE-tallowamine (POEA), long used inside glyphosate formulations.",
+  how:"Strong wetting and uptake enhancement, especially for weak-acid herbicides like glyphosate.",
+  rate:"Usually already in the formulation; rarely added on its own.",
+  use:"Built into many glyphosate products ('fully loaded' formulations).",
+  caution:"More phytotoxic and more toxic to aquatic life than most non-ionics. The EU removed POE-tallowamine as a co-formulant in glyphosate products in 2016.",
+  refs:["hazen2000","castro2014"]},
+ {id:"ani",ic:"ANI",cls:"act",name:"Anionic & amphoteric surfactants",
+  what:"Negatively charged (sulfonates, sulfates, phosphate esters) or dual-charge surfactants (e.g. lecithin-based blends).",
+  how:"Good wetting and dispersing; anionics are used mostly as formulation dispersants and in compatibility agents. Lecithin blends act as penetrants and spreaders.",
+  rate:"Per product label.",
+  use:"Formulation ingredient; lecithin/acid blends sold as 'penetrant-acidifier' adjuvants.",
+  caution:"Anionics can react with hard-water cations; less common as stand-alone spray adjuvants.",
+  refs:["hazen2000","castro2014"]},
+ {id:"oss",ic:"OSS",cls:"act",name:"Organosilicone surfactant (super-spreader)",
+  what:"Trisiloxane ethoxylates: silicone-based surfactants that push surface tension down to about 20–23 mN/m, far lower than conventional surfactants.",
+  how:"Droplets 'flash' across the leaf. At low surface tension the spray can flood the stomata and enter the leaf within minutes (stomatal infiltration), which shortens the rain-free period.",
+  rate:"0.0625–0.25% v/v (some labels to 0.5%).",
+  use:"Hard-to-wet, hairy or waxy weeds; when rain is expected soon; fungicides/insecticides that need full coverage; often blended with NIS or MSO.",
+  caution:"Trisiloxanes break down (hydrolyse) in spray water below pH ~6 or above ~8, so mix and spray promptly. Too much can make spray run off the leaf, and fast spreading can raise crop injury.",
+  refs:["knoche1994","field1988","stock1993","zabkiewicz2000"]},
+ {id:"coc",ic:"COC",cls:"act",name:"Crop oil concentrate (COC)",
+  what:"About 80–85% paraffinic petroleum oil plus 15–20% emulsifier/surfactant.",
+  how:"The oil softens and dissolves cuticular waxes, slows droplet drying, and the surfactant fraction gives wetting. Stronger penetration than NIS.",
+  rate:"1% v/v (about 1 qt/acre; 2.5 L/ha in many labels).",
+  use:"Lipophilic herbicides: ACCase grass herbicides (e.g. clethodim, sethoxydim), PPO contact herbicides, HPPD inhibitors (e.g. mesotrione), atrazine post, many ALS products where allowed.",
+  caution:"More crop injury than NIS in hot, humid weather; some herbicides are antagonised when COC is replaced by NIS (or the reverse). Follow the label.",
+  refs:["penner2000","curran1999","hazen2000"]},
+ {id:"mso",ic:"MSO",cls:"act",name:"Methylated seed oil (MSO)",
+  what:"Seed oils (soybean, canola/rapeseed, sunflower) converted to fatty-acid methyl esters, plus emulsifier.",
+  how:"The most aggressive oil: dissolves cuticular wax better than petroleum oils, giving the fastest, highest uptake — especially valuable when weeds have a thick cuticle after drought or heat.",
+  rate:"0.5–1% v/v (commonly 1.5–2 pt/acre).",
+  use:"Same partners as COC (ACCase, HPPD, ALS, PPO) where the label allows, particularly on stressed or large weeds.",
+  caution:"Highest crop-injury risk of the activators; may be too 'hot' on crops in warm, humid conditions. Do not swap COC for MSO without checking the label.",
+  refs:["penner2000","young","curran1999"]},
+ {id:"hsoc",ic:"HSOC",cls:"act",name:"High-surfactant oil concentrate (HSOC)",
+  what:"Oil (petroleum or methylated seed oil) with a much larger surfactant share, roughly 25–50%.",
+  how:"Combines oil penetration with stronger wetting, so it works at lower rates than COC/MSO.",
+  rate:"0.5–1% v/v (often 1 pt/acre).",
+  use:"Labels that allow 'COC or MSO' where lower volume per acre is wanted.",
+  caution:"Composition varies widely between brands; check that a product meets the label's definition.",
+  refs:["young","curran1999"]},
+ {id:"vo",ic:"VOC",cls:"act",name:"Vegetable oil concentrate (non-methylated)",
+  what:"Plain seed oils (soybean, canola) with emulsifier, not esterified.",
+  how:"Penetrant like COC but usually less effective than MSO because unmodified triglycerides move through the cuticle more slowly.",
+  rate:"About 1% v/v.",
+  use:"Where a seed-based oil is preferred and the label allows 'crop oil'.",
+  caution:"Generally weaker than MSO on difficult weeds.",
+  refs:["penner2000","hazen2000"]},
+ {id:"ams",ic:"AMS",cls:"act",name:"Ammonium sulfate (AMS)",
+  what:"A nitrogen fertilizer salt used in spray grade (fine, pure) form; also sold as liquid AMS.",
+  how:"Two jobs: (1) sulfate ties up hard-water cations (Ca²⁺, Mg²⁺, Fe³⁺, Na⁺) before they bind to weak-acid herbicides; (2) ammonium boosts herbicide uptake into the plant.",
+  rate:"8.5–17 lb/100 gal (about 1–2% w/v; 10–20 g/L) or as calculated from a water test.",
+  use:"Glyphosate, glufosinate, 2,4-D amine, dicamba (only where label allows), many ALS and HPPD products.",
+  caution:"Must be dissolved first, before the herbicide. Not compatible with some dicamba labels (raises volatility). Can corrode and add dust; use spray grade only.",
+  refs:["thelen1995","nalewaja1993","ndsu_water","purdue_ams","unl_ams"]},
+ {id:"uan",ic:"UAN",cls:"act",name:"Urea ammonium nitrate (UAN 28% / 32%)",
+  what:"Liquid nitrogen fertilizer used as an adjuvant.",
+  how:"Ammonium nitrogen increases uptake of many herbicides; also partly conditions water.",
+  rate:"Commonly 1–2 qt/acre or 2.5–5% v/v when used as an adjuvant.",
+  use:"With COC/MSO for HPPD and ALS herbicides in corn, per label.",
+  caution:"Heavy (specific gravity ~1.28–1.32), so nozzle flow changes — see the Density calculator. Can scorch leaves; check compatibility.",
+  refs:["penner2000","curran1999","teejet"]},
+ {id:"wc",ic:"WC",cls:"util",name:"Water conditioners",
+  what:"Products that neutralise hard-water cations: AMS, citric acid and other chelators, EDTA, polyacrylates, and 'AMS-replacement' blends.",
+  how:"Chelate or precipitate Ca²⁺, Mg²⁺, Fe³⁺ so they cannot bind to herbicide molecules.",
+  rate:"Per label; with AMS, calculate from a water test (Water tab).",
+  use:"Hard water or bore-well water, especially with glyphosate, glufosinate, 2,4-D, dicamba, clethodim.",
+  caution:"Low-rate AMS replacements are convenient but should be checked against your actual water hardness.",
+  refs:["mcmullan2000","whitford_water","thelen1995"]},
+ {id:"ph",ic:"pH",cls:"util",name:"Acidifiers & buffers",
+  what:"Acids or buffer systems (e.g. phosphoric-acid or acetate/carbonate based) that lower or hold spray-water pH.",
+  how:"Alkaline water (pH > 7) breaks down many organophosphate and carbamate insecticides and some fungicides by alkaline hydrolysis; a buffer holds pH where the pesticide is stable.",
+  rate:"Add a little at a time to a target pH, measured with a meter or strips.",
+  use:"Alkaline water with hydrolysis-prone insecticides/fungicides.",
+  caution:"Do NOT acidify blindly: sulfonylurea herbicides break down faster and dissolve less in acid water, and dicamba becomes more volatile at low pH (dicamba labels require pH-raising VRAs instead).",
+  refs:["mcmullan2000","whitford_water","nalc_dicamba"]},
+ {id:"vra",ic:"VRA",cls:"util",name:"Volatility reduction agents (VRA)",
+  what:"Buffering adjuvants (acetate- or carbonate-based) required with over-the-top dicamba to keep spray pH up and reduce vapour drift.",
+  how:"Keep dicamba in its non-volatile salt form by preventing the spray solution from turning acidic.",
+  rate:"2026–27 US dicamba labels: 40 fl oz/acre of an EPA-approved VRA in every application (double the earlier amount).",
+  use:"Only with products and labels that name them.",
+  caution:"Only listed products count. Still must be combined with an approved drift reduction agent under the 2026 labels.",
+  refs:["sdsu_dicamba","agripulse_dicamba","nalc_dicamba"]},
+ {id:"dra",ic:"DRA",cls:"util",name:"Drift reduction agents (DRA)",
+  what:"Polymers (polyacrylamide, polyethylene oxide, guar gum and other polysaccharides) or oil-emulsion types that change how the spray sheet breaks up.",
+  how:"Increase droplet size and reduce the share of driftable fine droplets (often defined as < 150 µm or < 100 µm). Emulsion types can make the sheet break up earlier into larger, more uniform drops.",
+  rate:"Per label; small rates (often 2–8 oz/100 gal).",
+  use:"Near sensitive crops, homes or water; required on some labels (e.g. 2026 dicamba).",
+  caution:"Polymer DRAs can be sheared apart by pumps and recirculation; effect depends on nozzle type (less benefit on air-induction nozzles). Very coarse droplets can reduce coverage for contact products.",
+  refs:["hilz2013","epa_drt","asabe572","mcmullan2000"]},
+ {id:"dep",ic:"DEP",cls:"util",name:"Deposition aids & stickers",
+  what:"Film-formers such as latex, pinolene (di-1-p-menthene) and other polymers.",
+  how:"Help droplets stay on the leaf (less bounce) and hold residues against rain and wash-off.",
+  rate:"Per label.",
+  use:"Protectant fungicides and insecticides that stay on the leaf surface; foliar nutrients.",
+  caution:"Not useful for systemic herbicides that must enter the leaf quickly; some stickers can slow uptake.",
+  refs:["mcmullan2000","hazen2000"]},
+ {id:"hum",ic:"HUM",cls:"util",name:"Humectants",
+  what:"Water-holding compounds such as glycerol, propylene glycol and polyethylene glycol.",
+  how:"Slow droplet drying so the active ingredient stays dissolved (and absorbable) longer on the leaf.",
+  rate:"Per label.",
+  use:"Low humidity, high temperature, fine droplets, low carrier volumes (aerial, drones).",
+  caution:"Benefit is small in humid conditions.",
+  refs:["hazen2000","zabkiewicz2000"]},
+ {id:"def",ic:"DEF",cls:"util",name:"Defoamers / antifoams",
+  what:"Mostly silicone (polydimethylsiloxane) emulsions.",
+  how:"Break foam so tanks fill accurately and pumps do not cavitate.",
+  rate:"A few mL to oz per 100 gal; add at the start of filling.",
+  use:"Surfactant-heavy mixes, high agitation, soft water.",
+  caution:"Prevention (add before agitation) works better than cure.",
+  refs:["mcmullan2000"]},
+ {id:"comp",ic:"CMP",cls:"util",name:"Compatibility agents",
+  what:"Typically phosphate-ester or other surfactant blends.",
+  how:"Keep products suspended and mixed when pesticides are combined with liquid fertilizers or with each other.",
+  rate:"Per label; confirm with a jar test.",
+  use:"Pesticide + UAN or other liquid fertilizer carriers; complex tank mixes.",
+  caution:"Always jar-test first (see Mixing tab).",
+  refs:["mcmullan2000","whitford_adj"]},
+ {id:"uv",ic:"UV",cls:"util",name:"UV protectants",
+  what:"Sunscreens (e.g. lignin derivatives, dyes, optical brighteners).",
+  how:"Shield light-sensitive actives on the leaf, especially microbial products.",
+  rate:"Per label.",
+  use:"Biologicals such as <i>Bacillus thuringiensis</i> and insect viruses.",
+  caution:"Check that the protectant does not harm the living organism.",
+  refs:["hazen2000"]},
+ {id:"mark",ic:"MRK",cls:"util",name:"Spray markers & tank cleaners",
+  what:"Dyes and foam markers to see coverage/passes; cleaners (ammonia, detergents) to remove residues.",
+  how:"Markers reduce overlap and skips; cleaners strip residues from tanks, hoses and screens.",
+  rate:"Per label.",
+  use:"Spot spraying; after spraying auxins (2,4-D, dicamba) or sulfonylureas before sensitive crops.",
+  caution:"Follow the cleaning steps on the herbicide label exactly.",
+  refs:["mcmullan2000"]},
+];
+
+/* ============================== COMPARISON ============================== */
+// Qualitative scores 1–5 are an editorial synthesis of the cited reviews, not measured data.
+const COMPARE = [
+ {k:"NIS",st:"30–35",rate:"0.25–0.5% v/v",wet:3,pen:2,rain:2,safe:5,best:"SU herbicides, 2,4-D, glyphosate without surfactant, fungicides",refs:["penner2000","curran1999"]},
+ {k:"OSS",st:"20–23",rate:"0.06–0.25% v/v",wet:5,pen:3,rain:5,safe:3,best:"Hairy/waxy weeds, rain risk, full-coverage sprays",refs:["knoche1994","field1988"]},
+ {k:"COC",st:"~30–35",rate:"1% v/v",wet:3,pen:4,rain:3,safe:3,best:"ACCase grass herbicides, PPO, HPPD, atrazine post",refs:["penner2000","curran1999"]},
+ {k:"MSO",st:"~30–35",rate:"0.5–1% v/v",wet:3,pen:5,rain:3,safe:2,best:"Same as COC, on stressed/large weeds",refs:["penner2000","young"]},
+ {k:"HSOC",st:"~30",rate:"0.5–1% v/v",wet:4,pen:4,rain:3,safe:3,best:"Labels allowing COC or MSO at lower volume",refs:["young"]},
+ {k:"AMS",st:"~72 (no change)",rate:"1–2% w/v",wet:1,pen:3,rain:1,safe:4,best:"Glyphosate, glufosinate, hard water",refs:["thelen1995","nalewaja1993"]},
+ {k:"UAN",st:"~72 (no change)",rate:"2.5–5% v/v",wet:1,pen:3,rain:1,safe:3,best:"With COC/MSO for HPPD and ALS herbicides",refs:["penner2000"]},
+ {k:"DRA",st:"varies",rate:"per label",wet:1,pen:1,rain:1,safe:5,best:"Drift-sensitive sites; required on some labels",refs:["hilz2013"]},
+];
+
+/* ============================== WHAT'S NEW ============================== */
+const NEWS = [
+ {when:"Feb 2026",title:"Dicamba over-the-top returns for 2026–27, with double the VRA",
+  body:"EPA re-registered three dicamba products for over-the-top use on tolerant soybean and cotton for the 2026 and 2027 seasons. Every application needs 40 fl oz/acre of an approved volatility reduction agent (twice the earlier amount) plus an approved drift reduction agent; the maximum is 1.0 lb/acre/year. Groups that sued over earlier registrations have challenged it again.",
+  refs:["sdsu_dicamba","agripulse_dicamba","nalc_dicamba"],tag:"Regulation"},
+ {when:"Apr 2025",title:"ASTM E1519-25: updated adjuvant terminology",
+  body:"The standard that defines adjuvant terms (activator, utility, surfactant, drift control agent, etc.) was revised; E1519-25 is the active edition, replacing the 2016/2020 and 2024 versions.",
+  refs:["astm"],tag:"Standard"},
+ {when:"Ongoing",title:"Drift Reduction Technology (DRT) ratings",
+  body:"EPA's DRT program rates nozzles, sprayers and adjuvant-plus-nozzle combinations by how much they cut drift versus a reference system, and labels increasingly reward or require drift-reducing setups. Droplet classes follow ASABE S572.3.",
+  refs:["epa_drt","asabe572","hilz2013"],tag:"Drift"},
+ {when:"Ongoing",title:"Built-in ('in-can') adjuvants",
+  body:"More products now carry their adjuvant system inside the formulation, so less is added in the tank. Read the label: some still require an added NIS, oil or AMS; others forbid it.",
+  refs:["green2007","castro2014"],tag:"Formulation"},
+ {when:"Growing",title:"Bio-based & green surfactants",
+  body:"Seed-oil esters, alkyl polyglucosides (APG) and microbial biosurfactants such as rhamnolipids and sophorolipids are being developed as lower-toxicity, biodegradable alternatives to petroleum oils and alkylphenol ethoxylates.",
+  refs:["sachdev2013","castro2014"],tag:"Chemistry"},
+ {when:"Research",title:"Nano-formulations and nano-adjuvants",
+  body:"Nano-emulsions and nanocarriers promise better coverage and slower release. A critical review found median efficacy gains of about 20–30% over conventional products in published studies, but with large variation and many studies lacking proper comparisons — treat claims with care.",
+  refs:["kah2018"],tag:"Research"},
+ {when:"Growing",title:"Adjuvants for drone (UAV) spraying",
+  body:"Drones spray very low carrier volumes with fine droplets from a moving rotor downwash, so evaporation and drift matter more; deposition and coverage depend strongly on spray volume. Anti-evaporation (humectant), deposition-aid and drift-control adjuvants made for UAVs are an active area.",
+  refs:["wang2019","hilz2013"],tag:"Application"},
+ {when:"Ongoing",title:"Certified adjuvant quality",
+  body:"Because 'NIS' or 'COC' on a label says little about content, the CPDA certification program checks adjuvants against published compositional and labelling standards. Some herbicide labels now name certified or specific adjuvants.",
+  refs:["cpda","young"],tag:"Quality"},
+ {when:"Since 2020",title:"Malaysia: paraquat banned",
+  body:"Malaysia's Pesticides Board banned the sale, use and manufacture of paraquat from 1 January 2020. Growers who moved to glufosinate or glyphosate depend more on water quality and adjuvants such as AMS, which help these weak-acid herbicides.",
+  refs:["star_paraquat","sun_paraquat","thelen1995"],tag:"Regional"},
+];
+
+/* ============================== VIEWS ============================== */
+const VIEWS = [
+ {id:"overview",label:"Overview"},
+ {id:"types",label:"Types"},
+ {id:"compare",label:"Compare"},
+ {id:"choose",label:"Choose"},
+ {id:"water",label:"Water & density"},
+ {id:"mix",label:"Mixing"},
+ {id:"new",label:"What's new"},
+ {id:"sources",label:"Sources"},
+];
+
+const $ = (s,el=document)=>el.querySelector(s);
+const $$ = (s,el=document)=>[...el.querySelectorAll(s)];
+const esc = s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const dots = n=>'●'.repeat(n)+'○'.repeat(5-n);
+
+function viewOverview(){
+  return `
+  <h2>What is an adjuvant?</h2>
+  <p class="lede">An adjuvant is anything added to a pesticide spray — in the formulation or in the tank — to make it work better or to make it easier to apply. Adjuvants are not pesticides themselves and are usually not registered as pesticides${c("hazen2000","astm")}.</p>
+  <div class="kpis">
+    <div class="kpi"><b>72 → 20</b><span>mN/m: surface tension of water vs. with an organosilicone${c("knoche1994")}</span></div>
+    <div class="kpi"><b>2 classes</b><span>activators and utility (special-purpose) adjuvants${c("hazen2000")}</span></div>
+    <div class="kpi"><b>1–2%</b><span>usual AMS rate with glyphosate (8.5–17 lb/100 gal)${c("ndsu_water","unl_ams")}</span></div>
+    <div class="kpi"><b>40 oz/A</b><span>VRA now required with OTT dicamba (2026–27)${c("sdsu_dicamba")}</span></div>
+  </div>
+  <div class="card">
+    <h3>The family tree</h3>
+    <p class="small muted">Tap a box to open that type.</p>
+    ${treeSVG()}
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3><span class="pill act">Activators</span></h3>
+      <p>Increase the biological activity of the pesticide: better wetting, spreading, penetration of the cuticle, and uptake. Surfactants, oils (COC, MSO, HSOC) and nitrogen fertilizers (AMS, UAN)${c("penner2000")}.</p></div>
+    <div class="card"><h3><span class="pill util">Utility / special-purpose</span></h3>
+      <p>Change the physical properties of the spray mix or fix problems in it: water conditioners, buffers, drift control, deposition aids, defoamers, compatibility agents, humectants, markers${c("mcmullan2000")}.</p></div>
+  </div>
+  <div class="card">
+    <h3>Why droplets need help — try it</h3>
+    <p class="small muted">Slide the surface tension. Water beads up on a waxy leaf; adjuvants make it spread. (Teaching sketch: contact angles are illustrative.)</p>
+    <input type="range" id="stSlider" min="20" max="72" value="72" aria-label="Surface tension">
+    <div id="dropViz"></div>
+  </div>
+  <div class="card">
+    <h3>Key terms</h3>
+    <dl class="small terms">
+      <dt>Surfactant</dt><dd>"Surface-active agent": lowers surface tension between water and leaf, oil or air${c("hazen2000")}.</dd>
+      <dt>Spreader / wetter</dt><dd>Makes droplets cover more leaf area.</dd>
+      <dt>Penetrant</dt><dd>Helps the active move through the waxy cuticle (oils, some surfactants)${c("stock1993")}.</dd>
+      <dt>Sticker</dt><dd>Helps residues stay on the leaf and resist rain.</dd>
+      <dt>Humectant</dt><dd>Slows drying of droplets.</dd>
+      <dt>Antagonism</dt><dd>When something in the tank (e.g. Ca²⁺ in hard water) lowers pesticide activity${c("thelen1995")}.</dd>
+      <dt>% v/v</dt><dd>Volume of adjuvant per volume of spray: 1% v/v = 10 mL per litre = 1 gal per 100 gal.</dd>
+      <dt>Carrier</dt><dd>The liquid the pesticide is diluted in — usually water, sometimes liquid fertilizer.</dd>
+    </dl>
+  </div>
+  <div class="note"><b>The label is the law.</b> Always use the adjuvant type and rate the pesticide label names. This app summarises general research and extension guidance${c("curran1999","whitford_adj")}.</div>`;
+}
+
+function treeSVG(){
+  const W=760,H=300;
+  const node=(x,y,w,t,cls,id)=>`<g class="tn" ${id?`data-go="${id}" style="cursor:pointer"`:""}><rect x="${x}" y="${y}" width="${w}" height="34" rx="9" fill="var(--${cls}-soft)" stroke="var(--${cls})"/><text x="${x+w/2}" y="${y+22}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">${t}</text></g>`;
+  const line=(x1,y1,x2,y2)=>`<path d="M${x1} ${y1} C ${x1} ${(y1+y2)/2}, ${x2} ${(y1+y2)/2}, ${x2} ${y2}" stroke="var(--line)" stroke-width="2" fill="none"/>`;
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Adjuvant classification tree" style="max-height:340px">`;
+  s+=line(380,44,190,90)+line(380,44,570,90);
+  ["Surfactants","Oils","N-fertilizers"].forEach((_,i)=>s+=line(190,124,70+i*120,170));
+  for(let i=0;i<4;i++) s+=line(570,124,420+i*100,170);
+  [30,86,148].forEach(x=>{s+=line(70,204,x,250)});
+  s+=node(300,10,160,"Adjuvants","drop");
+  s+=node(110,90,160,"Activators","accent");
+  s+=node(490,90,160,"Utility","amber");
+  s+=node(15,170,110,"Surfactants","accent");
+  s+=node(135,170,110,"Oils","accent","coc");
+  s+=node(255,170,110,"N-fertilizer","accent","ams");
+  s+=node(372,170,96,"Water cond.","amber","wc");
+  s+=node(472,170,96,"Drift / VRA","amber","dra");
+  s+=node(572,170,96,"Deposition","amber","dep");
+  s+=node(672,170,84,"Others","amber","def");
+  s+=node(4,250,52,"NIS","accent","nis")+node(60,250,52,"OSS","accent","oss")+node(116,250,64,"Cation.","accent","cat");
+  s+=`<text x="190" y="270" font-size="12" fill="var(--muted)">COC · MSO · HSOC</text>`;
+  s+=`<text x="372" y="225" font-size="12" fill="var(--muted)">AMS, chelators, buffers</text>`;
+  s+=`<text x="560" y="225" font-size="12" fill="var(--muted)">stickers, humectants</text>`;
+  s+=`<text x="560" y="243" font-size="12" fill="var(--muted)">defoamers, compatibility, UV, markers</text>`;
+  return s+"</svg>";
+}
+
+function dropSVG(st){
+  // map surface tension 72→angle 110°, 20→angle 10° (illustrative)
+  const ang = 10 + (st-20)/(72-20)*100;
+  const a = ang*Math.PI/180;
+  const area = 2600; // keep droplet area roughly constant
+  // circular cap: half-chord w, radius R = w/sin(a) ; area of segment
+  let R = Math.sqrt(area/ (a - Math.sin(a)*Math.cos(a)));
+  const w = R*Math.sin(a), h = R*(1-Math.cos(a));
+  const cx=200, base=120;
+  const large = ang>90?1:0;
+  const path = `M ${cx-w} ${base} A ${R} ${R} 0 ${large} 1 ${cx+w} ${base} Z`;
+  const label = st>=60?"Beads up — poor coverage":st>=35?"Spreads a little":st>=26?"Spreads well (typical NIS/oil)":"Super-spreads (organosilicone)";
+  return `<svg viewBox="0 0 400 165" width="100%" style="max-height:220px" role="img" aria-label="Droplet on leaf">
+   <path d="M10 120 L390 120 L390 148 Q200 160 10 148Z" fill="var(--good-bg)" stroke="var(--good)"/>
+   <path d="${path}" fill="var(--drop)" fill-opacity=".75"/>
+   <text x="200" y="22" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">${st} mN/m · contact angle ≈ ${Math.round(ang)}°</text>
+   <text x="200" y="42" text-anchor="middle" font-size="13" fill="var(--muted)">${label}</text>
+  </svg>`;
+}
+
+function viewTypes(){
+  return `
+  <h2>Types of adjuvant</h2>
+  <p class="lede">${TYPES.length} kinds of adjuvant, what each does, typical rates and cautions. Rates are typical ranges from extension and review literature; the pesticide label decides${c("young","curran1999")}.</p>
+  <input type="text" class="search" id="typeSearch" placeholder="Search (e.g. glyphosate, drift, rain, pH)…" aria-label="Search types">
+  <div class="chips" id="typeFilter">
+    <button class="chip" aria-pressed="true" data-f="all">All</button>
+    <button class="chip" aria-pressed="false" data-f="act">Activators</button>
+    <button class="chip" aria-pressed="false" data-f="util">Utility</button>
+  </div>
+  <div id="typeList">${TYPES.map(typeCard).join("")}</div>`;
+}
+function typeCard(t){
+  const col = t.cls==="act"?"accent":"amber";
+  return `<details class="type" id="type-${t.id}" data-cls="${t.cls}">
+   <summary><span class="ic" style="background:var(--${col}-soft);color:var(--${col})">${t.ic}</span>
+     <span><b>${t.name}</b><br><span class="pill ${t.cls}">${t.cls==="act"?"Activator":"Utility"}</span><span class="small muted">${t.rate.split(/[;(]/)[0].trim()}</span></span></summary>
+   <div class="body"><dl>
+     <dt>What it is</dt><dd>${t.what}</dd>
+     <dt>How it works</dt><dd>${t.how}</dd>
+     <dt>Typical rate</dt><dd>${t.rate}</dd>
+     <dt>Used with</dt><dd>${t.use}</dd>
+     <dt>Cautions</dt><dd>${t.caution}</dd>
+     <dt>Sources</dt><dd>${c(...t.refs)}</dd>
+   </dl></div></details>`;
+}
+
+function viewCompare(){
+  const rows = COMPARE.map(r=>`<tr><td><b>${r.k}</b></td><td>${r.st}</td><td>${r.rate}</td>
+    <td class="dots" title="${r.wet}/5">${dots(r.wet)}</td><td class="dots">${dots(r.pen)}</td><td class="dots">${dots(r.rain)}</td><td class="dots">${dots(r.safe)}</td>
+    <td class="small">${r.best} ${c(...r.refs)}</td></tr>`).join("");
+  return `
+  <h2>How the main types differ</h2>
+  <p class="lede">Side by side: surface tension, rate, and how strongly each one wets, penetrates, resists rain and spares the crop.</p>
+  <div class="tscroll"><table>
+   <thead><tr><th>Type</th><th>Surface tension (mN/m)</th><th>Typical rate</th><th>Wetting</th><th>Cuticle penetration</th><th>Rainfastness</th><th>Crop safety</th><th>Best partners</th></tr></thead>
+   <tbody>${rows}</tbody></table></div>
+  <p class="small muted">Surface tension values: water ≈ 72 mN/m; conventional surfactants ≈ 30–35; organosilicones ≈ 20–23${c("knoche1994","stock1993")}. ● scores are a qualitative summary of the cited reviews${c("penner2000","hazen2000","zabkiewicz2000")}, not measured data, and depend on product, rate, weed and weather.</p>
+  <div class="card">
+    <h3>Compare two at a glance</h3>
+    <div class="row"><div><label for="cmpA">First</label><select id="cmpA">${COMPARE.map((r,i)=>`<option ${i==0?"selected":""}>${r.k}</option>`).join("")}</select></div>
+    <div><label for="cmpB">Second</label><select id="cmpB">${COMPARE.map((r,i)=>`<option ${i==3?"selected":""}>${r.k}</option>`).join("")}</select></div></div>
+    <div id="cmpOut"></div>
+  </div>
+  <div class="grid g2">
+   <div class="card"><h3>COC vs MSO</h3><p>Both are oil + emulsifier. MSO (esterified seed oil) dissolves leaf wax more readily, so it gives more uptake on drought-stressed weeds with thick cuticles — but also more crop injury in hot, humid weather. COC is the milder default for many grass herbicides${c("penner2000","curran1999")}.</p></div>
+   <div class="card"><h3>NIS vs organosilicone</h3><p>Both are surfactants. NIS gives good wetting with very low crop risk. Organosilicones spread far further and can enter stomata, cutting the rain-free period — useful when rain is near, but they are pH-sensitive and can run off if overdosed${c("knoche1994","field1988")}.</p></div>
+   <div class="card"><h3>AMS vs UAN</h3><p>Both supply ammonium. AMS also conditions hard water (sulfate binds Ca²⁺/Mg²⁺) and is the standard partner for glyphosate and glufosinate; UAN is the usual partner with oils for HPPD and ALS herbicides in corn${c("thelen1995","penner2000")}.</p></div>
+   <div class="card"><h3>Activator vs utility</h3><p>An activator changes how well the pesticide works on the target; a utility adjuvant fixes the spray mix or the application (pH, foam, drift, compatibility). Many products combine both roles${c("hazen2000","mcmullan2000")}.</p></div>
+  </div>`;
+}
+function cmpHTML(a,b){
+  const A=COMPARE.find(r=>r.k===a),B=COMPARE.find(r=>r.k===b);
+  const bar=(lab,x,y)=>`<div style="margin:8px 0"><div class="small"><b>${lab}</b></div>
+   <div style="display:grid;grid-template-columns:52px 1fr 24px;gap:6px;align-items:center" class="small">
+   <span>${A.k}</span><div class="bar"><i style="width:${x*20}%"></i></div><span>${x}</span>
+   <span>${B.k}</span><div class="bar"><i style="width:${y*20}%;background:var(--amber)"></i></div><span>${y}</span></div></div>`;
+  return bar("Wetting",A.wet,B.wet)+bar("Cuticle penetration",A.pen,B.pen)+bar("Rainfastness",A.rain,B.rain)+bar("Crop safety",A.safe,B.safe)
+   +`<p class="small muted">Rates: ${A.k} ${A.rate}; ${B.k} ${B.rate}.</p>`;
+}
+
+/* ---------- Choose (rule-based helper) ---------- */
+function viewChoose(){
+  const sel=(id,lab,opts)=>`<div><label for="${id}">${lab}</label><select id="${id}">${opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join("")}</select></div>`;
+  return `
+  <h2>Which adjuvant? A starting point</h2>
+  <p class="lede">Answer a few questions to see which adjuvant types usually fit, and why. This follows general extension guidance${c("curran1999","penner2000","whitford_adj")} — the pesticide label always overrides it.</p>
+  <div class="card"><div class="row">
+   ${sel("qProd","What are you spraying?",[["gly","Glyphosate"],["glu","Glufosinate"],["acc","Grass herbicide (ACCase: clethodim, quizalofop…)"],["als","ALS herbicide (sulfonylurea, imidazolinone)"],["hppd","HPPD herbicide (mesotrione, tembotrione…)"],["ppo","Contact PPO herbicide (fomesafen, lactofen…)"],["aux","Auxin (2,4-D, dicamba, triclopyr)"],["fung","Fungicide (protectant)"],["ins","Insecticide (OP / carbamate)"],["bio","Biological (Bt, virus, microbe)"]])}
+   ${sel("qWeed","Leaf surface",[["norm","Normal leaves"],["wax","Waxy or hairy (e.g. grasses, lambsquarters, tough broadleaves)"]])}
+   ${sel("qWx","Weather / plant stress",[["ok","Good growing conditions"],["dry","Hot & dry, weeds drought-stressed"],["humid","Hot & humid (crop injury risk)"]])}
+   ${sel("qRain","Rain expected",[["no","Not within 6 hours"],["soon","Within 1–6 hours"]])}
+   ${sel("qHard","Water hardness",[["soft","Soft (< 120 ppm CaCO₃) or unknown"],["hard","Hard (> 120 ppm) / bore-well water"]])}
+   ${sel("qPh","Water pH",[["n","6–7.5 or unknown"],["alk","Above 7.5 (alkaline)"],["acid","Below 6 (acidic)"]])}
+   ${sel("qDrift","Drift risk",[["low","Low"],["high","Sensitive crops, homes or water nearby"]])}
+   ${sel("qApp","Application",[["boom","Ground boom / knapsack"],["uav","Drone (UAV), low volume"]])}
+  </div></div>
+  <div id="chooseOut"></div>`;
+}
+function recommend(q){
+  const R=[]; const W=[];
+  const add=(id,why,refs)=>R.push({id,why,refs});
+  const p=q.qProd;
+  if(p==="gly"){ add("ams","Sulfate binds Ca²⁺/Mg²⁺ that otherwise tie up glyphosate; ammonium increases uptake.",["thelen1995","nalewaja1993"]);
+     add("nis","Only if your glyphosate product has no built-in surfactant (check the label: 'fully loaded' products need none).",["curran1999"]);
+     W.push("Muddy or turbid water inactivates glyphosate (it binds to clay and organic particles) — use clean water."+c("whitford_water")); }
+  if(p==="glu"){ add("ams","AMS is widely recommended with glufosinate and helps in hard water.",["unl_ams","whitford_water"]); W.push("Glufosinate is a contact herbicide: aim for fine-to-medium droplets and good coverage."); }
+  if(p==="acc"){ add(q.qWx==="dry"?"mso":"coc", q.qWx==="dry"?"MSO gives better uptake through thick cuticles of drought-stressed grasses.":"COC is the usual partner for ACCase grass herbicides.",["penner2000","curran1999"]);
+     if(q.qHard==="hard") add("ams","Some ACCase products (e.g. clethodim) also benefit from AMS or UAN in hard water.",["whitford_water"]); }
+  if(p==="als"){ add(q.qWeed==="wax"||q.qWx==="dry"?"mso":"nis", q.qWeed==="wax"||q.qWx==="dry"?"Oil adjuvants (MSO/COC) increase uptake on tough or stressed weeds where the label allows.":"Many sulfonylureas are labelled with NIS.",["penner2000","curran1999"]);
+     add("uan","Ammonium nitrogen (UAN or AMS) commonly improves ALS herbicide activity where allowed.",["penner2000"]);
+     if(q.qPh==="acid") W.push("Sulfonylureas break down faster and dissolve less in acidic water — do not acidify."+c("whitford_water")); }
+  if(p==="hppd"){ add(q.qWx==="humid"?"coc":"mso","Oil adjuvant + nitrogen is the standard system for HPPD herbicides; COC is milder than MSO in hot, humid weather.",["penner2000","curran1999"]); add("uan","UAN or AMS with the oil boosts activity.",["penner2000"]); }
+  if(p==="ppo"){ add(q.qWx==="humid"?"nis":"coc","Contact PPO herbicides are usually used with COC or NIS; NIS lowers crop burn risk in hot, humid conditions.",["curran1999"]); W.push("Contact products need coverage: avoid very coarse droplets."); }
+  if(p==="aux"){ add("nis","Amine and choline formulations are often labelled with NIS; esters often need none.",["curran1999"]);
+     add("vra","Over-the-top dicamba (US 2026–27 labels) requires 40 fl oz/acre of an approved VRA; dicamba labels have also prohibited AMS (check the current label).",["sdsu_dicamba","nalc_dicamba"]);
+     add("dra","Auxins injure sensitive neighbours; use drift reduction (and DRAs where the label requires them).",["hilz2013","sdsu_dicamba"]);
+     W.push("Clean the tank thoroughly afterwards — auxin residues injure sensitive crops."); }
+  if(p==="fung"){ add("dep","Protectant fungicides stay on the leaf surface; a sticker improves rainfastness.",["mcmullan2000"]); add("nis","A spreader improves coverage where the label allows.",["hazen2000"]); }
+  if(p==="ins"){ add("nis","A spreader improves coverage where the label allows.",["hazen2000"]); if(q.qPh!=="alk") W.push("Many organophosphates and carbamates hydrolyse in alkaline water; check water pH."+c("whitford_water")); }
+  if(p==="bio"){ add("uv","Sunlight inactivates many biologicals; a UV protectant extends activity.",["hazen2000"]); W.push("Check that any adjuvant is compatible with the living organism (some surfactants and acids harm microbes)."); }
+  if(q.qWeed==="wax" && !["fung","ins","bio","aux"].includes(p) && !R.some(r=>r.id==="oss")) add("oss","Organosilicone wets hairy or waxy leaves that other surfactants cannot (check the label allows it).",["knoche1994"]);
+  if(q.qRain==="soon"){ if(!R.some(r=>r.id==="oss")) add("oss","Stomatal infiltration by organosilicones can cut the rain-free period to minutes for some herbicides.",["field1988","knoche1994"]); }
+  if(q.qHard==="hard" && !R.some(r=>r.id==="ams") && !["aux","fung","bio"].includes(p)) add("wc","Hard water antagonises weak-acid pesticides; condition it first.",["whitford_water","thelen1995"]);
+  if(q.qPh==="alk" && ["ins","fung"].includes(p)) add("ph","Buffer alkaline water to the pH range the label states, to slow alkaline hydrolysis.",["whitford_water","mcmullan2000"]);
+  if(q.qPh==="alk" && R.some(r=>r.id==="oss")) W.push("Organosilicones hydrolyse above pH ~8 — mix and spray promptly."+c("knoche1994"));
+  if(q.qWx==="dry" || q.qApp==="uav") add("hum","Humectants slow droplet drying in hot, dry air or with the fine droplets of low-volume drone spraying.",["hazen2000","wang2019"]);
+  if(q.qDrift==="high" && !R.some(r=>r.id==="dra")) add("dra","Increases droplet size and cuts driftable fines; choose a nozzle that works with it.",["hilz2013","epa_drt"]);
+  if(q.qApp==="uav") W.push("Drone sprays use very low volumes; deposition depends strongly on volume and droplet size. Use products the label allows for aerial/UAV application."+c("wang2019"));
+  if(q.qWx==="humid" && R.some(r=>r.id==="mso")) W.push("MSO in hot, humid weather raises crop-injury risk.");
+  const seen=new Set(); const uniq=R.filter(r=>!seen.has(r.id)&&seen.add(r.id));
+  return {R:uniq,W};
+}
+function renderChoose(){
+  const q={}; $$("#view-choose select").forEach(s=>q[s.id]=s.value);
+  const {R,W}=recommend(q);
+  const T=id=>TYPES.find(t=>t.id===id);
+  $("#chooseOut").innerHTML = `<h3>Usually fits</h3>` + R.map((r,i)=>`<div class="rec"><h4>${i+1}. ${T(r.id).name}</h4><div class="small">${r.why} ${c(...r.refs)}</div>
+    <div class="small muted">Typical rate: ${T(r.id).rate} · <a href="#" data-go="${r.id}">details</a></div></div>`).join("")
+    + (W.length?`<h3 style="margin-top:14px">Watch out</h3>`+W.map(w=>`<div class="warnbox">${w}</div>`).join(""):"")
+    + `<div class="note">Read the label first. If the label names an adjuvant type or rate, that is what to use.</div>`;
+}
+
+/* ---------- Water & density ---------- */
+function rhoWater(t){ // Tanaka et al. 2001, kg/m3, 0–40 °C
+  const a1=-3.983035,a2=301.797,a3=522528.9,a4=69.34881,a5=999.974950;
+  return a5*(1-((t+a1)**2*(t+a2))/(a3*(t+a4)));
+}
+function viewWater(){
+  const tbl=[0,4,10,15,20,25,30,35,40].map(t=>`<tr><td>${t} °C</td><td>${(rhoWater(t)/1000).toFixed(5)}</td><td>${(rhoWater(t)/1000*8.3454).toFixed(3)}</td></tr>`).join("");
+  return `
+  <h2>Water: quality and density</h2>
+  <p class="lede">Water is 90–99% of most spray tanks. Its hardness, pH and cleanliness can make or break a pesticide${c("whitford_water")}; its density — and the density of what you mix into it — changes how much liquid your nozzles deliver${c("teejet")}.</p>
+
+  <div class="card">
+   <h3>1 · Hard water and the AMS you need</h3>
+   <p class="small">Enter your water test. Hardness as CaCO₃ = 2.497 × Ca + 4.118 × Mg (mg/L)${c("usgs")}. The AMS rate uses the NDSU equation (Purdue adds an iron term)${c("ndsu_water","purdue_ams")}.</p>
+   <div class="row">
+    <div><label for="wCa">Calcium (ppm)</label><input type="number" id="wCa" value="80" min="0" step="1"></div>
+    <div><label for="wMg">Magnesium (ppm)</label><input type="number" id="wMg" value="25" min="0" step="1"></div>
+    <div><label for="wNa">Sodium (ppm)</label><input type="number" id="wNa" value="20" min="0" step="1"></div>
+    <div><label for="wK">Potassium (ppm)</label><input type="number" id="wK" value="5" min="0" step="1"></div>
+    <div><label for="wFe">Iron (ppm, optional)</label><input type="number" id="wFe" value="0" min="0" step="0.1"></div>
+    <div><label for="wTank">Tank size (L)</label><input type="number" id="wTank" value="200" min="1" step="1"></div>
+   </div>
+   <div id="hardOut"></div>
+  </div>
+
+  <div class="card">
+   <h3>2 · Density of water by temperature</h3>
+   <p class="small">Pure, air-free water is densest at about 4 °C. Values from the international reference equation${c("tanaka2001")}.</p>
+   <label for="tSlider">Water temperature: <span id="tVal">25</span> °C</label>
+   <input type="range" id="tSlider" min="0" max="40" value="25" step="1">
+   <div id="rhoOut"></div>
+   <div id="rhoChart"></div>
+   <details><summary class="small"><b>Table</b></summary>
+    <div class="tscroll" style="margin-top:8px"><table><thead><tr><th>Temp</th><th>Density (g/mL)</th><th>lb / US gal</th></tr></thead><tbody>${tbl}</tbody></table></div></details>
+   <div class="note small">Across normal spraying temperatures, water density changes by less than 0.5%, so it barely affects nozzle output. What matters is the density (specific gravity) of the <i>mix</i>, below.</div>
+  </div>
+
+  <div class="card">
+   <h3>3 · Spray-mix density and nozzle output</h3>
+   <p class="small">Nozzle tables are for water. For a heavier liquid, flow drops by the square root of its specific gravity (SG)${c("teejet")}. Example: 28% UAN has SG ≈ 1.28 → factor 1.13.</p>
+   <div class="row">
+    <div><label for="dCarrier">Carrier</label><select id="dCarrier">
+      <option value="1.00">Water (SG 1.00)</option><option value="1.28">UAN 28% (SG 1.28)</option><option value="1.32">UAN 32% (SG 1.32)</option><option value="custom">Other…</option></select></div>
+    <div><label for="dCustom">Custom carrier SG</label><input type="number" id="dCustom" value="1.10" step="0.01" min="0.7" max="2" disabled></div>
+    <div><label for="dPct">Product in mix (% v/v)</label><input type="number" id="dPct" value="2" step="0.1" min="0" max="100"></div>
+    <div><label for="dSG">Product SG (from SDS)</label><input type="number" id="dSG" value="1.20" step="0.01" min="0.5" max="2.5"></div>
+    <div><label for="dFlow">Nozzle table flow (L/min, water)</label><input type="number" id="dFlow" value="0.80" step="0.01" min="0"></div>
+   </div>
+   <div id="densOut"></div>
+  </div>
+
+  <div class="grid g2">
+   <div class="card"><h3>pH</h3>
+    <ul class="small">
+     <li>Most pesticides are most stable around pH 5–7${c("whitford_water")}.</li>
+     <li><b>Alkaline (&gt; 7.5):</b> alkaline hydrolysis of many organophosphate and carbamate insecticides; use a buffer if the label allows${c("whitford_water","mcmullan2000")}.</li>
+     <li><b>Acidic (&lt; 6):</b> sulfonylurea herbicides break down faster; organosilicones hydrolyse outside pH ~6–8${c("knoche1994")}.</li>
+     <li><b>Dicamba:</b> low pH increases volatility — labels require pH-raising VRAs${c("nalc_dicamba")}.</li></ul></div>
+   <div class="card"><h3>Dirty water (turbidity)</h3>
+    <p class="small">Suspended clay and organic matter bind glyphosate, paraquat and diquat and inactivate them. Use clean water; muddy pond or ditch water can cut control${c("whitford_water")}.</p>
+    <h3>Water hardness classes</h3>
+    <table class="small"><tr><th>mg/L as CaCO₃</th><th>Class</th></tr><tr><td>0–60</td><td>Soft</td></tr><tr><td>61–120</td><td>Moderately hard</td></tr><tr><td>121–180</td><td>Hard</td></tr><tr><td>&gt; 180</td><td>Very hard</td></tr></table>
+    <p class="small muted">USGS classification${c("usgs")}.</p></div>
+  </div>
+
+  <div class="card">
+   <h3>4 · Adjuvant amount for your tank</h3>
+   <div class="row">
+    <div><label for="mTank">Tank volume (L)</label><input type="number" id="mTank" value="16" min="0"></div>
+    <div><label for="mPct">Rate (% v/v)</label><input type="number" id="mPct" value="0.25" step="0.05" min="0"></div>
+    <div><label for="mVol">Spray volume (L/ha)</label><input type="number" id="mVol" value="200" min="1"></div>
+   </div>
+   <div id="mixOut"></div>
+  </div>`;
+}
+function renderWater(){
+  const v=id=>Math.max(0,parseFloat($("#"+id).value)||0);
+  const Ca=v("wCa"),Mg=v("wMg"),Na=v("wNa"),K=v("wK"),Fe=v("wFe"),tank=v("wTank");
+  const hard=2.497*Ca+4.118*Mg;
+  const cls=hard<=60?["Soft","good"]:hard<=120?["Moderately hard","good"]:hard<=180?["Hard","warn"]:["Very hard","bad"];
+  const lb=0.005*Na+0.002*K+0.009*Ca+0.014*Mg+0.042*Fe;
+  const gL=lb*1.19826; // 1 lb/100 gal = 1.198 g/L
+  const minLb=Math.max(lb,8.5);
+  $("#hardOut").innerHTML=`<div class="out"><div class="row">
+    <div><span class="small">Hardness</span><b class="big">${hard.toFixed(0)} ppm</b><span class="pill" style="background:var(--${cls[1]}-bg);color:var(--${cls[1]})">${cls[0]}</span></div>
+    <div><span class="small">AMS to neutralise cations</span><b class="big">${lb.toFixed(1)} lb/100 gal</b><span class="small">= ${gL.toFixed(1)} g/L · ${(gL*tank/1000).toFixed(2)} kg for ${tank} L</span></div>
+    <div><span class="small">Practical rate (≥ 8.5 lb/100 gal)</span><b class="big">${(minLb*1.19826*tank/1000).toFixed(2)} kg</b><span class="small">for ${tank} L (${(minLb*1.19826).toFixed(1)} g/L)</span></div>
+   </div></div>
+   <p class="small muted">NDSU advises at least 8.5 lb/100 gal unless water needs more; many glyphosate labels say 8.5–17 lb/100 gal${c("ndsu_water","unl_ams")}. Dissolve AMS completely before adding the herbicide. Some dicamba labels forbid AMS.</p>`;
+  // density
+  const t=+$("#tSlider").value; $("#tVal").textContent=t;
+  const r=rhoWater(t);
+  $("#rhoOut").innerHTML=`<div class="out"><b class="big">${(r/1000).toFixed(5)} g/mL</b><span class="small">${r.toFixed(2)} kg/m³ · ${(r/1000*8.3454).toFixed(3)} lb/US gal · ${(1-r/rhoWater(4))*100>0?((1-r/rhoWater(4))*100).toFixed(2):"0.00"}% lighter than at 4 °C</span></div>`;
+  $("#rhoChart").innerHTML=rhoChart(t);
+  // mix sg
+  const car=$("#dCarrier").value; $("#dCustom").disabled=car!=="custom";
+  const sgC=car==="custom"?(parseFloat($("#dCustom").value)||1):parseFloat(car);
+  const pct=Math.min(100,v("dPct"))/100, sgP=parseFloat($("#dSG").value)||1, flow=v("dFlow");
+  const sg=sgC*(1-pct)+sgP*pct; const f=Math.sqrt(sg);
+  $("#densOut").innerHTML=`<div class="out"><div class="row">
+   <div><span class="small">Mix specific gravity</span><b class="big">${sg.toFixed(3)}</b><span class="small">${(sg*r/1000).toFixed(3)} kg/L at ${t} °C</span></div>
+   <div><span class="small">Conversion factor (√SG)</span><b class="big">${f.toFixed(3)}</b></div>
+   <div><span class="small">Actual nozzle flow</span><b class="big">${(flow/f).toFixed(3)} L/min</b><span class="small">${((1-1/f)*100).toFixed(1)}% less than the water table</span></div>
+   </div></div>
+   <p class="small muted">To get the target rate, pick the nozzle by its <i>water</i> rate = target × ${f.toFixed(3)}. Mix SG is a volume-weighted estimate; real mixtures can differ slightly.</p>`;
+  const tv=v("mTank"),pc=v("mPct"),sv=v("mVol");
+  $("#mixOut").innerHTML=`<div class="out"><div class="row">
+   <div><span class="small">Adjuvant for this tank</span><b class="big">${(tv*pc*10).toFixed(1)} mL</b></div>
+   <div><span class="small">Per hectare</span><b class="big">${(sv*pc*10/1000).toFixed(2)} L/ha</b></div>
+   <div><span class="small">Per acre</span><b class="big">${(sv*pc*10/1000/2.4711*33.814).toFixed(1)} fl oz/ac</b></div></div></div>
+   <p class="small muted">1% v/v = 10 mL per litre. ${sv} L/ha = ${(sv/9.354).toFixed(1)} US gal/acre.</p>`;
+}
+function rhoChart(tSel){
+  const W=600,H=200,pl=58,pb=30,pt=12,pr=12;
+  const x=t=>pl+t/40*(W-pl-pr), y=r=>pt+(1000-r)/(1000-992)*(H-pt-pb);
+  let d=""; for(let t=0;t<=40;t+=0.5) d+=(t?"L":"M")+x(t).toFixed(1)+" "+y(rhoWater(t)).toFixed(1);
+  let g=""; [992,994,996,998,1000].forEach(r=>g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(r)}" y2="${y(r)}" stroke="var(--line)"/><text x="${pl-6}" y="${y(r)+4}" font-size="11" text-anchor="end" fill="var(--muted)">${r}</text>`);
+  [0,10,20,30,40].forEach(t=>g+=`<text x="${x(t)}" y="${H-10}" font-size="11" text-anchor="middle" fill="var(--muted)">${t} °C</text>`);
+  const rs=rhoWater(tSel);
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Water density versus temperature">${g}
+   <text x="12" y="${H/2}" font-size="11" fill="var(--muted)" transform="rotate(-90 12 ${H/2})" text-anchor="middle">kg/m³</text>
+   <path d="${d}" fill="none" stroke="var(--drop)" stroke-width="2.5"/>
+   <circle cx="${x(tSel)}" cy="${y(rs)}" r="6" fill="var(--amber)" stroke="var(--surface)" stroke-width="2"/>
+   <circle cx="${x(4)}" cy="${y(rhoWater(4))}" r="3" fill="var(--drop)"/><text x="${x(4)+6}" y="${y(rhoWater(4))-6}" font-size="11" fill="var(--muted)">max at ~4 °C</text></svg>`;
+}
+
+/* ---------- Mixing ---------- */
+const ORDER = [
+ ["Fill the tank ½–¾ with clean water; start agitation","Agitation runs the whole time."],
+ ["Water conditioner (AMS) and defoamer","Dissolve AMS fully before any herbicide — the sulfate must meet the hard-water cations first."],
+ ["Compatibility agent (if needed)",""],
+ ["Water-soluble bags, wettable powders (WP), water-dispersible granules (WG/DF)","Dry products need time and water to disperse."],
+ ["Suspension concentrates / flowables (SC)",""],
+ ["Emulsifiable concentrates (EC)",""],
+ ["Soluble liquids (SL) — e.g. glyphosate, 2,4-D amine",""],
+ ["Surfactants, oils (COC/MSO) and drift agents","Usually last; oils can coat dry particles if added early. DRAs last to limit pump shear."],
+ ["Top up with water and keep agitating",""],
+];
+function viewMix(){
+  return `
+  <h2>Tank-mixing order & jar test</h2>
+  <p class="lede">The order products go into the tank affects whether they mix. A common sequence follows formulation type (often remembered as "W-A-L-E-S": wettable powders, agitate, liquid flowables, emulsifiables, solutions/surfactants)${c("whitford_adj","mcmullan2000")}. Labels can specify a different order — follow them.</p>
+  <div class="card">
+   <h3>Put them in order — try it</h3>
+   <p class="small muted">Tap the steps in the order you would add them.</p>
+   <div class="pool" id="pool"></div>
+   <ol class="order" id="picked" style="list-style:none;padding:0"></ol>
+   <div class="row" style="flex:0"><button class="btn ghost" id="mixReset" style="flex:0 0 auto">Reset</button><button class="btn" id="mixShow" style="flex:0 0 auto">Show answer</button></div>
+   <div id="mixMsg"></div>
+  </div>
+  <div class="card">
+   <h3>Jar test (before any new mix)</h3>
+   <ol class="small">
+    <li>Use a clear 1 L glass jar with a lid and the same water (or fertilizer carrier) you will spray.</li>
+    <li>Add the carrier in proportion to the spray volume (e.g. 500 mL for 200 L/ha… scale everything the same way).</li>
+    <li>Add each product in proportion, in the tank order above; cap and invert 10 times after each.</li>
+    <li>Let stand 15–30 minutes. Look for flakes, gel, oily layers, sludge or heat.</li>
+    <li>If it separates but remixes easily with shaking, agitation may be enough; if it gels or clumps, try a compatibility agent or do not mix.</li>
+   </ol>
+   <p class="small muted">${c("whitford_adj","mcmullan2000")}</p>
+  </div>
+  <div class="warnbox">Wear the PPE on the label while mixing. Never mix concentrates together without water.</div>`;
+}
+let picked=[];
+function renderMix(){
+  const pool=$("#pool"); if(!pool) return;
+  const order=[...ORDER.keys()];
+  const shuffled = window.__shuf || (window.__shuf = order.slice().sort(()=>Math.random()-.5));
+  pool.innerHTML=shuffled.filter(i=>!picked.includes(i)).map(i=>`<button class="chip" data-i="${i}">${ORDER[i][0]}</button>`).join("");
+  $("#picked").innerHTML=picked.map((i,k)=>`<li><span class="n">${k+1}</span><span>${ORDER[i][0]}${ORDER[i][1]?`<br><span class="small muted">${ORDER[i][1]}</span>`:""}</span><span style="margin-left:auto">${i===k?"✅":"↺"}</span></li>`).join("");
+  const msg=$("#mixMsg");
+  if(picked.length===ORDER.length){ const ok=picked.filter((i,k)=>i===k).length; msg.innerHTML=`<div class="${ok===ORDER.length?"okbox":"note"}">${ok} of ${ORDER.length} in the usual position.${ok<ORDER.length?" Rows with ↺ are out of the usual order.":" Well done!"}</div>`; }
+  else msg.innerHTML="";
+}
+
+function viewNew(){
+  return `
+  <h2>What's new (to December 2026)</h2>
+  <p class="lede">Regulation, standards, formulation and application trends that change how adjuvants are chosen and used.</p>
+  <div class="chips" id="newFilter"><button class="chip" aria-pressed="true" data-f="all">All</button>${[...new Set(NEWS.map(n=>n.tag))].map(t=>`<button class="chip" aria-pressed="false" data-f="${t}">${t}</button>`).join("")}</div>
+  <div class="timeline" id="newList">${NEWS.map(n=>`<div class="ev" data-tag="${n.tag}"><div class="when">${n.when} · <span class="pill new">${n.tag}</span></div><h3>${n.title}</h3><p>${n.body} ${c(...n.refs)}</p></div>`).join("")}</div>`;
+}
+function viewSources(){
+  return `<h2>Sources</h2>
+  <p class="lede">Every numbered citation in the app. Tap a number anywhere to jump here.</p>
+  <ol class="refs">${REFS.map(r=>`<li id="ref-${r[0]}">${r[1]}${r[2]?` <a href="${r[2]}" target="_blank" rel="noopener">link ↗</a>`:""}</li>`).join("")}</ol>
+  <div class="card small"><b>About this app.</b> Educational summary of published research, extension guides and regulatory notices as of December 2026. It does not replace a pesticide label, a local agronomist or your national regulator (in Malaysia, the Pesticides Board / Department of Agriculture). Brand names are avoided on purpose.</div>`;
+}
+
+/* ============================== ROUTER ============================== */
+const RENDER={overview:viewOverview,types:viewTypes,compare:viewCompare,choose:viewChoose,water:viewWater,mix:viewMix,new:viewNew,sources:viewSources};
+function build(){
+  $("#tabs").innerHTML=VIEWS.map(v=>`<button role="tab" id="tab-${v.id}" aria-controls="view-${v.id}" aria-selected="false" data-v="${v.id}">${v.label}</button>`).join("");
+  $("#main").innerHTML=VIEWS.map(v=>`<section class="view" role="tabpanel" id="view-${v.id}" aria-labelledby="tab-${v.id}">${RENDER[v.id]()}</section>`).join("");
+  wire();
+}
+let cur=0;
+function show(id,opts={}){
+  const i=VIEWS.findIndex(v=>v.id===id); if(i<0) return; cur=i;
+  $$("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===id));
+  $$("section.view").forEach(s=>s.classList.toggle("on",s.id==="view-"+id));
+  $("#where").textContent=`${i+1} / ${VIEWS.length} · ${VIEWS[i].label}`;
+  $("#prog").style.width=((i+1)/VIEWS.length*100)+"%";
+  $("#prev").disabled=i===0; $("#next").disabled=i===VIEWS.length-1;
+  $("#tab-"+id).scrollIntoView({inline:"center",block:"nearest"});
+  if(!opts.keepScroll) window.scrollTo({top:0});
+  try{ if(!opts.noHash) history.replaceState(null,"","#"+id);}catch(e){}
+}
+function openType(id){
+  show("types",{});
+  const d=$("#type-"+id); if(!d) return; d.open=true;
+  setTimeout(()=>d.scrollIntoView({behavior:"smooth",block:"start"}),50);
+}
+function wire(){
+  $("#tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b) show(b.dataset.v)});
+  $("#prev").onclick=()=>show(VIEWS[Math.max(0,cur-1)].id);
+  $("#next").onclick=()=>show(VIEWS[Math.min(VIEWS.length-1,cur+1)].id);
+  document.addEventListener("click",e=>{
+    const a=e.target.closest("a[data-ref]");
+    if(a){ e.preventDefault(); const k=a.dataset.ref; show("sources",{noHash:true}); const li=$("#ref-"+k);
+      if(li){ li.scrollIntoView({block:"center"}); li.classList.add("flash"); setTimeout(()=>li.classList.remove("flash"),1800);} return; }
+    const g=e.target.closest("[data-go]"); if(g){ e.preventDefault(); openType(g.dataset.go); }
+  });
+  // overview droplet
+  const st=$("#stSlider"); const dv=()=>$("#dropViz").innerHTML=dropSVG(+st.value); st.oninput=dv; dv();
+  // types filter
+  let f="all";
+  const filt=()=>{const q=$("#typeSearch").value.toLowerCase().trim();
+    $$("#typeList details").forEach(d=>{const okC=f==="all"||d.dataset.cls===f; const okQ=!q||d.textContent.toLowerCase().includes(q); d.style.display=okC&&okQ?"":"none"; if(q&&okC&&okQ) d.open=true;});};
+  $("#typeFilter").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;f=b.dataset.f;$$("#typeFilter .chip").forEach(x=>x.setAttribute("aria-pressed",x===b));filt();};
+  $("#typeSearch").oninput=filt;
+  // compare
+  const cmp=()=>$("#cmpOut").innerHTML=cmpHTML($("#cmpA").value,$("#cmpB").value);
+  $("#cmpA").onchange=cmp;$("#cmpB").onchange=cmp;cmp();
+  // choose
+  $$("#view-choose select").forEach(s=>s.onchange=renderChoose); renderChoose();
+  // water
+  $$("#view-water input,#view-water select").forEach(s=>s.addEventListener("input",renderWater)); renderWater();
+  // mix
+  $("#pool").onclick=e=>{const b=e.target.closest("[data-i]");if(!b)return;picked.push(+b.dataset.i);renderMix();};
+  $("#mixReset").onclick=()=>{picked=[];window.__shuf=null;renderMix();};
+  $("#mixShow").onclick=()=>{picked=[...ORDER.keys()];renderMix();};
+  renderMix();
+  // news filter
+  $("#newFilter").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;$$("#newFilter .chip").forEach(x=>x.setAttribute("aria-pressed",x===b));
+    $$("#newList .ev").forEach(ev=>ev.style.display=b.dataset.f==="all"||ev.dataset.tag===b.dataset.f?"":"none");};
+}
+build();
+const start=(location.hash||"").slice(1);
+show(VIEWS.some(v=>v.id===start)?start:"overview",{noHash:!start});
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1); if(VIEWS.some(v=>v.id===h)) show(h,{noHash:true});});
+
+/* ============================== PWA ============================== */
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){
+  navigator.serviceWorker.register("sw.js").then(reg=>{
+    const offer=w=>{ $("#toast").classList.add("on"); $("#reload").onclick=()=>w.postMessage("skipWaiting"); };
+    if(reg.waiting && navigator.serviceWorker.controller) offer(reg.waiting);
+    reg.addEventListener("updatefound",()=>{const w=reg.installing; w.addEventListener("statechange",()=>{ if(w.state==="installed"&&navigator.serviceWorker.controller) offer(w); });});
+    setInterval(()=>reg.update().catch(()=>{}),60*60*1000);
+  }).catch(()=>{});
+  // Reload only when an update replaces an existing worker, not on the first install.
+  const hadController=!!navigator.serviceWorker.controller; let reloaded=false;
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{ if(hadController&&!reloaded){reloaded=true;location.reload();} });
+}
+</script>
+</body>
+</html>
