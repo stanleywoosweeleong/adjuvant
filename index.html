@@ -207,7 +207,7 @@ svg text{font-family:var(--f-body)}
 #langpick button{width:min(18rem,84vw);height:58px;border-radius:14px;border:1px solid var(--band-muted);background:#ffffff12;color:var(--band-ink);font:700 19px var(--f-body);cursor:pointer}
 #langpick button:hover,#langpick button:focus-visible{background:#ffffff26}
 body.picking{overflow:hidden}
-abbr.ab{text-decoration:underline dotted;text-decoration-color:var(--accent);text-underline-offset:3px;cursor:help;border:0}
+abbr.ab{text-decoration:underline dotted 1px;text-decoration-color:var(--muted);text-underline-offset:4px;cursor:help;border:0}
 abbr.ab:focus-visible{outline:2px solid var(--accent);border-radius:3px}
 .abx{font-weight:inherit}
 #abpop{position:fixed;z-index:60;background:var(--band);color:var(--band-ink);border-radius:12px;padding:10px 14px;box-shadow:0 8px 28px #0006;font-size:14.5px;line-height:1.4}
@@ -781,17 +781,21 @@ const AB_RE = new RegExp("(?<![A-Za-z0-9/])(" + Object.keys(ABBR).sort((a,b)=>b.
 const AB_TAP_ONLY = new Set(["v/v","w/v"]);  // long formulas: explained on tap, not inline
 const AB_SKIP = "svg,select,option,button,input,textarea,sup,a,abbr,script,style,.ic,ol.refs,.noab,h1,#langpick,#langmenu,summary";
 const AB_BLOCK = ".kpi,.rec,.ev,details.type,.it,.warnbox,.note,.okbox,.card,section.view";
-/* Spell out the first use of each abbreviation in every block; make every use tappable. */
+/* Spell out the first use of each abbreviation in every block. Only the first use in each section (tab) is
+   tappable, so a page does not fill up with link-like underlines; headings, labels and big numbers stay plain. */
+const AB_PLAIN = "h2,h3,h4,label,.big,th,.kpi>b,.dots,.rt";
+let AB_BUILDING=false;   // during build() the whole page is annotated once, top to bottom, after the views render
 function annotate(root){
-  if(!root) return;
+  if(!root||AB_BUILDING) return;
   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{
     const p=n.parentElement; if(!p||p.closest(AB_SKIP)) return NodeFilter.FILTER_REJECT;
     AB_RE.lastIndex=0; return AB_RE.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT; }});
   const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
-  const zh=LANG.startsWith("zh");
+  const zh=LANG.startsWith("zh"), views=new Set();
   for(const n of nodes){
     const block=n.parentElement.closest(AB_BLOCK)||root;
     const seen=new Set((block.dataset.ab||"").split(",").filter(Boolean));
+    const plain=!!n.parentElement.closest(AB_PLAIN);
     const txt=n.nodeValue, frag=document.createDocumentFragment(); let last=0;
     AB_RE.lastIndex=0; let m;
     while((m=AB_RE.exec(txt))){
@@ -800,9 +804,11 @@ function annotate(root){
       const full=abName(k);
       const before=txt.slice(Math.max(0,i-1),i), inParens=/[(（]/.test(before);
       const named=block.textContent.toLowerCase().includes(full.split(" (")[0].split("（")[0].toLowerCase());
-      const ab=document.createElement("abbr"); ab.className="ab"; ab.dataset.ab=k; ab.tabIndex=0; ab.textContent=k;
-      ab.setAttribute("aria-label",`${k}: ${full}`);
-      const compact=AB_TAP_ONLY.has(k)||n.parentElement.closest(".big,th,.kpi>b,.dots");  // numbers and headers: tap only, never spelled out
+      let ab;
+      if(plain) ab=document.createTextNode(k);
+      else{ ab=document.createElement("abbr"); ab.className="ab"; ab.dataset.ab=k; ab.tabIndex=0; ab.textContent=k;
+        ab.setAttribute("aria-label",`${k}: ${full}`); }
+      const compact=plain||AB_TAP_ONLY.has(k)||n.parentElement.closest(".big,th,.kpi>b,.dots");  // numbers and headers: tap only, never spelled out
       if(!compact && !seen.has(k) && !inParens && !named){
         const x=document.createElement("span"); x.className="abx"; x.textContent=full.split(" (")[0].split("（")[0];
         if(zh){ // the full-width brackets already separate it from Chinese text: drop the spaces around it
@@ -815,9 +821,12 @@ function annotate(root){
       if(!compact) seen.add(k); last=i+k.length;
     }
     frag.append(txt.slice(last));
+    views.add(n.parentElement.closest("section.view")||root);
     n.replaceWith(frag);
     block.dataset.ab=[...seen].join(",");
   }
+  /* one tip per abbreviation per section: keep the first in reading order, later ones become plain text */
+  views.forEach(v=>{ const had=new Set(); v.querySelectorAll("abbr.ab").forEach(a=>{ if(had.has(a.dataset.ab)) a.replaceWith(a.textContent); else had.add(a.dataset.ab); }); });
 }
 function abPop(el){
   const k=el.dataset.ab, pop=$("#abpop");
@@ -1387,7 +1396,7 @@ function chrome(){
 function build(){
   chrome();
   $("#main").innerHTML=VIEWS.map(v=>`<section class="view" role="tabpanel" id="view-${v.id}" aria-labelledby="tab-${v.id}">${RENDER[v.id]()}</section>`).join("");
-  wireViews(); rangeFill();
+  AB_BUILDING=true; wireViews(); AB_BUILDING=false; rangeFill();
   annotate($("#main"));
   show(VIEWS[cur].id,{keepScroll:true,noHash:true});
 }
