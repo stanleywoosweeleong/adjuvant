@@ -27,7 +27,7 @@ The share button (top right, next to the language button) opens the standard Woo
 
 ## Abbreviations
 
-Every abbreviation (AMS, NIS, COC, MSO, VRA, ppm …) is spelled out in the reader's language the first time it appears in each card, for example 硫酸铵（AMS） or ammonium sulfat (AMS). Any abbreviation with a dotted underline can be tapped to show its full name in that language and in English. The full list is on the Overview tab; the names are in `ABBR` in `src/app.html`.
+Every abbreviation (AMS, NIS, COC, MSO, VRA, ppm …) is spelled out in the reader's language the first time it appears in each card, for example 硫酸铵（AMS） or ammonium sulfat (AMS). There are no underlines or pop-up tips, so nothing looks like a link that isn't one. The full list is on the Overview tab; the names are in `ABBR` in `src/app.html`.
 
 ## Languages
 

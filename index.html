@@ -781,8 +781,8 @@ const AB_RE = new RegExp("(?<![A-Za-z0-9/])(" + Object.keys(ABBR).sort((a,b)=>b.
 const AB_TAP_ONLY = new Set(["v/v","w/v"]);  // long formulas: explained on tap, not inline
 const AB_SKIP = "svg,select,option,button,input,textarea,sup,a,abbr,script,style,.ic,ol.refs,.noab,h1,#langpick,#langmenu,summary";
 const AB_BLOCK = ".kpi,.rec,.ev,details.type,.it,.warnbox,.note,.okbox,.card,section.view";
-/* Spell out the first use of each abbreviation in every block. Only the first use in each section (tab) is
-   tappable, so a page does not fill up with link-like underlines; headings, labels and big numbers stay plain. */
+/* Spell out the first use of each abbreviation in every block, in words, e.g. 硫酸铵（AMS）. No underlines or tips:
+   the full list is in the Abbreviations card on the Overview. Headings, labels and big numbers are never spelled out. */
 const AB_PLAIN = "h2,h3,h4,label,.big,th,.kpi>b,.dots,.rt";
 let AB_BUILDING=false;   // during build() the whole page is annotated once, top to bottom, after the views render
 function annotate(root){
@@ -804,10 +804,7 @@ function annotate(root){
       const full=abName(k);
       const before=txt.slice(Math.max(0,i-1),i), inParens=/[(（]/.test(before);
       const named=block.textContent.toLowerCase().includes(full.split(" (")[0].split("（")[0].toLowerCase());
-      let ab;
-      if(plain) ab=document.createTextNode(k);
-      else{ ab=document.createElement("abbr"); ab.className="ab"; ab.dataset.ab=k; ab.tabIndex=0; ab.textContent=k;
-        ab.setAttribute("aria-label",`${k}: ${full}`); }
+      const ab=document.createTextNode(k);   // plain text: no underline, no tip (the owner found them link-like and distracting)
       const compact=plain||AB_TAP_ONLY.has(k)||n.parentElement.closest(".big,th,.kpi>b,.dots");  // numbers and headers: tap only, never spelled out
       if(!compact && !seen.has(k) && !inParens && !named){
         const x=document.createElement("span"); x.className="abx"; x.textContent=full.split(" (")[0].split("（")[0];
