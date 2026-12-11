@@ -561,7 +561,6 @@
  "What to use instead": "應該用什麼",
  "Why dish soap (洗洁精) is not an adjuvant": "為什麼洗潔精不是助劑",
  "Myth: “organosilicone (有机硅) is a fertilizer”": "誤區：「有機矽是肥料」",
- "It is not. 有机硅 is the organosilicone super-spreader on the slider above: a surfactant that helps a spray spread and get into the leaf. The name misleads: in chemistry “organo-” (有机) only means carbon groups on the silicon, nothing to do with organic fertilizer (有机肥). Plants can use silicon only as dissolved silicic acid, not the silicon locked in an organosilicone, and a spray at 0.1% carries only about 10 g of silicon per acre.": "不是。有機矽就是上面滑桿裡的有機矽超級展著劑：一種幫助藥液展布並進入葉片的界面活性劑。名字容易誤導：在化學裡，「有機」只表示矽上連著含碳基團，與有機肥毫無關係。植物只能利用溶解態的矽酸，不能利用鎖在有機矽裡的矽；按 0.1% 噴施，每英畝只帶進約 10 g 矽。",
  "Crops green up when it is mixed with a foliar fertilizer because the fertilizer spreads and enters better, not because 有机硅 feeds them. The fertilizer company is right.": "與葉面肥混用時作物會轉綠，是因為葉面肥展布和進入得更好，不是有機矽在施肥。肥料公司說得對。",
  "More: why it is not a fertilizer, and when not to use it": "更多：為什麼它不是肥料，以及什麼時候不宜使用",
  "Myth: “dish soap (洗洁精) works as an adjuvant”": "誤區：「洗潔精可以當助劑用」",
@@ -599,5 +598,6 @@
  "Per the adjuvant label. In published drone trials: 0.05% of the tank in citrus, 0.5% in rice, and 1% for a lecithin adjuvant.": "按助劑標籤。已發表的無人機試驗中：柑橘為藥液的 0.05%，水稻為 0.5%，卵磷脂助劑為 1%。",
  "ULV & drone (飞防) adjuvants": "超低容量與無人機（飛防）助劑",
  "What “ultra-low volume” really means": "「超低容量」到底是什麼意思",
- "Common myths": "常見誤區"
+ "Common myths": "常見誤區",
+ "It is not. 有机硅 is the organosilicone super-spreader: a surfactant that helps a spray spread and get into the leaf. The name misleads: in chemistry “organo-” (有机) only means carbon groups on the silicon, nothing to do with organic fertilizer (有机肥). Plants can use silicon only as dissolved silicic acid, not the silicon locked in an organosilicone, and a spray at 0.1% carries only about 10 g of silicon per acre.": "不是。有機矽是有機矽超級展著劑：一種幫助藥液展布並進入葉片的界面活性劑。名字容易誤導：在化學裡，「有機」只表示矽上連著含碳基團，與有機肥毫無關係。植物只能利用溶解態的矽酸，不能利用鎖在有機矽裡的矽；按 0.1% 噴施，每英畝只帶進約 10 g 矽。"
 }
