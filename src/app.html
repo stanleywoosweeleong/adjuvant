@@ -89,11 +89,26 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
 .btn{border:0;background:var(--accent);color:#fff;font:700 15px var(--f-body);padding:10px 16px;border-radius:10px;cursor:pointer}
 .btn.ghost{background:var(--sunk);color:var(--ink)}
-details.type{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin:0 0 10px}
-details.type summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+/* Types: a compact grid of tiles (2 across on phones, 3–4 on wide screens), grouped by class.
+   An opened tile takes the full row; the others close up around it (dense flow). */
+.tbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 12px}
+.tbar .search{flex:1 1 260px;margin:0}.tbar .chips{margin:0}
+.tgroup{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));grid-auto-flow:row dense;gap:8px;margin:0 0 16px}
+.tgroup h3{grid-column:1/-1;margin:4px 0 0;font-size:15px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.tgroup h3 .n{font:700 12px var(--f-mono);background:var(--sunk);border-radius:99px;padding:2px 8px}
+@media(max-width:599px){.tgroup{grid-template-columns:1fr 1fr;gap:6px}}
+details.type{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:0;min-width:0}
+details.type[open]{grid-column:1/-1}
+details.type summary{list-style:none;cursor:pointer;padding:10px;display:flex;gap:10px;align-items:center;height:100%;box-sizing:border-box}
 details.type summary::-webkit-details-marker{display:none}
-details.type summary .ic{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font:800 13px var(--f-mono)}
-details.type[open] summary{border-bottom:1px solid var(--line)}
+details.type summary .ic{flex:none;width:36px;height:36px;border-radius:9px;display:grid;place-items:center;font:800 12px var(--f-mono)}
+details.type summary .tn{min-width:0;display:flex;flex-direction:column;gap:2px}
+details.type summary .tn b{font-size:14.5px;line-height:1.3}
+details.type summary .tn .sub{font-weight:600;color:var(--muted);font-size:.92em}
+details.type summary .rt{font-size:12.5px;color:var(--muted);line-height:1.3}
+@media(max-width:599px){details.type summary{padding:8px;gap:8px}details.type summary .ic{width:30px;height:30px;font-size:10.5px;border-radius:8px}details.type summary .tn b{font-size:13.5px}details.type:not([open]) summary .rt,details.type:not([open]) summary .sub{display:none}}
+details.type[open] summary{border-bottom:1px solid var(--line);height:auto}
+details.type[open] summary .tn b{font-size:16px}
 details.type .body{padding:12px 16px 16px}
 details.type dl{display:grid;grid-template-columns:130px 1fr;gap:6px 12px;margin:0}
 @media(max-width:560px){details.type dl{grid-template-columns:1fr}details.type dt{margin-top:6px}}
@@ -858,19 +873,22 @@ function viewTypes(){
   return `
   <h2>${t("Types of adjuvant")}</h2>
   <p class="lede">${t("{n} kinds of adjuvant, what each does, typical rates and cautions. Rates are typical ranges from extension and review literature; the pesticide label decides.",{n:TYPES.length})}${c("young","curran1999")}</p>
-  <input type="text" class="search" id="typeSearch" placeholder="${t("Search (e.g. glyphosate, drift, rain, pH)…")}" aria-label="${t("Search types")}">
+  <div class="tbar"><input type="text" class="search" id="typeSearch" placeholder="${t("Search (e.g. glyphosate, drift, rain, pH)…")}" aria-label="${t("Search types")}">
   <div class="chips" id="typeFilter">
     <button class="chip" aria-pressed="true" data-f="all">${t("All")}</button>
     <button class="chip" aria-pressed="false" data-f="act">${t("Activators")}</button>
     <button class="chip" aria-pressed="false" data-f="util">${t("Utility")}</button>
-  </div>
-  <div id="typeList">${TYPES.map(typeCard).join("")}</div>`;
+  </div></div>
+  <div id="typeList">${["act","util"].map(k=>{ const L=TYPES.filter(x=>x.cls===k);
+    return `<div class="tgroup" data-cls="${k}"><h3><span class="pill ${k}">${k==="act"?t("Activators"):t("Utility / special-purpose")}</span><span class="n">${L.length}</span></h3>${L.map(typeCard).join("")}</div>`; }).join("")}</div>`;
 }
+/* "Organosilicone surfactant (super-spreader)" → main name + a smaller bracket part, which phones hide while the tile is closed */
+function tileName(n){ const m=n.match(/^(.*?)\s*([（(].*[)）])$/); return m?`${m[1]}${LANG.startsWith("zh")?"":" "}<span class="sub">${m[2]}</span>`:n; }
 function typeCard(x){
   const col = x.cls==="act"?"accent":"amber";
   return `<details class="type" id="type-${x.id}" data-cls="${x.cls}">
    <summary><span class="ic" style="background:var(--${col}-soft);color:var(--${col})">${x.ic}</span>
-     <span><b>${t(x.name)}</b><br><span class="pill ${x.cls}">${clsName(x.cls)}</span><span class="small muted">${t(x.short)}</span></span></summary>
+     <span class="tn"><b>${tileName(t(x.name))}</b><span class="rt">${t(x.short)}</span></span></summary>
    <div class="body"><dl>
      <dt>${t("What it is")}</dt><dd>${t(x.what)}</dd>
      <dt>${t("How it works")}</dt><dd>${t(x.how)}</dd>
@@ -1348,7 +1366,10 @@ function wireViews(){
   const st=$("#stSlider"); const dv=()=>{ const v=72-(+st.value); st.setAttribute("aria-valuetext",v+" mN/m"); $("#dropViz").innerHTML=dropSVG(v); }; st.oninput=dv; dv();
   let f="all";
   const filt=()=>{const q=$("#typeSearch").value.toLowerCase().trim();
-    $$("#typeList details").forEach(d=>{const okC=f==="all"||d.dataset.cls===f; const okQ=!q||d.textContent.toLowerCase().includes(q); d.style.display=okC&&okQ?"":"none"; if(q&&okC&&okQ) d.open=true;});};
+    $$("#typeList details").forEach(d=>{const okC=f==="all"||d.dataset.cls===f; const okQ=!q||d.textContent.toLowerCase().includes(q); d.style.display=okC&&okQ?"":"none"; if(q&&okC&&okQ) d.open=true;});
+    $$("#typeList .tgroup").forEach(g=>g.style.display=[...g.querySelectorAll("details")].some(d=>d.style.display!=="none")?"":"none");};
+  /* an opened tile moves to a full row of its own: keep its title in view */
+  $$("#typeList details").forEach(d=>d.addEventListener("toggle",()=>{ if(d.open&&!$("#typeSearch").value) d.querySelector("summary").scrollIntoView({block:"nearest",behavior:"smooth"}); }));
   $("#typeFilter").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;f=b.dataset.f;$$("#typeFilter .chip").forEach(x=>x.setAttribute("aria-pressed",x===b));filt();};
   $("#typeSearch").oninput=filt;
   const cmp=()=>{ $("#cmpOut").innerHTML=cmpHTML($("#cmpA").value,$("#cmpB").value); annotate($("#cmpOut")); };
