@@ -206,14 +206,7 @@ svg text{font-family:var(--f-body)}
 #langpick button{width:min(18rem,84vw);height:58px;border-radius:14px;border:1px solid var(--band-muted);background:#ffffff12;color:var(--band-ink);font:700 19px var(--f-body);cursor:pointer}
 #langpick button:hover,#langpick button:focus-visible{background:#ffffff26}
 body.picking{overflow:hidden}
-abbr.ab{text-decoration:underline dotted 1px;text-decoration-color:var(--muted);text-underline-offset:4px;cursor:help;border:0}
-abbr.ab:focus-visible{outline:2px solid var(--accent);border-radius:3px}
 .abx{font-weight:inherit}
-#abpop{position:fixed;z-index:60;background:var(--band);color:var(--band-ink);border-radius:12px;padding:10px 14px;box-shadow:0 8px 28px #0006;font-size:14.5px;line-height:1.4}
-#abpop[hidden]{display:none}
-#abpop b{font:800 16px var(--f-mono);display:block;margin-bottom:2px;color:#7fe0d6}
-#abpop span{display:block}
-#abpop .en{color:var(--band-muted);font-size:13.5px;margin-top:3px}
 .fl{display:grid;gap:12px;grid-template-columns:1fr}
 @media(min-width:820px){.fl{grid-template-columns:1fr 26px 1fr 26px 1fr;align-items:stretch}}
 .fl .col{border-radius:12px;padding:12px;border:1px solid var(--line)}
@@ -327,7 +320,6 @@ abbr.ab:focus-visible{outline:2px solid var(--accent);border-radius:3px}
   <div id="dkList"></div>
 </div>
 <p class="sr-only" id="dkSay" aria-live="polite" aria-atomic="true"></p>
-<div id="abpop" role="tooltip" hidden></div>
 <div id="toast" role="status" aria-live="polite" hidden><span id="toastmsg"></span><button type="button" id="toastgo"></button><button type="button" id="toastx" aria-label="✕">✕</button></div>
 <div id="langpick" role="dialog" aria-modal="true" tabindex="-1" aria-label="English · 简体中文 · 繁體中文 · Bahasa Melayu" hidden>
   <img src="icons/icon-192.png" alt="">
@@ -793,7 +785,7 @@ function annotate(root){
     const p=n.parentElement; if(!p||p.closest(AB_SKIP)) return NodeFilter.FILTER_REJECT;
     AB_RE.lastIndex=0; return AB_RE.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT; }});
   const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
-  const zh=LANG.startsWith("zh"), views=new Set();
+  const zh=LANG.startsWith("zh");
   for(const n of nodes){
     const block=n.parentElement.closest(AB_BLOCK)||root;
     const seen=new Set((block.dataset.ab||"").split(",").filter(Boolean));
@@ -820,29 +812,15 @@ function annotate(root){
       if(!compact) seen.add(k); last=i+k.length;
     }
     frag.append(txt.slice(last));
-    views.add(n.parentElement.closest("section.view")||root);
     n.replaceWith(frag);
     block.dataset.ab=[...seen].join(",");
   }
-  /* one tip per abbreviation per section: keep the first in reading order, later ones become plain text */
-  views.forEach(v=>{ const had=new Set(); v.querySelectorAll("abbr.ab").forEach(a=>{ if(had.has(a.dataset.ab)) a.replaceWith(a.textContent); else had.add(a.dataset.ab); }); });
-}
-function abPop(el){
-  const k=el.dataset.ab, pop=$("#abpop");
-  const local=abName(k), en=ABBR[k][0];
-  pop.innerHTML=`<b>${k}</b><span>${local}</span>${LANG!=="en"?`<span class="en" lang="en">${en}</span>`:""}`;
-  pop.hidden=false; window.__popY=scrollY;
-  const r=el.getBoundingClientRect(), w=Math.min(300,innerWidth-16);
-  pop.style.width=w+"px";
-  pop.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+"px";
-  const below=r.bottom+8, h=pop.offsetHeight;
-  pop.style.top=(below+h>innerHeight-70? r.top-h-8 : below)+"px";
 }
 function abbrCard(){
   const keys=Object.keys(ABBR);
   return `<div class="card noab" id="abbr-list">
    <h3>${t("Abbreviations")}</h3>
-   <p class="small muted">${t("Every abbreviation used in this app. Elsewhere, the first use in each card is spelled out, and you can tap any dotted-underlined abbreviation to see what it means.")}</p>
+   <p class="small muted">${t("Every abbreviation used in this app. Elsewhere, the first use in each card is spelled out in full.")}</p>
    <div class="tscroll"><table><thead><tr><th>${t("Abbreviation")}</th><th>${t("Meaning")}</th>${LANG!=="en"?`<th>English</th>`:""}</tr></thead>
    <tbody>${keys.map(k=>`<tr><td><b>${k}</b></td><td>${abName(k)}</td>${LANG!=="en"?`<td lang="en">${ABBR[k][0]}</td>`:""}</tr>`).join("")}</tbody></table></div>
   </div>`;
@@ -1324,7 +1302,7 @@ function viewMix(){
 let picked=[], shuffled=null;
 function renderMix(){
   const pool=$("#pool"); if(!pool) return;
-  if(!shuffled) shuffled=[...ORDER.keys()].sort(()=>Math.random()-.5);
+  if(!shuffled){ shuffled=[...ORDER.keys()]; for(let i=shuffled.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]]; } }
   pool.innerHTML=shuffled.filter(i=>!picked.includes(i)).map(i=>`<button class="chip" data-i="${i}">${t(ORDER[i][0])}</button>`).join("");
   $("#picked").innerHTML=picked.map((i,k)=>`<li><span class="n">${k+1}</span><span>${t(ORDER[i][0])}${ORDER[i][1]?`<br><span class="small muted">${t(ORDER[i][1])}</span>`:""}</span><span style="margin-left:auto">${inPlace(i,k)?"✅":"↺"}</span></li>`).join("");
   const msg=$("#mixMsg");
@@ -1490,10 +1468,6 @@ function wireOnce(){
     if(!e.target.closest("#langmenu,#langbtn")){ $("#langmenu").hidden=true; $("#langbtn").setAttribute("aria-expanded","false"); }
   });
   document.addEventListener("keydown",e=>{ if(e.key==="Enter"){ const g=e.target.closest&&e.target.closest("div[data-go]"); if(g){ e.preventDefault(); openType(g.dataset.go); } } });
-  const closePop=()=>{ $("#abpop").hidden=true; };
-  document.addEventListener("click",e=>{ const ab=e.target.closest("abbr.ab"); if(ab){ e.stopPropagation(); abPop(ab); } else if(!e.target.closest("#abpop")) closePop(); },true);
-  document.addEventListener("keydown",e=>{ if(e.key==="Escape") closePop(); if(e.key==="Enter"&&e.target.matches&&e.target.matches("abbr.ab")) abPop(e.target); });
-  window.addEventListener("scroll",()=>{ if(Math.abs(scrollY-(window.__popY||0))>40) closePop(); },{passive:true}); window.addEventListener("resize",closePop);
   $("#langbtn").onclick=()=>{ const m=$("#langmenu"); m.hidden=!m.hidden; $("#langbtn").setAttribute("aria-expanded",String(!m.hidden)); };
   $("#langmenu").onclick=e=>{ const b=e.target.closest("[data-lang]"); if(!b) return; $("#langmenu").hidden=true; setLang(b.dataset.lang); };
   $("#langpick").onclick=e=>{ if(setLang(e.target.getAttribute("data-lang"))){ showLangPick(false); window.scrollTo(0,0); } };
@@ -1504,13 +1478,15 @@ function wireOnce(){
 /* wiring inside the rendered views: redone after every build() */
 function wireViews(){
   const st=$("#stSlider"); const dv=()=>{ const v=72-(+st.value); st.setAttribute("aria-valuetext",v+" mN/m"); $("#dropViz").innerHTML=dropSVG(v); }; st.oninput=dv; dv();
-  let f="all";
+  let f="all", lastQ="";
   const filt=()=>{const q=$("#typeSearch").value.toLowerCase().trim();
+    if(lastQ&&!q) $$("#typeList details[open]").forEach(o=>o.open=false);   // search cleared: close the matches it opened
+    lastQ=q;
     $$("#typeList details").forEach(d=>{const okC=f==="all"||d.dataset.cls===f; const okQ=!q||d.textContent.toLowerCase().includes(q); d.style.display=okC&&okQ?"":"none"; if(q&&okC&&okQ) d.open=true;});
     $$("#typeList .tgroup").forEach(g=>g.style.display=[...g.querySelectorAll("details")].some(d=>d.style.display!=="none")?"":"none");};
   /* an opened tile moves to a full row of its own: keep its title in view */
-  /* myth cards on the Overview: one open at a time */
-  $$("details.card.myth").forEach(d=>d.addEventListener("toggle",()=>{ if(d.open) $$("details.card.myth[open]").forEach(o=>{ if(o!==d) o.open=false; }); }));
+  /* myth cards (Overview and Mixing): one open at a time within each tab */
+  document.querySelectorAll("details.card.myth").forEach(d=>d.addEventListener("toggle",()=>{ if(d.open) d.closest("section.view").querySelectorAll("details.card.myth[open]").forEach(o=>{ if(o!==d) o.open=false; }); }));
   /* one open at a time (except while searching, when every match opens): opening a type, by tap or from a
      myth card's link, closes the one opened before, so the page never grows into a long stack of open cards */
   $$("#typeList details").forEach(d=>d.addEventListener("toggle",()=>{

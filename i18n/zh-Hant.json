@@ -478,7 +478,6 @@
  "<b>The label decides.</b> Some products state their own order: dicamba labels, for example, say exactly when to add the volatility reduction agent and the drift reduction agent. An adjuvant already built into a product goes in with that product.": "<b>以標示為準。</b>有些產品規定了自己的加入順序：例如汰克草標示明確規定何時加入揮發抑制劑和減少飄散劑。已內含於產品中的助劑隨該產品一起加入。",
  "of spray": "噴液",
  "Abbreviations": "縮寫詞",
- "Every abbreviation used in this app. Elsewhere, the first use in each card is spelled out, and you can tap any dotted-underlined abbreviation to see what it means.": "本應用使用的所有縮寫詞。在其他頁面中，每張卡片第一次出現縮寫時會寫出全稱；點選任何帶虛線底線的縮寫，即可查看其含義。",
  "Abbreviation": "縮寫",
  "Meaning": "含義",
  "Adjuvant whose label says \"add first\"": "標示註明「先加入」的助劑",
@@ -611,5 +610,6 @@
  "Solvents, carriers, fillers, dyes, fragrances and propellants make the product a stable, usable liquid or powder, but do not change how the spray works on the target.": "溶劑、載體、填料、色素、香精和推進劑讓產品成為穩定、好用的液體或粉劑，但不會改變噴霧在靶標上的作用。",
  "Read the “other ingredients” and directions before adding a tank-mix adjuvant. If the product already contains a surfactant and the label does not call for more, an extra one wastes money and can raise the risk of crop injury.": "加桶混助劑之前，先看標籤上的「其他成分」和使用說明。如果產品已含界面活性劑、標籤也沒要求再加，多加一種既浪費錢，又可能增加藥害風險。",
  "The labels say so directly: half-fill the tank with water and start agitation, add the lecithin blend, then add the one pesticide or foliar fertilizer you are spraying. Put two products in the same tank only when both labels allow it.": "標籤寫得很清楚：藥桶加水至一半並開始攪拌，加入卵磷脂混劑，然後再加入你這次要噴的那一種農藥或葉面肥。只有兩種產品的標籤都允許混用時，才能放進同一個藥桶。",
- "Mix two or more products in one tank only when every product’s label allows that mix. If a label does not allow it, spray the products separately. The order below is for mixes the labels allow.": "只有當每一種產品的標籤都允許這樣混用時，才能把兩種或以上的產品放進同一個藥桶。如果有標籤不允許，就分開噴。下面的順序只適用於標籤允許的混用。"
+ "Mix two or more products in one tank only when every product’s label allows that mix. If a label does not allow it, spray the products separately. The order below is for mixes the labels allow.": "只有當每一種產品的標籤都允許這樣混用時，才能把兩種或以上的產品放進同一個藥桶。如果有標籤不允許，就分開噴。下面的順序只適用於標籤允許的混用。",
+ "Every abbreviation used in this app. Elsewhere, the first use in each card is spelled out in full.": "本應用使用的所有縮寫詞。在其他頁面中，每張卡片第一次出現縮寫時會寫出全稱。"
 }

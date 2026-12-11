@@ -58,7 +58,15 @@ function refreshShell(){
 /* install: precache, then take over at once. Safe because the cache name is
    stable — a new worker never strands an open page on a deleted cache. */
 self.addEventListener("install", function(e){
-  e.waitUntil(refreshShell().then(function(){ return self.skipWaiting(); }));
+  /* the first install must really save index.html: if that fetch fails, fail the
+     install so the browser tries again on the next visit, instead of a worker
+     that claims to be installed but cannot open the app offline */
+  e.waitUntil(refreshShell().then(function(){
+    return caches.open(CACHE).then(function(c){ return c.match(INDEX); });
+  }).then(function(hit){
+    if (!hit) throw new Error("index.html not cached");
+    return self.skipWaiting();
+  }));
 });
 
 /* activate: delete only THIS app's other caches (e.g. old versioned ones).

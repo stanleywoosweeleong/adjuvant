@@ -17,6 +17,8 @@ const path = require('path'), fs = require('fs');
     for (const q of combos) { const { R } = recommend(q); R.forEach(r => t(r.why)); }
     // all hardness classes, mix messages, water outputs
     ['Soft', 'Moderately hard', 'Hard', 'Very hard', 'Rows with ↺ are out of the usual order.', 'Well done!', '{ok} of {n} in the usual position.'].forEach(s => t(s));
+    // strings shown only after a tap (share box status)
+    ['Link copied', "Couldn't copy automatically. The link is selected; copy it from there."].forEach(s => t(s));
     for (const st of [20, 30, 40, 72]) dropSVG(st);
     COMPARE.forEach(r => cmpHTML(r.k, r.k));
     picked = [...ORDER.keys()]; renderWater(); renderMix(); picked = []; renderMix(); chrome();
