@@ -10,13 +10,17 @@ const path = require('path'), fs = require('fs');
   await p.goto('file://' + path.join(root, 'index.html'));
   const keys = await p.evaluate(() => {
     // every Choose combination (reasons, warnings)
-    const combos = [{}];
-    for (const [id, , opts] of QUESTIONS) {
-      const next = []; for (const c of combos) for (const o of opts) next.push({ ...c, [id]: o[0] }); combos.splice(0, combos.length, ...next);
-    }
-    for (const q of combos) { const { R } = recommend(q); R.forEach(r => t(r.why)); }
+    // walk every combination one at a time (there are too many to hold in a list)
+    const walk = (i, q) => {
+      if (i === QUESTIONS.length) { const { R } = recommend(q); R.forEach(r => t(r.why)); return; }
+      const [id, , groups] = QUESTIONS[i];
+      for (const o of qOpts(groups)) { q[id] = o[0]; walk(i + 1, q); }
+    };
+    walk(0, {});
     // all hardness classes, mix messages, water outputs
     ['Soft', 'Moderately hard', 'Hard', 'Very hard', 'Rows with ↺ are out of the usual order.', 'Well done!', '{ok} of {n} in the usual position.'].forEach(s => t(s));
+    // Choose: shown only when a warning or an empty list appears
+    ['Risk of leaf burn', 'Why strong adjuvants burn leaves', 'No extra adjuvant: use the product as its label says.'].forEach(s => t(s));
     // strings shown only after a tap (share box status)
     ['Link copied', "Couldn't copy automatically. The link is selected; copy it from there."].forEach(s => t(s));
     for (const st of [20, 30, 40, 72]) dropSVG(st);
