@@ -252,11 +252,17 @@ details.card.fold>summary{min-height:44px}details.card.fold[open]>summary{margin
 .treewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .treewrap svg{min-width:640px}
 @media(max-width:560px){
-  h1{font-size:22px}
+  h1{font-size:clamp(15px,5.3vw,22px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand{gap:8px}.brand>div{min-width:0}
   .tag{font-size:12.5px;line-height:1.35}
   #langbtn{padding:6px 10px}
   #langcur .long{display:none}
   #view-choose .row>*{flex-basis:100%}
+}
+@media(max-width:400px){
+  header{padding-left:12px;padding-right:12px}
+  .brand svg{width:34px;height:34px}
+  .brand #shareBtn{margin-left:0}
 }
 @media(min-width:561px){#langcur .short{display:none}}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 16px}
