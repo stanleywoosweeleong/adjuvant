@@ -492,5 +492,18 @@
  "…unless the adjuvant's own label says to add it first.": "…melainkan label adjuvan itu sendiri menyatakan untuk dimasukkan dahulu.",
  "All sections": "Semua bahagian",
  "Close": "Tutup",
- "section {n} of {t}": "bahagian {n} daripada {t}"
+ "section {n} of {t}": "bahagian {n} daripada {t}",
+ "Share this app": "Kongsi aplikasi ini",
+ "Scan this code with a phone camera to open the app.": "Imbas kod ini dengan kamera telefon untuk membuka aplikasi.",
+ "Share on WhatsApp": "Kongsi di WhatsApp",
+ "Copy link": "Salin pautan",
+ "More…": "Lagi…",
+ "More apps:": "Lagi aplikasi:",
+ "Link copied": "Pautan disalin",
+ "Couldn't copy automatically. The link is selected; copy it from there.": "Tidak dapat menyalin secara automatik. Pautan sudah dipilih; salin dari situ.",
+ "Adjuvant Atlas: everything about spray adjuvants (the types, how they differ, water quality, density and tank-mix order), with sources.": "Atlas Adjuvan: segala-galanya tentang adjuvan semburan (jenis, perbezaannya, kualiti air, ketumpatan dan susunan campuran tangki), dengan sumber rujukan.",
+ "Made by": "Dihasilkan oleh",
+ "Slide right to add a stronger surfactant. Surface tension falls from 72 mN/m (plain water) to about 20 mN/m (organosilicone), and the drop goes from beading up on the waxy leaf to spreading flat. (Teaching sketch: contact angles are illustrative.)": "Luncurkan ke kanan untuk menambah surfaktan yang lebih kuat. Tegangan permukaan turun daripada 72 mN/m (air biasa) kepada kira-kira 20 mN/m (organosilikon), dan titisan berubah daripada membentuk manik pada daun berlilin kepada merebak rata. (Lakaran pengajaran: sudut sentuhan hanya ilustrasi.)",
+ "Plain water": "Air biasa",
+ "Organosilicone": "Organosilikon"
 }

@@ -6,7 +6,7 @@
 
 | Tab | Contents |
 |---|---|
-| Overview | What an adjuvant is, the two classes (activators and utility adjuvants), a clickable family tree, a droplet slider that shows how surface tension changes spreading, key terms |
+| Overview | What an adjuvant is, the two classes (activators and utility adjuvants), a clickable family tree, a droplet slider (plain water on the left, organosilicone on the right) that shows how surface tension changes spreading, key terms |
 | Types | 20 adjuvant types (NIS, cationic, anionic, organosilicone, COC, MSO, HSOC, vegetable oil, AMS, UAN, water conditioners, acidifiers and buffers, VRAs, drift reduction agents, stickers, humectants, defoamers, compatibility agents, UV protectants, markers and cleaners), with what each is, how it works, typical rate, partners, cautions and sources; search and filter |
 | Compare | Table of surface tension, rate, wetting, cuticle penetration, rainfastness and crop safety; a two-way comparison; COC vs MSO, NIS vs organosilicone, AMS vs UAN |
 | Choose | Questions (product, leaf, weather, rain, hardness, pH, drift, drone or boom) that return the adjuvant types that usually fit, with reasons and warnings |
@@ -20,6 +20,10 @@ Liquids are in mL and L, AMS in g per litre, and field rates per acre; US label 
 ## Getting around
 
 The bar at the bottom works like a music player: it shows the section you are on (**3. Compare**), with **previous** and **next** buttons beside it and a thin progress line above. Tap the section name to open the list of all sections and jump to any one; **Sources** sits below a divider. A quick double tap still moves only one section. On wide screens the section tabs are also shown at the top, wrapping onto a second row when needed; on phones they are hidden to leave room for the content, and the tagline under the title is hidden too.
+
+## Share and Woo Brothers
+
+The share button (top right, next to the language button) opens the standard Woo Brothers share box: a QR code of the app's address (made offline with `make_qr.py`, embedded as SVG; a print copy is in `qr.svg`), the **More apps: Woo Brothers · woobrothers.my** link, the address, **Share on WhatsApp**, **Copy link** and, on phones, **More…**. The same plain link to https://woobrothers.my/ also sits at the foot of every page and in the About card on Sources, with no `nofollow` and never translated (APP-STANDARDS sections 3 and 7).
 
 ## Abbreviations
 

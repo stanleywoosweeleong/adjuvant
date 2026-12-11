@@ -492,5 +492,18 @@
  "…unless the adjuvant's own label says to add it first.": "……除非助剂自身标签注明要先加入。",
  "All sections": "全部章节",
  "Close": "关闭",
- "section {n} of {t}": "第 {n} 节，共 {t} 节"
+ "section {n} of {t}": "第 {n} 节，共 {t} 节",
+ "Share this app": "分享这个应用",
+ "Scan this code with a phone camera to open the app.": "用手机相机扫描二维码即可打开应用。",
+ "Share on WhatsApp": "通过 WhatsApp 分享",
+ "Copy link": "复制链接",
+ "More…": "更多…",
+ "More apps:": "更多应用：",
+ "Link copied": "链接已复制",
+ "Couldn't copy automatically. The link is selected; copy it from there.": "无法自动复制。链接已选中，请手动复制。",
+ "Adjuvant Atlas: everything about spray adjuvants (the types, how they differ, water quality, density and tank-mix order), with sources.": "助剂图鉴：关于喷雾助剂的一切（种类、区别、水质、密度和桶混顺序），附参考来源。",
+ "Made by": "出品",
+ "Slide right to add a stronger surfactant. Surface tension falls from 72 mN/m (plain water) to about 20 mN/m (organosilicone), and the drop goes from beading up on the waxy leaf to spreading flat. (Teaching sketch: contact angles are illustrative.)": "向右滑动，表面活性剂越来越强：表面张力从清水的 72 mN/m 降到有机硅的约 20 mN/m，雾滴从在蜡质叶面上成珠变为平铺展开。（教学示意图：接触角仅为示意。）",
+ "Plain water": "清水",
+ "Organosilicone": "有机硅"
 }
