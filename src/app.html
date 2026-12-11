@@ -258,7 +258,7 @@ const TYPES = [
   what:"The most widely used spray adjuvant. A surfactant molecule with no electrical charge: an oil-loving tail and a water-loving head, typically alcohol ethoxylates, alkyl polyglucosides or (older) alkylphenol ethoxylates.",
   how:"Lowers the surface tension of spray water (about 72 mN/m) to roughly 30–35 mN/m, so droplets spread over the leaf instead of beading, and helps the active ingredient move into the waxy cuticle.",
   short:"0.25–0.5% v/v",
-  rate:"0.25–0.5% v/v (1–2 qt per 100 gal; 2.5–5 mL per L). Choose products with ≥80% active surfactant.",
+  rate:"0.25–0.5% v/v (2.5–5 mL per litre of spray). Choose products with ≥80% active surfactant.",
   use:"Many post-emergence herbicides (e.g. many sulfonylureas, 2,4-D, glyphosate products that carry no built-in surfactant), and many fungicides and insecticides where the label allows.",
   caution:"Lowest crop-injury risk among activators, but weaker cuticle penetration than oils. Products differ widely in quality; 'NIS' on a label does not tell you the % active.",
   refs:["hazen2000","penner2000","curran1999","stock1993"]},
@@ -290,7 +290,7 @@ const TYPES = [
   what:"About 80–85% paraffinic petroleum oil plus 15–20% emulsifier/surfactant.",
   how:"The oil softens and dissolves cuticular waxes, slows droplet drying, and the surfactant fraction gives wetting. Stronger penetration than NIS.",
   short:"1% v/v",
-  rate:"1% v/v (about 1 qt/acre; 2.5 L/ha in many labels).",
+  rate:"1% v/v (10 mL per litre of spray; about 2.3–2.5 L/ha on many labels).",
   use:"Lipophilic herbicides: ACCase grass herbicides (e.g. clethodim, sethoxydim), PPO contact herbicides, HPPD inhibitors (e.g. mesotrione), atrazine post, many ALS products where allowed.",
   caution:"More crop injury than NIS in hot, humid weather; some herbicides are antagonised when COC is replaced by NIS (or the reverse). Follow the label.",
   refs:["penner2000","curran1999","hazen2000"]},
@@ -298,7 +298,7 @@ const TYPES = [
   what:"Seed oils (soybean, canola/rapeseed, sunflower) converted to fatty-acid methyl esters, plus emulsifier.",
   how:"The most aggressive oil: dissolves cuticular wax better than petroleum oils, giving the fastest, highest uptake — especially valuable when weeds have a thick cuticle after drought or heat.",
   short:"0.5–1% v/v",
-  rate:"0.5–1% v/v (commonly 1.5–2 pt/acre).",
+  rate:"0.5–1% v/v (5–10 mL per litre of spray; commonly about 1.8–2.3 L/ha).",
   use:"Same partners as COC (ACCase, HPPD, ALS, PPO) where the label allows, particularly on stressed or large weeds.",
   caution:"Highest crop-injury risk of the activators; may be too 'hot' on crops in warm, humid conditions. Do not swap COC for MSO without checking the label.",
   refs:["penner2000","young","curran1999"]},
@@ -306,23 +306,23 @@ const TYPES = [
   what:"Oil (petroleum or methylated seed oil) with a much larger surfactant share, roughly 25–50%.",
   how:"Combines oil penetration with stronger wetting, so it works at lower rates than COC/MSO.",
   short:"0.5–1% v/v",
-  rate:"0.5–1% v/v (often 1 pt/acre).",
-  use:"Labels that allow 'COC or MSO' where lower volume per acre is wanted.",
+  rate:"0.5–1% v/v (5–10 mL per litre of spray; often about 1.2 L/ha).",
+  use:"Labels that allow 'COC or MSO' where a lower amount per hectare is wanted.",
   caution:"Composition varies widely between brands; check that a product meets the label's definition.",
   refs:["young","curran1999"]},
  {id:"vo",ic:"VOC",cls:"act",name:"Vegetable oil concentrate (non-methylated)",
   what:"Plain seed oils (soybean, canola) with emulsifier, not esterified.",
   how:"Penetrant like COC but usually less effective than MSO because unmodified triglycerides move through the cuticle more slowly.",
   short:"About 1% v/v",
-  rate:"About 1% v/v.",
+  rate:"About 1% v/v (10 mL per litre of spray).",
   use:"Where a seed-based oil is preferred and the label allows 'crop oil'.",
   caution:"Generally weaker than MSO on difficult weeds.",
   refs:["penner2000","hazen2000"]},
  {id:"ams",ic:"AMS",cls:"act",name:"Ammonium sulfate (AMS)",
   what:"A nitrogen fertilizer salt used in spray grade (fine, pure) form; also sold as liquid AMS.",
   how:"Two jobs: (1) sulfate ties up hard-water cations (Ca²⁺, Mg²⁺, Fe³⁺, Na⁺) before they bind to weak-acid herbicides; (2) ammonium boosts herbicide uptake into the plant.",
-  short:"8.5–17 lb/100 gal",
-  rate:"8.5–17 lb/100 gal (about 1–2% w/v; 10–20 g/L) or as calculated from a water test.",
+  short:"10–20 g per litre",
+  rate:"10–20 g per litre of spray (1–2% w/v), or as calculated from a water test.",
   use:"Glyphosate, glufosinate, 2,4-D amine, dicamba (only where label allows), many ALS and HPPD products.",
   caution:"Must be dissolved first, before the herbicide. Not compatible with some dicamba labels (raises volatility). Can corrode and add dust; use spray grade only.",
   refs:["thelen1995","nalewaja1993","ndsu_water","purdue_ams","unl_ams"]},
@@ -330,7 +330,7 @@ const TYPES = [
   what:"Liquid nitrogen fertilizer used as an adjuvant.",
   how:"Ammonium nitrogen increases uptake of many herbicides; also partly conditions water.",
   short:"2.5–5% v/v",
-  rate:"Commonly 1–2 qt/acre or 2.5–5% v/v when used as an adjuvant.",
+  rate:"Commonly 2.3–4.7 L/ha, or 2.5–5% v/v (25–50 mL per litre of spray), when used as an adjuvant.",
   use:"With COC/MSO for HPPD and ALS herbicides in corn, per label.",
   caution:"Heavy (specific gravity ~1.28–1.32), so nozzle flow changes — see the Density calculator. Can scorch leaves; check compatibility.",
   refs:["penner2000","curran1999","teejet"]},
@@ -353,8 +353,8 @@ const TYPES = [
  {id:"vra",ic:"VRA",cls:"util",name:"Volatility reduction agents (VRA)",
   what:"Buffering adjuvants (acetate- or carbonate-based) required with over-the-top dicamba to keep spray pH up and reduce vapour drift.",
   how:"Keep dicamba in its non-volatile salt form by preventing the spray solution from turning acidic.",
-  short:"40 fl oz/acre (dicamba 2026–27)",
-  rate:"2026–27 US dicamba labels: 40 fl oz/acre of an EPA-approved VRA in every application (double the earlier amount).",
+  short:"About 2.9 L/ha (dicamba 2026–27)",
+  rate:"2026–27 US dicamba labels: about 2.9 L/ha of an EPA-approved VRA in every application (converted from the US label; double the earlier amount).",
   use:"Only with products and labels that name them.",
   caution:"Only listed products count. Still must be combined with an approved drift reduction agent under the 2026 labels.",
   refs:["sdsu_dicamba","agripulse_dicamba","nalc_dicamba"]},
@@ -362,7 +362,7 @@ const TYPES = [
   what:"Polymers (polyacrylamide, polyethylene oxide, guar gum and other polysaccharides) or oil-emulsion types that change how the spray sheet breaks up.",
   how:"Increase droplet size and reduce the share of driftable fine droplets (often defined as < 150 µm or < 100 µm). Emulsion types can make the sheet break up earlier into larger, more uniform drops.",
   short:"Per label",
-  rate:"Per label; small rates (often 2–8 oz/100 gal).",
+  rate:"Per label; small rates (often about 0.15–0.6 mL per litre of spray).",
   use:"Near sensitive crops, homes or water; required on some labels (e.g. 2026 dicamba).",
   caution:"Polymer DRAs can be sheared apart by pumps and recirculation; effect depends on nozzle type (less benefit on air-induction nozzles). Very coarse droplets can reduce coverage for contact products.",
   refs:["hilz2013","epa_drt","asabe572","mcmullan2000"]},
@@ -386,7 +386,7 @@ const TYPES = [
   what:"Mostly silicone (polydimethylsiloxane) emulsions.",
   how:"Break foam so tanks fill accurately and pumps do not cavitate.",
   short:"A few mL per 100 L",
-  rate:"A few mL to oz per 100 gal; add at the start of filling.",
+  rate:"A few mL per 100 L of spray; add at the start of filling.",
   use:"Surfactant-heavy mixes, high agitation, soft water.",
   caution:"Prevention (add before agitation) works better than cure.",
   refs:["mcmullan2000"]},
@@ -432,7 +432,7 @@ const COMPARE = [
 /* ============================== WHAT'S NEW ============================== */
 const NEWS = [
  {when:"Feb 2026",title:"Dicamba over-the-top returns for 2026–27, with double the VRA",
-  body:"EPA re-registered three dicamba products for over-the-top use on tolerant soybean and cotton for the 2026 and 2027 seasons. Every application needs 40 fl oz/acre of an approved volatility reduction agent (twice the earlier amount) plus an approved drift reduction agent; the maximum is 1.0 lb/acre/year. Groups that sued over earlier registrations have challenged it again.",
+  body:"EPA re-registered three dicamba products for over-the-top use on tolerant soybean and cotton for the 2026 and 2027 seasons. Every application needs about 2.9 L/ha of an approved volatility reduction agent (twice the earlier amount) plus an approved drift reduction agent; the maximum dicamba dose is about 1.1 kg/ha per year. Groups that sued over earlier registrations have challenged it again. (Amounts converted from the US labels.)",
   refs:["sdsu_dicamba","agripulse_dicamba","nalc_dicamba"],tag:"Regulation"},
  {when:"Apr 2025",title:"ASTM E1519-25: updated adjuvant terminology",
   body:"The standard that defines adjuvant terms (activator, utility, surfactant, drift control agent, etc.) was revised; E1519-25 is the active edition, replacing the 2016/2020 and 2024 versions.",
@@ -484,8 +484,8 @@ function viewOverview(){
   <div class="kpis">
     <div class="kpi"><b>72 → 20</b><span>${t("mN/m: surface tension of water vs. with an organosilicone")}${c("knoche1994")}</span></div>
     <div class="kpi"><b>${t("2 classes")}</b><span>${t("activators and utility (special-purpose) adjuvants")}${c("hazen2000")}</span></div>
-    <div class="kpi"><b>1–2%</b><span>${t("usual AMS rate with glyphosate (8.5–17 lb/100 gal)")}${c("ndsu_water","unl_ams")}</span></div>
-    <div class="kpi"><b>40 oz/A</b><span>${t("VRA now required with over-the-top dicamba (2026–27)")}${c("sdsu_dicamba")}</span></div>
+    <div class="kpi"><b>1–2%</b><span>${t("usual AMS rate with glyphosate (10–20 g per litre)")}${c("ndsu_water","unl_ams")}</span></div>
+    <div class="kpi"><b>2.9 L/ha</b><span>${t("VRA now required with over-the-top dicamba (2026–27)")}${c("sdsu_dicamba")}</span></div>
   </div>
   <div class="card">
     <h3>${t("The family tree")}</h3>
@@ -513,7 +513,7 @@ function viewOverview(){
       <dt>${t("Sticker")}</dt><dd>${t("Helps residues stay on the leaf and resist rain.")}</dd>
       <dt>${t("Humectant")}</dt><dd>${t("Slows drying of droplets.")}</dd>
       <dt>${t("Antagonism")}</dt><dd>${t("When something in the tank (e.g. Ca²⁺ in hard water) lowers pesticide activity.")}${c("thelen1995")}</dd>
-      <dt>% v/v</dt><dd>${t("Volume of adjuvant per volume of spray: 1% v/v = 10 mL per litre = 1 gal per 100 gal.")}</dd>
+      <dt>% v/v</dt><dd>${t("Volume of adjuvant per volume of spray: 1% v/v = 10 mL per litre = 1 L per 100 L.")}</dd>
       <dt>${t("Carrier")}</dt><dd>${t("The liquid the pesticide is diluted in — usually water, sometimes liquid fertilizer.")}</dd>
     </dl>
   </div>
@@ -665,7 +665,7 @@ function recommend(q){
   if(p==="hppd"){ add(q.qWx==="humid"?"coc":"mso","Oil adjuvant + nitrogen is the standard system for HPPD herbicides; COC is milder than MSO in hot, humid weather.",["penner2000","curran1999"]); add("uan","UAN or AMS with the oil boosts activity.",["penner2000"]); }
   if(p==="ppo"){ add(q.qWx==="humid"?"nis":"coc","Contact PPO herbicides are usually used with COC or NIS; NIS lowers crop burn risk in hot, humid conditions.",["curran1999"]); W.push(t("Contact products need coverage: avoid very coarse droplets.")); }
   if(p==="aux"){ add("nis","Amine and choline formulations are often labelled with NIS; esters often need none.",["curran1999"]);
-     add("vra","Over-the-top dicamba (US 2026–27 labels) requires 40 fl oz/acre of an approved VRA; dicamba labels have also prohibited AMS (check the current label).",["sdsu_dicamba","nalc_dicamba"]);
+     add("vra","Over-the-top dicamba (US 2026–27 labels) requires about 2.9 L/ha of an approved VRA; dicamba labels have also prohibited AMS (check the current label).",["sdsu_dicamba","nalc_dicamba"]);
      add("dra","Auxins injure sensitive neighbours; use drift reduction (and DRAs where the label requires them).",["hilz2013","sdsu_dicamba"]);
      W.push(t("Clean the tank thoroughly afterwards — auxin residues injure sensitive crops.")); }
   if(p==="fung"){ add("dep","Protectant fungicides stay on the leaf surface; a sticker improves rainfastness.",["mcmullan2000"]); add("nis","A spreader improves coverage where the label allows.",["hazen2000"]); }
@@ -702,7 +702,7 @@ const waterState = {wCa:80,wMg:25,wNa:20,wK:5,wFe:0,wTank:200,tSlider:25,dCarrie
 function viewWater(){
   const S=waterState;
   const num=(id,lab,step,min,max)=>`<div><label for="${id}">${t(lab)}</label><input type="number" id="${id}" value="${S[id]}" step="${step}" min="${min}"${max!=null?` max="${max}"`:""}></div>`;
-  const tbl=[0,4,10,15,20,25,30,35,40].map(tc=>`<tr><td>${tc} °C</td><td>${(rhoWater(tc)/1000).toFixed(5)}</td><td>${(rhoWater(tc)/1000*8.3454).toFixed(3)}</td></tr>`).join("");
+  const tbl=[0,4,10,15,20,25,30,35,40].map(tc=>`<tr><td>${tc} °C</td><td>${(rhoWater(tc)/1000).toFixed(5)}</td><td>${rhoWater(tc).toFixed(2)}</td></tr>`).join("");
   const opt=(v,lab)=>`<option value="${v}" ${S.dCarrier===v?"selected":""}>${lab}</option>`;
   return `
   <h2>${t("Water: quality and density")}</h2>
@@ -726,7 +726,7 @@ function viewWater(){
    <div id="rhoOut"></div>
    <div id="rhoChart"></div>
    <details><summary class="small"><b>${t("Table")}</b></summary>
-    <div class="tscroll" style="margin-top:8px"><table><thead><tr><th>${t("Temp")}</th><th>${t("Density (g/mL)")}</th><th>lb / US gal</th></tr></thead><tbody>${tbl}</tbody></table></div></details>
+    <div class="tscroll" style="margin-top:8px"><table><thead><tr><th>${t("Temp")}</th><th>${t("Density (g/mL)")}</th><th>kg/m³</th></tr></thead><tbody>${tbl}</tbody></table></div></details>
    <div class="note small">${t("Across normal spraying temperatures, water density changes by less than 0.5%, so it barely affects nozzle output. What matters is the density (specific gravity) of the <i>mix</i>, below.")}</div>
   </div>
 
@@ -770,16 +770,16 @@ function renderWater(){
   const cls=hard<=60?["Soft","good"]:hard<=120?["Moderately hard","good"]:hard<=180?["Hard","warn"]:["Very hard","bad"];
   const lb=0.005*Na+0.002*K+0.009*Ca+0.014*Mg+0.042*Fe;
   const gL=lb*1.19826; // 1 lb/100 gal = 1.198 g/L
-  const minLb=Math.max(lb,8.5);
+  const minLb=Math.max(lb,8.5); // NDSU minimum, 8.5 lb/100 gal ≈ 10.2 g/L
   $("#hardOut").innerHTML=`<div class="out"><div class="row">
     <div><span class="small">${t("Hardness")}</span><b class="big">${hard.toFixed(0)} ppm</b><span class="pill" style="background:var(--${cls[1]}-bg);color:var(--${cls[1]})">${t(cls[0])}</span></div>
-    <div><span class="small">${t("AMS to neutralise cations")}</span><b class="big">${lb.toFixed(1)} lb/100 gal</b><span class="small">${t("= {g} g/L · {kg} kg for {tank} L",{g:gL.toFixed(1),kg:(gL*tank/1000).toFixed(2),tank})}</span></div>
-    <div><span class="small">${t("Practical rate (≥ 8.5 lb/100 gal)")}</span><b class="big">${(minLb*1.19826*tank/1000).toFixed(2)} kg</b><span class="small">${t("for {tank} L ({g} g/L)",{tank,g:(minLb*1.19826).toFixed(1)})}</span></div>
+    <div><span class="small">${t("AMS to neutralise cations")}</span><b class="big">${gL.toFixed(1)} g/L</b><span class="small">${t("{kg} kg for {tank} L",{kg:(gL*tank/1000).toFixed(2),tank})}</span></div>
+    <div><span class="small">${t("Practical rate (at least 10 g/L)")}</span><b class="big">${(minLb*1.19826*tank/1000).toFixed(2)} kg</b><span class="small">${t("for {tank} L ({g} g/L)",{tank,g:(minLb*1.19826).toFixed(1)})}</span></div>
    </div></div>
-   <p class="small muted">${t("NDSU advises at least 8.5 lb/100 gal unless water needs more; many glyphosate labels say 8.5–17 lb/100 gal.")}${c("ndsu_water","unl_ams")} ${t("Dissolve AMS completely before adding the herbicide. Some dicamba labels forbid AMS.")}</p>`;
+   <p class="small muted">${t("NDSU advises at least about 10 g per litre unless the water needs more; many glyphosate labels say about 10–20 g per litre. (The NDSU equation is in US units; the app converts it to g/L.)")}${c("ndsu_water","unl_ams")} ${t("Dissolve AMS completely before adding the herbicide. Some dicamba labels forbid AMS.")}</p>`;
   const tc=+$("#tSlider").value; $("#tVal").textContent=tc;
   const r=rhoWater(tc);
-  $("#rhoOut").innerHTML=`<div class="out"><b class="big">${(r/1000).toFixed(5)} g/mL</b><span class="small">${r.toFixed(2)} kg/m³ · ${(r/1000*8.3454).toFixed(3)} lb/US gal · ${t("{p}% lighter than at 4 °C",{p:Math.max(0,(1-r/rhoWater(4))*100).toFixed(2)})}</span></div>`;
+  $("#rhoOut").innerHTML=`<div class="out"><b class="big">${(r/1000).toFixed(5)} g/mL</b><span class="small">${r.toFixed(2)} kg/m³ · ${t("{p}% lighter than at 4 °C",{p:Math.max(0,(1-r/rhoWater(4))*100).toFixed(2)})}</span></div>`;
   $("#rhoChart").innerHTML=rhoChart(tc);
   const car=$("#dCarrier").value; $("#dCustom").disabled=car!=="custom";
   const sgC=car==="custom"?(parseFloat($("#dCustom").value)||1):parseFloat(car);
@@ -795,8 +795,8 @@ function renderWater(){
   $("#mixOut").innerHTML=`<div class="out"><div class="row">
    <div><span class="small">${t("Adjuvant for this tank")}</span><b class="big">${(tv*pc*10).toFixed(1)} mL</b></div>
    <div><span class="small">${t("Per hectare")}</span><b class="big">${(sv*pc*10/1000).toFixed(2)} L/ha</b></div>
-   <div><span class="small">${t("Per acre")}</span><b class="big">${(sv*pc*10/1000/2.4711*33.814).toFixed(1)} fl oz/ac</b></div></div></div>
-   <p class="small muted">${t("1% v/v = 10 mL per litre. {v} L/ha = {g} US gal/acre.",{v:sv,g:(sv/9.354).toFixed(1)})}</p>`;
+   <div><span class="small">${t("Per 100 L of spray")}</span><b class="big">${(pc*1000).toFixed(0)} mL</b></div></div></div>
+   <p class="small muted">${t("1% v/v = 10 mL per litre = 1 L per 100 L.")}</p>`;
 }
 function rhoChart(tSel){
   const W=600,H=200,pl=58,pb=30,pt=12,pr=12;
