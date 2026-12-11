@@ -61,6 +61,7 @@ h4{font:700 15px/1.3 var(--f-body);margin:12px 0 4px}
 .lede{color:var(--muted);margin:0 0 18px;max-width:70ch}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:0 0 14px}
 .card.myth{background:var(--drop-soft);border-color:var(--drop);padding:0 18px;margin-bottom:8px}.card.myth p{margin:0 0 8px}
+.card.myth>ul{margin:0 0 6px;padding-left:20px}.card.myth>ul li{margin:6px 0}.card.myth .deep{margin:10px 0}
 .myths-h{margin:22px 0 10px;scroll-margin-top:12px}
 a.mythlink{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;text-decoration:none;color:inherit;background:var(--drop-soft);border-color:var(--drop)}
 a.mythlink b{font-size:16px}a.mythlink .small{flex:1 1 200px}a.mythlink .go{font-size:22px;color:var(--drop);margin-left:auto}
@@ -438,23 +439,8 @@ const TYPES = [
   short:"0.25–0.5% v/v",
   rate:"0.25–0.5% v/v (2.5–5 mL per litre of spray). Choose products with ≥80% active surfactant.",
   use:"Many post-emergence herbicides (e.g. many sulfonylureas, 2,4-D, glyphosate products that carry no built-in surfactant), and many fungicides and insecticides where the label allows.",
-  caution:"Lowest crop-injury risk among activators, but weaker cuticle penetration than oils. Products differ widely in quality; 'NIS' on a label does not tell you the % active.",
-  refs:["hazen2000","penner2000","curran1999","stock1993"],
-  more:[
-   {kind:"myth",h:"Why dish soap (洗洁精) is not an adjuvant",items:[
-    ["Dish soap does contain surfactants, mostly anionic (negatively charged) ones, so it does lower surface tension. That is why people try it. But it is made for greasy plates, not for leaves or pesticides, and extension guides say not to use products made for household use.",["jordan_ws7"]],
-    ["<b>Too weak, and the strength is unknown.</b> Most liquid detergents contain only about 10–20% surfactant, and the bottle does not say how much. Herbicide labels that ask for a surfactant usually want one with 75% or more active ingredient.",["jordan_ws7"]],
-    ["<b>Scum in hard water.</b> Household soaps and detergents combine with the calcium and magnesium in hard water to form a precipitate or scum. That wastes the surfactant and can block filters and nozzles; agricultural surfactants do not do this.",["jordan_ws7","whitford_water"]],
-    ["<b>Foam.</b> Anionic surfactants foam strongly: the tank overflows, measuring is poor and the pump draws in air.",["jordan_ws7","mcmullan2000"]],
-    ["<b>Extra ingredients.</b> Salt (added as a thickener), fragrance, dye, preservatives and sometimes antibacterial agents, none of them tested on crops."],
-    ["<b>It strips leaf wax.</b> A grease cutter can damage the waxy cuticle of crop leaves, causing scorch and letting the herbicide into the crop as well as the weed.",["stock1993"]],
-    ["<b>Charge clash.</b> Negatively charged surfactants can pair with positively charged herbicides such as diquat and reduce their activity.",["hazen2000"]],
-    ["<b>Off-label.</b> When a label names the adjuvant type and quality, dish soap does not meet it, so a failed spray or crop injury is at your own risk.",["jordan_ws7"]]]},
-   {kind:"warn",h:"Dishwasher (machine) detergent is worse",items:[
-    ["Machine dishwasher detergent is strongly alkaline (soda ash, silicates, sometimes bleach). In the tank it speeds up the breakdown of many pesticides (alkaline hydrolysis), and it can burn leaves. Never use it.",["whitford_water"]]]},
-   {kind:"ok",h:"What to use instead",items:[
-    ["A labelled non-ionic surfactant at the label rate, often 0.25% v/v (250 mL per 100 L of spray). Per acre it costs far less than one failed herbicide spray.",["jordan_ws7","curran1999"]]]}
-  ]},
+  caution:"Lowest crop-injury risk among activators, but weaker cuticle penetration than oils. Products differ widely in quality; 'NIS' on a label does not tell you the % active. Dish soap is not a substitute: see “Common myths” on the Overview.",
+  refs:["hazen2000","penner2000","curran1999","stock1993"]},
  {id:"cat",ic:"CAT",cls:"act",name:"Cationic surfactant",
   what:"Positively charged surfactants, mainly ethoxylated fatty amines such as POE-tallowamine (POEA), long used inside glyphosate formulations.",
   how:"Strong wetting and uptake enhancement, especially for weak-acid herbicides like glyphosate.",
@@ -994,8 +980,13 @@ function typeCard(x){
      <dt>${t("Used with")}</dt><dd>${t(x.use)}</dd>
      <dt>${t("Cautions")}</dt><dd>${t(x.caution)}</dd>
      <dt>${t("Sources")}</dt><dd>${c(...x.refs)}</dd>
-   </dl>${(x.more||[]).map(m=>`<div class="deep ${m.kind}"><h4>${t(m.h)}</h4>${m.table?`<div class="tscroll cmp3"><table><thead><tr><th></th>${m.table.head.map(h=>`<th>${t(h)}</th>`).join("")}</tr></thead><tbody>${m.table.rows.map(([r,...v])=>`<tr><th scope="row">${t(r)}</th>${v.map(x=>`<td class="${x==="✓"?"yes":x==="✗"?"no":"some"}">${x.length>1?t(x):x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:""}<ul>${m.items.map(([txt,refs])=>`<li>${t(txt)}${refs?c(...refs):""}</li>`).join("")}</ul></div>`).join("")}</div></details>`;
+   </dl>${deepBoxes(x.more)}</div></details>`;
 }
+/* the boxes under a type card (and in the dish-soap myth card): myth, warning, ok or note, each with a list */
+function deepBoxes(more){
+  return (more||[]).map(m=>`<div class="deep ${m.kind}"><h4>${t(m.h)}</h4>${m.table?`<div class="tscroll cmp3"><table><thead><tr><th></th>${m.table.head.map(h=>`<th>${t(h)}</th>`).join("")}</tr></thead><tbody>${m.table.rows.map(([r,...v])=>`<tr><th scope="row">${t(r)}</th>${v.map(x=>`<td class="${x==="✓"?"yes":x==="✗"?"no":"some"}">${x.length>1?t(x):x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:""}${deepList(m.items)}</div>`).join("");
+}
+const deepList=items=>`<ul>${items.map(([txt,refs])=>`<li>${t(txt)}${refs?c(...refs):""}</li>`).join("")}</ul>`;
 
 function viewCompare(){
   const rows = COMPARE.map(r=>`<tr><td><b>${r.k}</b></td><td>${r.st}</td><td>${t(r.rate)}</td>
@@ -1268,10 +1259,26 @@ function mythLec(){ return `<details class="card myth">
     <a class="more" href="#types" data-go="lec">${t("More: lecithin-based penetrants")} ›</a>
   </details>`; }
 /* the dish soap myth card (Overview only: one copy of each myth) */
-function mythSoap(){ return `<details class="card myth">
+/* dish soap is not an adjuvant (nor an NIS: it is mostly anionic), so its full explanation lives here, not in a type card */
+const SOAP_MORE=[
+   {kind:"myth",h:"Why dish soap (洗洁精) is not an adjuvant",items:[
+    ["Dish soap does contain surfactants, mostly anionic (negatively charged) ones, so it does lower surface tension. That is why people try it. But it is made for greasy plates, not for leaves or pesticides, and extension guides say not to use products made for household use.",["jordan_ws7"]],
+    ["<b>Too weak, and the strength is unknown.</b> Most liquid detergents contain only about 10–20% surfactant, and the bottle does not say how much. Herbicide labels that ask for a surfactant usually want one with 75% or more active ingredient.",["jordan_ws7"]],
+    ["<b>Scum in hard water.</b> Household soaps and detergents combine with the calcium and magnesium in hard water to form a precipitate or scum. That wastes the surfactant and can block filters and nozzles; agricultural surfactants do not do this.",["jordan_ws7","whitford_water"]],
+    ["<b>Foam.</b> Anionic surfactants foam strongly: the tank overflows, measuring is poor and the pump draws in air.",["jordan_ws7","mcmullan2000"]],
+    ["<b>Extra ingredients.</b> Salt (added as a thickener), fragrance, dye, preservatives and sometimes antibacterial agents, none of them tested on crops."],
+    ["<b>It strips leaf wax.</b> A grease cutter can damage the waxy cuticle of crop leaves, causing scorch and letting the herbicide into the crop as well as the weed.",["stock1993"]],
+    ["<b>Charge clash.</b> Negatively charged surfactants can pair with positively charged herbicides such as diquat and reduce their activity.",["hazen2000"]],
+    ["<b>Off-label.</b> When a label names the adjuvant type and quality, dish soap does not meet it, so a failed spray or crop injury is at your own risk.",["jordan_ws7"]]]},
+   {kind:"warn",h:"Dishwasher (machine) detergent is worse",items:[
+    ["Machine dishwasher detergent is strongly alkaline (soda ash, silicates, sometimes bleach). In the tank it speeds up the breakdown of many pesticides (alkaline hydrolysis), and it can burn leaves. Never use it.",["whitford_water"]]]},
+   {kind:"ok",h:"What to use instead",items:[
+    ["A labelled non-ionic surfactant at the label rate, often 0.25% v/v (250 mL per 100 L of spray). Per acre it costs far less than one failed herbicide spray.",["jordan_ws7","curran1999"]]]}];
+function mythSoap(){ const [why,...rest]=SOAP_MORE; return `<details class="card myth">
     <summary><h3>${t("Myth: “dish soap (洗洁精) works as an adjuvant”")}</h3></summary>
-    <p>${t("No. It is too weak, forms scum in hard water and foams in the tank, and machine dishwasher detergent even breaks pesticides down. Use a labelled non-ionic surfactant.")}${c("jordan_ws7")}</p>
-    <a class="more" href="#types" data-go="nis">${t("More: why dish soap is not an adjuvant")} ›</a>
+    ${deepList(why.items)}
+    ${deepBoxes(rest)}
+    <a class="more" href="#types" data-go="nis">${t("Non-ionic surfactant (NIS)")} ›</a>
   </details>`; }
 /* the ULV myth card (Overview only: one copy of each myth) */
 function mythUlv(){ return `<details class="card myth">

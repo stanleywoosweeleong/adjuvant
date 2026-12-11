@@ -196,7 +196,6 @@
  "Low humidity, high temperature, fine droplets, low carrier volumes (aerial, drones).": "低濕度、高溫、細霧滴、低稀釋液量（航空、無人機）。",
  "Low-rate AMS replacements are convenient but should be checked against your actual water hardness.": "低用量的 AMS 替代品使用方便，但應依實際水質硬度確認是否足夠。",
  "Lowers the surface tension of spray water (about 72 mN/m) to roughly 30–35 mN/m, so droplets spread over the leaf instead of beading, and helps the active ingredient move into the waxy cuticle.": "將噴霧用水的表面張力（約 72 mN/m）降至約 30–35 mN/m，使霧滴在葉面展開而非形成水珠，並幫助有效成分進入蠟質角質層。",
- "Lowest crop-injury risk among activators, but weaker cuticle penetration than oils. Products differ widely in quality; 'NIS' on a label does not tell you the % active.": "在活化劑中作物藥害風險最低，但角質層滲透力不如油類。產品品質差異極大；標示上的「NIS」並不代表有效成分百分比。",
  "MSO gives better uptake through thick cuticles of drought-stressed grasses.": "MSO 對乾旱逆境禾本科雜草的厚角質層有較佳的吸收效果。",
  "MSO in hot, humid weather raises crop-injury risk.": "在炎熱潮濕天候使用 MSO 會提高作物藥害風險。",
  "Magnesium (ppm)": "鎂（ppm）",
@@ -597,5 +596,6 @@
  "No. Most farm drones spray about 4–11 L per acre: low volume, not ultra-low volume. True ULV products are special oil-based products sprayed undiluted; cutting the water for an ordinary product makes it evaporate and drift.": "不是。大多數農用無人機每英畝噴約 4–11 公升：這是低容量，不是超低容量。真正的超低容量產品是專用的油基製劑，不加水直接噴；普通農藥少兌水，只會蒸發和飄移。",
  "No. 有机硅 is the organosilicone super-spreader, a surfactant that helps a spray spread and get into the leaf. Crops green up only because the fertilizer it is mixed with spreads and enters better.": "不是。有機矽是有機矽超級展著劑，一種幫助藥液展開、進入葉片的界面活性劑。作物變綠，只是因為和它混用的肥料展得更開、進得更多。",
  "Not every adjuvant helps, and Malaysian drone rules apply: see below. Jar-test new mixes.": "不是每種助劑都有效，而且馬來西亞的無人機規定必須遵守：見下文。新的混配要先做瓶試。",
- "Plant stage, water pH, spray volume and dose all matter: see “When not to use it” below.": "植株階段、水的 pH、噴液量和用量都有影響：見下文「什麼時候不宜使用」。"
+ "Plant stage, water pH, spray volume and dose all matter: see “When not to use it” below.": "植株階段、水的 pH、噴液量和用量都有影響：見下文「什麼時候不宜使用」。",
+ "Lowest crop-injury risk among activators, but weaker cuticle penetration than oils. Products differ widely in quality; 'NIS' on a label does not tell you the % active. Dish soap is not a substitute: see “Common myths” on the Overview.": "在活化劑中作物藥害風險最低，但角質層滲透力不如油類。產品品質差異極大；標示上的「NIS」並不代表有效成分百分比。洗潔精不能代替：見概覽的「常見誤區」。"
 }
