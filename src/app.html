@@ -904,12 +904,7 @@ function viewOverview(){
     <p>${t("Two more mix-ups: it is the surfactant that goes into the tank first, not last, because its acid conditions the water before the pesticide arrives; and only blends that contain an acid lower pH much.")}${c("li700_au","li700_ca")}</p>
     <a class="more" href="#types" data-go="lec">${t("More: lecithin-based penetrants")} ›</a>
   </details>
-  <details class="card myth">
-    <summary><h3>${t("Myth: “drone spraying is ULV, so any pesticide works with less water”")}</h3></summary>
-    <p>${t("Most farm drones spray about 4–11 L per acre. That is low volume, not ultra-low volume, which is below about 2 L per acre and uses special oil-based ULV products sprayed undiluted. Cutting the water for an ordinary product gives small droplets that evaporate and drift; in a wheat trial the lowest drone volume gave poorer deposition and control.")}${c("matthews2014","wang2019","fao_ulv")}</p>
-    <p>${t("A suitable drone adjuvant (飞防助剂) can slow evaporation, cut drift and improve deposition, but not every product does. In Malaysia, drone sprays must use registered pesticides exactly as the label describes.")}${c("wangl2024","liu2022","caam2021")}</p>
-    <a class="more" href="#types" data-go="ulv">${t("More: ULV and drone adjuvants")} ›</a>
-  </details>
+${mythUlv()}
   <div class="card">
     <h3>${t("Key terms")}</h3>
     <dl class="small terms">
@@ -1261,6 +1256,13 @@ function firstLastCard(){
    <div class="note small">${t("<b>The label decides.</b> Some products state their own order: dicamba labels, for example, say exactly when to add the volatility reduction agent and the drift reduction agent. An adjuvant already built into a product goes in with that product.")}${c("sdsu_dicamba","green2007")}</div>
   </div>`;
 }
+/* the ULV myth card: on the Overview with the other myths, and on the Mixing tab */
+function mythUlv(){ return `<details class="card myth">
+    <summary><h3>${t("Myth: “drone spraying is ULV, so any pesticide works with less water”")}</h3></summary>
+    <p>${t("Most farm drones spray about 4–11 L per acre. That is low volume, not ultra-low volume, which is below about 2 L per acre and uses special oil-based ULV products sprayed undiluted. Cutting the water for an ordinary product gives small droplets that evaporate and drift; in a wheat trial the lowest drone volume gave poorer deposition and control.")}${c("matthews2014","wang2019","fao_ulv")}</p>
+    <p>${t("A suitable drone adjuvant (飞防助剂) can slow evaporation, cut drift and improve deposition, but not every product does. In Malaysia, drone sprays must use registered pesticides exactly as the label describes.")}${c("wangl2024","liu2022","caam2021")}</p>
+    <a class="more" href="#types" data-go="ulv">${t("More: ULV and drone adjuvants")} ›</a>
+  </details>`; }
 function viewMix(){
   return `
   <h2>${t("Tank-mixing order & jar test")}</h2>
@@ -1286,6 +1288,7 @@ function viewMix(){
    </ol>
    <p class="small muted">${c("whitford_adj","mcmullan2000")}</p>
   </div>
+  ${mythUlv()}
   <div class="warnbox">${t("Wear the PPE on the label while mixing. Never mix concentrates together without water.")}</div>`;
 }
 let picked=[], shuffled=null;
@@ -1313,7 +1316,6 @@ function viewSources(){
   <p class="lede">${t("Every numbered citation in the app. Tap a number anywhere to jump here.")}</p>
   <ol class="refs">${REFS.map(r=>`<li id="ref-${r[0]}" lang="en">${r[1]}${r[2]?` <a href="${r[2]}" target="_blank" rel="noopener">${t("link")} ↗</a>`:""}</li>`).join("")}</ol>
   <div class="card small"><b>${t("About this app.")}</b> ${t("Educational summary of published research, extension guides and regulatory notices as of December 2026. It does not replace a pesticide label, a local agronomist or your national regulator (in Malaysia, the Pesticides Board / Department of Agriculture). Brand names are avoided on purpose.")}</div>
-  <div class="card small"><b>${t("Made by")}</b> <a class="wb-link" href="https://woobrothers.my/" translate="no">Woo Brothers · woobrothers.my</a></div>
   <div class="card small"><b>${t("Translations.")}</b> ${t("The Chinese and Malay text was machine-assisted; references are kept in their original language. If a translation and the English differ, the English and the cited source take precedence.")}</div>`;
 }
 

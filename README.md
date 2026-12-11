@@ -23,7 +23,7 @@ The bar at the bottom works like a music player: it shows the section you are on
 
 ## Share and Woo Brothers
 
-The share button (top right, next to the language button) opens the standard Woo Brothers share box: a QR code of the app's address (made offline with `make_qr.py`, embedded as SVG; a print copy is in `qr.svg`), the **More apps: Woo Brothers · woobrothers.my** link, the address, **Share on WhatsApp**, **Copy link** and, on phones, **More…**. The same plain link to https://woobrothers.my/ also sits at the foot of every page and in the About card on Sources, with no `nofollow` and never translated (APP-STANDARDS sections 3 and 7).
+The share button (top right, next to the language button) opens the standard Woo Brothers share box: a QR code of the app's address (made offline with `make_qr.py`, embedded as SVG; a print copy is in `qr.svg`), the **More apps: Woo Brothers · woobrothers.my** link, the address, **Share on WhatsApp**, **Copy link** and, on phones, **More…**. The same plain link to https://woobrothers.my/ also sits at the foot of every page, with no `nofollow` and never translated (APP-STANDARDS sections 3 and 7).
 
 ## Abbreviations
 
