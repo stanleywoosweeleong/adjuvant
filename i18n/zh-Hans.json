@@ -49,7 +49,6 @@
  "Benefit is small in humid conditions.": "在潮湿条件下效益较小。",
  "Bio-based & green surfactants": "生物基与绿色表面活性剂",
  "Biologicals such as <i>Bacillus thuringiensis</i> and insect viruses.": "生物农药，如<i>苏云金芽孢杆菌</i>和昆虫病毒。",
- "Both are surfactants. NIS gives good wetting with very low crop risk. Organosilicones spread far further and can enter stomata, cutting the rain-free period — useful when rain is near, but they are pH-sensitive and can run off if overdosed.": "两者均为表面活性剂。非离子表面活性剂润湿性好，作物风险很低。有机硅展布范围大得多，并可进入气孔，缩短所需无雨时间——在即将降雨时很有用，但对 pH 敏感，过量时可能流失。",
  "Break foam so tanks fill accurately and pumps do not cavitate.": "消除泡沫，使药箱加注准确、泵不发生气蚀。",
  "Buffer alkaline water to the pH range the label states, to slow alkaline hydrolysis.": "将碱性水缓冲至标签规定的 pH 范围，以减缓碱性水解。",
  "Built into many glyphosate products ('fully loaded' formulations).": "已内置于许多草甘膦产品中（“全配方”制剂）。",
@@ -928,7 +927,6 @@
  "Water conditioner: ties up the calcium, magnesium and iron in hard water (AMS, EDTA, citric acid). It is for hard water, not for high pH. Citric acid is the exception that does both.": "水质调理剂：把硬水里的钙、镁、铁锁住（硫酸铵、EDTA、柠檬酸）。它是用来处理硬水的，不是处理高 pH。柠檬酸是例外，两样都能做。",
  "How to choose: test the water first. High pH with an insecticide or fungicide that breaks down in alkaline water: acidifier or buffer. Hard water with glyphosate or glufosinate: water conditioner. Water that is both: a product that does both, only if the pesticide label allows it.": "怎么选：先测水。pH 高，又用在碱性水中容易分解的杀虫剂或杀菌剂：用酸化剂或缓冲剂。硬水配草甘膦或草铵膦：用水质调理剂。水又硬又碱：用两样都能做的产品，但前提是农药标签允许。",
  "Solvents, carriers, fillers, dyes, fragrances and propellants are there mainly to make the product a stable liquid or powder that is easy to mix.": "溶剂、载体、填料、色素、香精和推进剂主要是为了让产品成为稳定、容易调配的液体或粉剂。",
- "Both are oil + emulsifier. MSO (esterified seed oil) dissolves leaf wax more readily, so it gives more uptake on drought-stressed weeds with thick cuticles — but also more crop injury in hot weather. COC is the milder default for many grass herbicides.": "两者均为油 + 乳化剂。甲酯化植物油更易溶解叶面蜡质，因此对角质层较厚的干旱胁迫杂草吸收更好——但在高温天气下作物药害也更大。作物油是许多禾本科除草剂较温和的默认选择。",
  "Why it can look like a fertilizer: it is often sold as a “foliar fertilizer booster”, or already mixed into foliar feeds. It can help the feed spread and get into the leaf, but it adds no nutrients itself.": "为什么它看起来像肥料：它常被标为“叶面肥增效剂”出售，或已经混在叶面肥里。它能帮助叶面肥展布并进入叶片，但它本身不提供任何养分。",
  "Dish soap does contain surfactants, so it does lower surface tension. That is why people try it. But it is made for greasy plates, not for leaves or pesticides, and extension guides say not to use products made for household use.": "洗洁精确实含有表面活性剂，所以能降低表面张力，这就是有人拿来用的原因。但它是为油腻的碗碟设计的，不是为叶片或农药；推广指南明确说不要使用家用产品。",
  "<b>Too weak, and the strength is unknown.</b> Most liquid detergents contain only about 10–20% surfactant, and the bottle does not say how much. Herbicide labels that ask for a surfactant usually want one with 75% or more active ingredient.": "<b>太弱，而且浓度不明。</b>大多数液体洗涤剂只含约 10–20% 的表面活性剂，瓶子上也不写含量。要求加表面活性剂的除草剂标签，通常要求有效成分 75% 或以上。",
@@ -968,5 +966,7 @@
  "Many glyphosate labels say about 10–20 g per litre. NDSU says about 5 g per litre overcomes most hard-water problems. (The NDSU equation is in US units; the app converts it to g/L.)": "许多草甘膦标签建议每升约 10–20 g。NDSU 指出每升约 5 g 就能解决大多数硬水问题。（NDSU 公式使用美制单位，本应用已换算为 g/L。）",
  "{d} kg/L at 25 °C": "25 °C 时为 {d} kg/L",
  "pH scale from 3 to 10: most pesticides work best between 4 and 7, and some break apart in alkaline water": "pH 刻度 3 到 10：大多数农药在 4 到 7 之间效果最好，有些在碱性水中会分解",
- "Chart: water at pH 8.5. An acidifier drops it to about 5, then it drifts back to about 7 as other products go in. A buffer brings it to about 6 and holds it there. Too much acidifier leaves it near 3.5.": "图表：水的 pH 为 8.5。酸化剂把它降到约 5，加入其他产品后又回升到约 7。缓冲剂把它调到约 6 并保持不变。酸化剂加太多则停在约 3.5。"
+ "Chart: water at pH 8.5. An acidifier drops it to about 5, then it drifts back to about 7 as other products go in. A buffer brings it to about 6 and holds it there. Too much acidifier leaves it near 3.5.": "图表：水的 pH 为 8.5。酸化剂把它降到约 5，加入其他产品后又回升到约 7。缓冲剂把它调到约 6 并保持不变。酸化剂加太多则停在约 3.5。",
+ "Both are surfactants. NIS gives good wetting with low crop risk at the label rate. Organosilicones spread far further and can enter stomata, cutting the rain-free period — useful when rain is near. But they break down in acidic or strongly alkaline water, and above about 0.1% they often damage leaves.": "两者均为表面活性剂。按标签用量，非离子表面活性剂润湿性好，作物风险低。有机硅展布范围大得多，并可进入气孔，缩短所需无雨时间——在即将降雨时很有用。但它在酸性或强碱性水中会分解，浓度超过约 0.1% 时常会伤叶。",
+ "Both are oil + emulsifier. MSO (esterified seed oil) dissolves leaf wax more readily, so it gives more uptake on drought-stressed weeds with thick cuticles — but also more crop injury in hot weather, and it costs more. COC (a petroleum oil) is milder. Neither is used with glufosinate, and oils weaken glyphosate: follow the herbicide label.": "两者均为油 + 乳化剂。甲酯化植物油更易溶解叶面蜡质，因此对角质层较厚的干旱胁迫杂草吸收更好——但在高温天气下作物药害也更大，而且价格更高。作物油（石油类油）较温和。两者都不与草铵膦一起用，油类还会削弱草甘膦：请按除草剂标签使用。"
 }

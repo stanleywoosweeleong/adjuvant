@@ -894,12 +894,12 @@ const TYPES = [
 /* ============================== COMPARISON ============================== */
 // Qualitative scores 1–5 are an editorial synthesis of the cited reviews, not measured data.
 const COMPARE = [
- {k:"NIS",st:"30–35",rate:"0.25–0.5% v/v",wet:3,pen:2,rain:2,safe:5,best:"Insecticides and fungicides where the label asks for it; glyphosate products without surfactant",refs:["penner2000","curran1999"]},
+ {k:"NIS",st:"30–35",rate:"0.25–0.5% v/v",wet:3,pen:2,rain:2,safe:5,best:"Insecticides and fungicides where the label asks for it; glyphosate products without surfactant",refs:["pnw_adj","ndsu_water"]},
  {k:"OSS",st:"20–23",rate:"0.025–0.1% v/v",wet:5,pen:3,rain:5,safe:3,best:"Pests under the leaves or in a dense canopy; rain soon. Lowest label rate",refs:["knoche1994","field1988","cowles2000"]},
  {k:"DEP",n:"Sticker",st:"—",rate:"Per label",wet:2,pen:1,rain:4,safe:5,best:"Copper, mancozeb and other protectant fungicides that stay on the leaf",refs:["deputter2016","psu_rain","pnw_adj"]},
- {k:"COC",st:"~30–35",rate:"1% v/v",wet:3,pen:4,rain:3,safe:3,best:"Mainly herbicides: grass herbicides (ACCase), PPO, HPPD",refs:["penner2000","curran1999","ndsu_water"]},
- {k:"MSO",st:"~30–35",rate:"0.5–1% v/v",wet:3,pen:5,rain:3,safe:2,best:"Mainly herbicides: same as COC, on stressed or large weeds",refs:["penner2000","young"]},
- {k:"AMS",st:"~72",rate:"1–2% w/v",wet:1,pen:3,rain:1,safe:4,best:"Glufosinate-ammonium (GA), glyphosate, hard water",refs:["thelen1995","nalewaja1993"]},
+ {k:"COC",st:"~30–35",rate:"1% v/v",wet:3,pen:4,rain:3,safe:3,best:"Mainly herbicides: grass herbicides (ACCase), PPO, HPPD",refs:["penner2000","ndsu_water"]},
+ {k:"MSO",st:"~30–35",rate:"0.5–1% v/v",wet:3,pen:5,rain:3,safe:2,best:"Mainly herbicides: same as COC, on stressed or large weeds",refs:["penner2000","ndsu_water","young"]},
+ {k:"AMS",st:"~72",rate:"1–2% w/v",wet:1,pen:3,rain:1,safe:4,best:"Glufosinate-ammonium (GA), glyphosate, hard water",refs:["ndsu_water","thelen1995","nalewaja1993"]},
  {k:"DRA",st:"—",rate:"Per label",wet:1,pen:1,rain:1,safe:5,best:"Near sensitive crops, homes or water; required on some labels.",refs:["hilz2013"]},
 ];
 
@@ -1985,10 +1985,10 @@ function viewCompare(){
   <h3 class="myths-h">${t("See it happen")}</h3>
   <div class="scenes">${sceneBox("fx")}${sceneBox("drift")}</div>
   <div class="grid g2">
-   <details class="card fold"><summary><h3>${t("NIS vs organosilicone")}</h3></summary><p>${t("Both are surfactants. NIS gives good wetting with very low crop risk. Organosilicones spread far further and can enter stomata, cutting the rain-free period — useful when rain is near, but they are pH-sensitive and can run off if overdosed.")}${c("knoche1994","field1988")}</p></details>
+   <details class="card fold"><summary><h3>${t("NIS vs organosilicone")}</h3></summary><p>${t("Both are surfactants. NIS gives good wetting with low crop risk at the label rate. Organosilicones spread far further and can enter stomata, cutting the rain-free period — useful when rain is near. But they break down in acidic or strongly alkaline water, and above about 0.1% they often damage leaves.")}${c("knoche1994","field1988","pnw_adj")}</p></details>
    <details class="card fold"><summary><h3>${t("Sticker vs spreader")}</h3></summary><p>${t("A spreader (non-ionic surfactant or organosilicone) makes each droplet cover more leaf. A sticker (latex, pinolene) helps the deposit stay on in rain. Copper, mancozeb and chlorothalonil protect as a film on the leaf, so a sticker suits them better than a super-spreader.")}${c("deputter2016","psu_rain","pnw_adj")}</p></details>
-   <details class="card fold"><summary><h3>${t("Activator vs utility")}</h3></summary><p>${t("An activator changes how well the pesticide works on the target; a utility adjuvant fixes the spray mix or the application (pH, foam, drift, compatibility). Many products combine both roles.")}${c("hazen2000","mcmullan2000")}</p></details>
-   <details class="card fold"><summary><h3>${t("COC vs MSO (herbicides)")}</h3></summary><p>${t("Both are oil + emulsifier. MSO (esterified seed oil) dissolves leaf wax more readily, so it gives more uptake on drought-stressed weeds with thick cuticles — but also more crop injury in hot weather. COC is the milder default for many grass herbicides.")}${c("penner2000","curran1999","ndsu_water")}</p></details>
+   <details class="card fold"><summary><h3>${t("Activator vs utility")}</h3></summary><p>${t("An activator changes how well the pesticide works on the target; a utility adjuvant fixes the spray mix or the application (pH, foam, drift, compatibility). Many products combine both roles.")}${c("hazen2000","mcmullan2000","young")}</p></details>
+   <details class="card fold"><summary><h3>${t("COC vs MSO (herbicides)")}</h3></summary><p>${t("Both are oil + emulsifier. MSO (esterified seed oil) dissolves leaf wax more readily, so it gives more uptake on drought-stressed weeds with thick cuticles — but also more crop injury in hot weather, and it costs more. COC (a petroleum oil) is milder. Neither is used with glufosinate, and oils weaken glyphosate: follow the herbicide label.")}${c("penner2000","ndsu_water")}</p></details>
   </div>`;
 }
 function cmpHTML(a,b){
