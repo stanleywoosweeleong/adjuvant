@@ -1347,6 +1347,28 @@ function markSVG(){   // looking down on rows: the dye shows where the spray has
   s+=`<path d="M240 18V122" stroke="var(--drop-ink)" stroke-width="2.5" stroke-dasharray="6 5"/>`;
   return s+"</svg>";
 }
+/* Organosilicone (super-spreader): the same drop seen from above on water, NIS and OSS; and the cut-away view of
+   the spray flooding into an open pore, so rain soon after does not wash it off */
+function ossSVG(){
+  let s=`<svg class="art" viewBox="0 0 400 172" role="img" aria-label="${t("Seen from above, the same drop stays a bead with water, spreads with a non-ionic surfactant and spreads much further with organosilicone; in cut-away, organosilicone spray flows into an open pore, so rain soon after cannot wash it off")}">`+hdr(t("Seen from above"),t("Into the pores"));
+  s+=`<rect x="4" y="26" width="190" height="122" rx="12" fill="var(--sunk)"/><rect x="206" y="26" width="190" height="122" rx="12" fill="var(--sunk)"/>`;
+  // left: a leaf from above with three drops of the same size
+  s+=`<path d="M14 86Q100 14 186 86Q100 158 14 86Z" fill="var(--leaf)"/><path d="M20 86H182" stroke="var(--cell)" stroke-width="1.5" opacity=".6"/>`;
+  s+=`<circle cx="46" cy="86" r="6" fill="var(--drop)"/><circle cx="44" cy="84" r="2" fill="var(--surface)" opacity=".8"/>`;
+  s+=`<circle cx="88" cy="86" r="12" fill="var(--drop)" fill-opacity=".6" class="an-pop" style="animation-delay:.3s"/>`;
+  s+=`<circle cx="140" cy="86" r="25" fill="var(--drop)" fill-opacity=".45" class="an-pop" style="animation-delay:.8s;animation-duration:1.6s"/>`;
+  [[46,t("Water")],[88,ab("NIS")],[140,ab("OSS")]].forEach(([x,l])=>{ s+=`<text x="${x}" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">${l}</text>`; });
+  // right: rain above, a thin film on the wax, spray flowing in through the open pore
+  s+=cloud(246,28,110,24)+rainLines([270,294,318,342],56,10,18,.8);
+  s+=`<rect x="212" y="98" width="84" height="6" fill="var(--wax)"/><rect x="316" y="98" width="74" height="6" fill="var(--wax)"/>`;
+  s+=`<rect x="212" y="94" width="178" height="4" rx="2" fill="var(--drop)" opacity=".6"/>`;
+  [214,334].forEach(x=>{ s+=`<rect x="${x}" y="106" width="${x<300?78:54}" height="24" rx="7" fill="var(--cell)" stroke="var(--leaf)" stroke-width="1.5"/>`; });
+  s+=`<ellipse cx="294" cy="112" rx="6" ry="12" fill="var(--leaf)"/><ellipse cx="318" cy="112" rx="6" ry="12" fill="var(--leaf)"/>`;
+  s+=`<path d="M306 96V136" stroke="var(--drop)" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 5" class="an-dash"/><path d="M300 132l6 7l6-7" stroke="var(--drop)" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  s+=`<text x="100" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="var(--good)">✓ ${t("Covers far more leaf")}</text>`;
+  s+=`<text x="300" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="var(--good)">✓ ${t("Rain-safe within minutes")}</text>`;
+  return s+"</svg>";
+}
 /* Non-ionic surfactant: one molecule (a water-loving head with no charge, an oil-loving tail), and what a
    crowd of them does to a drop on the waxy leaf: it spreads instead of beading, gently */
 function nisSVG(){
@@ -1419,7 +1441,7 @@ function aniSVG(){
   s+=`<text x="300" y="176" text-anchor="middle" font-size="13" font-weight="700" fill="var(--bad)">✗ ${t("Calcium makes clumps")}</text>`;
   return s+`</svg><div class="lg small"><span><i style="background:var(--accent);border-color:var(--accent)"></i>${t("Pesticide particle")}</span><span><i style="background:var(--drop-soft);border-color:var(--drop)"></i>− ${t("Anionic surfactant head")}</span><span><i style="background:var(--amber-soft);border-color:var(--amber)"></i>Ca²⁺ ${t("calcium")}</span></div>`;
 }
-const TYPE_ART={nis:nisSVG,cat:catSVG,ani:aniSVG,oss:()=>leafFx("oss"),
+const TYPE_ART={nis:nisSVG,cat:catSVG,ani:aniSVG,oss:ossSVG,
   lec:()=>leafFx("pen"),coc:()=>leafFx("pen"),mso:()=>leafFx("pen"),hsoc:()=>leafFx("pen"),vo:()=>leafFx("pen"),uan:()=>leafFx("pen"),
   woil:woilSVG,ams:()=>hardSVG(1),wc:()=>hardSVG(2),ph:phSVG,dra:()=>driftSVG(1),dep:()=>leafFx("stick"),hum:()=>leafFx("hum"),
   def:defSVG,comp:compSVG,uv:uvSVG,ulv:ulvSVG,mark:markSVG};
