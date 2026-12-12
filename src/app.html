@@ -1291,18 +1291,18 @@ const leafSVG=i=>leafFx(FX[i]);
 
 /* Types tab: one small picture per type (types without one show none) */
 function tankBox(x,y,w,h,inner){ return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.5"/>${inner}`; }
-function phSVG(){     // pH scale: most pesticides last longest at 5–7; alkaline water splits some apart
-  let s=`<svg class="art" viewBox="0 0 400 140" role="img" aria-label="${t("pH scale from 4 to 10: pesticides last longest between 5 and 7, and some break apart in alkaline water")}">`;
-  const X=p=>30+(p-4)*56.7;
-  for(let p=4;p<10;p++) s+=`<rect x="${X(p)}" y="70" width="56.7" height="22" fill="var(${p<5?"--amber-soft":p<7?"--good-bg":"--drop-soft"})"/>`;
-  s+=`<rect x="${X(5)}" y="70" width="${X(7)-X(5)}" height="22" fill="none" stroke="var(--good)" stroke-width="3"/>`;
-  for(let p=4;p<=10;p++) s+=`<text x="${X(p)}" y="112" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">${p}</text>`;
-  s+=`<text x="${X(6)}" y="60" text-anchor="middle" font-size="14" font-weight="700" fill="var(--good)">${t("Most stable")}</text>`;
-  s+=herb(X(6),36);
+function phSVG(){     // pH scale: most pesticides work best at 4–7 (PPP-86); alkaline water splits some apart
+  let s=`<svg class="art" viewBox="0 0 400 140" role="img" aria-label="${t("pH scale from 3 to 10: most pesticides work best between 4 and 7, and some break apart in alkaline water")}">`;
+  const U=340/7, X=p=>30+(p-3)*U;
+  for(let p=3;p<10;p++) s+=`<rect x="${X(p).toFixed(1)}" y="70" width="${U.toFixed(1)}" height="22" fill="var(${p<4?"--amber-soft":p<7?"--good-bg":"--drop-soft"})"/>`;
+  s+=`<rect x="${X(4).toFixed(1)}" y="70" width="${(X(7)-X(4)).toFixed(1)}" height="22" fill="none" stroke="var(--good)" stroke-width="3"/>`;
+  for(let p=3;p<=10;p++) s+=`<text x="${X(p)}" y="112" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">${p}</text>`;
+  s+=`<text x="${X(5.5)}" y="60" text-anchor="middle" font-size="14" font-weight="700" fill="var(--good)">${t("Most stable")}</text>`;
+  s+=herb(X(5.5),36);
   const ms=textW(t("Most stable"),14,700)/2, acid=t("Too acid");
-  const room=X(6)-ms-10-4, aw=Math.min(textW(acid,13,700),room);   // keep clear of "Most stable"
-  s+=lab2(Math.max(4+aw/2,Math.min(X(4.5),X(6)-ms-10-aw/2)),60,acid,13,700,"--amber-ink",room,true);
-  s+=lab2(X(9),60,t("Breaks down"),13,700,"--bad",2*Math.min(X(9)-X(6)-ms-10,396-X(9)),true);
+  const room=X(5.5)-ms-10-4, aw=Math.min(textW(acid,13,700),room);   // keep clear of "Most stable"
+  s+=lab2(Math.max(4+aw/2,Math.min(X(3.5),X(5.5)-ms-10-aw/2)),60,acid,13,700,"--amber-ink",room,true);
+  s+=lab2(X(9),60,t("Breaks down"),13,700,"--bad",2*Math.min(X(9)-X(5.5)-ms-10,396-X(9)),true);
   // alkaline: one molecule splits in two
   const x=X(9);
   s+=`<g ${anim("an-move",8,0,3,0)}><rect x="${x-17}" y="28" width="15" height="16" rx="7" fill="var(--accent)"/></g><g ${anim("an-move",-8,0,3,0)}><rect x="${x+2}" y="28" width="15" height="16" rx="7" fill="var(--accent)"/></g>`;
@@ -2173,12 +2173,12 @@ function viewWater(){
   const opt=(v,lab)=>`<option value="${v}" ${S.dCarrier===v?"selected":""}>${lab}</option>`;
   return `
   <h2>${t("Water: quality and density")}</h2>
-  <p class="lede">${t("Water is 90–99% of most spray tanks. Its hardness, pH and cleanliness can make or break a pesticide.")}${c("whitford_water")} ${t("Its density — and the density of what you mix into it — changes how much liquid your nozzles deliver.")}${c("teejet")}</p>
+  <p class="lede">${t("Water is 95% or more of most spray tanks. Its hardness, pH and cleanliness can make or break a pesticide.")}${c("whitford_water")} ${t("Its density — and the density of what you mix into it — changes how much liquid your nozzles deliver.")}${c("teejet")}</p>
 
   <div class="card">
    <h3>${t("1 · Hard water and the AMS you need")}</h3>
    ${sceneBox("hard",{card:false,tag:"h4",extra:hardLegend()})}
-   <p class="small">${t("Enter your water test. Hardness as CaCO₃ = 2.497 × Ca + 4.118 × Mg (mg/L).")}${c("usgs")} ${t("The AMS rate uses the NDSU equation (Purdue adds an iron term).")}${c("ndsu_water","purdue_ams")}</p>
+   <p class="small">${t("Enter your water test. Hardness as CaCO₃ = 2.497 × Ca + 4.118 × Mg (mg/L).")}${c("usgs")} ${t("The AMS rate uses the NDSU equation (it includes iron).")}${c("ndsu_water","purdue_ams")}</p>
    <div class="row">
     ${num("wCa","Calcium (ppm)",1,0)}${num("wMg","Magnesium (ppm)",1,0)}${num("wNa","Sodium (ppm)",1,0)}
     ${num("wK","Potassium (ppm)",1,0)}${num("wFe","Iron (ppm, optional)",0.1,0)}
@@ -2210,16 +2210,16 @@ function viewWater(){
    </div>
    <h4>${t("Easiest check: the jug test")}</h4>
    <ol class="small">
-    <li>${t("Fill the sprayer with the real mix, not plain water.")}</li>
+    <li>${t("Fill the sprayer with clean water.")}</li>
     <li>${t("Pump to the pressure you normally spray at, then spray into a measuring jug for exactly 1 minute.")}</li>
-    <li>${t("Compare with the nozzle chart. If you get less, choose a bigger nozzle or walk more slowly.")}</li>
+    <li>${t("Compare with the nozzle chart. If it is a little off, adjust the pressure. If it is more than 10% off, change the nozzle.")}</li>
    </ol>
    <p class="small muted">${c("ncsu_backpack")}</p>
    <details><summary class="small"><b>${t("Or work it out from the label numbers (specific gravity)")}</b></summary>
-   <p class="small">${t("Nozzle tables are for water. For a heavier liquid, flow drops by the square root of its specific gravity (SG). Example: 28% UAN has SG ≈ 1.28 → factor 1.13.")}${c("teejet")}</p>
+   <p class="small">${t("Nozzle tables are for water. For a heavier liquid, flow is divided by the square root of its specific gravity (SG). Example: 28% UAN has SG ≈ 1.28 → factor 1.13.")}${c("teejet")}</p>
    <div class="row">
     <div class="wide"><label for="dCarrier">${t("Carrier")}</label><select id="dCarrier">
-      ${opt("1.00",t("Water (SG 1.00)"))}${opt("1.28",t("UAN 28% (SG 1.28)"))}${opt("1.32",t("UAN 32% (SG 1.32)"))}${opt("custom",t("Other…"))}</select></div>
+      ${opt("1.00",t("Water (SG 1.00)"))}${opt("1.28",t("UAN 28% (SG 1.28)"))}${opt("1.32",t("UAN 32% (SG about 1.32)"))}${opt("custom",t("Other…"))}</select></div>
     ${num("dCustom","Custom carrier SG",0.01,0.7,2)}${num("dPct","Product in mix (% v/v)",0.1,0,100)}
     ${num("dSG","Product SG (from SDS)",0.01,0.5,2.5)}${num("dFlow","Nozzle table flow (L/min, water)",0.01,0)}
    </div>
@@ -2230,20 +2230,20 @@ function viewWater(){
   <div class="grid g2">
    <div class="card"><h3>pH</h3>
     <ul class="small">
-     <li>${t("Most pesticides are most stable around pH 5–7.")}${c("whitford_water")}</li>
-     <li>${t("<b>Alkaline (&gt; 7.5):</b> alkaline hydrolysis of many organophosphate and carbamate insecticides; use a buffer if the label allows.")}${c("whitford_water","mcmullan2000")}</li>
-     <li>${t("<b>Acidic (&lt; 6):</b> sulfonylurea herbicides break down faster; organosilicones hydrolyse outside pH ~6–8.")}${c("knoche1994")}</li>
+     <li>${t("Most pesticides work best between pH 4 and 7. Check the label: some need a narrower range.")}${c("whitford_water")}</li>
+     <li>${t("<b>Alkaline (&gt; 7):</b> some insecticides, especially organophosphates and carbamates, and some fungicides break down faster; use a buffer if the label allows.")}${c("whitford_water","mcmullan2000")}</li>
+     <li>${t("<b>Acidic (&lt; 6):</b> sulfonylurea herbicides break down faster; organosilicones break down in acidic or strongly alkaline water.")}${c("whitford_water","knoche1994")}</li>
      <li>${t("<b>Copper fungicides:</b> acid water dissolves more copper and burns leaves. One copper label says not to spray water below pH 6.5.")}${c("mcgrath2022","cu_label")}</li>
-     <li>${t("<b>Bt (biological):</b> keep the tank between pH 4.5 and 8, and spray within 24 hours of mixing.")}${c("dipel2010")}</li></ul>
+     <li>${t("<b>DiPel (a Bt product):</b> keep the tank between pH 4.5 and 8, and spray within 24 hours of mixing.")}${c("dipel2010")}</li></ul>
     <h4>${t("Acidifier or buffer?")}</h4>
     <div id="phChart">${phChartSVG()}</div>
     <div class="phsteps small muted" aria-hidden="true"><span>${t("Your water")}</span><span>${t("Acidifier or buffer added")}</span><span>${t("Other products added")}</span></div>
-    <div class="lg small"><span><i class="ln" style="border-color:var(--amber)"></i>${t("Acidifier")}</span><span><i class="ln" style="border-color:var(--accent)"></i>${t("Buffer")}</span><span><i class="ln dash" style="border-color:var(--bad)"></i>${t("Too much acidifier")}</span><span><i class="sq" style="background:var(--good-bg);border-color:var(--good)"></i>${t("Most stable")} · pH 5–7</span></div>
-    <p class="small">${t("An acidifier only pushes the pH down, so it can drift back up as other products go in, and too much makes the water too acidic. A buffer holds the pH in its range. Teaching sketch: real values depend on your water and products.")}${c("whitford_water","mcmullan2000")}</p>
+    <div class="lg small"><span><i class="ln" style="border-color:var(--amber)"></i>${t("Acidifier")}</span><span><i class="ln" style="border-color:var(--accent)"></i>${t("Buffer")}</span><span><i class="ln dash" style="border-color:var(--bad)"></i>${t("Too much acidifier")}</span><span><i class="sq" style="background:var(--good-bg);border-color:var(--good)"></i>${t("Most stable")} · pH 4–7</span></div>
+    <p class="small">${t("An acidifier only pushes the pH down, so it can drift back up as other products go in, and too much makes the water too acidic. A buffer holds the pH better, but it can still drift over time. Teaching sketch: real values depend on your water and products.")}${c("whitford_water","mcmullan2000")}</p>
     <button type="button" class="btn ghost playbtn" id="phReplay"><span aria-hidden="true">↺</span> ${t("Replay")}</button>
     <a class="more" href="#types" data-go="ph">${t("More: acidifier, buffer or water conditioner")} ›</a></div>
    <div class="card"><h3>${t("Dirty water (turbidity)")}</h3>
-    <p class="small">${t("Suspended clay and organic matter bind glyphosate, paraquat and diquat and inactivate them. Use clean water; muddy pond or ditch water can cut control.")}${c("whitford_water")}</p>
+    <p class="small">${t("Suspended clay and organic matter bind glyphosate, paraquat and diquat and inactivate them. Use clean water; muddy pond or ditch water can cut control.")}${c("whitford_water","ndsu_water")}</p>
     <h3>${t("Water hardness classes")}</h3>
     <table class="small"><tr><th>${t("mg/L as CaCO₃")}</th><th>${t("Class")}</th></tr><tr><td>0–60</td><td>${t("Soft")}</td></tr><tr><td>61–120</td><td>${t("Moderately hard")}</td></tr><tr><td>121–180</td><td>${t("Hard")}</td></tr><tr><td>&gt; 180</td><td>${t("Very hard")}</td></tr></table>
     <p class="small muted">${t("USGS classification.")}${c("usgs")}</p></div>
@@ -2262,9 +2262,9 @@ function renderWater(){
   $("#hardOut").innerHTML=`<div class="out"><div class="row">
     <div><span class="small">${t("Hardness")}</span><b class="big">${hard.toFixed(0)} ppm</b><span class="pill" style="background:var(--${cls[1]}-bg);color:var(--${cls[1]})">${t(cls[0])}</span></div>
     <div><span class="small">${t("AMS to neutralise cations")}</span><b class="big">${gL.toFixed(1)} g/L</b><span class="small">${t("of spray")}</span></div>
-    <div><span class="small">${t("Practical rate (at least 10 g/L)")}</span><b class="big">${(minLb*1.19826).toFixed(1)} g/L</b><span class="small">${t("of spray")}</span></div>
+    <div><span class="small">${t("Usual label rate (at least 10 g/L)")}</span><b class="big">${(minLb*1.19826).toFixed(1)} g/L</b><span class="small">${t("of spray")}</span></div>
    </div></div>
-   <p class="small muted">${t("NDSU advises at least about 10 g per litre unless the water needs more; many glyphosate labels say about 10–20 g per litre. (The NDSU equation is in US units; the app converts it to g/L.)")}${c("ndsu_water","unl_ams")} ${t("Dissolve AMS completely before adding the herbicide.")}</p>`;
+   <p class="small muted">${t("Many glyphosate labels say about 10–20 g per litre. NDSU says about 5 g per litre overcomes most hard-water problems. (The NDSU equation is in US units; the app converts it to g/L.)")}${c("ndsu_water","unl_ams")} ${t("Dissolve AMS completely before adding the herbicide.")}</p>`;
   const tc=+$("#tSlider").value; $("#tVal").textContent=tc;
   const r=rhoWater(tc);
   $("#rhoOut").innerHTML=`<div class="out"><b class="big">${(r/1000).toFixed(5)} g/mL</b><span class="small">${r.toFixed(2)} kg/m³ · ${t("{p}% lighter than at 4 °C",{p:Math.max(0,(1-r/rhoWater(4))*100).toFixed(2)})}</span></div>`;
@@ -2275,7 +2275,7 @@ function renderWater(){
   const pct=Math.min(100,v("dPct"))/100, sgP=Math.max(0.5,parseFloat($("#dSG").value)||1), flow=v("dFlow");
   const sg=sgC*(1-pct)+sgP*pct; const f=Math.sqrt(sg);
   $("#densOut").innerHTML=`<div class="out"><div class="row">
-   <div><span class="small">${t("Mix specific gravity")}</span><b class="big">${sg.toFixed(3)}</b><span class="small">${t("{d} kg/L at {tc} °C",{d:(sg*r/1000).toFixed(3),tc})}</span></div>
+   <div><span class="small">${t("Mix specific gravity")}</span><b class="big">${sg.toFixed(3)}</b><span class="small">${t("{d} kg/L at 25 °C",{d:(sg*rhoWater(25)/1000).toFixed(3)})}</span></div>
    <div><span class="small">${t("Conversion factor (√SG)")}</span><b class="big">${f.toFixed(3)}</b></div>
    <div><span class="small">${t("Actual nozzle flow")}</span><b class="big">${(flow/f).toFixed(3)} L/min</b><span class="small">${f>=1?t("{p}% less than the water table",{p:((1-1/f)*100).toFixed(1)}):t("{p}% more than the water table",{p:((1/f-1)*100).toFixed(1)})}</span></div>
    </div></div>
@@ -2299,15 +2299,15 @@ function densSVG(){
 }
 /* Water tab, pH card: how the pH moves with an acidifier and with a buffer (teaching sketch, not measured data) */
 function phChartSVG(){
-  const Y=p=>20+(9-p)*26, X=[67,200,333];
-  let s=`<svg class="art" viewBox="0 0 400 165" role="img" aria-label="${t("Chart: water at pH 8.5. An acidifier drops it to about 5, then it drifts back to about 7 as other products go in. A buffer brings it to about 6 and holds it there. Too much acidifier leaves it near 4.")}">`;
-  s+=`<rect x="0" y="${Y(7)}" width="400" height="${Y(5)-Y(7)}" fill="var(--good-bg)"/>`;
-  for(let p=4;p<=9;p++) s+=`<line x1="22" y1="${Y(p)}" x2="400" y2="${Y(p)}" stroke="var(--line)" stroke-width="1"/><text x="4" y="${Y(p)+4}" font-size="12" fill="var(--muted)">${p}</text>`;
-  for(const x of X) s+=`<line x1="${x}" y1="${Y(9)}" x2="${x}" y2="${Y(4)}" stroke="var(--line)" stroke-dasharray="3 4"/>`;
+  const Y=p=>20+(9-p)*21.7, X=[67,200,333];
+  let s=`<svg class="art" viewBox="0 0 400 165" role="img" aria-label="${t("Chart: water at pH 8.5. An acidifier drops it to about 5, then it drifts back to about 7 as other products go in. A buffer brings it to about 6 and holds it there. Too much acidifier leaves it near 3.5.")}">`;
+  s+=`<rect x="0" y="${Y(7)}" width="400" height="${Y(4)-Y(7)}" fill="var(--good-bg)"/>`;
+  for(let p=3;p<=9;p++) s+=`<line x1="22" y1="${Y(p)}" x2="400" y2="${Y(p)}" stroke="var(--line)" stroke-width="1"/><text x="4" y="${Y(p)+4}" font-size="12" fill="var(--muted)">${p}</text>`;
+  for(const x of X) s+=`<line x1="${x}" y1="${Y(9)}" x2="${x}" y2="${Y(3)}" stroke="var(--line)" stroke-dasharray="3 4"/>`;
   const line=(v,col,dl,dash)=>{ const d="M"+v.map((p,i)=>`${X[i]} ${Y(p).toFixed(1)}`).join("L");
     return `<path d="${d}" pathLength="1" fill="none" stroke="var(${col})" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" ${dash?`stroke-dasharray="0.03 0.03" class="an-show"`:`stroke-dasharray="1" class="an-draw"`} style="animation-delay:${dl}s"/>`
       +v.map((p,i)=>i?`<circle cx="${X[i]}" cy="${Y(p).toFixed(1)}" r="5" fill="var(${col})" class="an-pop" style="animation-delay:${(dl+.6*i).toFixed(1)}s"/>`:"").join(""); };
-  s+=line([8.5,4.0,4.5],"--bad",1.6,true)+line([8.5,5.2,7.0],"--amber",0)+line([8.5,6.0,6.2],"--accent",.8);
+  s+=line([8.5,3.4,3.7],"--bad",1.6,true)+line([8.5,5.2,7.0],"--amber",0)+line([8.5,6.0,6.2],"--accent",.8);
   s+=`<circle cx="${X[0]}" cy="${Y(8.5)}" r="6" fill="var(--ink)"/>`;
   return s+"</svg>";
 }
