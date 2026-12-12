@@ -1198,7 +1198,7 @@ function hardSVG(i){
   if(i===0){
     xs.forEach((x,k)=>{
       if(k===2){ s+=`<g ${anim("an-late",0,-94,4.5,0)}>${herb(x,152)}</g>`; return; }
-      s+=herb(x,62)+`<g ${anim("an-move",k%2?40:-30,k%2?-40:44,4.5,(-k*.3).toFixed(1))}>${ion(x+24,62,10,"Ca","amber")}</g>`;
+      s+=herb(x,62)+`<g ${anim("an-move",k%2?40:-30,k%2?-40:k?44:-34,4.5,(-k*.3).toFixed(1))}>${ion(x+24,62,10,"Ca","amber")}</g>`;
     });
     s+=ion(250,24,10,"Ca","amber");
   } else if(i===2){   // a conditioner wraps each calcium ion, so the herbicide stays free
@@ -1208,7 +1208,7 @@ function hardSVG(i){
     });
   } else {
     xs.forEach((x,k)=>{
-      s+=`<g ${anim("an-late",0,-92,4.5,0)}>${herb(x,150)}<g ${anim("an-move",k%2?30:-26,k%2?-30:-40,4.5,0)}>${ion(x+22,150,10,"NH₄","good")}</g></g>`;
+      s+=`<g ${anim("an-late",0,-92,4.5,0)}>${herb(x,150)}<g ${anim("an-move",20,14,4.5,0)}>${ion(x+22,150,10,"NH₄","good")}</g></g>`;
       s+=ion(x+8,26,10,"Ca","amber")+`<g ${anim("an-move",k%2?-30:34,40,4.5,0)}>${ion(x+32,26,11,"SO₄","drop")}</g>`;
     });
   }
@@ -1282,8 +1282,10 @@ function phSVG(){     // pH scale: most pesticides last longest at 5–7; alkali
   for(let p=4;p<=10;p++) s+=`<text x="${X(p)}" y="112" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">${p}</text>`;
   s+=`<text x="${X(6)}" y="60" text-anchor="middle" font-size="14" font-weight="700" fill="var(--good)">${t("Most stable")}</text>`;
   s+=herb(X(6),36);
-  s+=`<text x="${X(4.5)}" y="60" text-anchor="middle" font-size="13" font-weight="700" fill="var(--amber-ink)">${t("Too acid")}</text>`;
-  s+=`<text x="${X(9)}" y="60" text-anchor="middle" font-size="13" font-weight="700" fill="var(--bad)">${t("Breaks down")}</text>`;
+  const ms=textW(t("Most stable"),14,700)/2, acid=t("Too acid");
+  const room=X(6)-ms-10-4, aw=Math.min(textW(acid,13,700),room);   // keep clear of "Most stable"
+  s+=lab2(Math.max(4+aw/2,Math.min(X(4.5),X(6)-ms-10-aw/2)),60,acid,13,700,"--amber-ink",room,true);
+  s+=lab2(X(9),60,t("Breaks down"),13,700,"--bad",2*Math.min(X(9)-X(6)-ms-10,396-X(9)),true);
   // alkaline: one molecule splits in two
   const x=X(9);
   s+=`<g ${anim("an-move",8,0,3,0)}><rect x="${x-17}" y="28" width="15" height="16" rx="7" fill="var(--accent)"/></g><g ${anim("an-move",-8,0,3,0)}><rect x="${x+2}" y="28" width="15" height="16" rx="7" fill="var(--accent)"/></g>`;
@@ -1482,7 +1484,7 @@ function depSVG(){
 function humSVG(){
   let s=`<svg class="art" viewBox="0 0 400 188" role="img" aria-label="${t("Over time, a drop without humectant dries to crystals; with humectant it stays wet for longer. Most help in hot, dry weather and with drones")}">`;
   const X=[150,240,330];
-  [t("Just sprayed"),t("A little later"),t("Later")].forEach((h,i)=>{ s+=`<text x="${X[i]}" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">${h}</text>`; });
+  [t("Just sprayed"),t("A little later"),t("Later")].forEach((h,i)=>{ const m=i===2?2*(396-X[i]):84; s+=lab2(X[i],textW(h,12,700)<=m?20:13,h,12,700,"--muted",m); });
   s+=`<g class="an-spin" style="transform-origin:34px 22px;transform-box:view-box">${[0,60,120,180,240,300].map(a=>{const r=a*Math.PI/180;return `<line x1="${(34+13*Math.cos(r)).toFixed(1)}" y1="${(22+13*Math.sin(r)).toFixed(1)}" x2="${(34+18*Math.cos(r)).toFixed(1)}" y2="${(22+18*Math.sin(r)).toFixed(1)}" stroke="var(--amber)" stroke-width="2.5" stroke-linecap="round"/>`}).join("")}</g><circle cx="34" cy="22" r="9" fill="var(--amber)"/>`;
   const dome=(x,y,r)=>`<path d="M${x-r*1.3} ${y}A${r*1.3} ${r} 0 0 1 ${x+r*1.3} ${y}Z" fill="var(--drop)" fill-opacity=".6"/><circle cx="${x}" cy="${y-r*.4}" r="2.2" fill="var(--accent)"/>`;
   const row=(y,lab,sizes)=>{ let g=`<rect x="96" y="${y}" width="290" height="5" fill="var(--wax)"/><rect x="96" y="${y+5}" width="290" height="12" fill="var(--leaf)"/><text x="88" y="${y+4}" text-anchor="end" font-size="13" font-weight="700" fill="var(--ink)">${lab}</text>`;
@@ -1622,7 +1624,7 @@ function markSVG(){
   s+=`<rect x="14" y="34" width="62" height="108" fill="var(--drop)" opacity=".35"/><rect x="92" y="34" width="62" height="108" fill="var(--drop)" opacity=".35"/><rect x="140" y="34" width="14" height="108" fill="var(--drop)" opacity=".35"/>`;
   for(let r=0;r<5;r++) for(let c=0;c<7;c++) s+=`<circle cx="${26+c*24}" cy="${46+r*22}" r="5" fill="var(--leaf)"/>`;
   s+=`<path d="M76 34v108M92 34v108" stroke="var(--bad)" stroke-width="1.5" stroke-dasharray="4 3"/>`;
-  const pill=(x,y,txt,col)=>`<rect x="${x-26}" y="${y-12}" width="52" height="17" rx="8" fill="var(--surface)" stroke="var(${col})" stroke-width="1.5"/><text x="${x}" y="${y+1}" text-anchor="middle" font-size="11" font-weight="800" fill="var(${col})">${txt}</text>`;
+  const pill=(x,y,txt,col)=>{ const w=Math.max(44,Math.ceil(textW(txt,11,800))+14); x=Math.min(x,192-w/2); return `<rect x="${x-w/2}" y="${y-12}" width="${w}" height="17" rx="8" fill="var(--surface)" stroke="var(${col})" stroke-width="1.5"/><text x="${x}" y="${y+1}" text-anchor="middle" font-size="11" font-weight="800" fill="var(${col})">${txt}</text>`; };
   s+=pill(84,135,t("Skip"),"--bad")+pill(147,44,t("Overlap"),"--amber-ink");
   // right: a tank being rinsed with cleaner, then a sensitive seedling is safe
   s+=`<path d="M230 56v68a8 8 0 0 0 8 8h68a8 8 0 0 0 8-8v-68" fill="none" stroke="var(--ink)" stroke-width="2.5"/><rect x="232" y="90" width="80" height="40" fill="var(--drop-soft)"/>`;
@@ -1650,7 +1652,8 @@ function split2(str){
   return [str.slice(0,i),str.slice(i+1)];
 }
 function fitCaps(svg){
-  return svg.replace(/<text x="([\d.]+)" y="([\d.]+)" text-anchor="middle" font-size="([\d.]+)"((?: font-weight="\d+")?)([^>]*)>([^<]*)<\/text>/g,(m,x,y,fs,fw,rest,txt)=>{
+  const vb=svg.match(/viewBox="0 0 400 ([\d.]+)"/); let bottom=0;
+  const out=svg.replace(/<text x="([\d.]+)" y="([\d.]+)" text-anchor="middle" font-size="([\d.]+)"((?: font-weight="\d+")?)([^>]*)>([^<]*)<\/text>/g,(m,x,y,fs,fw,rest,txt)=>{
     x=+x; y=+y; fs=+fs; const w=fw?+fw.match(/\d+/)[0]:400, max=2*Math.min(x-4,396-x)-6;
     if(max<=0||textW(txt,fs,w)<=max) return m;
     if(x===200){   // a full-width footer: make it smaller rather than add a line
@@ -1659,9 +1662,18 @@ function fitCaps(svg){
     }
     const two=split2(txt); let size=fs;
     while(size>10&&Math.max(textW(two[0],size,w),textW(two[1],size,w))>max) size-=.5;
-    const d=size*.62;
+    const d=size*.62; bottom=Math.max(bottom,y-d+size*1.2+size*.32);
     return `<text x="${x}" y="${(y-d).toFixed(1)}" text-anchor="middle" font-size="${size}"${fw}${rest}><tspan x="${x}">${two[0]}</tspan><tspan x="${x}" dy="${(size*1.2).toFixed(1)}">${two[1]}</tspan></text>`;
   });
+  return vb&&bottom>+vb[1]-1?out.replace(vb[0],`viewBox="0 0 400 ${Math.ceil(bottom+2)}"`):out;
+}
+// A label that wraps onto two lines when it is wider than max (up: the last line sits on y)
+function lab2(x,y,txt,size,weight,fill,max,up){
+  const a=`text-anchor="middle" font-weight="${weight}" fill="var(${fill})"`;
+  if(textW(txt,size,weight)<=max) return `<text x="${x}" y="${y}" font-size="${size}" ${a}>${txt}</text>`;
+  const two=split2(txt); let f=size;
+  while(f>10&&Math.max(textW(two[0],f,weight),textW(two[1],f,weight))>max) f-=.5;
+  return `<text x="${x}" y="${up?y-f*1.15:y}" font-size="${f}" ${a}><tspan x="${x}">${two[0]}</tspan><tspan x="${x}" dy="${(f*1.15).toFixed(1)}">${two[1]}</tspan></text>`;
 }
 const TYPE_ART={nis:nisSVG,cat:catSVG,ani:aniSVG,oss:ossSVG,
   lec:lecSVG,coc:()=>oilSVG("coc"),mso:()=>oilSVG("mso"),hsoc:()=>oilSVG("hsoc"),vo:()=>oilSVG("vo"),uan:uanSVG,
@@ -2267,17 +2279,17 @@ function phChartSVG(){
   return s+"</svg>";
 }
 function rhoChart(tSel){
-  const W=600,H=200,pl=58,pb=30,pt=12,pr=12;
+  const W=360,H=190,pl=46,pb=28,pt=24,pr=24;
   const x=tc=>pl+tc/40*(W-pl-pr), y=r=>pt+(1000-r)/(1000-992)*(H-pt-pb);
   let d=""; for(let tc=0;tc<=40;tc+=0.5) d+=(tc?"L":"M")+x(tc).toFixed(1)+" "+y(rhoWater(tc)).toFixed(1);
-  let g=""; [992,994,996,998,1000].forEach(r=>g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(r)}" y2="${y(r)}" stroke="var(--line)"/><text x="${pl-6}" y="${y(r)+4}" font-size="11" text-anchor="end" fill="var(--muted)">${r}</text>`);
-  [0,10,20,30,40].forEach(tc=>g+=`<text x="${x(tc)}" y="${H-10}" font-size="11" text-anchor="middle" fill="var(--muted)">${tc} °C</text>`);
+  let g=""; [992,994,996,998,1000].forEach(r=>g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(r)}" y2="${y(r)}" stroke="var(--line)"/><text x="${pl-6}" y="${y(r)+4}" font-size="12" text-anchor="end" fill="var(--muted)">${r}</text>`);
+  [0,10,20,30,40].forEach(tc=>g+=`<text x="${x(tc)}" y="${H-8}" font-size="12" text-anchor="middle" fill="var(--muted)">${tc} °C</text>`);
   const rs=rhoWater(tSel);
-  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${t("Water density versus temperature")}">${g}
-   <text x="12" y="${H/2}" font-size="11" fill="var(--muted)" transform="rotate(-90 12 ${H/2})" text-anchor="middle">kg/m³</text>
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:520px" role="img" aria-label="${t("Water density versus temperature")}">${g}
+   <text x="12" y="${H/2}" font-size="12" fill="var(--muted)" transform="rotate(-90 12 ${H/2})" text-anchor="middle">kg/m³</text>
    <path d="${d}" fill="none" stroke="var(--drop)" stroke-width="2.5"/>
    <circle cx="${x(tSel)}" cy="${y(rs)}" r="6" fill="var(--amber)" stroke="var(--surface)" stroke-width="2"/>
-   <circle cx="${x(4)}" cy="${y(rhoWater(4))}" r="3" fill="var(--drop)"/><text x="${x(4)+6}" y="${y(rhoWater(4))-6}" font-size="11" fill="var(--muted)">${t("max at ~4 °C")}</text></svg>`;
+   <circle cx="${x(4)}" cy="${y(rhoWater(4))}" r="3" fill="var(--drop)"/><text x="${x(4)+6}" y="${y(rhoWater(4))-8}" font-size="12" fill="var(--muted)">${t("max at ~4 °C")}</text></svg>`;
 }
 
 /* ---------- Mixing ---------- */

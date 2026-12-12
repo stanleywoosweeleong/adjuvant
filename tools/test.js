@@ -24,6 +24,34 @@ const check = (ok, what) => { if (!ok) { fails++; console.log('FAIL', what); } }
     await p.addInitScript(l => localStorage.setItem('adjuvant.lang', l), lang);
     await p.goto(FILE);
 
+    // pictures on a phone: no label runs into another label or off the picture (animations at their final frame)
+    if (width === 390) {
+      const ov = await p.evaluate(() => {
+        const items = [];
+        Object.entries(TYPE_ART).forEach(([id, f]) => items.push(['type ' + id, fitCaps(f())]));
+        Object.entries(SCENES).forEach(([k, S]) => S.opts.forEach((o, i) => items.push(['scene ' + k + ':' + i, S.draw(i)])));
+        for (let k = 0; k < 5; k++) items.push(['jar step ' + (k + 1), jarStepSVG(k)]);
+        Object.entries(SAFE_ART).forEach(([k, f]) => items.push(['safety ' + k, f()]));
+        const host = document.createElement('div');
+        (document.querySelector('section.view.on .card') || document.querySelector('section.view.on')).appendChild(host);
+        host.innerHTML = items.map(x => '<div class="tart">' + x[1] + '</div>').join('');
+        document.getAnimations().forEach(a => a.cancel());
+        const out = [];
+        items.forEach(([name], i) => {
+          const svg = host.children[i].querySelector('svg'), sr = svg.getBoundingClientRect();
+          const R = [...svg.querySelectorAll('text')].filter(t => t.textContent.trim()).map(t => ({ r: t.getBoundingClientRect(), s: t.textContent.trim() }));
+          R.forEach(a => { if (a.r.left < sr.left - 1 || a.r.right > sr.right + 1 || a.r.top < sr.top - 1 || a.r.bottom > sr.bottom + 1) out.push(name + ': "' + a.s + '" is cut off'); });
+          for (let x = 0; x < R.length; x++) for (let y = x + 1; y < R.length; y++) {
+            const a = R[x].r, c = R[y].r;
+            if (Math.min(a.right, c.right) - Math.max(a.left, c.left) > 1.5 && Math.min(a.bottom, c.bottom) - Math.max(a.top, c.top) > 2.5) out.push(name + ': "' + R[x].s + '" runs into "' + R[y].s + '"');
+          }
+        });
+        host.remove();
+        return out;
+      });
+      check(!ov.length, `${tag} picture labels overlap: ${ov.join('; ')}`);
+    }
+
     // every section: no sideways scrolling
     const wide = await p.evaluate(() => VIEWS.map(v => { show(v.id); return [v.id, document.documentElement.scrollWidth - innerWidth]; }).filter(([, d]) => d > 1));
     check(!wide.length, `${tag} sideways scrolling in ${JSON.stringify(wide)}`);
