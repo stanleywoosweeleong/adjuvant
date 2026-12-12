@@ -79,7 +79,9 @@ details.card.safe summary:focus-visible{outline:3px solid var(--amber);outline-o
 /* Choose: the whole chosen answer shows, wrapping onto more lines; the real select sits on top, invisible,
    so tapping still opens the phone's own list */
 #view-choose .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0 14px}
-.selwrap{position:relative;min-height:44px;padding:9px 36px 9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:16px/1.35 var(--f-body)}
+/* overflow:hidden: WebKit (Safari, every iPhone browser) sizes the hidden <select> by its longest option and
+   scrolls the whole page sideways on a phone; the focus outline is drawn outside the box, so it is not clipped */
+.selwrap{position:relative;overflow:hidden;min-height:44px;padding:9px 36px 9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:16px/1.35 var(--f-body)}
 .selwrap::after{content:"";position:absolute;right:15px;top:50%;width:8px;height:8px;margin-top:-6px;border-right:2.5px solid var(--muted);border-bottom:2.5px solid var(--muted);transform:rotate(45deg);pointer-events:none}
 .selwrap select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
 .selwrap:focus-within{outline:3px solid var(--amber);outline-offset:2px}

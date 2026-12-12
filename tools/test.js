@@ -1,20 +1,41 @@
 // Smoke test for the built app. Run after building:
 //   python3 tools/build.py && node tools/extract.js && python3 tools/build.py --strict && node tools/test.js
+// Runs in Chromium and, when installed, WebKit (Safari / iPhone), over a local http server.
 // Checks, in every language at phone (390 px) and desktop (1280 px) width:
 //   no page errors or console errors (missing citations warn in the console),
 //   no sideways scrolling in any section, every link target exists,
 //   folded cards open and close, illustration switches redraw, and a few Choose answers that must never change.
 // Also: text contrast of at least 4.5:1 in light and dark mode (picture labels measured against the pixels behind them), the water calculators'
 // numbers, and the offline worker (run in a simulated worker with no network).
-const { chromium } = require('playwright');
+const { chromium, webkit } = require('playwright');
+const fs0 = require('fs');
 const path = require('path');
-const FILE = 'file://' + path.resolve(__dirname, '..', 'index.html');
+// served over http, as on the real site (a file:// page has origin "null", and WebKit refuses its manifest).
+// Each page is a fresh browser profile, so the worker starts clean every time; it is also tested on its own at the end.
+const ROOT = path.resolve(__dirname, '..');
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
+const server = require('http').createServer((req, res) => {
+  const f = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname));
+  if (!f.startsWith(ROOT) || !require('fs').existsSync(f) || require('fs').statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); require('fs').createReadStream(f).pipe(res);
+});
+let FILE;
 const LANGS = ['en', 'zh-Hans', 'zh-Hant', 'ms'];
-let fails = 0;
-const check = (ok, what) => { if (!ok) { fails++; console.log('FAIL', what); } };
+let fails = 0, ENGINE = '';
+const check = (ok, what) => { if (!ok) { fails++; console.log('FAIL', ENGINE ? `[${ENGINE}] ${what}` : what); } };
+// every browser check runs in Chromium (Chrome, Android) and WebKit (Safari, and every browser on iPhone and iPad).
+// WebKit is not always installed: then say so plainly instead of passing quietly.
+//   install once per machine:  npx playwright install --with-deps webkit
+const ENGINES = [['chromium', chromium]];
+if (fs0.existsSync(webkit.executablePath())) ENGINES.push(['webkit', webkit]);
+else console.log('SKIP webkit: not installed. Run: npx playwright install --with-deps webkit');
 
 (async () => {
-  const b = await chromium.launch();
+  await new Promise(r => server.listen(0, '127.0.0.1', r));
+  FILE = `http://127.0.0.1:${server.address().port}/index.html`;
+  for (const [engName, engine] of ENGINES) {
+  ENGINE = engName;
+  const b = await engine.launch();
   for (const lang of LANGS) for (const width of [390, 1280]) {
     const tag = `${lang} ${width}:`;
     const p = await b.newPage({ viewport: { width, height: 844 } });
@@ -266,6 +287,8 @@ const check = (ok, what) => { if (!ok) { fails++; console.log('FAIL', what); } }
     for (const k of ['negSG', 'emptySG', 'backSG', 'negCa', 'emptyCa', 'optFe']) check(w[k], `water: input check ${k}`);
     await p.close(); }
   await b.close();
+  }
+  ENGINE = '';
 
   // offline worker: with no network, the app and its start address come from the saved copy
   { const vm = require('vm'), fs = require('fs');
@@ -285,6 +308,7 @@ const check = (ok, what) => { if (!ok) { fails++; console.log('FAIL', what); } }
     { let answered = false; L.fetch({ request: { method: 'GET', url: 'https://x.io/otherapp/index.html', mode: 'navigate' }, respondWith: () => answered = true });
       check(!answered, 'worker answers a request for another app on the same origin'); } }
 
+  server.close();
   console.log(fails ? `${fails} failed` : 'all passed');
   process.exit(fails ? 1 : 0);
 })();
