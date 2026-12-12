@@ -68,7 +68,7 @@ const check = (ok, what) => { if (!ok) { fails++; console.log('FAIL', what); } }
       sl.value = 0; sl.dispatchEvent(new Event('input'));
       document.querySelectorAll('#typeList details').forEach(d => { const id = d.id.slice(5);
         if (TYPE_ART[id] && !d.querySelector('.tart svg[role=img][aria-label]')) out.push('type ' + id + ': no picture'); });
-      { const seen = {}; Object.entries(TYPE_ART).forEach(([id, f]) => { const h = f(); if (seen[h]) out.push('types ' + seen[h] + ' and ' + id + ' share the same picture'); else seen[h] = id; }); }
+      { const seen = {}; Object.entries(SCENES).forEach(([k, S]) => S.opts.forEach((o, i) => { seen[S.draw(i)] = 'scene ' + k + ':' + i; })); Object.entries(TYPE_ART).forEach(([id, f]) => { const h = f(); if (seen[h]) out.push('types ' + seen[h] + ' and ' + id + ' share the same picture'); else seen[h] = id; }); }
       show('water'); const ph0 = document.querySelector('#phChart svg'); document.getElementById('phReplay').click();
       if (!document.querySelector('#phChart svg[role=img][aria-label]') || document.querySelector('#phChart svg') === ph0) out.push('pH chart: missing or Replay does not redraw it');
       show('mix'); const jl = () => document.querySelector('#jarPic svg').getAttribute('aria-label');

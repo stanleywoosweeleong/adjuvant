@@ -1517,9 +1517,76 @@ function oilSVG(id){
   s+=`<text x="300" y="170" text-anchor="middle" font-size="12" fill="var(--muted)"><tspan fill="var(--accent)">●</tspan> ${t("Active ingredient getting in")}</text>`;
   return s+"</svg>";
 }
+/* Type-card pictures of their own for the sticker, humectant, drift agent and AMS cards (the Compare and Water
+   tabs keep their scenes) */
+const panels2=(h=124)=>`<rect x="4" y="26" width="190" height="${h}" rx="12" fill="var(--sunk)"/><rect x="206" y="26" width="190" height="${h}" rx="12" fill="var(--sunk)"/>`;
+const capL=(x,txt,col)=>`<text x="${x}" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="var(${col})">${txt}</text>`;
+function depSVG(){
+  let s=`<svg class="art" viewBox="0 0 400 196" role="img" aria-label="${t("A sticker keeps a landing drop from bouncing off, and holds the deposit on the leaf when rain comes; it is not for herbicides that must get in fast")}">`+hdr(t("Landing"),t("When rain comes"))+panels2();
+  // left: a plain drop bounces off; a drop with sticker stays
+  s+=`<rect x="10" y="112" width="178" height="5" fill="var(--wax)"/><rect x="10" y="117" width="178" height="18" fill="var(--leaf)"/>`;
+  s+=`<path d="M56 50V104Q62 74 84 60" stroke="var(--muted)" stroke-width="2" fill="none" stroke-dasharray="4 4"/><circle cx="88" cy="56" r="7" fill="var(--drop)" fill-opacity=".45" class="an-blink"/>`;
+  s+=`<path d="M134 50V100" stroke="var(--muted)" stroke-width="2" fill="none" stroke-dasharray="4 4"/><path d="M118 112Q134 98 150 112Z" fill="var(--drop)" fill-opacity=".6" stroke="var(--amber)" stroke-width="2"/>`;
+  s+=`<text x="60" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)">${t("Without")}</text><text x="134" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)">${t("With")}</text>`;
+  // right: a film of protectant on the leaf stays put under rain
+  s+=cloud(240,26,120,24)+rainLines([262,286,310,334,358],54,10,30,.8);
+  s+=`<rect x="212" y="112" width="178" height="5" fill="var(--wax)"/><rect x="212" y="117" width="178" height="22" fill="var(--leaf)"/>`;
+  s+=`<rect x="220" y="106" width="162" height="6" rx="3" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.5"/>`+[232,256,280,304,328,352,372].map(x=>`<circle cx="${x}" cy="109" r="2" fill="var(--accent)"/>`).join("");
+  [[268,100],[316,98],[352,101]].forEach(([x,y])=>{ s+=`<path d="M${x-6} ${y}l-4-5M${x+6} ${y}l4-5" stroke="var(--drop)" stroke-width="2" stroke-linecap="round"/>`; });
+  s+=capL(100,"✓ "+t("Stays on, less bounce"),"--good")+capL(300,"✓ "+t("Deposit holds on"),"--good");
+  s+=`<text x="200" y="190" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bad)">✗ ${t("Not for herbicides that must get in fast")}</text>`;
+  return s+"</svg>";
+}
+function humSVG(){
+  let s=`<svg class="art" viewBox="0 0 400 188" role="img" aria-label="${t("Over time, a drop without humectant dries to crystals; with humectant it stays wet for longer. Most help in hot, dry weather and with drones")}">`;
+  const X=[150,240,330];
+  [t("Just sprayed"),t("A little later"),t("Later")].forEach((h,i)=>{ s+=`<text x="${X[i]}" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">${h}</text>`; });
+  s+=`<g class="an-spin" style="transform-origin:34px 22px;transform-box:view-box">${[0,60,120,180,240,300].map(a=>{const r=a*Math.PI/180;return `<line x1="${(34+13*Math.cos(r)).toFixed(1)}" y1="${(22+13*Math.sin(r)).toFixed(1)}" x2="${(34+18*Math.cos(r)).toFixed(1)}" y2="${(22+18*Math.sin(r)).toFixed(1)}" stroke="var(--amber)" stroke-width="2.5" stroke-linecap="round"/>`}).join("")}</g><circle cx="34" cy="22" r="9" fill="var(--amber)"/>`;
+  const dome=(x,y,r)=>`<path d="M${x-r*1.3} ${y}A${r*1.3} ${r} 0 0 1 ${x+r*1.3} ${y}Z" fill="var(--drop)" fill-opacity=".6"/><circle cx="${x}" cy="${y-r*.4}" r="2.2" fill="var(--accent)"/>`;
+  const row=(y,lab,sizes)=>{ let g=`<rect x="96" y="${y}" width="290" height="5" fill="var(--wax)"/><rect x="96" y="${y+5}" width="290" height="12" fill="var(--leaf)"/><text x="88" y="${y+4}" text-anchor="end" font-size="13" font-weight="700" fill="var(--ink)">${lab}</text>`;
+    sizes.forEach((r,i)=>{ g+=r?dome(X[i],y,r):[-8,0,8].map(d=>`<path d="M${X[i]+d} ${y-8}l4 4l-4 4l-4-4z" fill="var(--accent)"/>`).join(""); });
+    return g; };
+  s+=row(72,t("Without"),[18,10,0])+row(132,t("With"),[18,15,12]);
+  s+=`<text x="${X[2]}" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="var(--bad)">${t("Dried to crystals")}</text><text x="${X[2]}" y="164" text-anchor="middle" font-size="11" font-weight="700" fill="var(--good)">${t("Still wet")}</text>`;
+  s+=`<text x="200" y="184" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">${t("Most help in hot, dry weather and with drones")}</text>`;
+  return s+"</svg>";
+}
+function draSVG(){
+  let s=`<svg class="art" viewBox="0 0 400 196" role="img" aria-label="${t("Without a drift agent the nozzle makes many fine drops that the wind carries away; with one, most drops are bigger and land. Too coarse can cut coverage for contact products")}">`+hdr(t("Without"),t("With"))+panels2();
+  const noz=x=>`<rect x="${x-9}" y="32" width="18" height="12" rx="3" fill="var(--ink)"/><path d="M${x-5} 44h10l-5 6z" fill="var(--ink)"/>`;
+  s+=`<rect x="10" y="138" width="178" height="8" fill="var(--leaf)"/><rect x="212" y="138" width="178" height="8" fill="var(--leaf)"/>`;
+  s+=noz(80)+noz(282);
+  // left: many fine drops, blown to the right; a few medium ones land
+  const fine=[[70,66],[86,72],[62,84],[94,88],[76,98],[104,100],[118,92],[132,84],[146,96],[160,80],[172,92],[124,108],[154,112]];
+  fine.forEach(([x,y],k)=>{ s+=`<circle cx="${x}" cy="${y}" r="2" fill="var(--drop)" ${k>5?`class="an-move" style="--fx:-40px;--fy:-10px;--d:3s"`:""}/>`; });
+  [[72,118],[90,128]].forEach(([x,y])=>{ s+=`<circle cx="${x}" cy="${y}" r="4.5" fill="var(--drop)"/>`; });
+  s+=`<path d="M112 56h60M164 50l8 6l-8 6" stroke="var(--muted)" stroke-width="2" fill="none" stroke-dasharray="6 4" stroke-linecap="round"/>`;
+  // right: mostly bigger drops falling straight
+  [[272,70,5],[292,76,5.5],[264,96,6],[288,104,5],[302,92,4.5],[276,122,5.5],[296,126,6],[310,116,4]].forEach(([x,y,r],k)=>{ s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="var(--drop)" class="an-fall" style="--fx:0px;--fy:-24px;--d:2.2s;animation-delay:${(k*.25).toFixed(2)}s"/>`; });
+  [[320,84],[256,112]].forEach(([x,y])=>{ s+=`<circle cx="${x}" cy="${y}" r="2" fill="var(--drop)"/>`; });
+  s+=`<path d="M314 56h60M366 50l8 6l-8 6" stroke="var(--muted)" stroke-width="2" fill="none" stroke-dasharray="6 4" stroke-linecap="round"/>`;
+  s+=capL(100,"✗ "+t("Fine drops drift away"),"--bad")+capL(300,"✓ "+t("Bigger drops land"),"--good");
+  s+=`<text x="200" y="190" text-anchor="middle" font-size="12" font-weight="700" fill="var(--amber-ink)">⚠ ${t("Too coarse: less cover for contact products")}</text>`;
+  return s+"</svg>";
+}
+function amsSVG(){
+  let s=`<svg class="art" viewBox="0 0 400 176" role="img" aria-label="${t("First dissolve spray-grade AMS completely in the tank; then add the herbicide: sulfate has already caught the calcium, and ammonium sits with the herbicide")}">`+hdr(t("1 · Dissolve AMS first"),t("2 · Then the herbicide"))+panels2();
+  const tank=x=>`<path d="M${x-62} 60v66a10 10 0 0 0 10 10h104a10 10 0 0 0 10-10v-66" fill="none" stroke="var(--ink)" stroke-width="2.5"/><rect x="${x-60}" y="70" width="120" height="64" rx="6" fill="var(--drop-soft)"/>`;
+  s+=tank(100)+tank(300);
+  // left: white granules falling in and fading as they dissolve; a stirring arrow
+  [[70,48],[92,42],[114,50],[84,60],[106,64]].forEach(([x,y],k)=>{ s+=`<rect x="${x}" y="${y}" width="6" height="6" rx="1" fill="var(--surface)" stroke="var(--muted)" stroke-width="1" class="an-fall" style="--fx:0px;--fy:-18px;--d:2.4s;animation-delay:${(k*.3).toFixed(1)}s"/>`; });
+  s+=`<path d="M78 110a22 12 0 1 0 44 0" stroke="var(--muted)" stroke-width="2.5" fill="none" class="an-dash" stroke-dasharray="6 4"/><path d="M118 104l5 6l-7 3" stroke="var(--muted)" stroke-width="2.5" fill="none"/>`;
+  s+=ion(60,96,9,"NH₄","good")+ion(138,92,9,"SO₄","drop");
+  // right: herbicide poured in; each calcium already held by a sulfate
+  s+=`<g transform="rotate(-35 356 40)"><path d="M346 22h20v8l6 6v26h-32v-26l6-6z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/></g><path d="M338 56Q326 62 322 74" stroke="var(--accent)" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="6 4" class="an-dash"/>`;
+  [[252,88],[252,120]].forEach(([x,y])=>{ s+=ion(x,y,9,"Ca","amber")+ion(x+19,y,9,"SO₄","drop"); });
+  [[316,92],[316,120]].forEach(([x,y])=>{ s+=herb(x,y)+ion(x+24,y,8,"NH₄","good"); });
+  s+=capL(100,"✓ "+t("Spray grade, fully dissolved"),"--good")+capL(300,"✓ "+t("Sulfate has caught the calcium"),"--good");
+  return s+"</svg>"+hardLegend();
+}
 const TYPE_ART={nis:nisSVG,cat:catSVG,ani:aniSVG,oss:ossSVG,
   lec:lecSVG,coc:()=>oilSVG("coc"),mso:()=>oilSVG("mso"),hsoc:()=>oilSVG("hsoc"),vo:()=>oilSVG("vo"),uan:uanSVG,
-  woil:woilSVG,ams:()=>hardSVG(1)+hardLegend(),wc:()=>hardSVG(2)+wcLegend(),ph:phSVG,dra:()=>driftSVG(1),dep:()=>leafFx("stick"),hum:()=>leafFx("hum"),
+  woil:woilSVG,ams:amsSVG,wc:()=>hardSVG(2)+wcLegend(),ph:phSVG,dra:draSVG,dep:depSVG,hum:humSVG,
   def:defSVG,comp:compSVG,uv:uvSVG,ulv:ulvSVG,mark:markSVG};
 
 /* Choose tab: a picture of the answers (crop and stage, pest, weather, sprayer, water) and of what goes in the tank */
