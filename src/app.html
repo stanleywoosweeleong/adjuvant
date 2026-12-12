@@ -886,7 +886,7 @@ const TYPES = [
   how:"Markers reduce overlap and skips; cleaners strip residues from tanks, hoses and screens.",
   short:"Per label",
   rate:"Per label.",
-  use:"Spot spraying; after spraying auxins (e.g. 2,4-D) or sulfonylureas before sensitive crops.",
+  use:"Spot spraying; after spraying hormone-type herbicides (e.g. 2,4-D) or sulfonylureas before sensitive crops.",
   caution:"Follow the cleaning steps on the herbicide label exactly.",
   refs:["mcmullan2000","whitford_adj"]},
 ];
@@ -2013,7 +2013,7 @@ const QUESTIONS = [
    {g:"Insecticides and miticides",o:[["ins_c","Contact insecticide (pyrethroid, organophosphate, carbamate)"],["ins_s","Systemic or translaminar insecticide (abamectin, emamectin, imidacloprid…)"],["mite","Miticide (for mites)"],["oil","White oil / spray oil"],["bio","Biological (Bt, Beauveria, virus)"]]},
    {g:"Fungicides",o:[["cu","Copper fungicide"],["fp","Other protectant fungicide (mancozeb, chlorothalonil)"],["fs","Systemic fungicide (azoxystrobin, hexaconazole…)"],["phos","Phosphonate or fosetyl-aluminium (for Phytophthora)"]]},
    {g:"Nutrition",o:[["ff","Foliar fertilizer (NPK, boron, calcium, zinc…)"],["bs","Biostimulant (seaweed, amino acids, humic or fulvic acid)"]]},
-   {g:"Herbicides",o:[["glu","Glufosinate-ammonium (GA)"],["gly","Glyphosate"],["acc","Grass herbicide (ACCase: clethodim, quizalofop…)"],["als","ALS herbicide (sulfonylurea, imidazolinone)"],["ppo","Contact PPO herbicide (fomesafen, lactofen…)"],["hppd","HPPD herbicide (mesotrione, tembotrione…)"],["aux","Auxin (2,4-D, triclopyr)"]]}]],
+   {g:"Herbicides",o:[["glu","Glufosinate-ammonium (GA)"],["gly","Glyphosate"],["acc","Grass herbicide (ACCase: clethodim, quizalofop…)"],["als","ALS herbicide (sulfonylurea, imidazolinone)"],["ppo","Contact PPO herbicide (fomesafen, lactofen…)"],["hppd","HPPD herbicide (mesotrione, tembotrione…)"],["aux","Hormone-type herbicide (2,4-D, triclopyr)"]]}]],
  ["qCrop","Crop",[["durian","Durian"],["palm","Oil palm"],["chilli","Chilli and vegetables"],["paddy","Paddy (rice)"],["other","Other crop"]],"crop"],
  ["qStage","Crop stage",[["mature","Mature, hardened leaves"],["flush","Young flush or new leaves"],["flower","Flowering"],["fruit","Young fruit"]],"crop"],
  ["qWhere","Where is the pest or disease?",[["top","On the upper leaf surface"],["under","Under the leaves (thrips, mites, whitefly)"],["canopy","Inside a tall or dense canopy"]],"pest"],
@@ -2096,10 +2096,10 @@ function recommend(q){
   if(p==="hppd"){ add("coc","Mesotrione labels name COC (or NIS) plus UAN or AMS, and several say not to use MSO; tembotrione names MSO. Follow your product's label.",["ndsu_water"]); add("uan","UAN or AMS with the adjuvant boosts activity.",["ndsu_water","penner2000"]); }
   if(p==="ppo"){ add(q.qWx==="humid"?"nis":"coc","Contact PPO herbicides are used with the adjuvant on their label (COC, MSO or NIS). In hot, humid weather the milder NIS lowers the risk of crop burn.",["ndsu_water"]); warn("Contact products need coverage: avoid very coarse droplets.","ndsu_water"); }
   if(p==="aux"){ add("nis","Amine (salt) formulations are often used with NIS; ester formulations usually need none.",["ndsu_water"]);
-     add("dra","Auxins injure sensitive neighbours; use drift reduction (and DRAs where the label requires them).",["hilz2013"]);
-     warn("Clean the tank thoroughly afterwards — auxin residues injure sensitive crops.","ndsu_water"); }
+     add("dra","Hormone-type herbicides injure sensitive neighbouring crops; use drift reduction (and DRAs where the label requires them).",["hilz2013"]);
+     warn("Clean the tank thoroughly afterwards — hormone-type herbicide residues injure sensitive crops.","ndsu_water"); }
   if(herb){
-    // auxins (2,4-D): labels name NIS or no adjuvant, and no cited source shows organosilicone helps them
+    // hormone-type herbicides (synthetic auxins such as 2,4-D): labels name NIS or no adjuvant, and no cited source shows organosilicone helps them
     if(q.qWeed==="wax" && p!=="aux" && !R.some(r=>r.id==="oss")) add("oss","Organosilicone wets hairy or waxy leaves that other surfactants cannot (check the label allows it).",["knoche1994"]);
     if(q.qRain==="soon" && p!=="aux" && !R.some(r=>r.id==="oss")) add("oss","Organosilicone carries the spray into the leaf pores. In one study it cut glyphosate's rain-free time to 2 hours or less, from up to 10 hours (check the label allows it).",["field1988"]);
     if(q.qHard==="hard" && !R.some(r=>r.id==="ams") && p!=="aux") add("wc","Hard water antagonises weak-acid pesticides; condition it first.",["whitford_water","thelen1995"]);

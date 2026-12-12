@@ -37,7 +37,6 @@
  "Answer a few questions to see which adjuvant types usually fit, and why. This follows general extension guidance — the pesticide label always overrides it.": "回答幾個問題，看看通常適用哪些助劑類型及原因。本內容依據一般推廣指引——一律以農藥標示為準。",
  "Antagonism": "拮抗作用",
  "Application": "施用",
- "Auxins injure sensitive neighbours; use drift reduction (and DRAs where the label requires them).": "生長素類會傷害鄰近敏感作物；請採取減少飄散措施（標示要求時並使用減少飄散劑）。",
  "Beads up — poor coverage": "形成水珠——覆蓋不良",
  "Below 6 (acidic)": "低於 6（酸性）",
  "Benefit is small in humid conditions.": "在潮濕環境下效益有限。",
@@ -58,7 +57,6 @@
  "Chemistry": "化學性質",
  "Choose": "選擇",
  "Class": "類別",
- "Clean the tank thoroughly afterwards — auxin residues injure sensitive crops.": "使用後須徹底清洗藥桶——生長素類殘留會傷害敏感作物。",
  "Compare": "比較",
  "Compare two at a glance": "兩者快速比較",
  "Compatibility agents": "相容劑",
@@ -600,8 +598,6 @@
  "Buffer: a weak acid with its salt. It holds the pH in a set range even when other products are added. Most buffer products sold for spraying also lower the pH.": "緩衝劑：弱酸加上它的鹽。即使加入其他產品，它也能把 pH 穩在一個範圍內。市面上大多數噴霧用緩衝劑同時也會降低 pH。",
  "USA only (dicamba)": "僅限美國（汰克草）",
  "USA only. Buffering adjuvants (acetate- or carbonate-based) required with over-the-top dicamba to keep spray pH up and reduce vapour drift.": "僅限美國。頂噴汰克草須使用的緩衝型助劑（醋酸鹽或碳酸鹽型），用於保持藥液 pH 偏高、減少蒸氣飄移。",
- "Spot spraying; after spraying auxins (e.g. 2,4-D) or sulfonylureas before sensitive crops.": "局部噴施；噴施生長素類（如 2,4-地）或磺醯尿素類後，再噴敏感作物之前。",
- "Auxin (2,4-D, triclopyr)": "生長素類（2,4-地、三氯比）",
  "Dissolve AMS completely before adding the herbicide.": "先將硫酸銨完全溶解後再加入除草劑。",
  "Phosphonate or fosetyl-aluminium (for Phytophthora)": "亞磷酸鹽或三乙膦酸鋁（防疫黴病）",
  "Phosphonate with copper or foliar fertilizer is not always compatible and can burn: jar-test, spray a few plants and check them 3 days later before mixing in the tank.": "亞磷酸鹽與銅製劑或葉面肥不一定相容，還可能燒葉：先做瓶試，噴幾株，3 天后檢查，再在藥桶裡混配。",
@@ -968,5 +964,9 @@
  "Mesotrione labels name COC (or NIS) plus UAN or AMS, and several say not to use MSO; tembotrione names MSO. Follow your product's label.": "mesotrione 的標籤註明用作物油（或非離子型界面活性劑）加尿素硝酸銨或硫酸銨，有幾種還寫明不要用甲酯化植物油；tembotrione 則註明用甲酯化植物油。請依你所用產品的標籤。",
  "UAN or AMS with the adjuvant boosts activity.": "尿素硝酸銨或硫酸銨搭配助劑可提升活性。",
  "Contact PPO herbicides are used with the adjuvant on their label (COC, MSO or NIS). In hot, humid weather the milder NIS lowers the risk of crop burn.": "接觸型 PPO 除草劑依標籤搭配助劑（作物油、甲酯化植物油或非離子型界面活性劑）。在炎熱潮濕天候下，較溫和的非離子型界面活性劑可降低作物灼傷風險。",
- "Amine (salt) formulations are often used with NIS; ester formulations usually need none.": "胺鹽劑型常搭配非離子型界面活性劑；酯類劑型通常無需添加。"
+ "Amine (salt) formulations are often used with NIS; ester formulations usually need none.": "胺鹽劑型常搭配非離子型界面活性劑；酯類劑型通常無需添加。",
+ "Hormone-type herbicide (2,4-D, triclopyr)": "激素型除草劑（2,4-地、三氯比）",
+ "Spot spraying; after spraying hormone-type herbicides (e.g. 2,4-D) or sulfonylureas before sensitive crops.": "局部噴施；噴施激素型除草劑（如 2,4-地）或磺醯尿素類後，再噴敏感作物之前。",
+ "Hormone-type herbicides injure sensitive neighbouring crops; use drift reduction (and DRAs where the label requires them).": "激素型除草劑會傷害鄰近敏感作物；請採取減少飄散措施（標籤要求時並使用減少飄散劑）。",
+ "Clean the tank thoroughly afterwards — hormone-type herbicide residues injure sensitive crops.": "使用後須徹底清洗藥桶——激素型除草劑殘留會傷害敏感作物。"
 }

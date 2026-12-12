@@ -37,7 +37,6 @@
  "Answer a few questions to see which adjuvant types usually fit, and why. This follows general extension guidance — the pesticide label always overrides it.": "Jawab beberapa soalan untuk melihat jenis adjuvan yang biasanya sesuai, dan sebabnya. Ini berdasarkan panduan pengembangan umum — label racun perosak sentiasa mengatasinya.",
  "Antagonism": "Antagonisme",
  "Application": "Aplikasi",
- "Auxins injure sensitive neighbours; use drift reduction (and DRAs where the label requires them).": "Auksin mencederakan tanaman jiran yang sensitif; gunakan pengurangan hanyutan (dan DRA jika diwajibkan label).",
  "Beads up — poor coverage": "Membentuk manik — liputan lemah",
  "Below 6 (acidic)": "Bawah 6 (berasid)",
  "Benefit is small in humid conditions.": "Manfaatnya kecil dalam keadaan lembap.",
@@ -58,7 +57,6 @@
  "Chemistry": "Kimia",
  "Choose": "Pilih",
  "Class": "Kelas",
- "Clean the tank thoroughly afterwards — auxin residues injure sensitive crops.": "Bersihkan tangki dengan teliti selepas itu — sisa auksin mencederakan tanaman sensitif.",
  "Compare": "Banding",
  "Compare two at a glance": "Banding dua sekali imbas",
  "Compatibility agents": "Agen keserasian",
@@ -600,8 +598,6 @@
  "Buffer: a weak acid with its salt. It holds the pH in a set range even when other products are added. Most buffer products sold for spraying also lower the pH.": "Penimbal: asid lemah bersama garamnya. Ia mengekalkan pH dalam julat tertentu walaupun produk lain ditambah. Kebanyakan produk penimbal untuk semburan juga menurunkan pH.",
  "USA only (dicamba)": "AS sahaja (dikamba)",
  "USA only. Buffering adjuvants (acetate- or carbonate-based) required with over-the-top dicamba to keep spray pH up and reduce vapour drift.": "AS sahaja. Adjuvan penimbal (berasaskan asetat atau karbonat) diwajibkan bersama dikamba semburan atas tanaman untuk mengekalkan pH semburan tinggi dan mengurangkan hanyutan wap.",
- "Spot spraying; after spraying auxins (e.g. 2,4-D) or sulfonylureas before sensitive crops.": "Semburan setempat; selepas menyembur auksin (cth. 2,4-D) atau sulfonilurea sebelum tanaman sensitif.",
- "Auxin (2,4-D, triclopyr)": "Auksin (2,4-D, triklopir)",
  "Dissolve AMS completely before adding the herbicide.": "Larutkan AMS sepenuhnya sebelum menambah racun rumpai.",
  "Phosphonate or fosetyl-aluminium (for Phytophthora)": "Fosfonat atau fosetil-aluminium (untuk Phytophthora)",
  "Phosphonate with copper or foliar fertilizer is not always compatible and can burn: jar-test, spray a few plants and check them 3 days later before mixing in the tank.": "Fosfonat dengan kuprum atau baja daun tidak selalu serasi dan boleh membakar: buat ujian balang, sembur beberapa pokok dan periksa 3 hari kemudian sebelum mencampurnya dalam tangki.",
@@ -968,5 +964,9 @@
  "Mesotrione labels name COC (or NIS) plus UAN or AMS, and several say not to use MSO; tembotrione names MSO. Follow your product's label.": "Label mesotrion menamakan COC (atau NIS) bersama UAN atau AMS, dan beberapa menyatakan jangan guna MSO; tembotrion menamakan MSO. Ikut label produk anda.",
  "UAN or AMS with the adjuvant boosts activity.": "UAN atau AMS bersama adjuvan meningkatkan aktiviti.",
  "Contact PPO herbicides are used with the adjuvant on their label (COC, MSO or NIS). In hot, humid weather the milder NIS lowers the risk of crop burn.": "Racun rumpai sentuh PPO digunakan bersama adjuvan pada labelnya (COC, MSO atau NIS). Dalam cuaca panas dan lembap, NIS yang lebih lembut mengurangkan risiko tanaman terbakar.",
- "Amine (salt) formulations are often used with NIS; ester formulations usually need none.": "Formulasi amina (garam) sering digunakan bersama NIS; formulasi ester biasanya tidak memerlukannya."
+ "Amine (salt) formulations are often used with NIS; ester formulations usually need none.": "Formulasi amina (garam) sering digunakan bersama NIS; formulasi ester biasanya tidak memerlukannya.",
+ "Hormone-type herbicide (2,4-D, triclopyr)": "Racun rumpai jenis hormon (2,4-D, triklopir)",
+ "Spot spraying; after spraying hormone-type herbicides (e.g. 2,4-D) or sulfonylureas before sensitive crops.": "Semburan setempat; selepas menyembur racun rumpai jenis hormon (cth. 2,4-D) atau sulfonilurea sebelum tanaman sensitif.",
+ "Hormone-type herbicides injure sensitive neighbouring crops; use drift reduction (and DRAs where the label requires them).": "Racun rumpai jenis hormon mencederakan tanaman jiran yang sensitif; gunakan pengurangan hanyutan (dan DRA jika diwajibkan label).",
+ "Clean the tank thoroughly afterwards — hormone-type herbicide residues injure sensitive crops.": "Bersihkan tangki dengan teliti selepas itu — sisa racun rumpai jenis hormon mencederakan tanaman sensitif."
 }

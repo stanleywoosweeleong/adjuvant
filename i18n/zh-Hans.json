@@ -37,7 +37,6 @@
  "Answer a few questions to see which adjuvant types usually fit, and why. This follows general extension guidance — the pesticide label always overrides it.": "回答几个问题，看看通常适合哪些助剂类型及原因。本内容依据一般农技推广指导——始终以农药标签为准。",
  "Antagonism": "拮抗作用",
  "Application": "施药",
- "Auxins injure sensitive neighbours; use drift reduction (and DRAs where the label requires them).": "激素类除草剂会伤害邻近敏感作物；采取减飘措施（标签要求时使用防飘移剂）。",
  "Beads up — poor coverage": "成珠——覆盖差",
  "Below 6 (acidic)": "低于 6（酸性）",
  "Benefit is small in humid conditions.": "在潮湿条件下效益较小。",
@@ -58,7 +57,6 @@
  "Chemistry": "化学组成",
  "Choose": "选择",
  "Class": "类别",
- "Clean the tank thoroughly afterwards — auxin residues injure sensitive crops.": "用后彻底清洗药箱——激素类除草剂残留会伤害敏感作物。",
  "Compare": "对比",
  "Compare two at a glance": "两两快速对比",
  "Compatibility agents": "相容剂",
@@ -600,8 +598,6 @@
  "Buffer: a weak acid with its salt. It holds the pH in a set range even when other products are added. Most buffer products sold for spraying also lower the pH.": "缓冲剂：弱酸加上它的盐。即使加入其他产品，它也能把 pH 稳在一个范围内。市面上大多数喷雾用缓冲剂同时也会降低 pH。",
  "USA only (dicamba)": "仅限美国（麦草畏）",
  "USA only. Buffering adjuvants (acetate- or carbonate-based) required with over-the-top dicamba to keep spray pH up and reduce vapour drift.": "仅限美国。顶喷麦草畏须使用的缓冲型助剂（醋酸盐或碳酸盐型），用于保持药液 pH 偏高、减少蒸气飘移。",
- "Spot spraying; after spraying auxins (e.g. 2,4-D) or sulfonylureas before sensitive crops.": "点喷；喷施激素类（如 2,4-滴）或磺酰脲类后、再用于敏感作物前。",
- "Auxin (2,4-D, triclopyr)": "激素类（2,4-滴、三氯吡氧乙酸）",
  "Dissolve AMS completely before adding the herbicide.": "先让硫酸铵完全溶解，再加入除草剂。",
  "Phosphonate or fosetyl-aluminium (for Phytophthora)": "亚磷酸盐或三乙膦酸铝（防疫霉病）",
  "Phosphonate with copper or foliar fertilizer is not always compatible and can burn: jar-test, spray a few plants and check them 3 days later before mixing in the tank.": "亚磷酸盐与铜制剂或叶面肥不一定相容，还可能烧叶：先做瓶试，喷几株，3 天后检查，再在药桶里混配。",
@@ -968,5 +964,9 @@
  "Mesotrione labels name COC (or NIS) plus UAN or AMS, and several say not to use MSO; tembotrione names MSO. Follow your product's label.": "甲基磺草酮的标签注明用作物油（或非离子表面活性剂）加尿素硝酸铵或硫酸铵，有几种还写明不要用甲酯化植物油；环磺酮则注明用甲酯化植物油。请按你所用产品的标签。",
  "UAN or AMS with the adjuvant boosts activity.": "尿素硝酸铵或硫酸铵与助剂合用可提高活性。",
  "Contact PPO herbicides are used with the adjuvant on their label (COC, MSO or NIS). In hot, humid weather the milder NIS lowers the risk of crop burn.": "触杀型 PPO 除草剂按标签搭配助剂（作物油、甲酯化植物油或非离子表面活性剂）。在高温高湿天气下，较温和的非离子表面活性剂可降低作物灼伤风险。",
- "Amine (salt) formulations are often used with NIS; ester formulations usually need none.": "胺盐剂型常搭配非离子表面活性剂；酯类剂型通常不需要。"
+ "Amine (salt) formulations are often used with NIS; ester formulations usually need none.": "胺盐剂型常搭配非离子表面活性剂；酯类剂型通常不需要。",
+ "Hormone-type herbicide (2,4-D, triclopyr)": "激素类除草剂（2,4-滴、三氯吡氧乙酸）",
+ "Spot spraying; after spraying hormone-type herbicides (e.g. 2,4-D) or sulfonylureas before sensitive crops.": "点喷；喷施激素类除草剂（如 2,4-滴）或磺酰脲类后、再用于敏感作物前。",
+ "Hormone-type herbicides injure sensitive neighbouring crops; use drift reduction (and DRAs where the label requires them).": "激素类除草剂会伤害邻近敏感作物；采取减飘措施（标签要求时使用防飘移剂）。",
+ "Clean the tank thoroughly afterwards — hormone-type herbicide residues injure sensitive crops.": "用后彻底清洗药箱——激素类除草剂残留会伤害敏感作物。"
 }
