@@ -24,6 +24,7 @@ const path = require('path'), fs = require('fs');
     // strings shown only after a tap (share box status)
     ['Theme: automatic', 'Theme: light', 'Theme: dark'].forEach(s => t(s));
     shareMsg();
+    ['Play', 'Pause', 'Replay'].forEach(s => t(s));
     ['Link copied', "Couldn't copy automatically. The link is selected; copy it from there."].forEach(s => t(s));
     for (const st of [20, 30, 40, 72]) dropSVG(st);
     // illustrations: every state of every switchable scene, and the mixing tank's label

@@ -59,6 +59,16 @@ const check = (ok, what) => { if (!ok) { fails++; console.log('FAIL', what); } }
         if (seen.size !== sc.querySelectorAll('.seg button').length) out.push(sc.dataset.scene + ': captions repeat');
         sc.querySelector('.seg button').click();
       });
+      show('overview'); const pb = document.getElementById('stPlay');
+      if (!pb.textContent.includes(t('Play'))) out.push('droplet: button does not say Play');
+      pb.click(); if (!pb.textContent.includes(t('Pause'))) out.push('droplet: playing, but the button does not say Pause');
+      pb.click(); if (!pb.textContent.includes(t('Play'))) out.push('droplet: paused, but the button does not say Play');
+      const sl = document.getElementById('stSlider'); sl.value = 52; sl.dispatchEvent(new Event('input'));
+      if (!pb.textContent.includes(t('Replay'))) out.push('droplet: at the end, the button does not say Replay');
+      sl.value = 0; sl.dispatchEvent(new Event('input'));
+      document.querySelectorAll('#typeList details').forEach(d => { const id = d.id.slice(5);
+        if (TYPE_ART[id] && !d.querySelector('.tart svg[role=img][aria-label]')) out.push('type ' + id + ': no picture'); });
+      if (!document.querySelector('#choosePic svg[role=img]')) out.push('choose: no picture');
       picked = []; renderMix(); const n0 = document.querySelector('#mixTank svg').getAttribute('aria-label');
       picked = [...ORDER.keys()]; renderMix(); const n1 = document.querySelector('#mixTank svg').getAttribute('aria-label');
       if (n0 === n1) out.push('tank label does not change');

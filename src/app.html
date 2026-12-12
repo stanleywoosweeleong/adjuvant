@@ -283,8 +283,10 @@ details.card.fold>summary{min-height:44px}details.card.fold[open]>summary{margin
 .scap{margin:4px 0 0}
 .scenes{display:grid;gap:14px}
 .scenes .card{margin:0}
-@media(min-width:720px){.scenes{grid-template-columns:1fr 1fr}.scenes>:first-child{grid-column:1/-1}}
-@media(min-width:1000px){.scenes{grid-template-columns:1fr 1fr 1fr}.scenes>:first-child{grid-column:auto}}
+@media(min-width:720px){.scenes{grid-template-columns:1fr 1fr}}
+.seg.many{flex-wrap:wrap}.seg.many button{flex:1 1 30%}
+.tart{margin:0 0 10px;padding:6px 10px;background:var(--bg);border-radius:12px}.tart .art{max-width:440px}
+.art.pic{max-width:520px}
 .jlist{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px 18px}
 @media(min-width:720px){.jlist{grid-template-columns:1fr 1fr}}
 .jlist li{display:flex;gap:10px;align-items:flex-start}
@@ -292,7 +294,7 @@ details.card.fold>summary{min-height:44px}details.card.fold[open]>summary{margin
 .lg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:2px 0 0}
 .lg span{display:inline-flex;align-items:center;gap:6px}
 .lg i{width:14px;height:14px;border-radius:50%;border:2px solid;flex:none}
-.an-wash{opacity:.3}
+.an-wash{opacity:.3}.an-dry{opacity:0}.an-fade{opacity:.25}
 @media (prefers-reduced-motion:no-preference){
   .an-move{animation:anMove var(--d,3s) ease-out infinite}
   .an-fall{animation:anFall var(--d,2s) ease-in infinite}
@@ -309,6 +311,16 @@ details.card.fold>summary{min-height:44px}details.card.fold[open]>summary{margin
   .an-pop{animation:anPop .7s ease-out both}
   .an-spin{animation:anSpin 24s linear infinite;transform-box:fill-box;transform-origin:center}
   .an-glow{animation:anGlow var(--d,5s) ease-in-out infinite}
+  .an-flat{animation:anFlat 4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+  .an-dry{animation:anDry 4s ease-in infinite;transform-box:fill-box;transform-origin:50% 100%}
+  .an-wipe{animation:anWipe 4s ease-out infinite;transform-box:fill-box;transform-origin:0 50%}
+  .an-fade{animation:anFade 4s ease-in infinite}
+  .an-bob{animation:anBob 1.4s ease-in-out infinite alternate}
+  @keyframes anFlat{0%,15%{transform:scale(.45,2)}55%,100%{transform:none}}
+  @keyframes anDry{0%,15%{transform:none;opacity:1}75%,100%{transform:scale(.3,.2);opacity:0}}
+  @keyframes anWipe{0%{transform:scaleX(0)}60%,100%{transform:none}}
+  @keyframes anFade{0%,20%{opacity:1}80%,100%{opacity:.25}}
+  @keyframes anBob{to{transform:translate(2px,-2px)}}
   @keyframes anMove{0%{transform:translate(var(--fx),var(--fy));opacity:0}12%{opacity:1}60%,100%{transform:none;opacity:1}}
   @keyframes anFall{0%{transform:translate(var(--fx),var(--fy));opacity:0}10%{opacity:1}80%{transform:none;opacity:1}100%{transform:none;opacity:0}}
   @keyframes anLate{0%,45%{transform:translate(var(--fx),var(--fy))}85%,100%{transform:none}}
@@ -380,6 +392,7 @@ details.card.fold>summary{min-height:44px}details.card.fold[open]>summary{margin
 .ai3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 10px}.ai3>div{margin:0}
 @media(max-width:760px){.ai3{grid-template-columns:1fr}}
 .st-ends{display:flex;justify-content:space-between;gap:12px;margin-top:2px}
+.playbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:8px}
 @media print{header nav,#shareBtn,.sheet,.dock,.dk-sheet,.dk-back{display:none!important}body{padding-bottom:0}section.view{display:block!important}}
 </style>
 </head>
@@ -1033,6 +1046,7 @@ function viewOverview(){
     <p class="small muted">${t("Slide right to add a stronger surfactant. Surface tension falls from 72 mN/m (plain water) to about 20 mN/m (organosilicone), and the drop goes from beading up on the waxy leaf to spreading flat. (Teaching sketch: contact angles are illustrative.)")}</p>
     <input type="range" id="stSlider" min="0" max="52" value="0" aria-label="${t("Surface tension")}">
     <div class="st-ends small muted"><span>${t("Plain water")} · 72</span><span>${t("Organosilicone")} · 20</span></div>
+    <button type="button" class="btn playbtn" id="stPlay"></button>
     <div id="dropViz"></div>
     <p class="small muted">${t("Each pin is a surfactant molecule: the round head stays in the water, the tail sticks out into the air. The more there are at the surface, the flatter the drop.")}</p>
   </div>
@@ -1103,42 +1117,6 @@ function journeyCard(){
 }
 
 /* Compare: three "see it happen" scenes with a switch each */
-function leafSVG(i){
-  let s=`<svg class="art" viewBox="0 0 400 170" role="img" aria-label="${t("Cut-away of a leaf: a droplet on the wax layer, with leaf cells below")}">`;
-  s+=`<text x="6" y="68" font-size="15" font-weight="700" fill="var(--muted)">${t("Wax layer")}</text>`;
-  if(i===2) s+=`<g class="an-spin"><circle cx="372" cy="28" r="10" fill="var(--amber)"/>${[0,45,90,135,180,225,270,315].map(a=>{const r=a*Math.PI/180;return `<line x1="${(372+15*Math.cos(r)).toFixed(1)}" y1="${(28+15*Math.sin(r)).toFixed(1)}" x2="${(372+21*Math.cos(r)).toFixed(1)}" y2="${(28+21*Math.sin(r)).toFixed(1)}" stroke="var(--amber)" stroke-width="2.5" stroke-linecap="round"/>`}).join("")}</g>`;
-  // wax: in the "too strong" picture it is broken under the film
-  s+=i===2?`<rect x="0" y="76" width="96" height="10" fill="var(--wax)"/><rect x="304" y="76" width="96" height="10" fill="var(--wax)"/>${[110,150,196,240,280].map(x=>`<rect x="${x}" y="79" width="16" height="5" rx="2" fill="var(--wax)"/>`).join("")}`
-    :`<rect x="0" y="76" width="400" height="10" fill="var(--wax)"${i===1?` opacity=".75"`:""}/>`;
-  for(let k=0;k<8;k++) s+=`<rect x="${3+k*50}" y="88" width="45" height="26" rx="8" fill="var(--cell)" stroke="var(--leaf)" stroke-width="1.5"/>`;
-  for(let k=0;k<16;k++) s+=`<circle cx="${12+k*25.3}" cy="${k%2?152:131}" r="11" fill="var(--cell)" stroke="var(--leaf)" stroke-width="1.5"/>`;
-  if(i===2){ // burnt cells under the film
-    s+=`<g class="an-glow" style="--d:5s">`;
-    for(let k=2;k<6;k++) s+=`<rect x="${3+k*50}" y="88" width="45" height="26" rx="8" fill="var(--burn)"/>`;
-    for(let k=4;k<12;k++) s+=`<circle cx="${12+k*25.3}" cy="${k%2?152:131}" r="11" fill="var(--burn)" opacity="${k%2?.6:.9}"/>`;
-    s+=`</g>`;
-  }
-  const drop=["M172 76A32 32 0 1 1 228 76Z","M124 76Q200 46 276 76Z","M86 76Q200 64 314 76Z"][i];
-  s+=`<path d="${drop}" fill="var(--drop)" opacity=".55"/>`;
-  const inDrop=[[[186,60],[200,46],[214,60],[194,70],[208,70]],[[170,68],[200,62],[230,68]],[[150,73],[250,73]]][i];
-  inDrop.forEach(([x,y])=>s+=`<circle cx="${x}" cy="${y}" r="3.6" fill="var(--accent)"/>`);
-  const ins=[[[200,100]],[[160,100],[210,98],[250,104],[185,130],[230,150]],[[130,100],[175,96],[215,104],[260,98],[150,132],[200,152],[245,130],[285,152]]][i];
-  ins.forEach(([x,y],k)=>s+=`<circle cx="${x}" cy="${y}" r="3.6" fill="var(--accent)" stroke="var(--surface)" ${anim("an-move",200-x,66-y,3.2,(-k*.45).toFixed(2))}/>`);
-  return s+"</svg>";
-}
-function rainSVG(i){
-  // a sloping leaf; deposits sit on its top edge
-  const dep=[[78,104],[139,104],[204,106],[269,112],[330,120]];
-  let s=`<svg class="art" viewBox="0 0 400 170" role="img" aria-label="${t("Rain falling on spray deposits on a leaf")}">`;
-  s+=cloud(90,4,220,40)+rainLines([110,140,170,200,230,260,290],46,12,42,.9);
-  s+=`<path d="M24 108Q200 96 384 132Q210 144 24 108Z" fill="var(--leaf)"/><path d="M24 108Q200 116 384 132" stroke="var(--cell)" stroke-width="1.5" fill="none" opacity=".7"/>`;
-  dep.forEach(([x,y],k)=>{
-    if(i===0) s+=`<ellipse cx="${x}" cy="${y}" rx="10" ry="3.5" fill="var(--accent)" class="an-wash" style="--d:4s;animation-delay:${(-k*.7).toFixed(1)}s"/>`;
-    else s+=`<ellipse cx="${x}" cy="${y}" rx="11" ry="4" fill="var(--accent)" stroke="var(--amber)" stroke-width="2"/>`+(k%2?"":`<path d="M${x-8} ${y-8}l-4-5M${x+8} ${y-8}l4-5" stroke="var(--drop)" stroke-width="2" stroke-linecap="round" class="an-blink" style="animation-delay:${(-k*.3).toFixed(1)}s"/>`);
-  });
-  if(i===0) for(const dl of [0,-.8]) s+=`<circle cx="386" cy="160" r="3.4" fill="var(--accent)" opacity=".8" ${anim("an-fall",-2,-24,1.6,dl)}/>`;
-  return s+"</svg>";
-}
 function driftSVG(i){
   let s=`<svg class="art" viewBox="0 0 400 170" role="img" aria-label="${t("Spray boom over a crop with wind blowing toward a house")}">`;
   for(const [y,x1,x2] of [[46,226,318],[62,250,340]]) s+=`<path d="M${x1} ${y}H${x2}" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" stroke-dasharray="10 8" class="an-dash" opacity=".7"/><path d="M${x2-6} ${y-5}l7 5l-7 5" stroke="var(--muted)" stroke-width="2" fill="none" opacity=".7"/>`;
@@ -1174,6 +1152,11 @@ function hardSVG(i){
       s+=herb(x,62)+`<g ${anim("an-move",k%2?40:-30,k%2?-40:44,4.5,(-k*.3).toFixed(1))}>${ion(x+24,62,10,"Ca","amber")}</g>`;
     });
     s+=ion(250,24,10,"Ca","amber");
+  } else if(i===2){   // a conditioner wraps each calcium ion, so the herbicide stays free
+    xs.forEach((x,k)=>{
+      s+=`<g ${anim("an-late",0,-92,4.5,0)}>${herb(x,150)}</g>`;
+      s+=ion(x+8,30,10,"Ca","amber")+`<circle cx="${x+8}" cy="30" r="16" fill="none" stroke="var(--drop)" stroke-width="3.5" stroke-dasharray="70 31" ${anim("an-move",k%2?-30:30,30,4.5,0)}/>`;
+    });
   } else {
     xs.forEach((x,k)=>{
       s+=`<g ${anim("an-late",0,-92,4.5,0)}>${herb(x,150)}<g ${anim("an-move",k%2?30:-26,k%2?-30:-40,4.5,0)}>${ion(x+22,150,10,"NH₄","good")}</g></g>`;
@@ -1184,14 +1167,221 @@ function hardSVG(i){
 }
 const hardLegend=()=>`<div class="lg small"><span><i style="background:var(--accent);border-color:var(--accent)"></i>${t("Herbicide")}</span><span><i style="background:var(--amber-soft);border-color:var(--amber)"></i>Ca²⁺ ${t("calcium")}</span><span><i style="background:var(--drop-soft);border-color:var(--drop)"></i>SO₄²⁻ ${t("sulfate")}</span><span><i style="background:var(--good-bg);border-color:var(--good)"></i>NH₄⁺ ${t("ammonium")}</span></div>`;
 
+/* On the leaf: one cut-away leaf, drawn the same way for every effect so they compare at a glance.
+   mode: plain | spread | oss | pen | stick | hum | burn */
+const FX=["plain","spread","oss","pen","stick","hum","burn"];
+function leafFx(mode){
+  let s=`<svg class="art" viewBox="0 0 400 170" role="img" aria-label="${t("Cut-away of a leaf: a droplet on the wax layer, with leaf cells below")}">`;
+  s+=`<text x="6" y="68" font-size="15" font-weight="700" fill="var(--muted)">${t("Wax layer")}</text>`;
+  const sun=(x,y)=>`<g class="an-spin"><circle cx="${x}" cy="${y}" r="10" fill="var(--amber)"/>${[0,45,90,135,180,225,270,315].map(a=>{const r=a*Math.PI/180;return `<line x1="${(x+15*Math.cos(r)).toFixed(1)}" y1="${(y+15*Math.sin(r)).toFixed(1)}" x2="${(x+21*Math.cos(r)).toFixed(1)}" y2="${(y+21*Math.sin(r)).toFixed(1)}" stroke="var(--amber)" stroke-width="2.5" stroke-linecap="round"/>`}).join("")}</g>`;
+  if(mode==="burn"||mode==="hum") s+=sun(372,28);
+  if(mode==="stick") s+=cloud(150,0,190,34)+rainLines([180,206,232,258,284,310],40,10,26,.8);
+  // wax: broken under the film when too strong; a pore (stoma) for the super-spreader
+  const pore=mode==="oss";
+  if(mode==="burn") s+=`<rect x="0" y="76" width="96" height="10" fill="var(--wax)"/><rect x="304" y="76" width="96" height="10" fill="var(--wax)"/>${[110,150,196,240,280].map(x=>`<rect x="${x}" y="79" width="16" height="5" rx="2" fill="var(--wax)"/>`).join("")}`;
+  else if(pore) s+=`<rect x="0" y="76" width="284" height="10" fill="var(--wax)"/><rect x="316" y="76" width="84" height="10" fill="var(--wax)"/>`;
+  else s+=`<rect x="0" y="76" width="400" height="10" fill="var(--wax)"${mode==="pen"?` opacity=".75"`:""}/>`;
+  for(let k=0;k<8;k++){ if(pore&&k===6) continue; s+=`<rect x="${3+k*50}" y="88" width="45" height="26" rx="8" fill="var(--cell)" stroke="var(--leaf)" stroke-width="1.5"/>`; }
+  if(pore) s+=`<ellipse cx="289" cy="100" rx="9" ry="14" fill="var(--leaf)"/><ellipse cx="311" cy="100" rx="9" ry="14" fill="var(--leaf)"/><ellipse cx="300" cy="134" rx="30" ry="12" fill="var(--sunk)"/>`;
+  for(let k=0;k<16;k++){ const x=12+k*25.3; if(pore&&x>270&&x<330) continue; s+=`<circle cx="${x}" cy="${k%2?152:131}" r="11" fill="var(--cell)" stroke="var(--leaf)" stroke-width="1.5"/>`; }
+  if(mode==="burn"){
+    s+=`<g class="an-glow" style="--d:5s">`;
+    for(let k=2;k<6;k++) s+=`<rect x="${3+k*50}" y="88" width="45" height="26" rx="8" fill="var(--burn)"/>`;
+    for(let k=4;k<12;k++) s+=`<circle cx="${12+k*25.3}" cy="${k%2?152:131}" r="11" fill="var(--burn)" opacity="${k%2?.6:.9}"/>`;
+    s+=`</g>`;
+  }
+  const dot=(x,y,extra="")=>`<circle cx="${x}" cy="${y}" r="3.6" fill="var(--accent)" ${extra}/>`;
+  const goIn=(list,fromX,fromY,d=3.2)=>list.map(([x,y],k)=>dot(x,y,`stroke="var(--surface)" ${anim("an-move",fromX-x,fromY-y,d,(-k*.45).toFixed(2))}`)).join("");
+  if(mode==="plain"){
+    s+=`<path d="M172 76A32 32 0 1 1 228 76Z" fill="var(--drop)" opacity=".55"/>`+[[186,60],[200,46],[214,60],[194,70],[208,70]].map(([x,y])=>dot(x,y)).join("")+goIn([[200,100]],200,66);
+  }
+  if(mode==="spread"){   // the drop flattens; surfactant pins line its surface
+    s+=`<g class="an-flat"><path d="M110 76Q200 40 290 76Z" fill="var(--drop)" opacity=".55"/>`;
+    for(let k=0;k<9;k++){ const u=.1+k*.1, x=110+180*u, y=76-72*u*(1-u), nx=(1-2*u)*-.45, l=Math.hypot(nx,1);
+      s+=`<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${(x+8*nx/l).toFixed(1)}" y2="${(y-8/l).toFixed(1)}" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/><circle cx="${x.toFixed(1)}" cy="${(y+1).toFixed(1)}" r="2.8" fill="var(--accent)"/>`; }
+    s+=[[160,68],[200,62],[240,68]].map(([x,y])=>dot(x,y)).join("")+`</g>`;
+  }
+  if(mode==="oss"){      // a very thin film that runs into the pore
+    s+=`<path d="M40 76Q200 64 360 76Z" fill="var(--drop)" opacity=".55"/><path d="M294 76h12v40h-12z" fill="var(--drop)" opacity=".45" class="an-glow" style="--d:3.2s"/>`;
+    s+=[[90,72],[170,70],[240,70]].map(([x,y])=>dot(x,y)).join("")+goIn([[300,96],[296,124],[306,138]],300,72);
+    s+=`<text x="396" y="68" text-anchor="end" font-size="14" font-weight="700" fill="var(--muted)">${t("Leaf pore")} ↓</text>`;
+  }
+  if(mode==="pen"){
+    s+=`<path d="M124 76Q200 46 276 76Z" fill="var(--drop)" opacity=".55"/>`+[[170,68],[200,62],[230,68]].map(([x,y])=>dot(x,y)).join("")+goIn([[160,100],[210,98],[250,104],[185,130],[230,150]],200,66);
+  }
+  if(mode==="stick"){    // dried deposits, each held by a sticker rim; rain splashes off
+    [[116,72],[184,72],[252,72],[320,72]].forEach(([x,y],k)=>{
+      s+=`<ellipse cx="${x}" cy="${y}" rx="17" ry="4.5" fill="var(--accent)" stroke="var(--amber)" stroke-width="2.5"/>`;
+      s+=`<path d="M${x-9} ${y-8}l-5-6M${x+9} ${y-8}l5-6" stroke="var(--drop)" stroke-width="2" stroke-linecap="round" class="an-blink" style="animation-delay:${(-k*.3).toFixed(1)}s"/>`; });
+  }
+  if(mode==="hum"){      // left: no humectant, the drop dries to crystals; right: it stays wet and keeps feeding in
+    s+=`<text x="100" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="var(--muted)">${t("Without")}</text><text x="270" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="var(--muted)">${t("With")}</text>`;
+    s+=`<path d="M76 76Q100 50 124 76Z" fill="var(--drop)" opacity=".55" class="an-dry"/>`+[[90,72],[102,70],[113,72]].map(([x,y])=>`<rect x="${x-3}" y="${y-3}" width="6" height="6" fill="var(--accent)" transform="rotate(45 ${x} ${y})"/>`).join("");
+    s+=`<path d="M232 76Q270 42 308 76Z" fill="var(--drop)" opacity=".55"/>`+[[258,66],[282,66]].map(([x,y])=>dot(x,y)).join("")+goIn([[250,100],[290,104],[270,130]],270,64,3.8);
+  }
+  return s+"</svg>";
+}
+const leafSVG=i=>leafFx(FX[i]);
+
+/* Types tab: one small picture per type (types without one show none) */
+function tankBox(x,y,w,h,inner){ return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.5"/>${inner}`; }
+const lab2=(a,b)=>`<text x="100" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--muted)">${t("Without")}</text><text x="300" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--muted)">${t("With")}</text>`;
+function woilSVG(){   // white oil covers soft-bodied pests on the leaf
+  let s=`<svg class="art" viewBox="0 0 400 140" role="img" aria-label="${t("White oil covering scale insects and mites on a leaf")}">`;
+  s+=`<rect x="0" y="100" width="400" height="8" fill="var(--wax)"/><rect x="0" y="108" width="400" height="32" fill="var(--leaf)"/>`;
+  [[90,"s"],[160,"m"],[220,"s"],[290,"m"],[340,"m"]].forEach(([x,k])=>{
+    s+=k==="s"?`<path d="M${x-18} 100Q${x} 70 ${x+18} 100Z" fill="var(--burn)"/><path d="M${x-9} 92Q${x} 82 ${x+9} 92" stroke="var(--wax)" stroke-width="2" fill="none"/>`
+      :`<ellipse cx="${x}" cy="94" rx="7" ry="5" fill="var(--bad)"/>${[-5,0,5].map(o=>`<path d="M${x+o} 97l-2 4M${x+o} 97l2 4" stroke="var(--ink)" stroke-width="1.3"/>`).join("")}`; });
+  s+=`<path d="M40 100Q200 58 360 100Z" fill="var(--amber)" opacity=".3" class="an-wipe"/>`;
+  return s+"</svg>";
+}
+function phSVG(){     // pH scale: most pesticides last longest at 5–7; alkaline water splits some apart
+  let s=`<svg class="art" viewBox="0 0 400 140" role="img" aria-label="${t("pH scale from 4 to 10: pesticides last longest between 5 and 7, and some break apart in alkaline water")}">`;
+  const X=p=>30+(p-4)*56.7;
+  for(let p=4;p<10;p++) s+=`<rect x="${X(p)}" y="70" width="56.7" height="22" fill="var(${p<5?"--amber-soft":p<7?"--good-bg":"--drop-soft"})"/>`;
+  s+=`<rect x="${X(5)}" y="70" width="${X(7)-X(5)}" height="22" fill="none" stroke="var(--good)" stroke-width="3"/>`;
+  for(let p=4;p<=10;p++) s+=`<text x="${X(p)}" y="112" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">${p}</text>`;
+  s+=`<text x="${X(6)}" y="60" text-anchor="middle" font-size="14" font-weight="700" fill="var(--good)">${t("Most stable")}</text>`;
+  s+=herb(X(6),36);
+  // alkaline: one molecule splits in two
+  const x=X(9);
+  s+=`<g ${anim("an-move",8,0,3,0)}><rect x="${x-17}" y="28" width="15" height="16" rx="7" fill="var(--accent)"/></g><g ${anim("an-move",-8,0,3,0)}><rect x="${x+2}" y="28" width="15" height="16" rx="7" fill="var(--accent)"/></g>`;
+  s+=`<path d="M${x-8} 24l3 6l-4 4l3 6" stroke="var(--bad)" stroke-width="2" fill="none"/>`;
+  s+=`<path d="M${X(9)} 126Q${X(8)} 138 ${X(6.6)} 126" stroke="var(--muted)" stroke-width="2.5" fill="none" stroke-dasharray="8 6" class="an-dash"/><path d="M${X(6.6)+2} 120l-6 6l8 3" stroke="var(--muted)" stroke-width="2.5" fill="none"/>`;
+  return s+"</svg>";
+}
+function defSVG(){
+  let s=`<svg class="art" viewBox="0 0 400 140" role="img" aria-label="${t("Two spray tanks: one full of foam, one with the foam broken")}">`+lab2();
+  s+=tankBox(50,30,100,104,`<rect x="53" y="70" width="94" height="61" rx="9" fill="var(--drop)" opacity=".35"/>`);
+  for(let k=0;k<16;k++) s+=`<circle cx="${58+(k%8)*12}" cy="${k<8?64:52}" r="${7-(k%3)}" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.5"/>`;
+  for(let k=0;k<4;k++) s+=`<circle cx="${70+k*20}" cy="${40-(k%2)*6}" r="5" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.5"/>`;
+  s+=tankBox(250,30,100,104,`<rect x="253" y="60" width="94" height="71" rx="9" fill="var(--drop)" opacity=".35"/>`);
+  for(let k=0;k<3;k++) s+=`<circle cx="${275+k*25}" cy="58" r="4" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.5" class="an-blink" style="animation-delay:${-k*.3}s"/>`;
+  return s+"</svg>";
+}
+function compSVG(){
+  let s=`<svg class="art" viewBox="0 0 400 140" role="img" aria-label="${t("Two jars: in one the mix separates into layers and clumps, in the other it stays evenly mixed")}">`+lab2();
+  const jar=x=>`<path d="M${x-38} 34h76v92a10 10 0 0 1 -10 10h-56a10 10 0 0 1 -10 -10z" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`;
+  s+=`<rect x="64" y="46" width="72" height="18" fill="var(--amber)" opacity=".5"/><rect x="64" y="64" width="72" height="50" fill="var(--drop)" opacity=".3"/><path d="M64 114h72v12a8 8 0 0 1 -8 8h-56a8 8 0 0 1 -8 -8z" fill="var(--burn)" opacity=".8"/>`;
+  for(const [x,y] of [[78,108],[96,110],[118,106],[86,100]]) s+=`<circle cx="${x}" cy="${y}" r="4" fill="var(--burn)"/>`;
+  s+=jar(100);
+  s+=`<path d="M264 46h72v80a8 8 0 0 1 -8 8h-56a8 8 0 0 1 -8 -8z" fill="var(--accent)" opacity=".25"/>`;
+  for(let k=0;k<12;k++) s+=`<circle cx="${272+(k%4)*18}" cy="${60+Math.floor(k/4)*24+(k%2)*8}" r="2.5" fill="var(--accent)" class="an-blink" style="animation-duration:2.4s;animation-delay:${(-k*.2).toFixed(1)}s"/>`;
+  s+=jar(300);
+  return s+"</svg>";
+}
+function uvSVG(){
+  let s=`<svg class="art" viewBox="0 0 400 140" role="img" aria-label="${t("Sunlight on spray deposits: unprotected deposits fade, protected ones last")}">`+lab2();
+  s+=`<circle cx="200" cy="34" r="14" fill="var(--amber)"/>`;
+  for(const x of [70,130,270,330]) s+=`<line x1="${200+(x-200)*.15}" y1="50" x2="${x}" y2="${x<200?92:86}" stroke="var(--amber)" stroke-width="2.5" stroke-dasharray="8 6" class="an-dash"/>`;
+  s+=`<rect x="0" y="104" width="400" height="8" fill="var(--wax)"/><rect x="0" y="112" width="400" height="28" fill="var(--leaf)"/>`;
+  [60,100,140].forEach((x,k)=>s+=`<ellipse cx="${x}" cy="100" rx="14" ry="4.5" fill="var(--accent)" class="an-fade" style="animation-delay:${-k*.6}s"/>`);
+  s+=`<path d="M236 98Q300 80 364 98" stroke="var(--amber)" stroke-width="4" fill="none" opacity=".8"/>`;
+  [260,300,340].forEach(x=>s+=`<ellipse cx="${x}" cy="100" rx="14" ry="4.5" fill="var(--accent)"/>`);
+  return s+"</svg>";
+}
+function ulvSVG(){
+  let s=`<svg class="art" viewBox="0 0 400 150" role="img" aria-label="${t("A spray drone over a tree, carrying fine spray down into the canopy")}">`;
+  s+=`<rect x="0" y="140" width="400" height="10" fill="var(--sunk)"/><rect x="194" y="104" width="12" height="38" fill="var(--burn)"/><ellipse cx="200" cy="96" rx="78" ry="32" fill="var(--leaf)"/><ellipse cx="160" cy="88" rx="30" ry="18" fill="var(--leaf)" stroke="var(--cell)" stroke-width="1.5" opacity=".9"/><ellipse cx="240" cy="90" rx="30" ry="18" fill="var(--leaf)" stroke="var(--cell)" stroke-width="1.5" opacity=".9"/>`;
+  s+=`<rect x="176" y="14" width="48" height="14" rx="6" fill="var(--ink)"/><line x1="140" y1="18" x2="260" y2="18" stroke="var(--ink)" stroke-width="3"/>`;
+  for(const x of [140,260]) s+=`<g class="an-flip"><ellipse cx="${x}" cy="12" rx="22" ry="3" fill="var(--muted)"/></g>`;
+  for(const x of [186,214]) s+=`<rect x="${x-3}" y="28" width="6" height="6" fill="var(--ink)"/>`;
+  s+=`<path d="M184 34L150 76H250L216 34Z" fill="var(--drop)" opacity=".15"/>`;
+  [[160,72],[180,80],[200,70],[220,82],[240,74],[196,92],[172,96],[226,96]].forEach(([x,y],k)=>s+=`<circle cx="${x}" cy="${y}" r="2.6" fill="var(--drop)" stroke="var(--surface)" ${anim("an-fall",(k%2?14:200-x)*.5,36-y,1.6,(-k*.2).toFixed(1))}/>`);
+  return s+"</svg>";
+}
+function markSVG(){   // looking down on rows: the dye shows where the spray has already gone
+  let s=`<svg class="art" viewBox="0 0 400 140" role="img" aria-label="${t("Crop rows seen from above, with blue dye showing the part already sprayed")}">`;
+  s+=`<rect x="0" y="10" width="400" height="120" rx="12" fill="var(--sunk)"/>`;
+  for(let r=0;r<4;r++) for(let k=0;k<12;k++) s+=`<circle cx="${24+k*32}" cy="${30+r*28}" r="9" fill="var(--leaf)"/>`;
+  s+=`<rect x="4" y="14" width="236" height="112" rx="10" fill="var(--drop)" opacity=".35" class="an-wipe"/>`;
+  s+=`<path d="M240 18V122" stroke="var(--drop-ink)" stroke-width="2.5" stroke-dasharray="6 5"/>`;
+  return s+"</svg>";
+}
+const TYPE_ART={nis:()=>leafFx("spread"),cat:()=>leafFx("spread"),ani:()=>leafFx("spread"),oss:()=>leafFx("oss"),
+  lec:()=>leafFx("pen"),coc:()=>leafFx("pen"),mso:()=>leafFx("pen"),hsoc:()=>leafFx("pen"),vo:()=>leafFx("pen"),uan:()=>leafFx("pen"),
+  woil:woilSVG,ams:()=>hardSVG(1),wc:()=>hardSVG(2),ph:phSVG,dra:()=>driftSVG(1),dep:()=>leafFx("stick"),hum:()=>leafFx("hum"),
+  def:defSVG,comp:compSVG,uv:uvSVG,ulv:ulvSVG,mark:markSVG};
+
+/* Choose tab: a picture of the answers (crop and stage, pest, weather, sprayer, water) and of what goes in the tank */
+function choosePic(q,R,D){
+  const p=q.qProd, kind=prodKind(p), herb=kind==="herb", st=q.qStage, burn=D.length>0;
+  let s=`<svg class="art pic" viewBox="0 0 400 190" role="img" aria-label="${t("Picture of your answers: the crop, the weather, the sprayer and what goes in the tank")}">`;
+  s+=`<rect x="0" y="164" width="290" height="26" rx="6" fill="var(--sunk)"/>`;
+  // weather
+  const sx=246, sy=30;
+  if(q.qWx==="dry") s+=`<g class="an-spin"><circle cx="${sx}" cy="${sy}" r="15" fill="var(--amber)"/>${[0,45,90,135,180,225,270,315].map(a=>{const r=a*Math.PI/180;return `<line x1="${(sx+20*Math.cos(r)).toFixed(1)}" y1="${(sy+20*Math.sin(r)).toFixed(1)}" x2="${(sx+28*Math.cos(r)).toFixed(1)}" y2="${(sy+28*Math.sin(r)).toFixed(1)}" stroke="var(--amber)" stroke-width="3" stroke-linecap="round"/>`}).join("")}</g>`
+    +[40,120,200].map(x=>`<path d="M${x} 158q6-6 12 0t12 0t12 0" stroke="var(--amber)" stroke-width="2" fill="none" class="an-blink" style="animation-duration:1.8s"/>`).join("");
+  else s+=`<circle cx="${sx}" cy="${sy}" r="12" fill="var(--amber)"/>`;
+  if(q.qWx==="humid") s+=`<ellipse cx="${sx-14}" cy="${sy+8}" rx="30" ry="8" fill="var(--line)" opacity=".8"/><ellipse cx="${sx+12}" cy="${sy+14}" rx="24" ry="6" fill="var(--line)" opacity=".8"/>`;
+  if(q.qRain==="soon") s+=cloud(130,2,110,30)+rainLines([150,170,190,210],34,9,40,1);
+  if(q.qDrift==="high") s+=`<path d="M214 70H268M224 84H276" stroke="var(--muted)" stroke-width="2" stroke-dasharray="8 6" class="an-dash"/><path d="M250 136l16-13l16 13Z" fill="var(--muted)"/><rect x="253" y="135" width="26" height="29" fill="var(--surface)" stroke="var(--muted)" stroke-width="2"/>`;
+  // crop (or weeds for a herbicide), centred at x=140 on the ground
+  const cx=140, g=164, young=st==="flush", flower=st==="flower", fruit=st==="fruit";
+  const spots=[];   // where pests or disease spots go: [x,y]
+  if(herb){
+    for(const x of [100,124,150,176]) s+=`<path d="M${x} ${g}l-8-30M${x} ${g}l0-36M${x} ${g}l8-30" stroke="var(--leaf)" stroke-width="3.5" stroke-linecap="round"/>`;
+    s+=`<path d="M136 ${g}q-18-10-20-28q18 4 20 28zM136 ${g}q18-10 20-28q-18 4-20 28z" fill="var(--leaf)"/>`;
+    if(q.qWeed==="wax") s+=`<path d="M122 132l4 6M150 132l-4 6" stroke="var(--surface)" stroke-width="2" stroke-linecap="round"/>`;
+  } else if(q.qCrop==="durian"){
+    s+=`<rect x="${cx-6}" y="96" width="12" height="${g-96}" fill="var(--burn)"/><ellipse cx="${cx}" cy="80" rx="62" ry="38" fill="var(--leaf)"/><ellipse cx="${cx-30}" cy="72" rx="26" ry="18" fill="var(--leaf)" stroke="var(--cell)" stroke-width="1.5"/><ellipse cx="${cx+28}" cy="70" rx="26" ry="18" fill="var(--leaf)" stroke="var(--cell)" stroke-width="1.5"/>`;
+    if(young) for(const [x,y] of [[-40,50],[-10,44],[20,46],[46,56]]) s+=`<ellipse cx="${cx+x}" cy="${y}" rx="9" ry="5" fill="var(--wax)"/>`;
+    if(flower) for(const x of [-40,-20,10,34,50]) s+=`<circle cx="${cx+x}" cy="114" r="4" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>`;
+    if(fruit) for(const x of [-34,20,44]) s+=`<circle cx="${cx+x}" cy="116" r="9" fill="var(--wax)" stroke="var(--leaf)" stroke-width="3" stroke-dasharray="2 2"/>`;
+    spots.push([cx-40,q.qWhere==="under"?116:60],[cx+10,q.qWhere==="under"?118:52],[cx+44,q.qWhere==="canopy"?84:66]);
+  } else if(q.qCrop==="palm"){
+    s+=`<path d="M${cx-8} ${g}L${cx-4} 80H${cx+4}L${cx+8} ${g}Z" fill="var(--burn)"/>`;
+    for(const [dx,dy] of [[-70,20],[-56,-10],[-24,-32],[24,-32],[56,-10],[70,20]]) s+=`<path d="M${cx} 78Q${cx+dx*.5} ${78+dy-26} ${cx+dx} ${78+dy}" stroke="var(--leaf)" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+    if(young) s+=`<path d="M${cx} 78V36" stroke="var(--wax)" stroke-width="5" stroke-linecap="round"/>`;
+    if(fruit||flower) s+=`<ellipse cx="${cx}" cy="90" rx="12" ry="9" fill="${fruit?"var(--amber)":"var(--wax)"}"/>`;
+    spots.push([cx-40,q.qWhere==="under"?74:56],[cx+30,q.qWhere==="under"?72:52],[cx+56,74]);
+  } else if(q.qCrop==="paddy"){
+    for(const x of [92,122,152,182]){ s+=`<path d="M${x} ${g}l-10-44M${x} ${g}l0-52M${x} ${g}l10-44" stroke="var(--leaf)" stroke-width="3" stroke-linecap="round"/>`;
+      if(flower||fruit) s+=`<path d="M${x} ${g-52}q10 2 14 14" stroke="var(--amber)" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="3 2"/>`; }
+    spots.push([112,q.qWhere==="under"?150:124],[142,q.qWhere==="under"?152:118],[172,132]);
+  } else {   // chilli, vegetables and other crops: a low bush
+    s+=`<path d="M${cx} ${g}V96" stroke="var(--leaf)" stroke-width="4"/>`;
+    for(const [x,y] of [[-30,118],[30,116],[-24,96],[24,94],[0,84],[-40,138],[40,136]]) s+=`<ellipse cx="${cx+x}" cy="${y}" rx="18" ry="9" fill="${young&&y<100?"var(--wax)":"var(--leaf)"}" transform="rotate(${x<0?-20:20} ${cx+x} ${y})"/>`;
+    if(flower) for(const x of [-14,12,34]) s+=`<circle cx="${cx+x}" cy="128" r="4" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>`;
+    if(fruit) for(const x of [-16,10,30]) s+=`<path d="M${cx+x} 124q3 14 -2 22" stroke="${q.qCrop==="chilli"?"var(--bad)":"var(--amber)"}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+    spots.push([cx-30,q.qWhere==="under"?126:110],[cx+24,q.qWhere==="under"?124:88],[cx+38,130]);
+  }
+  if(burn) s+=`<g class="an-blink" style="animation-duration:1.6s"><path d="M${cx+76} 92l14 24h-28z" fill="var(--bad)"/><text x="${cx+76}" y="113" text-anchor="middle" font-size="15" font-weight="800" fill="var(--surface)">!</text></g>`;
+  if(!herb){
+    if(kind==="pest") spots.forEach(([x,y])=>s+=`<g class="an-bob"><ellipse cx="${x}" cy="${y}" rx="4.5" ry="3" fill="var(--ink)"/><path d="M${x-3} ${y+2}l-3 3M${x+3} ${y+2}l3 3M${x} ${y-3}l0-3" stroke="var(--ink)" stroke-width="1.2"/></g>`);
+    if(FUNGI.includes(p)) spots.forEach(([x,y])=>s+=`<circle cx="${x}" cy="${y}" r="5" fill="var(--burn)" stroke="var(--wax)" stroke-width="1.5"/>`);
+  }
+  // sprayer
+  if(q.qApp==="uav"){
+    const dx=cx, dy=18;
+    s+=`<rect x="${dx-18}" y="${dy-4}" width="36" height="11" rx="5" fill="var(--ink)"/><line x1="${dx-46}" y1="${dy}" x2="${dx+46}" y2="${dy}" stroke="var(--ink)" stroke-width="3"/>`;
+    for(const x of [dx-46,dx+46]) s+=`<g class="an-flip"><ellipse cx="${x}" cy="${dy-5}" rx="16" ry="2.5" fill="var(--muted)"/></g>`;
+    if(q.qRain!=="soon") s+=`<path d="M${dx-8} ${dy+8}L${dx-36} 60H${dx+36}L${dx+8} ${dy+8}Z" fill="var(--drop)" opacity=".3"/>`;
+  } else {
+    s+=`<circle cx="30" cy="92" r="9" fill="var(--ink)"/><path d="M30 102v32M30 134l-8 30M30 134l8 30M30 110l26 6" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><rect x="8" y="102" width="16" height="28" rx="4" fill="var(--accent)"/>`;
+    s+=`<path d="M56 116L84 104" stroke="var(--muted)" stroke-width="3" stroke-linecap="round"/><path d="M84 104L112 96L114 130Z" fill="var(--drop)" opacity=".2"/>`;
+  }
+  // the tank, and the adjuvants that usually fit dropping into it
+  s+=`<rect x="300" y="86" width="90" height="98" rx="14" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.5"/><rect x="303" y="112" width="84" height="69" rx="11" fill="var(--drop)" opacity=".35"/>`;
+  if(q.qHard==="hard") [[318,160],[350,170],[372,150]].forEach(([x,y])=>s+=ion(x,y,9,"Ca","amber"));
+  if(q.qPh!=="n") s+=`<text x="345" y="134" text-anchor="middle" font-size="14" font-weight="800" fill="var(--ink)">${q.qPh==="alk"?"pH > 7.5":"pH < 6"}</text>`;
+  const shown=R.slice(0,3), w=shown.length>2?28:36;
+  shown.forEach((r,k)=>{ const T=TYPES.find(x=>x.id===r.id), act=T.cls==="act", n=shown.length, x=345-(n*(w+4)-4)/2+k*(w+4);
+    s+=`<g ${anim("an-move",0,-30,2.2,0).replace(/animation-delay:0s/,`animation-delay:${k*.25}s;animation-iteration-count:1`)}><rect x="${x}" y="46" width="${w}" height="34" rx="6" fill="var(${act?"--accent-soft":"--amber-soft"})" stroke="var(${act?"--accent":"--amber"})" stroke-width="2"/><rect x="${x+w/2-5}" y="40" width="10" height="7" fill="var(${act?"--accent":"--amber"})"/><text x="${x+w/2}" y="67" text-anchor="middle" font-size="${T.ic.length>3?8.5:10}" font-weight="800" fill="var(${act?"--accent":"--amber-ink"})">${T.ic}</text></g>`; });
+  if(R.length>3) s+=`<text x="392" y="38" text-anchor="end" font-size="13" font-weight="700" fill="var(--muted)">+${R.length-3}</text>`;
+  if(!R.length) s+=`<text x="345" y="72" text-anchor="middle" font-size="26" font-weight="800" fill="var(--good)">✓</text>`;
+  return s+"</svg>";
+}
+
 const SCENES={
-  leaf:{h:"Getting into the leaf",opts:["Plain spray","Oil or penetrant","Too strong"],draw:leafSVG,
-    cap:[()=>t("The waxy surface of the leaf slows the active ingredient down. Only a little gets in.")+c("stock1993"),
+  fx:{h:"On the leaf: what each one does",many:true,opts:["Plain spray","Spreader","Super-spreader","Penetrant or oil","Sticker","Humectant","Too strong"],draw:leafSVG,
+    cap:[()=>t("Without help, the spray beads up on the waxy leaf, covers little of it, and only a little of the active gets in.")+c("stock1993","knoche1994"),
+         ()=>t("A spreader (surfactant) lowers the surface tension, so the drop flattens and covers more of the leaf.")+c("knoche1994","hazen2000"),
+         ()=>t("An organosilicone spreads very thin and can run into the leaf’s pores (stomata). Above about 0.1% it often damages leaves.")+c("field1988","pnw_adj"),
          ()=>t("An oil or penetrant at the label rate softens the wax, so more of the active gets into the leaf.")+c("stock1993","penner2000"),
+         ()=>t("A sticker helps the deposit hold on, so more of it is left after rain. It does not make every product rainproof: keep to the rain-free time on the label.")+c("psu_rain"),
+         ()=>t("A humectant keeps the drop wet for longer, so the active stays dissolved and can keep getting in. Without it, the drop dries to crystals that the leaf takes up poorly.")+c("hazen2000","zabkiewicz2000"),
          ()=>t("Too much oil or surfactant, or spraying in the heat, strips too much wax and kills leaf cells: brown burn spots.")+c("pnw_adj","uconn_oil")]},
-  rain:{h:"Rain after spraying",opts:["No sticker","With a sticker"],draw:rainSVG,
-    cap:[()=>t("Rain soon after spraying washes much of the deposit off the leaf.")+c("psu_rain"),
-         ()=>t("A sticker helps the deposit hold on, so more of it is left after rain. It does not make every product rainproof: keep to the rain-free time on the label.")+c("psu_rain")]},
   drift:{h:"Wind while spraying",opts:["No drift agent","With a drift agent"],draw:driftSVG,
     cap:[()=>t("The finest droplets float on the wind and land outside the field: on neighbours, houses, water, or you.")+c("hilz2013","epa_drt"),
          ()=>t("A drift reduction agent, with the right nozzle and pressure, makes fewer very fine droplets, so more spray lands where you aim. It does not make spraying in strong wind safe.")+c("hilz2013","epa_drt")]},
@@ -1202,7 +1392,7 @@ const SCENES={
 function sceneBox(k,{card=true,tag="h3",extra=""}={}){
   const S=SCENES[k];
   return `<div class="${card?"card ":""}scene" data-scene="${k}"><${tag}>${t(S.h)}</${tag}>
-    <div class="seg" role="group" aria-label="${t(S.h)}">${S.opts.map((o,i)=>`<button type="button" data-i="${i}" aria-pressed="${i?"false":"true"}">${t(o)}</button>`).join("")}</div>
+    <div class="seg${S.many?" many":""}" role="group" aria-label="${t(S.h)}">${S.opts.map((o,i)=>`<button type="button" data-i="${i}" aria-pressed="${i?"false":"true"}">${t(o)}</button>`).join("")}</div>
     <div class="sv">${S.draw(0)}</div>${extra}<p class="small scap">${S.cap[0]()}</p></div>`;
 }
 function wireScenes(){
@@ -1267,7 +1457,7 @@ function treeSVG(){
   return s+"</svg></div>";
 }
 
-function dropSVG(st){
+function dropSVG(st,fallY=0){   // fallY: the drop is still falling, this far above the leaf
   // map surface tension 72→angle 110°, 20→angle 10° (illustrative)
   const ang = 10 + (st-20)/(72-20)*100;
   const a = ang*Math.PI/180;
@@ -1284,11 +1474,11 @@ function dropSVG(st){
     const hx=cx+(R-3)*sx, hy=cy+(R-3)*cyy;
     pins+=`<line x1="${hx.toFixed(1)}" y1="${hy.toFixed(1)}" x2="${(hx+9*sx).toFixed(1)}" y2="${(hy+9*cyy).toFixed(1)}" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/><circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="2.8" fill="var(--accent)"/>`; }
   const label = st>=60?t("Beads up — poor coverage"):st>=35?t("Spreads a little"):st>=26?t("Spreads well (typical NIS/oil)"):t("Super-spreads (organosilicone)");
-  return `<svg viewBox="0 0 400 165" width="100%" style="max-height:220px" role="img" aria-label="${t("Droplet on leaf")}">
-   <path d="M10 120 L390 120 L390 148 Q200 160 10 148Z" fill="var(--good-bg)" stroke="var(--good)"/>
-   <path d="${path}" fill="var(--drop)" fill-opacity=".75"/>${pins}
-   <text x="200" y="22" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">${t("{st} mN/m · contact angle ≈ {ang}°",{st,ang:Math.round(ang)})}</text>
-   <text x="200" y="42" text-anchor="middle" font-size="13" fill="var(--muted)">${label}</text>
+  return `<svg class="art" viewBox="0 10 400 195" style="max-width:520px" role="img" aria-label="${t("Droplet on leaf")}">
+   <path d="M10 126 L390 126 L390 148 Q200 160 10 148Z" fill="var(--leaf)"/><rect x="10" y="119" width="380" height="7" fill="var(--wax)"/>
+   <g${fallY?` transform="translate(0 ${fallY.toFixed(1)})"`:""}><path d="${path}" fill="var(--drop)" fill-opacity=".75"/>${pins}</g>
+   <text x="200" y="178" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">${t("{st} mN/m · contact angle ≈ {ang}°",{st:Math.round(st),ang:Math.round(ang)})}</text>
+   <text x="200" y="198" text-anchor="middle" font-size="13" fill="var(--muted)">${label}</text>
   </svg>`;
 }
 
@@ -1312,7 +1502,7 @@ function typeCard(x){
   return `<details class="type" id="type-${x.id}" data-cls="${x.cls}">
    <summary><span class="ic" style="background:var(--${col}-soft);color:var(--${col==="amber"?"amber-ink":col})">${x.ic}</span>
      <span class="tn"><b>${tileName(t(x.name))}</b><span class="rt">${t(x.short)}</span></span></summary>
-   <div class="body"><dl>
+   <div class="body">${TYPE_ART[x.id]?`<div class="tart">${TYPE_ART[x.id]()}</div>`:""}<dl>
      <dt>${t("What it is")}</dt><dd>${t(x.what)}</dd>
      <dt>${t("How it works")}</dt><dd>${t(x.how)}</dd>
      <dt>${t("Typical rate")}</dt><dd>${t(x.rate)}</dd>
@@ -1346,7 +1536,7 @@ function viewCompare(){
     <div id="cmpOut" class="noab"></div>
   </div>
   <h3 class="myths-h">${t("See it happen")}</h3>
-  <div class="scenes">${sceneBox("leaf")}${sceneBox("rain")}${sceneBox("drift")}</div>
+  <div class="scenes">${sceneBox("fx")}${sceneBox("drift")}</div>
   <div class="grid g2">
    <details class="card fold"><summary><h3>${t("NIS vs organosilicone")}</h3></summary><p>${t("Both are surfactants. NIS gives good wetting with very low crop risk. Organosilicones spread far further and can enter stomata, cutting the rain-free period — useful when rain is near, but they are pH-sensitive and can run off if overdosed.")}${c("knoche1994","field1988")}</p></details>
    <details class="card fold"><summary><h3>${t("Sticker vs spreader")}</h3></summary><p>${t("A spreader (non-ionic surfactant or organosilicone) makes each droplet cover more leaf. A sticker (latex, pinolene) helps the deposit stay on in rain. Copper, mancozeb and chlorothalonil protect as a film on the leaf, so a sticker suits them better than a super-spreader.")}${c("deputter2016","psu_rain","pnw_adj")}</p></details>
@@ -1401,6 +1591,7 @@ function viewChoose(){
   <div class="card"><div class="row">${QUESTIONS.filter(q=>!Q_MORE.includes(q[0])).map(q=>sel(...q)).join("")}</div>
    <details class="qmore"><summary>${t("More conditions: rain, water, drift, sprayer")}<span class="small muted" id="qMoreNow"></span></summary>
     <div class="row">${QUESTIONS.filter(q=>Q_MORE.includes(q[0])).map(q=>sel(...q)).join("")}</div></details></div>
+  <div class="card" id="choosePic"></div>
   <div id="chooseOut"></div>`;
 }
 const STRONG=["oss","mso","coc","hsoc","lec"];
@@ -1505,6 +1696,7 @@ function renderChoose(){
   $$("#view-choose .selwrap").forEach(w=>{ const s=w.querySelector("select"); w.firstChild.textContent=s.options[s.selectedIndex].text; });
   $("#qMoreNow").textContent=Q_MORE.map(id=>{ const s=$("#"+id); return s.options[s.selectedIndex].text; }).join(" · ");
   const {R,W,D}=recommend(q);
+  $("#choosePic").innerHTML=choosePic(q,R,D);
   const T=id=>TYPES.find(x=>x.id===id);
   const go=(id,lab)=>`<a class="more" href="#mix" data-to="${id}">${t(lab)} ›</a>`;
   $("#chooseOut").innerHTML =
@@ -1819,7 +2011,7 @@ function viewMix(){
   <a class="card mythlink" href="#overview" data-to="myths"><b>${t("Common myths")}</b><span class="small muted">${t("Organosilicone as fertilizer, dish soap, lecithin as plant food, drone spraying as ULV: see the Overview")}</span><span class="go" aria-hidden="true">›</span></a>
   <div class="warnbox">${t("Wear the PPE on the label while mixing. Never mix concentrates together without water.")}</div>`;
 }
-let picked=[], shuffled=null;
+let picked=[], shuffled=null, stRaf=0;
 function renderMix(){
   const pool=$("#pool"); if(!pool) return;
   if(!shuffled){ shuffled=[...ORDER.keys()]; for(let i=shuffled.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]]; } }
@@ -2012,7 +2204,25 @@ function wireOnce(){
 }
 /* wiring inside the rendered views: redone after every build() */
 function wireViews(){
-  const st=$("#stSlider"); const dv=()=>{ const v=72-(+st.value); st.setAttribute("aria-valuetext",v+" mN/m"); $("#dropViz").innerHTML=dropSVG(v); }; st.oninput=dv; dv();
+  /* droplet: drag the slider, or Play: a drop falls onto the leaf, then the surfactant gets stronger and it flattens.
+     Tap again to pause; at the end the button replays. */
+  cancelAnimationFrame(stRaf); stRaf=0;
+  const st=$("#stSlider"), pb=$("#stPlay");
+  const dv=(v=+st.value,fy=0)=>{ const m=72-v; st.setAttribute("aria-valuetext",Math.round(m)+" mN/m"); $("#dropViz").innerHTML=dropSVG(m,fy); };
+  const lab=()=>{ const k=stRaf?"pause":+st.value>=52?"replay":"play";
+    pb.innerHTML=`<span aria-hidden="true">${{play:"▶",pause:"❚❚",replay:"↺"}[k]}</span> ${t({play:"Play",pause:"Pause",replay:"Replay"}[k])}`; };
+  const stop=()=>{ cancelAnimationFrame(stRaf); stRaf=0; lab(); };
+  st.oninput=()=>{ stop(); dv(); };
+  pb.onclick=()=>{
+    if(stRaf){ stop(); dv(); return; }
+    if(+st.value>=52) st.value=0;
+    const v0=+st.value, FALL=v0===0&&!calm()?900:0, DUR=6000*(52-v0)/52, t0=performance.now();
+    const step=now=>{ const e=now-t0;
+      if(e<FALL){ dv(0,-80*(1-(e/FALL)**2)); stRaf=requestAnimationFrame(step); return; }
+      const v=v0+(52-v0)*Math.min(1,(e-FALL)/DUR); st.value=Math.round(v); dv(v);
+      if(v<52) stRaf=requestAnimationFrame(step); else stop(); };
+    stRaf=requestAnimationFrame(step); lab(); };
+  lab(); dv();
   let f="all", lastQ="";
   const filt=()=>{const q=$("#typeSearch").value.toLowerCase().trim();
     if(lastQ&&!q) $$("#typeList details[open]").forEach(o=>o.open=false);   // search cleared: close the matches it opened
