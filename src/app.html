@@ -302,6 +302,9 @@ details.card.fold>summary{min-height:44px}details.card.fold[open]>summary{margin
 .lg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:2px 0 0}
 .lg span{display:inline-flex;align-items:center;gap:6px}
 .lg i{width:14px;height:14px;border-radius:50%;border:2px solid;flex:none}
+.lg i.sq{border-radius:3px;border-width:1.5px}
+.lg i.ln{width:22px;height:0;border-radius:0;border-width:4px 0 0}.lg i.ln.dash{border-top-style:dashed}
+.phsteps{display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center;gap:6px;line-height:1.3;margin:-2px 0 8px}
 .an-wash{opacity:.3}.an-dry{opacity:0}.an-fade{opacity:.25}
 @media (prefers-reduced-motion:no-preference){
   .an-move{animation:anMove var(--d,3s) ease-out infinite}
@@ -324,6 +327,10 @@ details.card.fold>summary{min-height:44px}details.card.fold[open]>summary{margin
   .an-wipe{animation:anWipe 4s ease-out infinite;transform-box:fill-box;transform-origin:0 50%}
   .an-fade{animation:anFade 4s ease-in infinite}
   .an-bob{animation:anBob 1.4s ease-in-out infinite alternate}
+  .an-draw{animation:anDraw 1.6s ease-in-out both}
+  @keyframes anDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  .an-show{animation:anShow .9s ease-out both}
+  @keyframes anShow{from{opacity:0}to{opacity:1}}
   @keyframes anFlat{0%,15%{transform:scale(.45,2)}55%,100%{transform:none}}
   @keyframes anDry{0%,15%{transform:none;opacity:1}75%,100%{transform:scale(.3,.2);opacity:0}}
   @keyframes anWipe{0%{transform:scaleX(0)}60%,100%{transform:none}}
@@ -1795,7 +1802,14 @@ function viewWater(){
      <li>${t("<b>Alkaline (&gt; 7.5):</b> alkaline hydrolysis of many organophosphate and carbamate insecticides; use a buffer if the label allows.")}${c("whitford_water","mcmullan2000")}</li>
      <li>${t("<b>Acidic (&lt; 6):</b> sulfonylurea herbicides break down faster; organosilicones hydrolyse outside pH ~6–8.")}${c("knoche1994")}</li>
      <li>${t("<b>Copper fungicides:</b> acid water dissolves more copper and burns leaves. One copper label says not to spray water below pH 6.5.")}${c("mcgrath2022","cu_label")}</li>
-     <li>${t("<b>Bt (biological):</b> keep the tank between pH 4.5 and 8, and spray within 24 hours of mixing.")}${c("dipel2010")}</li></ul></div>
+     <li>${t("<b>Bt (biological):</b> keep the tank between pH 4.5 and 8, and spray within 24 hours of mixing.")}${c("dipel2010")}</li></ul>
+    <h4>${t("Acidifier or buffer?")}</h4>
+    <div id="phChart">${phChartSVG()}</div>
+    <div class="phsteps small muted" aria-hidden="true"><span>${t("Your water")}</span><span>${t("Acidifier or buffer added")}</span><span>${t("Other products added")}</span></div>
+    <div class="lg small"><span><i class="ln" style="border-color:var(--amber)"></i>${t("Acidifier")}</span><span><i class="ln" style="border-color:var(--accent)"></i>${t("Buffer")}</span><span><i class="ln dash" style="border-color:var(--bad)"></i>${t("Too much acidifier")}</span><span><i class="sq" style="background:var(--good-bg);border-color:var(--good)"></i>${t("Most stable")} · pH 5–7</span></div>
+    <p class="small">${t("An acidifier only pushes the pH down, so it can drift back up as other products go in, and too much makes the water too acidic. A buffer holds the pH in its range. Teaching sketch: real values depend on your water and products.")}${c("whitford_water","mcmullan2000")}</p>
+    <button type="button" class="btn ghost playbtn" id="phReplay"><span aria-hidden="true">↺</span> ${t("Replay")}</button>
+    <a class="more" href="#types" data-go="ph">${t("More: acidifier, buffer or water conditioner")} ›</a></div>
    <div class="card"><h3>${t("Dirty water (turbidity)")}</h3>
     <p class="small">${t("Suspended clay and organic matter bind glyphosate, paraquat and diquat and inactivate them. Use clean water; muddy pond or ditch water can cut control.")}${c("whitford_water")}</p>
     <h3>${t("Water hardness classes")}</h3>
@@ -1834,6 +1848,20 @@ function renderWater(){
    <div><span class="small">${t("Actual nozzle flow")}</span><b class="big">${(flow/f).toFixed(3)} L/min</b><span class="small">${f>=1?t("{p}% less than the water table",{p:((1-1/f)*100).toFixed(1)}):t("{p}% more than the water table",{p:((1/f-1)*100).toFixed(1)})}</span></div>
    </div></div>
    <p class="small muted">${t("To get the target rate, pick the nozzle by its <i>water</i> rate = target × {f}. Mix SG is a volume-weighted estimate; real mixtures can differ slightly.",{f:f.toFixed(3)})}</p>`;
+}
+/* Water tab, pH card: how the pH moves with an acidifier and with a buffer (teaching sketch, not measured data) */
+function phChartSVG(){
+  const Y=p=>20+(9-p)*26, X=[67,200,333];
+  let s=`<svg class="art" viewBox="0 0 400 165" role="img" aria-label="${t("Chart: water at pH 8.5. An acidifier drops it to about 5, then it drifts back to about 7 as other products go in. A buffer brings it to about 6 and holds it there. Too much acidifier leaves it near 4.")}">`;
+  s+=`<rect x="0" y="${Y(7)}" width="400" height="${Y(5)-Y(7)}" fill="var(--good-bg)"/>`;
+  for(let p=4;p<=9;p++) s+=`<line x1="22" y1="${Y(p)}" x2="400" y2="${Y(p)}" stroke="var(--line)" stroke-width="1"/><text x="4" y="${Y(p)+4}" font-size="12" fill="var(--muted)">${p}</text>`;
+  for(const x of X) s+=`<line x1="${x}" y1="${Y(9)}" x2="${x}" y2="${Y(4)}" stroke="var(--line)" stroke-dasharray="3 4"/>`;
+  const line=(v,col,dl,dash)=>{ const d="M"+v.map((p,i)=>`${X[i]} ${Y(p).toFixed(1)}`).join("L");
+    return `<path d="${d}" pathLength="1" fill="none" stroke="var(${col})" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" ${dash?`stroke-dasharray="0.03 0.03" class="an-show"`:`stroke-dasharray="1" class="an-draw"`} style="animation-delay:${dl}s"/>`
+      +v.map((p,i)=>i?`<circle cx="${X[i]}" cy="${Y(p).toFixed(1)}" r="5" fill="var(${col})" class="an-pop" style="animation-delay:${(dl+.6*i).toFixed(1)}s"/>`:"").join(""); };
+  s+=line([8.5,4.0,4.5],"--bad",1.6,true)+line([8.5,5.2,7.0],"--amber",0)+line([8.5,6.0,6.2],"--accent",.8);
+  s+=`<circle cx="${X[0]}" cy="${Y(8.5)}" r="6" fill="var(--ink)"/>`;
+  return s+"</svg>";
 }
 function rhoChart(tSel){
   const W=600,H=200,pl=58,pb=30,pt=12,pr=12;
@@ -2324,6 +2352,7 @@ function wireViews(){
   $("#cmpA").onchange=cmp;$("#cmpB").onchange=cmp;cmp();
   $$("#view-choose select").forEach(s=>s.onchange=renderChoose); renderChoose();
   $$("#view-water input,#view-water select").forEach(s=>s.addEventListener("input",renderWater)); renderWater();
+  $("#phReplay").onclick=()=>{ $("#phChart").innerHTML=phChartSVG(); };
   $("#pool").onclick=e=>{const b=e.target.closest("[data-i]");if(!b)return;picked.push(+b.dataset.i);renderMix();};
   $("#mixReset").onclick=()=>{picked=[];shuffled=null;renderMix();};
   $("#mixShow").onclick=()=>{picked=[...ORDER.keys()];renderMix();};

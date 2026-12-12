@@ -830,5 +830,13 @@
  "Product alone": "Produk sahaja",
  "Two leaves with a dead pest on each: the leaf sprayed with the product alone is green, the one with a strong adjuvant added has brown burn spots": "Dua helai daun, setiap satu dengan perosak yang mati: daun yang disembur produk sahaja kekal hijau, daun yang ditambah adjuvan kuat mempunyai tompok terbakar berwarna perang",
  "White oil alone": "Minyak putih sahaja",
- "White oil alone leaves a thin film on the leaf; another oil or penetrant on top stacks the films and burns the leaf cells": "Minyak putih sahaja meninggalkan selaput nipis pada daun; minyak atau penembus lain di atasnya menindih selaput dan membakar sel daun"
+ "White oil alone leaves a thin film on the leaf; another oil or penetrant on top stacks the films and burns the leaf cells": "Minyak putih sahaja meninggalkan selaput nipis pada daun; minyak atau penembus lain di atasnya menindih selaput dan membakar sel daun",
+ "Acidifier or buffer added": "Pengasid atau penimbal dimasukkan",
+ "Acidifier or buffer?": "Pengasid atau penimbal?",
+ "An acidifier only pushes the pH down, so it can drift back up as other products go in, and too much makes the water too acidic. A buffer holds the pH in its range. Teaching sketch: real values depend on your water and products.": "Pengasid hanya menolak pH ke bawah, jadi ia boleh naik semula apabila produk lain dimasukkan, dan terlalu banyak menjadikan air terlalu berasid. Penimbal mengekalkan pH dalam julatnya. Lakaran pengajaran: nilai sebenar bergantung pada air dan produk anda.",
+ "Chart: water at pH 8.5. An acidifier drops it to about 5, then it drifts back to about 7 as other products go in. A buffer brings it to about 6 and holds it there. Too much acidifier leaves it near 4.": "Carta: air pada pH 8.5. Pengasid menurunkannya kepada kira-kira 5, kemudian ia naik semula kepada kira-kira 7 apabila produk lain dimasukkan. Penimbal membawanya ke kira-kira 6 dan mengekalkannya. Pengasid yang terlalu banyak menjadikannya hampir 4.",
+ "More: acidifier, buffer or water conditioner": "Lagi: pengasid, penimbal atau perawat air",
+ "Other products added": "Produk lain dimasukkan",
+ "Too much acidifier": "Pengasid terlalu banyak",
+ "Your water": "Air anda"
 }

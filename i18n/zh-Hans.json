@@ -830,5 +830,13 @@
  "Product alone": "只用产品",
  "Two leaves with a dead pest on each: the leaf sprayed with the product alone is green, the one with a strong adjuvant added has brown burn spots": "两片叶子上各有一只被杀死的害虫：只喷产品的叶子是绿的，加了强效助剂的叶子出现褐色灼伤斑",
  "White oil alone": "只用白油",
- "White oil alone leaves a thin film on the leaf; another oil or penetrant on top stacks the films and burns the leaf cells": "只用白油在叶面留下一层薄膜；再加另一种油或渗透剂，油膜叠加，会灼伤叶片细胞"
+ "White oil alone leaves a thin film on the leaf; another oil or penetrant on top stacks the films and burns the leaf cells": "只用白油在叶面留下一层薄膜；再加另一种油或渗透剂，油膜叠加，会灼伤叶片细胞",
+ "Acidifier or buffer added": "加入酸化剂或缓冲剂",
+ "Acidifier or buffer?": "酸化剂还是缓冲剂？",
+ "An acidifier only pushes the pH down, so it can drift back up as other products go in, and too much makes the water too acidic. A buffer holds the pH in its range. Teaching sketch: real values depend on your water and products.": "酸化剂只是把 pH 压低，加入其他产品后 pH 可能又回升；加太多则会让水太酸。缓冲剂能把 pH 稳定在它的范围内。示意图：实际数值取决于你的水和产品。",
+ "Chart: water at pH 8.5. An acidifier drops it to about 5, then it drifts back to about 7 as other products go in. A buffer brings it to about 6 and holds it there. Too much acidifier leaves it near 4.": "图表：水的 pH 为 8.5。酸化剂把它降到约 5，加入其他产品后又回升到约 7。缓冲剂把它调到约 6 并保持不变。酸化剂加太多则停在约 4。",
+ "More: acidifier, buffer or water conditioner": "更多：酸化剂、缓冲剂还是水质调理剂",
+ "Other products added": "加入其他产品",
+ "Too much acidifier": "酸化剂过量",
+ "Your water": "你的水"
 }
