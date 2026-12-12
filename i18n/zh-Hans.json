@@ -124,7 +124,6 @@
  "Keep products suspended and mixed when pesticides are combined with liquid fertilizers or with each other.": "在农药与液体肥料或彼此混用时，保持产品悬浮和混合均匀。",
  "Key terms": "关键术语",
  "Language": "语言",
- "Let stand 15–30 minutes. Look for flakes, gel, oily layers, sludge or heat.": "静置 15–30 分钟。观察是否出现絮片、凝胶、油层、沉淀或发热。",
  "Liquid nitrogen fertilizer used as an adjuvant.": "用作助剂的液体氮肥。",
  "Low": "低",
  "Low humidity, high temperature, fine droplets, low carrier volumes (aerial, drones).": "低湿度、高温、细雾滴、低载体容量（航空、无人机）。",
@@ -298,7 +297,6 @@
  "{ok} of {n} in the usual position.": "{ok}/{n} 处于常规位置。",
  "{p}% less than the water table": "比水流量表低 {p}%",
  "{p}% lighter than at 4 °C": "比 4 °C 时轻 {p}%",
- "{st} mN/m · contact angle ≈ {ang}°": "{st} mN/m · 接触角 ≈ {ang}°",
  "● scores are a qualitative summary of the cited reviews, not measured data, and depend on product, rate, weed and weather.": "● 评分是对所引综述的定性总结，并非实测数据，且取决于产品、用量、杂草和天气。",
  "Agitation runs the whole time.": "全程保持搅拌。",
  "10–20 g per litre of spray (1–2% w/v), or as calculated from a water test.": "每升喷液 10–20 g（1–2% w/v），或按水质检测结果计算。",
@@ -741,9 +739,7 @@
  "Spreads, gentle on leaves": "摊开，对叶片温和",
  "Covers far more leaf": "覆盖更多叶面",
  "Into the pores": "进入气孔",
- "Rain-safe within minutes": "几分钟内就不怕雨",
  "Seen from above": "从上面看",
- "Seen from above, the same drop stays a bead with water, spreads with a non-ionic surfactant and spreads much further with organosilicone; in cut-away, organosilicone spray flows into an open pore, so rain soon after cannot wash it off": "从上面看，同样大小的水滴：清水保持成珠，加非离子表面活性剂会摊开，加有机硅摊得更开；剖面图中，有机硅药液流进张开的气孔，所以不久后下雨也冲不掉",
  "Active ingredient getting in": "进入叶片的有效成分",
  "Breaks down": "会分解",
  "Fastest in; most crop risk": "进得最快；作物风险最高",
@@ -968,5 +964,8 @@
  "Hormone-type herbicide (2,4-D, triclopyr)": "激素类除草剂（2,4-滴、三氯吡氧乙酸）",
  "Spot spraying; after spraying hormone-type herbicides (e.g. 2,4-D) or sulfonylureas before sensitive crops.": "点喷；喷施激素类除草剂（如 2,4-滴）或磺酰脲类后、再用于敏感作物前。",
  "Hormone-type herbicides injure sensitive neighbouring crops; use drift reduction (and DRAs where the label requires them).": "激素类除草剂会伤害邻近敏感作物；采取减飘措施（标签要求时使用防飘移剂）。",
- "Clean the tank thoroughly afterwards — hormone-type herbicide residues injure sensitive crops.": "用后彻底清洗药箱——激素类除草剂残留会伤害敏感作物。"
+ "Clean the tank thoroughly afterwards — hormone-type herbicide residues injure sensitive crops.": "用后彻底清洗药箱——激素类除草剂残留会伤害敏感作物。",
+ "Rain-safe sooner": "更快不怕雨",
+ "Seen from above, the same drop stays a bead with water, spreads with a non-ionic surfactant and spreads much further with organosilicone; in cut-away, organosilicone spray flows into an open pore, so rain soon after washes less of it off": "从上面看，同样大小的水滴：清水保持成珠，加非离子表面活性剂会摊开，加有机硅摊得更开；剖面图中，有机硅药液流进张开的气孔，所以不久后下雨冲掉的较少",
+ "Let stand 10–15 minutes. Look for flakes, gel, oily layers, sludge or heat.": "静置 10–15 分钟。观察是否出现絮片、凝胶、油层、沉淀或发热。"
 }

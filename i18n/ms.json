@@ -124,7 +124,6 @@
  "Keep products suspended and mixed when pesticides are combined with liquid fertilizers or with each other.": "Memastikan produk kekal terampai dan bercampur apabila racun perosak dicampur dengan baja cecair atau antara satu sama lain.",
  "Key terms": "Istilah utama",
  "Language": "Bahasa",
- "Let stand 15–30 minutes. Look for flakes, gel, oily layers, sludge or heat.": "Biarkan 15–30 minit. Perhatikan serpihan, gel, lapisan berminyak, enapcemar atau haba.",
  "Liquid nitrogen fertilizer used as an adjuvant.": "Baja nitrogen cecair yang digunakan sebagai adjuvan.",
  "Low": "Rendah",
  "Low humidity, high temperature, fine droplets, low carrier volumes (aerial, drones).": "Kelembapan rendah, suhu tinggi, titisan halus, isi padu pembawa rendah (udara, dron).",
@@ -298,7 +297,6 @@
  "{ok} of {n} in the usual position.": "{ok} daripada {n} di kedudukan biasa.",
  "{p}% less than the water table": "{p}% kurang daripada jadual air",
  "{p}% lighter than at 4 °C": "{p}% lebih ringan berbanding pada 4 °C",
- "{st} mN/m · contact angle ≈ {ang}°": "{st} mN/m · sudut sentuhan ≈ {ang}°",
  "● scores are a qualitative summary of the cited reviews, not measured data, and depend on product, rate, weed and weather.": "● skor ialah ringkasan kualitatif daripada kajian semula yang dipetik, bukan data yang diukur, dan bergantung pada produk, kadar, rumpai dan cuaca.",
  "Agitation runs the whole time.": "Teruskan kacauan sepanjang masa.",
  "10–20 g per litre of spray (1–2% w/v), or as calculated from a water test.": "10–20 g bagi setiap liter semburan (1–2% w/v), atau mengikut kiraan daripada ujian air.",
@@ -741,9 +739,7 @@
  "Spreads, gentle on leaves": "Merebak, lembut pada daun",
  "Covers far more leaf": "Meliputi lebih banyak daun",
  "Into the pores": "Masuk ke stomata",
- "Rain-safe within minutes": "Tahan hujan dalam beberapa minit",
  "Seen from above": "Dilihat dari atas",
- "Seen from above, the same drop stays a bead with water, spreads with a non-ionic surfactant and spreads much further with organosilicone; in cut-away, organosilicone spray flows into an open pore, so rain soon after cannot wash it off": "Dilihat dari atas, titisan yang sama kekal membulat dengan air, merebak dengan surfaktan bukan ionik dan merebak lebih jauh dengan organosilikon; dalam keratan, semburan organosilikon mengalir masuk ke stomata yang terbuka, jadi hujan tidak lama kemudian tidak dapat membasuhnya",
  "Active ingredient getting in": "Bahan aktif yang masuk",
  "Breaks down": "Terurai",
  "Fastest in; most crop risk": "Paling cepat masuk; risiko tanaman tertinggi",
@@ -968,5 +964,8 @@
  "Hormone-type herbicide (2,4-D, triclopyr)": "Racun rumpai jenis hormon (2,4-D, triklopir)",
  "Spot spraying; after spraying hormone-type herbicides (e.g. 2,4-D) or sulfonylureas before sensitive crops.": "Semburan setempat; selepas menyembur racun rumpai jenis hormon (cth. 2,4-D) atau sulfonilurea sebelum tanaman sensitif.",
  "Hormone-type herbicides injure sensitive neighbouring crops; use drift reduction (and DRAs where the label requires them).": "Racun rumpai jenis hormon mencederakan tanaman jiran yang sensitif; gunakan pengurangan hanyutan (dan DRA jika diwajibkan label).",
- "Clean the tank thoroughly afterwards — hormone-type herbicide residues injure sensitive crops.": "Bersihkan tangki dengan teliti selepas itu — sisa racun rumpai jenis hormon mencederakan tanaman sensitif."
+ "Clean the tank thoroughly afterwards — hormone-type herbicide residues injure sensitive crops.": "Bersihkan tangki dengan teliti selepas itu — sisa racun rumpai jenis hormon mencederakan tanaman sensitif.",
+ "Rain-safe sooner": "Lebih cepat tahan hujan",
+ "Seen from above, the same drop stays a bead with water, spreads with a non-ionic surfactant and spreads much further with organosilicone; in cut-away, organosilicone spray flows into an open pore, so rain soon after washes less of it off": "Dilihat dari atas, titisan yang sama kekal membulat dengan air, merebak dengan surfaktan bukan ionik dan merebak lebih jauh dengan organosilikon; dalam keratan, semburan organosilikon mengalir masuk ke stomata yang terbuka, jadi hujan tidak lama kemudian membasuh kurang daripadanya",
+ "Let stand 10–15 minutes. Look for flakes, gel, oily layers, sludge or heat.": "Biarkan 10–15 minit. Perhatikan serpihan, gel, lapisan berminyak, enapcemar atau haba."
 }
