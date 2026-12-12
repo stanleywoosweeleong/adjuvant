@@ -603,7 +603,9 @@ const REFS = [
  ["uconn_oil","University of Connecticut, Home & Garden Education Center. <i>Horticultural oils</i>.","https://homegarden.cahnr.uconn.edu/factsheets/horticultural-oils"],
  ["agnello2002","Agnello, A.M. (2002). Petroleum-derived spray oils: chemistry, history, refining and formulation. In <i>Spray Oils Beyond 2000</i>, University of Western Sydney, pp. 2–18.","https://blogs.cornell.edu/agnello/files/2014/02/Agnello.Spray-Oils.2002-12uekbq.pdf"],
  ["schreinemachers2017","Schreinemachers, P., et al. (2017). Too much to handle? Pesticide dependence of smallholder vegetable farmers in Southeast Asia. <i>Science of the Total Environment</i> 593–594: 470–477.","https://worldveg.tind.io/record/57641/files/too%20hot%20to%20handle-main.pdf"],
- ["ppp122","Whitford, F., Olds, M., et al. (2018). <i>Avoid tank mixing errors: a guide to applying the principles of compatibility and mixing sequence</i>. Purdue Extension PPP-122.","https://ag.purdue.edu/department/extension/ppp/resources/ppp-publications/ppp-122.html"],
+ ["ppp122","Whitford, F., Olds, M., et al. (2018). <i>Avoid tank mixing errors: a guide to applying the principles of compatibility and mixing sequence</i>. Purdue Extension PPP-122.","https://ag.purdue.edu/department/extension/ppp/resources/ppp-publications/mobile/ppp-1221.html"],
+ ["vt_bse351","Ling, E., Parson, R., Frank, D., Mohamed, D., Kline, K., et al. (2024). <i>Understanding spray tank mixing practices</i>. Virginia Cooperative Extension BSE-351.","https://pubs.ext.vt.edu/BSE/bse-351/bse-351.html"],
+ ["psu_mix","Brackenrich, J. Proper tank mixing procedures. Penn State Extension.","https://extension.psu.edu/proper-tank-mixing-procedures"],
  ["cornell_psep","Cornell Cooperative Extension Pesticide Safety Education Program (2024). <i>General pesticide tank mixing order</i> (handout, based on Purdue PPP-86 and PPP-122).","https://uvm.edu/d10-files/documents/2024-11/PSEP_VTPA23CentrellaMixingOrderHandout.pdf"],
  ["agrifos_label","Agri-Fos Systemic Fungicide (potassium phosphite), product label, US EPA Reg. No. 71962-1 (2020): acidic, do not use acidifying compatibility agents; test adjuvants, copper and foliar fertilizers before mixing; no other material in trunk injections; do not spray above 35 °C or on moisture-stressed trees.","https://www3.epa.gov/pesticides/chem_search/ppls/071962-00001-20201218.pdf"],
  ["pilbeam2000","Pilbeam, R.A., Colquhoun, I.J., Shearer, B., Hardy, G.E.St J. (2000). Phosphite concentration: its effect on phytotoxicity symptoms and colonisation by <i>Phytophthora cinnamomi</i> in three understorey species of <i>Eucalyptus marginata</i> forest. <i>Australasian Plant Pathology</i> 29: 86–95.","https://doi.org/10.1071/AP00016"],
@@ -2325,9 +2327,9 @@ const ORDER = [
  ["Fill the tank half full of clean water; start agitation","Agitation runs the whole time.",1],
  ["Adjuvant whose label says \"add first\"","Some adjuvants are made to go in early; their own label wins over the general order.",2],
  ["Water-soluble bags, then dry products one at a time (WG, WP, soluble granules)","Wait 3–5 minutes after each, until it has dispersed.",3],
- ["Ammonium sulfate (AMS), then compatibility agent and defoamer if needed","AMS must dissolve before the liquid pesticides go in.",4],
+ ["Ammonium sulfate (AMS), then compatibility agent and defoamer if needed","AMS must dissolve before the liquid pesticides go in. Some labels say to add it first, straight after the water.",4],
  ["Suspensions and emulsions in water: SC, SE, EW, CS","",5],
- ["Liquid drift reduction agent","Pumps break the polymers apart, so keep the pumping short.",6],
+ ["Liquid drift reduction agent","Pumps break the polymers apart, so keep the pumping short. If its label says to add it last, do that.",6],
  ["EC, OD and SL","",7],
  ["Other adjuvants: surfactants, oils, stickers","Unless their own label says to add them first. Oil added early can coat dry particles.",8],
  ["Foliar fertilizer and micronutrients","",9],
@@ -2338,15 +2340,15 @@ const inPlace = (i,k) => ORDER[i][2]===RANKS[k];
 const FIRST_LAST = {
  first:[["label","Some drift-control, deposition-aid and multi-purpose adjuvant blends are made to go in early. Example: lecithin-based penetrants (lecithin + alcohol ethoxylate + propionic acid), whose labels say to add them to the water before the pesticide. The adjuvant's own label wins over the general order.",["whitford_adj","mcmullan2000","li700_au"]]],
  mid:["Dry products: water-soluble bags, then WG, WP and soluble granules one at a time. Wait 3–5 minutes after each.",
-      ["wc","After the dry products and before the liquid pesticides, so the sulfate meets the calcium and magnesium in hard water before the pesticide does. Dissolve AMS completely.",["cornell_psep","thelen1995","unl_ams"]],
+      ["wc","After the dry products and before the liquid pesticides. Some guides and many glyphosate labels put AMS in first, straight into the water. Either way, dissolve it completely before the liquid pesticides go in, so the sulfate meets the calcium and magnesium in hard water before the pesticide does.",["cornell_psep","psu_mix","thelen1995","unl_ams"]],
       ["comp","Before the liquid pesticides, especially when mixing with liquid fertilizer.",["cornell_psep","mcmullan2000"]],
       ["def","Add part of it here and the rest near the end: it prevents foam better than it removes it.",["ppp122","mcmullan2000"]],
       "Suspensions and emulsions in water: SC, SE, EW, CS.",
-      ["dra","After the suspensions and emulsions, and before EC, OD and SL. Pumps break the polymers apart, so keep the pumping short.",["cornell_psep","hilz2013"]],
+      ["dra","After the suspensions and emulsions, and before EC, OD and SL. Pumps break the polymers apart, so keep the pumping short. For the same reason many drift-agent labels say to add it last: then do that.",["cornell_psep","ppp122","vt_bse351","hilz2013"]],
       "EC, OD and SL."],
- last:[["nis","Adjuvants go in after the pesticides. Surfactants foam when agitated, so adding them late keeps foam down.",["cornell_psep","whitford_adj"]],
+ last:[["nis","Adjuvants go in after the pesticides. Surfactants foam when agitated, so adding them late keeps foam down.",["cornell_psep","psu_mix","vt_bse351","whitford_adj"]],
        ["oss","A surfactant too: add near the end, then spray promptly, since it breaks down outside pH 6–8.",["knoche1994"]],
-       ["coc","Oil added early can coat dry particles so they do not disperse.",["whitford_adj","mcmullan2000"]],
+       ["coc","Add it near the end, after the pesticides. Oil added early can coat dry particles so they do not disperse.",["ppp122","whitford_adj","mcmullan2000"]],
        ["dep","Usually added at the end, once the pesticides are fully mixed in.",["mcmullan2000"]],
        ["ff","The last product into the tank, after the adjuvants, when water is the carrier. If a liquid fertilizer such as UAN is the carrier, it goes in first instead.",["cornell_psep"],"Foliar fertilizer and micronutrients"],
        ["ph","Measure the pH of the full tank, then adjust it to the label's range: acidifiers can push it too low. If a label says to buffer the water before adding that product, do so.",["ppp122","whitford_water"]]],
@@ -2595,7 +2597,7 @@ function safeCards(){
 function viewMix(){
   return `
   <h2>${t("Tank-mixing order & jar test")}</h2>
-  <p class="lede">${t("The order products go into the tank affects whether they mix. A common sequence follows formulation type (often remembered as \"W-A-L-E-S\": wettable powders, agitate, liquid flowables, emulsifiables, solutions/surfactants). Labels can specify a different order — follow them.")}${c("whitford_adj","mcmullan2000")}</p>
+  <p class="lede">${t("The order products go into the tank affects whether they mix. A common sequence follows formulation type (often remembered as \"W-A-L-E-S\": wettable powders, agitate, liquid flowables, emulsifiables, solutions/surfactants). Labels can specify a different order — follow them.")}${c("whitford_adj","mcmullan2000","vt_bse351")}</p>
   <div class="warnbox">${t("Mix two or more products in one tank only when every product’s label allows that mix. If a label does not allow it, spray the products separately. The order below is for mixes the labels allow.")}${c("whitford_adj")}</div>
   ${firstLastCard()}
   <details class="card fold"><summary><h3>${t("Put them in order — try it")}</h3></summary>

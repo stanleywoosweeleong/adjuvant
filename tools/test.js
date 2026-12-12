@@ -220,6 +220,11 @@ const check = (ok, what) => { if (!ok) { fails++; console.log('FAIL', what); } }
     await p.close();
   }
 
+  // Traditional Chinese: 幹 is only right in 樹幹/主幹 (trunk); for "dry" it must be 乾 (a common simplified-to-traditional slip)
+  { const zh = JSON.parse(require('fs').readFileSync(path.resolve(__dirname, '..', 'i18n', 'zh-Hant.json'), 'utf8'));
+    const bad = Object.values(zh).filter(v => /(?<![樹主])幹/.test(v));
+    check(!bad.length, `zh-Hant uses 幹 where 乾 (dry) is meant: ${bad.slice(0, 3).join(' | ')}`); }
+
   // water calculators: known inputs give known answers
   { const p = await b.newPage(); await p.addInitScript(() => localStorage.setItem('adjuvant.lang', 'en')); await p.goto(FILE);
     const w = await p.evaluate(() => { show('water');
