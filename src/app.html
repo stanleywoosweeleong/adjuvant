@@ -335,6 +335,8 @@ details.card.fold>summary{min-height:44px}details.card.fold[open]>summary{margin
   .an-tip{animation:anTip 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
   @keyframes anTip{0%,15%{transform:none}50%,65%{transform:rotate(180deg)}100%{transform:rotate(360deg)}}
   .an-hand{animation:anSpin 3s linear infinite;transform-box:view-box;transform-origin:306px 92px}
+  .an-grow{animation:anGrow 2.5s ease-out both;transform-box:fill-box;transform-origin:bottom}
+  @keyframes anGrow{from{transform:scaleY(0)}}
   .an-shake{animation:anShake .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
   @keyframes anShake{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
   @keyframes anDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
@@ -540,6 +542,7 @@ const REFS = [
  ["unl_ams","University of Nebraska–Lincoln CropWatch. AMS — What is it doing in my tank?","https://cropwatch.unl.edu/ams-what-it-doing-my-tank/"],
  ["usgs","U.S. Geological Survey, Water Science School. Hardness of water.","https://www.usgs.gov/special-topics/water-science-school/science/hardness-water"],
  ["tanaka2001","Tanaka, M., Girard, G., Davis, R., Peuto, A., Bignell, N. (2001). Recommended table for the density of water between 0 °C and 40 °C based on recent experimental reports. <i>Metrologia</i> 38: 301–309."],
+ ["ncsu_backpack","NC State Extension. <i>Calibrating a Backpack Sprayer</i>: set the pressure you spray at, collect the nozzle output in a measuring cup for a timed period, and work out the output per minute.","https://content.ces.ncsu.edu/calibrating-a-backpack-sprayer"],
  ["teejet","TeeJet Technologies. <i>Catalog 51A</i>, Technical Information: conversion factors for spraying solutions other than water (factor = √specific gravity)."],
  ["green2007","Green, J.M., Beestman, G.B. (2007). Recently patented and commercialized formulation and adjuvant technology. <i>Crop Protection</i> 26: 320–327."],
  ["castro2014","Castro, M.J.L., Ojeda, C., Cirelli, A.F. (2014). Advances in surfactants for agrochemicals. <i>Environmental Chemistry Letters</i> 12: 85–95."],
@@ -1870,7 +1873,9 @@ function viewWater(){
    <div id="hardOut"></div>
   </div>
 
-  <details class="card fold"><summary><h3>${t("2 · Density of water by temperature")}</h3></summary>
+  <details class="card fold"><summary><h3>${t("2 · Hot or cold water: does it matter?")}</h3></summary>
+   <div class="okbox">${t("<b>Hardly.</b> Between cool water and water left in the sun (20–35 °C), water gets less than 0.5% lighter. Your nozzles spray almost exactly the same amount, so you can skip this.")}${c("tanaka2001")}</div>
+   <details><summary class="small"><b>${t("Show the numbers")}</b></summary>
    <p class="small">${t("Pure, air-free water is densest at about 4 °C. Values from the international reference equation.")}${c("tanaka2001")}</p>
    <label for="tSlider">${t("Water temperature")}: <span id="tVal">${S.tSlider}</span> °C</label>
    <input type="range" id="tSlider" min="0" max="40" value="${S.tSlider}" step="1">
@@ -1878,11 +1883,26 @@ function viewWater(){
    <div id="rhoChart"></div>
    <details><summary class="small"><b>${t("Table")}</b></summary>
     <div class="tscroll" style="margin-top:8px"><table><thead><tr><th>${t("Temp")}</th><th>${t("Density (g/mL)")}</th><th>kg/m³</th></tr></thead><tbody>${tbl}</tbody></table></div></details>
-   <div class="note small">${t("Across normal spraying temperatures, water density changes by less than 0.5%, so it barely affects nozzle output. What matters is the density (specific gravity) of the <i>mix</i>, below.")}</div>
+   </details>
   </details>
 
   <div class="card">
-   <h3>${t("3 · Spray-mix density and nozzle output")}</h3>
+   <h3>${t("3 · Heavy mixes spray less")}</h3>
+   <p>${t("Nozzle charts are measured with plain water. A heavier liquid, such as a tank of liquid fertilizer, comes out of the same nozzle more slowly, so you spray less than the chart says.")}${c("teejet")}</p>
+   <div class="tart">${densSVG()}</div>
+   <h4>${t("Do you need to worry?")}</h4>
+   <div class="ai3">
+    <div class="okbox"><b>✓ ${t("No")}</b> · ${t("Pesticides and adjuvants mixed in water, a few percent of the tank. The difference is under 1%.")}</div>
+    <div class="note"><b>⚠ ${t("Yes")}</b> · ${t("Liquid fertilizer used instead of water, or a lot of it in the tank. You can spray about 12% less than the chart.")}${c("teejet")}</div>
+   </div>
+   <h4>${t("Easiest check: the jug test")}</h4>
+   <ol class="small">
+    <li>${t("Fill the sprayer with the real mix, not plain water.")}</li>
+    <li>${t("Pump to the pressure you normally spray at, then spray into a measuring jug for exactly 1 minute.")}</li>
+    <li>${t("Compare with the nozzle chart. If you get less, choose a bigger nozzle or walk more slowly.")}</li>
+   </ol>
+   <p class="small muted">${c("ncsu_backpack")}</p>
+   <details><summary class="small"><b>${t("Or work it out from the label numbers (specific gravity)")}</b></summary>
    <p class="small">${t("Nozzle tables are for water. For a heavier liquid, flow drops by the square root of its specific gravity (SG). Example: 28% UAN has SG ≈ 1.28 → factor 1.13.")}${c("teejet")}</p>
    <div class="row">
     <div class="wide"><label for="dCarrier">${t("Carrier")}</label><select id="dCarrier">
@@ -1891,6 +1911,7 @@ function viewWater(){
     ${num("dSG","Product SG (from SDS)",0.01,0.5,2.5)}${num("dFlow","Nozzle table flow (L/min, water)",0.01,0)}
    </div>
    <div id="densOut"></div>
+   </details>
   </div>
 
   <div class="grid g2">
@@ -1946,6 +1967,22 @@ function renderWater(){
    <div><span class="small">${t("Actual nozzle flow")}</span><b class="big">${(flow/f).toFixed(3)} L/min</b><span class="small">${f>=1?t("{p}% less than the water table",{p:((1-1/f)*100).toFixed(1)}):t("{p}% more than the water table",{p:((1/f-1)*100).toFixed(1)})}</span></div>
    </div></div>
    <p class="small muted">${t("To get the target rate, pick the nozzle by its <i>water</i> rate = target × {f}. Mix SG is a volume-weighted estimate; real mixtures can differ slightly.",{f:f.toFixed(3)})}</p>`;
+}
+/* Water tab: one nozzle, one minute: plain water fills the jug to the chart value, a heavy mix (28% liquid
+   fertilizer, SG 1.28) to about 0.88 of it */
+function densSVG(){
+  let s=`<svg class="art" viewBox="0 0 400 176" role="img" aria-label="${t("The same nozzle sprays for 1 minute: plain water fills the jug to 1.00 L, a heavy mix only to about 0.88 L")}">`+hdr(t("Plain water"),t("Heavy mix"));
+  const side=(cx,lvl,col,soft,n,lab)=>{
+    let g=`<rect x="${cx-9}" y="28" width="18" height="14" rx="3" fill="var(--ink)"/><path d="M${cx-5} 42h10l-5 7z" fill="var(--ink)"/>`;
+    for(let k=0;k<n;k++){ const dx=(k-(n-1)/2)*10; g+=`<path d="M${cx} 50L${cx+dx*2} 84" stroke="var(${col})" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 5" class="an-dash" opacity=".8"/>`; }
+    const top=150-lvl*62;
+    g+=`<rect x="${cx-34}" y="${top.toFixed(1)}" width="68" height="${(150-top).toFixed(1)}" fill="var(${soft})" class="an-grow"/>`;
+    g+=`<path d="M${cx-36} 84v62a6 6 0 0 0 6 6h60a6 6 0 0 0 6-6v-62" fill="none" stroke="var(--ink)" stroke-width="2.5"/><path d="M${cx+36} 96h10v30h-10" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`;
+    g+=`<path d="M${cx-36} 88h8" stroke="var(--muted)" stroke-width="1.5"/><text x="${cx-41}" y="92" text-anchor="end" font-size="11" font-weight="700" fill="var(--muted)">1 L</text>`;
+    return g+`<text x="${cx}" y="170" text-anchor="middle" font-size="15" font-weight="800" fill="var(${col==="--amber"?"--amber-ink":"--ink"})">${lab}</text>`; };
+  s+=side(100,1,"--drop","--drop-soft",3,"1.00 L")+side(300,.88,"--amber","--amber-soft",2,"≈ 0.88 L");
+  s+=`<circle cx="200" cy="96" r="16" fill="none" stroke="var(--ink)" stroke-width="2.5"/><path d="M200 96v-10M200 96l7 4" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/><path d="M196 77h8" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><text x="200" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">${t("1 minute")}</text>`;
+  return s+"</svg>";
 }
 /* Water tab, pH card: how the pH moves with an acidifier and with a buffer (teaching sketch, not measured data) */
 function phChartSVG(){
