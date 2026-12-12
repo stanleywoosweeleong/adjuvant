@@ -364,7 +364,6 @@
  "{st} mN/m · contact angle ≈ {ang}°": "{st} mN/m · sudut sentuhan ≈ {ang}°",
  "● scores are a qualitative summary of the cited reviews, not measured data, and depend on product, rate, weed and weather.": "● skor ialah ringkasan kualitatif daripada kajian semula yang dipetik, bukan data yang diukur, dan bergantung pada produk, kadar, rumpai dan cuaca.",
  "Agitation runs the whole time.": "Teruskan kacauan sepanjang masa.",
- "On a phone, swipe sideways to see it all.": "Pada telefon, leret ke tepi untuk melihat semuanya.",
  "NDSU advises at least about 10 g per litre unless the water needs more; many glyphosate labels say about 10–20 g per litre. (The NDSU equation is in US units; the app converts it to g/L.)": "NDSU menasihatkan sekurang-kurangnya kira-kira 10 g seliter melainkan air memerlukan lebih; banyak label glifosat menyatakan kira-kira 10–20 g seliter. (Persamaan NDSU dalam unit AS; aplikasi ini menukarnya kepada g/L.)",
  "0.25–0.5% v/v (2.5–5 mL per litre of spray). Choose products with ≥80% active surfactant.": "0.25–0.5% v/v (2.5–5 mL bagi setiap liter semburan). Pilih produk dengan ≥80% surfaktan aktif.",
  "10–20 g per litre of spray (1–2% w/v), or as calculated from a water test.": "10–20 g bagi setiap liter semburan (1–2% w/v), atau mengikut kiraan daripada ujian air.",
@@ -838,5 +837,16 @@
  "More: acidifier, buffer or water conditioner": "Lagi: pengasid, penimbal atau perawat air",
  "Other products added": "Produk lain dimasukkan",
  "Too much acidifier": "Pengasid terlalu banyak",
- "Your water": "Air anda"
+ "Your water": "Air anda",
+ "Flakes": "Kepingan",
+ "Gel or clumps": "Gel atau ketulan",
+ "Gets warm": "Menjadi panas",
+ "Jar test steps": "Langkah ujian balang",
+ "Jar test, step {n} of 5": "Ujian balang, langkah {n} daripada 5",
+ "Mixes evenly": "Bercampur sekata",
+ "Oily layer that stays": "Lapisan minyak yang kekal",
+ "Separates, but mixes again when shaken": "Terpisah, tetapi bercampur semula bila digoncang",
+ "Sludge at the bottom": "Enap cemar di dasar",
+ "What you might see": "Apa yang mungkin anda lihat",
+ "15–30 min": "15–30 minit"
 }

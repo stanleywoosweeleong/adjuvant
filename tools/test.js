@@ -70,6 +70,12 @@ const check = (ok, what) => { if (!ok) { fails++; console.log('FAIL', what); } }
         if (TYPE_ART[id] && !d.querySelector('.tart svg[role=img][aria-label]')) out.push('type ' + id + ': no picture'); });
       show('water'); const ph0 = document.querySelector('#phChart svg'); document.getElementById('phReplay').click();
       if (!document.querySelector('#phChart svg[role=img][aria-label]') || document.querySelector('#phChart svg') === ph0) out.push('pH chart: missing or Replay does not redraw it');
+      show('mix'); const jl = () => document.querySelector('#jarPic svg').getAttribute('aria-label');
+      const j0 = jl(); document.querySelector('#jarCard [data-j="4"]').click();
+      if (jl() === j0 || !document.querySelector('#jarCard .jarlist li:nth-child(5).on')) out.push('jar test: step buttons do not change the picture and the list');
+      if (document.querySelectorAll('#jarCard .jarlooks figure').length !== 7) out.push('jar test: "What you might see" jars missing');
+      const jp = document.getElementById('jarPlay'); if (!/↺/.test(jp.textContent)) out.push('jar test: last step should offer Replay');
+      jp.click(); if (!/❚❚/.test(jp.textContent) || !document.querySelector('#jarCard .jarlist li:nth-child(1).on')) out.push('jar test: Replay should restart from step 1 and play'); jp.click();
       Object.keys(SAFE_ART).forEach(id => { if (!document.querySelector(`#${id} .tart svg[role=img][aria-label]`)) out.push('safety card ' + id + ': no picture'); });
       if (document.querySelectorAll('#choosePic .recipe figure figcaption').length < 4) out.push('choose: the tank recipe is missing pictures or captions');
       picked = []; renderMix(); const n0 = document.querySelector('#mixTank svg').getAttribute('aria-label');

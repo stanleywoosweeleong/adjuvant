@@ -364,7 +364,6 @@
  "{st} mN/m · contact angle ≈ {ang}°": "{st} mN/m · 接触角 ≈ {ang}°",
  "● scores are a qualitative summary of the cited reviews, not measured data, and depend on product, rate, weed and weather.": "● 评分是对所引综述的定性总结，并非实测数据，且取决于产品、用量、杂草和天气。",
  "Agitation runs the whole time.": "全程保持搅拌。",
- "On a phone, swipe sideways to see it all.": "在手机上可左右滑动查看全图。",
  "NDSU advises at least about 10 g per litre unless the water needs more; many glyphosate labels say about 10–20 g per litre. (The NDSU equation is in US units; the app converts it to g/L.)": "NDSU 建议至少约每升 10 g，除非水质需要更多；许多草甘膦标签建议每升约 10–20 g。（NDSU 公式使用美制单位，本应用已换算为 g/L。）",
  "0.25–0.5% v/v (2.5–5 mL per litre of spray). Choose products with ≥80% active surfactant.": "0.25–0.5% v/v（每升喷液 2.5–5 mL）。选择有效表面活性剂含量 ≥80% 的产品。",
  "10–20 g per litre of spray (1–2% w/v), or as calculated from a water test.": "每升喷液 10–20 g（1–2% w/v），或按水质检测结果计算。",
@@ -838,5 +837,16 @@
  "More: acidifier, buffer or water conditioner": "更多：酸化剂、缓冲剂还是水质调理剂",
  "Other products added": "加入其他产品",
  "Too much acidifier": "酸化剂过量",
- "Your water": "你的水"
+ "Your water": "你的水",
+ "Flakes": "絮片",
+ "Gel or clumps": "凝胶或结块",
+ "Gets warm": "变暖发热",
+ "Jar test steps": "瓶试步骤",
+ "Jar test, step {n} of 5": "瓶试，第 {n} 步（共 5 步）",
+ "Mixes evenly": "混合均匀",
+ "Oily layer that stays": "油层不散",
+ "Separates, but mixes again when shaken": "会分层，但摇一摇又能混匀",
+ "Sludge at the bottom": "底部有沉渣",
+ "What you might see": "你可能看到的情况",
+ "15–30 min": "15–30 分钟"
 }

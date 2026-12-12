@@ -24,7 +24,7 @@ const path = require('path'), fs = require('fs');
     // strings shown only after a tap (share box status)
     ['Theme: automatic', 'Theme: light', 'Theme: dark'].forEach(s => t(s));
     shareMsg();
-    ['Play', 'Pause', 'Replay'].forEach(s => t(s));
+    ['Play', 'Pause', 'Replay', '15–30 min'].forEach(s => t(s));
     // Choose recipe captions for every kind of product
     Object.values(PROD_SHORT).concat(['Fungicide', 'Herbicide', 'Weeds', 'No extra adjuvant', 'Water', 'Hard water']).forEach(s => t(s));
     ['Link copied', "Couldn't copy automatically. The link is selected; copy it from there."].forEach(s => t(s));
