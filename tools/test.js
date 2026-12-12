@@ -78,6 +78,23 @@ const check = (ok, what) => { if (!ok) { fails++; console.log('FAIL', what); } }
     });
     check(!art.length, `${tag} illustrations ${art.join(' | ')}`);
 
+    // Types: a tile opens its details in a panel; the tile grid must not move, and closing puts the details back
+    const tp = await p.evaluate(() => {
+      show('types'); const out = [];
+      const pos = () => [...document.querySelectorAll('#typeList details')].map(d => { const r = d.getBoundingClientRect(); return Math.round(r.x) + ',' + Math.round(r.y + scrollY); }).join('|');
+      const before = pos(); const d = document.getElementById('type-ani');
+      d.querySelector('summary').click();
+      if (document.getElementById('typeDlg').hidden) out.push('panel did not open');
+      if (!document.querySelector('#typeDlgBody .body')) out.push('panel is empty');
+      if (pos() !== before) out.push('tile grid moved');
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+      if (!document.getElementById('typeDlg').hidden) out.push('Escape did not close it');
+      if (!d.querySelector('.body')) out.push('details not put back');
+      openType('woil'); if (document.getElementById('typeDlg').hidden) out.push('openType did not open the panel');
+      closeTypeSheet(); return out;
+    });
+    check(!tp.length, `${tag} type panel ${tp.join(' | ')}`);
+
     // Choose answers that must not change
     const choose = await p.evaluate(() => {
       const q = o => { const base = {}; QUESTIONS.forEach(([id, , g]) => base[id] = qOpts(g)[0][0]); return recommend({ ...base, ...o }); };
