@@ -66,9 +66,9 @@ node tools/extract.js
 python3 tools/build.py
 ```
 
-`extract.js` (needs Playwright) writes `i18n/keys.json`; `build.py` reports every key that is missing from `i18n/zh-Hans.json`, `i18n/zh-Hant.json` or `i18n/ms.json`, or whose `{placeholders}` or `<b>`/`<i>` tags do not match. Add those, then build again.
+`extract.js` (needs Playwright) writes `i18n/keys.json`; `build.py` reports every key that is missing from `i18n/zh-Hans.json`, `i18n/zh-Hant.json` or `i18n/ms.json`, or whose `{placeholders}` or `<b>`/`<i>` tags do not match. Add those, then build again. `python3 tools/build.py --strict` also removes translations the app no longer uses (run it after `extract.js`, so the key list is current).
 
-Then check the built app (needs Playwright). It opens every section in all four languages at phone and desktop width and fails on page errors, sideways scrolling, broken links or citations, folded cards that do not open, or a change in a few key Choose answers:
+Then check the built app (needs Playwright). It opens every section in all four languages at phone and desktop width and fails on page errors, sideways scrolling, broken links or citations, folded cards that do not open, or a change in a few key Choose answers. It also checks text contrast (at least 4.5:1) in light and dark mode, the water calculators' numbers, and that the offline worker serves the saved app with no network:
 
 ```
 node tools/test.js

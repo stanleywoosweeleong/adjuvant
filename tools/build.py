@@ -18,6 +18,15 @@ for lang in ['zh-Hans', 'zh-Hant', 'ms']:
             if sorted(re.findall(pat, k)) != sorted(re.findall(pat, d[k])):
                 problems.append(f'{lang}: placeholder/tag mismatch in {k[:70]!r}')
     data[lang] = {k: d[k] for k in keys if d.get(k)} if keys else d
+# --strict runs after tools/extract.js, so keys.json is current: drop translations the app no longer uses
+if keys and '--strict' in sys.argv:
+    for lang in data:
+        p = os.path.join(ROOT, 'i18n', lang + '.json')
+        d = json.load(open(p, encoding='utf-8'))
+        kept = {k: v for k, v in d.items() if k in set(keys)}
+        if len(kept) != len(d):
+            open(p, 'w', encoding='utf-8').write(json.dumps(kept, ensure_ascii=False, indent=1) + '\n')
+            print(f'{lang}: removed {len(d) - len(kept)} unused translations')
 blob = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 out, n = re.subn(r'/\*I18N\*/.*?/\*/I18N\*/', lambda m: '/*I18N*/' + blob + '/*/I18N*/', src, flags=re.S)
 assert n == 1, 'I18N marker not found'

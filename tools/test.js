@@ -4,6 +4,8 @@
 //   no page errors or console errors (missing citations warn in the console),
 //   no sideways scrolling in any section, every link target exists,
 //   folded cards open and close, and a few Choose answers that must never change.
+// Also: text contrast of at least 4.5:1 in light and dark mode, the water calculators'
+// numbers, and the offline worker (run in a simulated worker with no network).
 const { chromium } = require('playwright');
 const path = require('path');
 const FILE = 'file://' + path.resolve(__dirname, '..', 'index.html');
@@ -60,7 +62,57 @@ const check = (ok, what) => { if (!ok) { fails++; console.log('FAIL', what); } }
     check(!errs.length, `${tag} errors ${errs.join(' | ')}`);
     await p.close();
   }
+  // text contrast, light and dark (English is enough: colours do not depend on language)
+  for (const scheme of ['light', 'dark']) {
+    const p = await b.newPage({ viewport: { width: 390, height: 844 }, colorScheme: scheme });
+    await p.addInitScript(() => localStorage.setItem('adjuvant.lang', 'en'));
+    await p.goto(FILE);
+    const low = await p.evaluate(() => {
+      const lum = c => { const m = c.match(/[\d.]+/g).map(Number); const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }; return .2126 * f(m[0]) + .7152 * f(m[1]) + .0722 * f(m[2]); };
+      const bg = e => { while (e) { const c = getComputedStyle(e).backgroundColor; if (c && !/,\s*0\)$/.test(c) && c !== 'transparent') return c; e = e.parentElement; } return 'rgb(255,255,255)'; };
+      const out = new Set();
+      for (const v of VIEWS) { show(v.id); document.querySelectorAll('section.view.on details').forEach(d => d.open = true);
+        document.querySelectorAll('section.view.on *').forEach(e => {
+          if (![...e.childNodes].some(n => n.nodeType === 3 && n.nodeValue.trim()) || !e.getBoundingClientRect().width) return;
+          const a = lum(getComputedStyle(e).color), c = lum(bg(e)), cr = (Math.max(a, c) + .05) / (Math.min(a, c) + .05);
+          if (cr < 4.5) out.add(`${v.id} ${e.tagName}.${e.className} ${cr.toFixed(2)} "${e.textContent.trim().slice(0, 20)}"`); }); }
+      return [...out].slice(0, 8);
+    });
+    check(!low.length, `${scheme}: low contrast ${low.join(' | ')}`);
+    await p.close();
+  }
+
+  // water calculators: known inputs give known answers
+  { const p = await b.newPage(); await p.addInitScript(() => localStorage.setItem('adjuvant.lang', 'en')); await p.goto(FILE);
+    const w = await p.evaluate(() => { show('water');
+      const set = (id, v) => { const e = document.getElementById(id); e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); };
+      set('wCa', 100); set('wMg', 20); set('wNa', 0); set('wK', 0); set('wFe', 0);
+      const hard = document.querySelector('#hardOut .big').textContent;
+      set('dCarrier', '1.28'); set('dPct', 0); set('dFlow', 1);
+      const flow = document.querySelectorAll('#densOut .big')[2].textContent;
+      set('dCarrier', 'custom'); set('dCustom', -1);
+      const nan = document.querySelector('#densOut').textContent.includes('NaN');
+      return { hard, flow, nan }; });
+    check(w.hard === '332 ppm', `water: hardness for Ca 100 + Mg 20 should be 332 ppm, got ${w.hard}`);
+    check(w.flow === '0.884 L/min', `water: UAN 28% flow should be 0.884 L/min, got ${w.flow}`);
+    check(!w.nan, 'water: a negative SG shows NaN');
+    await p.close(); }
   await b.close();
+
+  // offline worker: with no network, the app and its start address come from the saved copy
+  { const vm = require('vm'), fs = require('fs');
+    const store = new Map([['https://x.io/adjuvant/index.html', 'APP']]), L = {};
+    const self = { location: { href: 'https://x.io/adjuvant/sw.js', origin: 'https://x.io' }, addEventListener: (t, f) => L[t] = f, clients: { claim() {} } };
+    const key = r => typeof r === 'string' ? new URL(r, self.location.href).href : r.url;
+    const caches = { match: async r => store.has(key(r)) ? { body: store.get(key(r)) } : undefined, open: async () => ({ put: async () => {} }) };
+    vm.runInNewContext(fs.readFileSync(path.resolve(__dirname, '..', 'sw.js'), 'utf8'),
+      { self, caches, URL, Uint8Array, Promise, Response: class { constructor(b, o) { this.body = b; this.status = o.status; } }, fetch: async () => { throw new TypeError('Failed to fetch'); } });
+    for (const [url, mode, want] of [['https://x.io/adjuvant/', 'navigate', 'APP'], ['https://x.io/adjuvant/', 'cors', 'APP'], ['https://x.io/adjuvant/icons/x.png', 'no-cors', 'Offline']]) {
+      let pr; L.fetch({ request: { method: 'GET', url, mode }, respondWith: x => pr = x });
+      const r = await pr.catch(e => ({ body: 'REJECTED ' + e.message }));
+      check(r.body === want, `worker offline: ${mode} ${url} gave ${r.body}, want ${want}`);
+    } }
+
   console.log(fails ? `${fails} failed` : 'all passed');
   process.exit(fails ? 1 : 0);
 })();

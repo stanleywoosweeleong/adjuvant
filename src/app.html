@@ -17,7 +17,7 @@
 :root{
   --bg:#EEF2EF; --surface:#FBFCFA; --sunk:#E3E9E5; --ink:#14211F; --muted:#4D5E5A; --line:#CBD6D1;
   --band:#0F3B3A; --band-ink:#EAF3F0; --band-muted:#A9C6BF;
-  --accent:#0B7A75; --accent-soft:#D5EDEA; --drop:#2F6FD0; --drop-soft:#DCE7F8; --amber:#B9770E; --amber-soft:#F6E8CF;
+  --accent:#096B66; --accent-soft:#D5EDEA; --on-accent:#fff; --amber-ink:#8F5A00; --drop-ink:#1D56AE; --drop:#2F6FD0; --drop-soft:#DCE7F8; --amber:#B9770E; --amber-soft:#F6E8CF;
   --good:#1F7A3E; --warn:#A66300; --bad:#B3261E; --good-bg:#E1F2E6; --warn-bg:#FBEBD2; --bad-bg:#F9E0DE;
   --f-body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --f-display:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -27,12 +27,12 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0E1514; --surface:#151F1D; --sunk:#111A18; --ink:#E3ECE9; --muted:#A3B5B0; --line:#2A3A37;
   --band:#08201F; --band-ink:#E3F1ED; --band-muted:#8FB0A8;
-  --accent:#4CC2B9; --accent-soft:#163533; --drop:#7FA8F0; --drop-soft:#1A2740; --amber:#E2A84A; --amber-soft:#3A2C14;
+  --accent:#4CC2B9; --accent-soft:#163533; --on-accent:#08201F; --amber-ink:#E2A84A; --drop-ink:#7FA8F0; --drop:#7FA8F0; --drop-soft:#1A2740; --amber:#E2A84A; --amber-soft:#3A2C14;
   --good:#6CC98A; --warn:#E9A94A; --bad:#F08A80; --good-bg:#1B3323; --warn-bg:#3A2A12; --bad-bg:#3D1C1A; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0E1514; --surface:#151F1D; --sunk:#111A18; --ink:#E3ECE9; --muted:#A3B5B0; --line:#2A3A37;
   --band:#08201F; --band-ink:#E3F1ED; --band-muted:#8FB0A8;
-  --accent:#4CC2B9; --accent-soft:#163533; --drop:#7FA8F0; --drop-soft:#1A2740; --amber:#E2A84A; --amber-soft:#3A2C14;
+  --accent:#4CC2B9; --accent-soft:#163533; --on-accent:#08201F; --amber-ink:#E2A84A; --drop-ink:#7FA8F0; --drop:#7FA8F0; --drop-soft:#1A2740; --amber:#E2A84A; --amber-soft:#3A2C14;
   --good:#6CC98A; --warn:#E9A94A; --bad:#F08A80; --good-bg:#1B3323; --warn-bg:#3A2A12; --bad-bg:#3D1C1A; color-scheme:dark}
 :root[data-theme="light"]{color-scheme:light}
 *{box-sizing:border-box}
@@ -81,7 +81,7 @@ details.card.safe summary:focus-visible{outline:3px solid var(--amber);outline-o
 .card.myth>ul{margin:0 0 6px;padding-left:20px}.card.myth>ul li{margin:6px 0}.card.myth .deep{margin:10px 0}
 .myths-h{margin:22px 0 10px;scroll-margin-top:12px}
 a.mythlink{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;text-decoration:none;color:inherit;background:var(--drop-soft);border-color:var(--drop)}
-a.mythlink b{font-size:16px}a.mythlink .small{flex:1 1 200px}a.mythlink .go{font-size:22px;color:var(--drop);margin-left:auto}
+a.mythlink b{font-size:16px}a.mythlink .small{flex:1 1 200px}a.mythlink .go{font-size:22px;color:var(--drop-ink);margin-left:auto}
 details.card.myth summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:6px 0}
 details.card.myth summary::-webkit-details-marker{display:none}
 details.card.myth summary h3{margin:0;font-size:16px;line-height:1.35}
@@ -95,10 +95,15 @@ details.card.myth summary:focus-visible{outline:3px solid var(--amber);outline-o
 @media(min-width:720px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}}
 .pill{display:inline-block;font:600 12px var(--f-body);padding:3px 9px;border-radius:99px;background:var(--sunk);color:var(--muted);margin:0 4px 4px 0}
 .pill.act{background:var(--accent-soft);color:var(--accent)}
-.pill.util{background:var(--amber-soft);color:var(--amber)}
-.pill.new{background:var(--drop-soft);color:var(--drop)}
+.pill.util{background:var(--amber-soft);color:var(--amber-ink)}
+.pill.new{background:var(--drop-soft);color:var(--drop-ink)}
 sup.cite a{font:600 11px var(--f-mono);text-decoration:none;color:var(--accent);padding:0 1px}
 sup.cite a:hover{text-decoration:underline}
+/* small inline links: a larger invisible tap area (about 44 px tall) without changing the layout */
+sup.cite a,a.more,.rec a,ol.refs a{position:relative}
+sup.cite a::after,a.more::after,.rec a::after,ol.refs a::after{content:"";position:absolute;left:-3px;right:-3px;top:50%;height:44px;transform:translateY(-50%)}
+details>summary.small{padding:10px 0}
+.tscroll sup.cite a::after,.tscroll a.more::after{display:none}   /* inside scroll boxes they would add a scrollbar */
 .muted{color:var(--muted)}
 .small{font-size:14px}
 table{border-collapse:collapse;width:100%;font-size:14.5px}
@@ -127,8 +132,8 @@ input[type=range]:focus-visible::-moz-range-thumb{outline:3px solid var(--amber)
 @media(max-width:560px){.out b.big{font-size:20px}}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
 .chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 14px var(--f-body);padding:7px 12px;border-radius:99px;cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
-.btn{border:0;background:var(--accent);color:#fff;font:700 15px var(--f-body);padding:10px 16px;border-radius:10px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn{border:0;background:var(--accent);color:var(--on-accent);font:700 15px var(--f-body);padding:10px 16px;border-radius:10px;cursor:pointer}
 .btn.ghost{background:var(--sunk);color:var(--ink)}
 /* Types: a compact grid of tiles (2 across on phones, 3–4 on wide screens), grouped by class.
    An opened tile takes the full row; the others close up around it (dense flow). */
@@ -171,7 +176,7 @@ ol.refs li:target,ol.refs li.flash{background:var(--amber-soft);border-radius:8p
 .timeline{border-left:3px solid var(--line);margin-left:8px;padding-left:18px}
 .timeline .ev{position:relative;margin-bottom:16px}
 .timeline .ev::before{content:"";position:absolute;left:-26px;top:5px;width:13px;height:13px;border-radius:50%;background:var(--drop);border:3px solid var(--bg)}
-.timeline .when{font:700 13px var(--f-mono);color:var(--drop)}
+.timeline .when{font:700 13px var(--f-mono);color:var(--drop-ink)}
 .order li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:0 0 6px;display:flex;gap:10px;align-items:center}
 .order .n{font:800 14px var(--f-mono);color:var(--accent);min-width:22px}
 .pool button{margin:0 6px 6px 0}
@@ -211,7 +216,7 @@ svg text{font-family:var(--f-body)}
 #toast[hidden]{display:none}
 #toastmsg{min-width:0}
 #toast button{min-height:44px;border-radius:12px;border:0;font:700 16px var(--f-body);cursor:pointer}
-#toastgo{grid-column:1/-1;grid-row:2;margin-right:4px;background:var(--accent);color:#fff}
+#toastgo{grid-column:1/-1;grid-row:2;margin-right:4px;background:var(--accent);color:var(--on-accent)}
 #toastx{grid-column:2;grid-row:1;min-width:44px;background:transparent;color:var(--band-ink)}
 .brand{position:relative}
 #langbtn{margin-left:auto;align-self:flex-start;flex:none;box-sizing:border-box;height:38px;display:inline-flex;align-items:center;gap:4px;line-height:1;border:1px solid var(--band-muted);background:transparent;color:var(--band-ink);font:600 14px var(--f-body);padding:0 12px;border-radius:99px;cursor:pointer}
@@ -241,7 +246,7 @@ body.picking{overflow:hidden}
 .fl .it{background:var(--surface);border-radius:10px;padding:8px 10px;margin:0 0 8px;display:flex;gap:10px;align-items:flex-start;cursor:pointer;border:1px solid transparent}
 .fl .it:hover{border-color:var(--line)}
 .fl .it.label{cursor:default;border:1.5px dashed var(--good)}
-.fl .it.label .ic{background:var(--good);color:#fff}
+.fl .it.label .ic{background:var(--good);color:var(--on-accent)}
 .fl .it .ic{flex:none;min-width:38px;height:28px;border-radius:8px;display:grid;place-items:center;font:800 12px var(--f-mono);background:var(--accent-soft);color:var(--accent)}
 .fl .it b{display:block;font-size:14.5px}
 .fl .it span.r{font-size:13.5px;color:var(--muted)}
@@ -305,7 +310,7 @@ details.card.fold>summary{min-height:44px}details.card.fold[open]>summary{margin
 .deep.myth{background:var(--drop-soft);border-color:var(--drop)}
 .deep.warn{background:var(--amber-soft);border-color:var(--amber)}
 .cmp3{margin:6px 0 10px}.cmp3 th,.cmp3 td{padding:7px 8px;font-size:14px}.cmp3 thead th{font-size:13px;line-height:1.25}
-.cmp3 td{text-align:center;font-weight:700}.cmp3 td.yes{color:var(--accent)}.cmp3 td.no{color:var(--muted);font-weight:400}.cmp3 td.some{color:var(--amber)}
+.cmp3 td{text-align:center;font-weight:700}.cmp3 td.yes{color:var(--accent)}.cmp3 td.no{color:var(--muted);font-weight:400}.cmp3 td.some{color:var(--amber-ink)}
 .cmp3 tbody th{background:var(--surface);font-size:14px}
 .deep.ok{background:var(--accent-soft);border-color:var(--accent)}
 .ai3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 10px}.ai3>div{margin:0}
@@ -619,7 +624,7 @@ const TYPES = [
   short:"10–20 g per litre",
   rate:"10–20 g per litre of spray (1–2% w/v), or as calculated from a water test.",
   use:"Mainly herbicides: glufosinate-ammonium (GA) and glyphosate first; also 2,4-D amine and many ALS and HPPD products where the label allows.",
-  caution:"Dissolve it completely before the liquid herbicide goes in. Not compatible with some dicamba labels (raises volatility). Can corrode and add dust; use spray grade only.",
+  caution:"Dissolve it completely before the liquid herbicide goes in. Can corrode and add dust; use spray grade only.",
   refs:["thelen1995","nalewaja1993","ndsu_water","purdue_ams","unl_ams"]},
  {id:"uan",ic:"UAN",cls:"act",name:"Urea ammonium nitrate (UAN 28% / 32%)",
   what:"Liquid nitrogen fertilizer used as an adjuvant.",
@@ -643,8 +648,8 @@ const TYPES = [
   short:"To a target pH",
   rate:"Add a little at a time to a target pH, measured with a meter or strips.",
   use:"Alkaline water with hydrolysis-prone insecticides/fungicides.",
-  caution:"Do NOT acidify blindly: sulfonylurea herbicides break down faster and dissolve less in acid water, and dicamba becomes more volatile at low pH (dicamba labels require pH-raising VRAs instead).",
-  refs:["mcmullan2000","whitford_water","nalc_dicamba"],
+  caution:"Do NOT acidify blindly: copper fungicides burn leaves in acid water, and sulfonylurea herbicides break down faster and dissolve less in it.",
+  refs:["mcmullan2000","whitford_water","mcgrath2022"],
   more:[
    {kind:"note",h:"Acidifier, buffer or water conditioner?",
     table:{head:["Lowers pH","Holds pH steady","Fixes hard water"],rows:[
@@ -653,13 +658,13 @@ const TYPES = [
      ["Water conditioner","✗","✗","✓"]]},
     items:[
     ["Acidifier: an acid (for example phosphoric, citric, or the propionic acid in some lecithin penetrants). It pushes the pH down, but the pH can still drift when other products go in, and it is easy to add too much.",["whitford_water"]],
-    ["Buffer: a weak acid with its salt. It holds the pH in a set range even when other products are added. Most buffer products sold for spraying also lower the pH. A dicamba VRA is a buffer that holds the pH up, not down.",["mcmullan2000","nalc_dicamba"]],
+    ["Buffer: a weak acid with its salt. It holds the pH in a set range even when other products are added. Most buffer products sold for spraying also lower the pH.",["mcmullan2000"]],
     ["Water conditioner: ties up the calcium, magnesium and iron in hard water (AMS, EDTA, citric acid). It is for hard water, not for high pH: AMS hardly changes the pH. Citric acid is the exception that does both.",["mcmullan2000","whitford_water"]],
     ["How to choose: test the water first. High pH with an insecticide or fungicide that breaks down in alkaline water: acidifier or buffer. Hard water with glyphosate, glufosinate or 2,4-D: water conditioner. Water that is both: a product that does both, only if the pesticide label allows it.",["whitford_water"]]]}]},
  {id:"vra",ic:"VRA",cls:"util",name:"Volatility reduction agents (VRA)",
-  what:"Buffering adjuvants (acetate- or carbonate-based) required with over-the-top dicamba to keep spray pH up and reduce vapour drift.",
+  what:"USA only. Buffering adjuvants (acetate- or carbonate-based) required with over-the-top dicamba to keep spray pH up and reduce vapour drift.",
   how:"Keep dicamba in its non-volatile salt form by preventing the spray solution from turning acidic.",
-  short:"About 1.2 L per acre (dicamba 2026–27)",
+  short:"USA only (dicamba)",
   rate:"2026–27 US dicamba labels: about 1.2 L per acre of an EPA-approved VRA in every application (converted from the US label; double the earlier amount).",
   use:"Only with products and labels that name them.",
   caution:"Only listed products count. Still must be combined with an approved drift reduction agent under the 2026 labels.",
@@ -744,7 +749,7 @@ const TYPES = [
   how:"Markers reduce overlap and skips; cleaners strip residues from tanks, hoses and screens.",
   short:"Per label",
   rate:"Per label.",
-  use:"Spot spraying; after spraying auxins (2,4-D, dicamba) or sulfonylureas before sensitive crops.",
+  use:"Spot spraying; after spraying auxins (e.g. 2,4-D) or sulfonylureas before sensitive crops.",
   caution:"Follow the cleaning steps on the herbicide label exactly.",
   refs:["mcmullan2000"]},
 ];
@@ -1043,7 +1048,7 @@ function tileName(n){ const m=n.match(/^(.*?)\s*([（(].*[)）])$/); return m?`$
 function typeCard(x){
   const col = x.cls==="act"?"accent":"amber";
   return `<details class="type" id="type-${x.id}" data-cls="${x.cls}">
-   <summary><span class="ic" style="background:var(--${col}-soft);color:var(--${col})">${x.ic}</span>
+   <summary><span class="ic" style="background:var(--${col}-soft);color:var(--${col==="amber"?"amber-ink":col})">${x.ic}</span>
      <span class="tn"><b>${tileName(t(x.name))}</b><span class="rt">${t(x.short)}</span></span></summary>
    <div class="body"><dl>
      <dt>${t("What it is")}</dt><dd>${t(x.what)}</dd>
@@ -1105,7 +1110,7 @@ const QUESTIONS = [
    {g:"Insecticides and miticides",o:[["ins_c","Contact insecticide (pyrethroid, organophosphate, carbamate)"],["ins_s","Systemic or translaminar insecticide (abamectin, emamectin, imidacloprid…)"],["mite","Miticide (for mites)"],["oil","White oil / spray oil"],["bio","Biological (Bt, Beauveria, virus)"]]},
    {g:"Fungicides",o:[["cu","Copper fungicide"],["fp","Other protectant fungicide (mancozeb, chlorothalonil)"],["fs","Systemic fungicide (azoxystrobin, hexaconazole…)"]]},
    {g:"Nutrition",o:[["ff","Foliar fertilizer (NPK, boron, calcium, zinc…)"],["bs","Biostimulant (seaweed, amino acids, humic or fulvic acid)"]]},
-   {g:"Herbicides",o:[["glu","Glufosinate-ammonium (GA)"],["gly","Glyphosate"],["acc","Grass herbicide (ACCase: clethodim, quizalofop…)"],["als","ALS herbicide (sulfonylurea, imidazolinone)"],["ppo","Contact PPO herbicide (fomesafen, lactofen…)"],["hppd","HPPD herbicide (mesotrione, tembotrione…)"],["aux","Auxin (2,4-D, dicamba, triclopyr)"]]}]],
+   {g:"Herbicides",o:[["glu","Glufosinate-ammonium (GA)"],["gly","Glyphosate"],["acc","Grass herbicide (ACCase: clethodim, quizalofop…)"],["als","ALS herbicide (sulfonylurea, imidazolinone)"],["ppo","Contact PPO herbicide (fomesafen, lactofen…)"],["hppd","HPPD herbicide (mesotrione, tembotrione…)"],["aux","Auxin (2,4-D, triclopyr)"]]}]],
  ["qCrop","Crop",[["durian","Durian"],["palm","Oil palm"],["chilli","Chilli and vegetables"],["paddy","Paddy (rice)"],["other","Other crop"]],"crop"],
  ["qStage","Crop stage",[["mature","Mature, hardened leaves"],["flush","Young flush or new leaves"],["flower","Flowering"],["fruit","Young fruit"]],"crop"],
  ["qWhere","Where is the pest or disease?",[["top","On the upper leaf surface"],["under","Under the leaves (thrips, mites, whitefly)"],["canopy","Inside a tall or dense canopy"]],"pest"],
@@ -1183,8 +1188,7 @@ function recommend(q){
   if(p==="hppd"){ add(q.qWx==="humid"?"coc":"mso","Oil adjuvant + nitrogen is the standard system for HPPD herbicides; COC is milder than MSO in hot, humid weather.",["penner2000","curran1999"]); add("uan","UAN or AMS with the oil boosts activity.",["penner2000"]); }
   if(p==="ppo"){ add(q.qWx==="humid"?"nis":"coc","Contact PPO herbicides are usually used with COC or NIS; NIS lowers crop burn risk in hot, humid conditions.",["curran1999"]); warn("Contact products need coverage: avoid very coarse droplets."); }
   if(p==="aux"){ add("nis","Amine and choline formulations are often labelled with NIS; esters often need none.",["curran1999"]);
-     add("vra","Over-the-top dicamba (US 2026–27 labels) requires about 1.2 L per acre of an approved VRA; dicamba labels have also prohibited AMS (check the current label).",["sdsu_dicamba","nalc_dicamba"]);
-     add("dra","Auxins injure sensitive neighbours; use drift reduction (and DRAs where the label requires them).",["hilz2013","sdsu_dicamba"]);
+     add("dra","Auxins injure sensitive neighbours; use drift reduction (and DRAs where the label requires them).",["hilz2013"]);
      warn("Clean the tank thoroughly afterwards — auxin residues injure sensitive crops."); }
   if(herb){
     if(q.qWeed==="wax" && p!=="aux" && !R.some(r=>r.id==="oss")) add("oss","Organosilicone wets hairy or waxy leaves that other surfactants cannot (check the label allows it).",["knoche1994"]);
@@ -1324,7 +1328,7 @@ function renderWater(){
     <div><span class="small">${t("AMS to neutralise cations")}</span><b class="big">${gL.toFixed(1)} g/L</b><span class="small">${t("of spray")}</span></div>
     <div><span class="small">${t("Practical rate (at least 10 g/L)")}</span><b class="big">${(minLb*1.19826).toFixed(1)} g/L</b><span class="small">${t("of spray")}</span></div>
    </div></div>
-   <p class="small muted">${t("NDSU advises at least about 10 g per litre unless the water needs more; many glyphosate labels say about 10–20 g per litre. (The NDSU equation is in US units; the app converts it to g/L.)")}${c("ndsu_water","unl_ams")} ${t("Dissolve AMS completely before adding the herbicide. Some dicamba labels forbid AMS.")}</p>`;
+   <p class="small muted">${t("NDSU advises at least about 10 g per litre unless the water needs more; many glyphosate labels say about 10–20 g per litre. (The NDSU equation is in US units; the app converts it to g/L.)")}${c("ndsu_water","unl_ams")} ${t("Dissolve AMS completely before adding the herbicide.")}</p>`;
   const tc=+$("#tSlider").value; $("#tVal").textContent=tc;
   const r=rhoWater(tc);
   $("#rhoOut").innerHTML=`<div class="out"><b class="big">${(r/1000).toFixed(5)} g/mL</b><span class="small">${r.toFixed(2)} kg/m³ · ${t("{p}% lighter than at 4 °C",{p:Math.max(0,(1-r/rhoWater(4))*100).toFixed(2)})}</span></div>`;
