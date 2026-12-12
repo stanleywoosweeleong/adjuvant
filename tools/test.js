@@ -24,9 +24,9 @@ const check = (ok, what) => { if (!ok) { fails++; console.log('FAIL', what); } }
     await p.addInitScript(l => localStorage.setItem('adjuvant.lang', l), lang);
     await p.goto(FILE);
 
-    // pictures on a phone: no label runs into another label or off the picture (animations at their final frame)
+    // pictures on a phone: labels at least 12 units, none runs into another label or off the picture (animations at their final frame)
     if (width === 390) {
-      const ov = await p.evaluate(() => {
+      const ov = await p.evaluate(async () => {
         const items = [];
         Object.entries(TYPE_ART).forEach(([id, f]) => items.push(['type ' + id, fitCaps(f())]));
         Object.entries(SCENES).forEach(([k, S]) => S.opts.forEach((o, i) => items.push(['scene ' + k + ':' + i, S.draw(i)])));
@@ -35,11 +35,13 @@ const check = (ok, what) => { if (!ok) { fails++; console.log('FAIL', what); } }
         const host = document.createElement('div');
         (document.querySelector('section.view.on .card') || document.querySelector('section.view.on')).appendChild(host);
         host.innerHTML = items.map(x => '<div class="tart">' + x[1] + '</div>').join('');
+        await new Promise(r => setTimeout(r, 0));   // let the phone text-size hook run
         document.getAnimations().forEach(a => a.cancel());
         const out = [];
         items.forEach(([name], i) => {
           const svg = host.children[i].querySelector('svg'), sr = svg.getBoundingClientRect();
           const R = [...svg.querySelectorAll('text')].filter(t => t.textContent.trim()).map(t => ({ r: t.getBoundingClientRect(), s: t.textContent.trim() }));
+          svg.querySelectorAll('text').forEach(t => { const f = parseFloat(getComputedStyle(t).fontSize); if (f < 12) out.push(name + ': "' + t.textContent.trim() + '" is smaller than 12 on a phone (' + f + ')'); });
           R.forEach(a => { if (a.r.left < sr.left - 1 || a.r.right > sr.right + 1 || a.r.top < sr.top - 1 || a.r.bottom > sr.bottom + 1) out.push(name + ': "' + a.s + '" is cut off'); });
           for (let x = 0; x < R.length; x++) for (let y = x + 1; y < R.length; y++) {
             const a = R[x].r, c = R[y].r;

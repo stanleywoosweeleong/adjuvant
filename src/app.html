@@ -1186,14 +1186,14 @@ function driftSVG(i){
   return s+"</svg>";
 }
 /* Water: what calcium does to a weak-acid herbicide, and how AMS stops it */
+const PHONE=()=>matchMedia("(max-width:520px)").matches, MINF=()=>PHONE()?12:0;
 const ION={amber:["--amber-soft","--amber","--amber-ink"],drop:["--drop-soft","--drop","--drop-ink"],good:["--good-bg","--good","--good"]};
-const ion=(x,y,r,lab,v)=>{ const [f,st,ink]=ION[v]; return `<circle cx="${x}" cy="${y}" r="${r}" fill="var(${f})" stroke="var(${st})" stroke-width="2"/><text x="${x}" y="${y+3.5}" text-anchor="middle" font-size="${r>10?9.5:10}" font-weight="800" fill="var(${ink})">${lab}</text>`; };
+const ion=(x,y,r,lab,v)=>{ const [f,st,ink]=ION[v]; if(PHONE()) r+=3; return `<circle cx="${x}" cy="${y}" r="${r}" fill="var(${f})" stroke="var(${st})" stroke-width="2"/><text x="${x}" y="${y+(PHONE()?4.2:3.5)}" text-anchor="middle" font-size="${PHONE()?12:r>10?9.5:10}" font-weight="800" fill="var(${ink})">${lab}</text>`; };
 const herb=(x,y)=>`<rect x="${x-15}" y="${y-8}" width="30" height="16" rx="8" fill="var(--accent)"/><circle cx="${x-6}" cy="${y}" r="2.4" fill="var(--on-accent)"/><circle cx="${x+5}" cy="${y}" r="2.4" fill="var(--on-accent)"/>`;
 function hardSVG(i){
   let s=`<svg class="art" viewBox="0 0 400 170" role="img" aria-label="${t("Herbicide molecules in hard water, and what reaches the leaf")}">`;
   s+=`<rect x="0" y="0" width="400" height="122" rx="12" fill="var(--drop-soft)"/>`;
   s+=`<rect x="0" y="128" width="400" height="8" fill="var(--wax)"/><rect x="0" y="136" width="400" height="34" fill="var(--leaf)"/>`;
-  s+=`<text x="8" y="114" font-size="14" font-weight="700" fill="var(--drop-ink)">${t("Spray tank")}</text><text x="6" y="163" font-size="14" font-weight="700" fill="#fff">${t("Leaf")}</text>`;
   const xs=[60,150,240,330];
   if(i===0){
     xs.forEach((x,k)=>{
@@ -1208,10 +1208,12 @@ function hardSVG(i){
     });
   } else {
     xs.forEach((x,k)=>{
-      s+=`<g ${anim("an-late",0,-92,4.5,0)}>${herb(x,150)}<g ${anim("an-move",20,14,4.5,0)}>${ion(x+22,150,10,"NH₄","good")}</g></g>`;
-      s+=ion(x+8,26,10,"Ca","amber")+`<g ${anim("an-move",k%2?-30:34,40,4.5,0)}>${ion(x+32,26,11,"SO₄","drop")}</g>`;
+      s+=`<g ${anim("an-late",0,-92,4.5,0)}>${herb(x,150)}<g ${anim("an-move",20,14,4.5,0)}>${ion(x+(PHONE()?25:22),150,10,"NH₄","good")}</g></g>`;
+      s+=ion(x+8,26,10,"Ca","amber")+`<g ${anim("an-move",k%2?-30:34,40,4.5,0)}>${ion(x+(PHONE()?36:32),26,11,"SO₄","drop")}</g>`;
     });
   }
+  // labels last, outlined, so molecules passing behind them never hide the words
+  s+=`<text x="8" y="114" font-size="14" font-weight="700" fill="var(--drop-ink)" stroke="var(--drop-soft)" stroke-width="5" stroke-linejoin="round" paint-order="stroke">${t("Spray tank")}</text><text x="6" y="163" font-size="14" font-weight="700" fill="#fff">${t("Leaf")}</text>`;
   return s+"</svg>";
 }
 const hardLegend=()=>`<div class="lg small"><span><i style="background:var(--accent);border-color:var(--accent)"></i>${t("Herbicide")}</span><span><i style="background:var(--amber-soft);border-color:var(--amber)"></i>Ca²⁺ ${t("calcium")}</span><span><i style="background:var(--drop-soft);border-color:var(--drop)"></i>SO₄²⁻ ${t("sulfate")}</span><span><i style="background:var(--good-bg);border-color:var(--good)"></i>NH₄⁺ ${t("ammonium")}</span></div>`;
@@ -1491,7 +1493,7 @@ function humSVG(){
     sizes.forEach((r,i)=>{ g+=r?dome(X[i],y,r):[-8,0,8].map(d=>`<path d="M${X[i]+d} ${y-8}l4 4l-4 4l-4-4z" fill="var(--accent)"/>`).join(""); });
     return g; };
   s+=row(72,t("Without"),[18,10,0])+row(132,t("With"),[18,15,12]);
-  s+=`<text x="${X[2]}" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="var(--bad)">${t("Dried to crystals")}</text><text x="${X[2]}" y="164" text-anchor="middle" font-size="11" font-weight="700" fill="var(--good)">${t("Still wet")}</text>`;
+  s+=`<text x="${X[2]-30}" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="var(--bad)">${t("Dried to crystals")}</text><text x="${X[2]-30}" y="164" text-anchor="middle" font-size="11" font-weight="700" fill="var(--good)">${t("Still wet")}</text>`;
   s+=`<text x="200" y="184" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">${t("Most help in hot, dry weather and with drones")}</text>`;
   return s+"</svg>";
 }
@@ -1651,17 +1653,27 @@ function split2(str){
   const mid=str.length/2, i=sp.reduce((a,b)=>Math.abs(b-mid)<Math.abs(a-mid)?b:a);
   return [str.slice(0,i),str.slice(i+1)];
 }
+// On phones, picture labels never go below 12 units (the picture is shown at about ¾ size there)
+function bumpText(svg){ const m=MINF(); if(!m) return;
+  svg.querySelectorAll("text[font-size],tspan[font-size]").forEach(t=>{ if(+t.getAttribute("font-size")<m) t.setAttribute("font-size",m); });
+}
+new MutationObserver(ms=>ms.forEach(r=>r.addedNodes.forEach(n=>{ if(n.nodeType!==1) return;
+  if(n.matches("svg.art")) bumpText(n); else if(n.closest("svg.art")) bumpText(n.closest("svg.art")); else n.querySelectorAll("svg.art").forEach(bumpText);
+}))).observe(document.documentElement,{childList:true,subtree:true});
 function fitCaps(svg){
-  const vb=svg.match(/viewBox="0 0 400 ([\d.]+)"/); let bottom=0;
+  const vb=svg.match(/viewBox="0 0 400 ([\d.]+)"/); let bottom=0; const mf=MINF();
   const out=svg.replace(/<text x="([\d.]+)" y="([\d.]+)" text-anchor="middle" font-size="([\d.]+)"((?: font-weight="\d+")?)([^>]*)>([^<]*)<\/text>/g,(m,x,y,fs,fw,rest,txt)=>{
-    x=+x; y=+y; fs=+fs; const w=fw?+fw.match(/\d+/)[0]:400, max=2*Math.min(x-4,396-x)-6;
+    x=+x; y=+y; const f0=fs; fs=Math.max(+fs,mf); m=m.replace(`font-size="${f0}"`,`font-size="${fs}"`);
+    const w=fw?+fw.match(/\d+/)[0]:400, max=2*Math.min(x-4,396-x)-6;
     if(max<=0||textW(txt,fs,w)<=max) return m;
-    if(x===200){   // a full-width footer: make it smaller rather than add a line
-      let size=fs; while(size>9.5&&textW(txt,size,w)>max) size-=.5;
+    if(x===200){   // a full-width footer: make it smaller rather than add a line (on phones: a second line below)
+      let size=fs; while(size>Math.max(9.5,mf)&&textW(txt,size,w)>max) size-=.5;
+      if(mf&&textW(txt,size,w)>max){ const two=split2(txt); bottom=Math.max(bottom,y+size*1.2+size*.32);
+        return `<text x="${x}" y="${y}" text-anchor="middle" font-size="${size}"${fw}${rest}><tspan x="${x}">${two[0]}</tspan><tspan x="${x}" dy="${(size*1.2).toFixed(1)}">${two[1]}</tspan></text>`; }
       return m.replace(`font-size="${fs}"`,`font-size="${size}"`+(textW(txt,size,w)>max?` textLength="${max}" lengthAdjust="spacingAndGlyphs"`:""));
     }
     const two=split2(txt); let size=fs;
-    while(size>10&&Math.max(textW(two[0],size,w),textW(two[1],size,w))>max) size-=.5;
+    while(size>Math.max(10,mf)&&Math.max(textW(two[0],size,w),textW(two[1],size,w))>max) size-=.5;
     const d=size*.62; bottom=Math.max(bottom,y-d+size*1.2+size*.32);
     return `<text x="${x}" y="${(y-d).toFixed(1)}" text-anchor="middle" font-size="${size}"${fw}${rest}><tspan x="${x}">${two[0]}</tspan><tspan x="${x}" dy="${(size*1.2).toFixed(1)}">${two[1]}</tspan></text>`;
   });
