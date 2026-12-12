@@ -2023,7 +2023,7 @@ const QUESTIONS = [
  ["qMix","How many products in the tank?",[["one","Just this one"],["two","Two"],["many","Three or more"]]],
  ["qRain","Rain expected",[["no","Not within 6 hours"],["soon","Within 1–6 hours"]]],
  ["qHard","Water hardness",[["soft","Soft (< 120 ppm CaCO₃) or unknown"],["hard","Hard (> 120 ppm) / bore-well water"]]],
- ["qPh","Water pH",[["n","6–7.5 or unknown"],["alk","Above 7.5 (alkaline)"],["acid","Below 6 (acidic)"]]],
+ ["qPh","Water pH",[["n","6–7 or unknown"],["alk","Above 7 (alkaline)"],["acid","Below 6 (acidic)"]]],
  ["qDrift","Drift risk",[["low","Low"],["high","Sensitive crops, homes or water nearby"]]],
  ["qApp","Application",[["boom","Ground boom / knapsack"],["uav","Drone (UAV), low volume"]]],
 ];
@@ -2036,7 +2036,7 @@ function viewChoose(){
   const sel=(id,lab,opts,who)=>`<div data-who="${who||""}"><label for="${id}">${t(lab)}</label><div class="selwrap"><span class="selshow" aria-hidden="true"></span><select id="${id}">${opts.map(o=>o.g?`<optgroup label="${t(o.g)}">${o.o.map(x=>opt(id,x)).join("")}</optgroup>`:opt(id,o)).join("")}</select></div></div>`;
   return `
   <h2>${t("Which adjuvant? A starting point")}</h2>
-  <p class="lede">${t("Answer a few questions to see which adjuvant types usually fit, and why. This follows general extension guidance — the pesticide label always overrides it.")}${c("curran1999","penner2000","whitford_adj")}</p>
+  <p class="lede">${t("Answer a few questions to see which adjuvant types usually fit, and why. This follows general extension guidance — the pesticide label always overrides it.")}${c("ndsu_water","penner2000","whitford_adj")}</p>
   <div class="card"><div class="row">${QUESTIONS.filter(q=>!Q_MORE.includes(q[0])).map(q=>sel(...q)).join("")}</div>
    <details class="qmore"><summary>${t("More conditions: rain, water, drift, sprayer")}<span class="small muted" id="qMoreNow"></span></summary>
     <div class="row">${QUESTIONS.filter(q=>Q_MORE.includes(q[0])).map(q=>sel(...q)).join("")}</div></details></div>
@@ -2082,25 +2082,25 @@ function recommend(q){
   if(p==="bs"){ warn("Biostimulants (seaweed, amino acids, humic and fulvic acids) help the plant cope with stress; they are not fertilizers or adjuvants, and results vary from farm to farm.","dujardin2015","li2022");
      warn("We found no study showing that seaweed or amino acids make a pesticide stronger or work as a spreader. Follow the product label."); }
   /* ---------- herbicides ---------- */
-  if(p==="gly"){ add("ams","Sulfate binds Ca²⁺/Mg²⁺ that otherwise tie up glyphosate; ammonium increases uptake.",["thelen1995","nalewaja1993"]);
-     add("nis","Only if your glyphosate product has no built-in surfactant (check the label: 'fully loaded' products need none).",["curran1999"]);
+  if(p==="gly"){ add("ams","Sulfate binds Ca²⁺/Mg²⁺ that otherwise tie up glyphosate; ammonium increases uptake.",["thelen1995","nalewaja1993","ndsu_water"]);
+     add("nis","Only if your glyphosate product has no built-in surfactant (check the label: 'fully loaded' products need none).",["ndsu_water"]);
      warn("Muddy water makes glyphosate weaker (it sticks to clay and other particles): use clean water.","whitford_water"); }
-  if(p==="glu"){ add("ams","AMS is widely recommended with glufosinate and helps in hard water.",["unl_ams","whitford_water"]); warn("Glufosinate kills only where it touches: use medium droplets and cover the weeds well.","ndsu_water"); }
-  if(p==="acc"){ if(hot) add("mso","MSO gives better uptake through thick cuticles of drought-stressed grasses.",["penner2000","curran1999"]);
-     else add("coc","COC is the usual partner for ACCase grass herbicides.",["penner2000","curran1999"]);
-     if(q.qHard==="hard") add("ams","Some ACCase products (e.g. clethodim) also benefit from AMS or UAN in hard water.",["whitford_water"]); }
-  if(p==="als"){ if(q.qWeed==="wax"||hot) add("mso","Oil adjuvants (MSO/COC) increase uptake on tough or stressed weeds where the label allows.",["penner2000","curran1999"]);
-     else add("nis","Many sulfonylureas are labelled with NIS.",["penner2000","curran1999"]);
-     add("uan","Ammonium nitrogen (UAN or AMS) commonly improves ALS herbicide activity where allowed.",["penner2000"]);
+  if(p==="glu"){ add("ams","AMS is widely recommended with glufosinate and helps in hard water.",["ndsu_water","unl_ams","whitford_water"]); warn("Glufosinate kills only where it touches: use medium droplets and cover the weeds well.","ndsu_water"); }
+  if(p==="acc"){ if(hot) add("mso","An oil adjuvant goes with ACCase grass herbicides. MSO gives better uptake through the thick cuticles of drought-stressed grasses.",["ndsu_water","penner2000"]);
+     else add("coc","An oil adjuvant (COC or MSO) is the usual partner for ACCase grass herbicides; COC is the milder one.",["ndsu_water","penner2000"]);
+     if(q.qHard==="hard") add("ams","In hard water, some grass herbicide labels also allow AMS or UAN: add it only if your label says so.",["whitford_water"]); }
+  if(p==="als"){ if(q.qWeed==="wax"||hot) add("mso","Oil adjuvants (MSO/COC) increase uptake on tough or stressed weeds where the label allows.",["ndsu_water","penner2000"]);
+     else add("nis","Many sulfonylureas are labelled with NIS, often with UAN or AMS.",["ndsu_water"]);
+     add("uan","Ammonium nitrogen (UAN or AMS) commonly improves ALS herbicide activity where allowed.",["ndsu_water","penner2000"]);
      if(q.qPh==="acid") warn("Sulfonylureas (for example metsulfuron) work best in water at about pH 7–8. In acidic water they dissolve less and break down faster: do not acidify.","whitford_water","whitford_adj"); }
-  if(p==="hppd"){ add(q.qWx==="humid"?"coc":"mso","Oil adjuvant + nitrogen is the standard system for HPPD herbicides; COC is milder than MSO in hot, humid weather.",["penner2000","curran1999"]); add("uan","UAN or AMS with the oil boosts activity.",["penner2000"]); }
-  if(p==="ppo"){ add(q.qWx==="humid"?"nis":"coc","Contact PPO herbicides are usually used with COC or NIS; NIS lowers crop burn risk in hot, humid conditions.",["curran1999"]); warn("Contact products need coverage: avoid very coarse droplets.","ndsu_water"); }
-  if(p==="aux"){ add("nis","Amine and choline formulations are often labelled with NIS; esters often need none.",["curran1999"]);
+  if(p==="hppd"){ add("coc","Mesotrione labels name COC (or NIS) plus UAN or AMS, and several say not to use MSO; tembotrione names MSO. Follow your product's label.",["ndsu_water"]); add("uan","UAN or AMS with the adjuvant boosts activity.",["ndsu_water","penner2000"]); }
+  if(p==="ppo"){ add(q.qWx==="humid"?"nis":"coc","Contact PPO herbicides are used with the adjuvant on their label (COC, MSO or NIS). In hot, humid weather the milder NIS lowers the risk of crop burn.",["ndsu_water"]); warn("Contact products need coverage: avoid very coarse droplets.","ndsu_water"); }
+  if(p==="aux"){ add("nis","Amine (salt) formulations are often used with NIS; ester formulations usually need none.",["ndsu_water"]);
      add("dra","Auxins injure sensitive neighbours; use drift reduction (and DRAs where the label requires them).",["hilz2013"]);
      warn("Clean the tank thoroughly afterwards — auxin residues injure sensitive crops.","ndsu_water"); }
   if(herb){
     if(q.qWeed==="wax" && p!=="aux" && !R.some(r=>r.id==="oss")) add("oss","Organosilicone wets hairy or waxy leaves that other surfactants cannot (check the label allows it).",["knoche1994"]);
-    if(q.qRain==="soon" && !R.some(r=>r.id==="oss")) add("oss","Stomatal infiltration by organosilicones can cut the rain-free period to minutes for some herbicides.",["field1988","knoche1994"]);
+    if(q.qRain==="soon" && !R.some(r=>r.id==="oss")) add("oss","Organosilicone carries the spray into the leaf pores. In one study it cut glyphosate's rain-free time to 2 hours or less, from up to 10 hours (check the label allows it).",["field1988"]);
     if(q.qHard==="hard" && !R.some(r=>r.id==="ams") && p!=="aux") add("wc","Hard water antagonises weak-acid pesticides; condition it first.",["whitford_water","thelen1995"]);
     if(q.qWx==="humid" && R.some(r=>r.id==="mso")) warn("MSO in hot weather raises the risk of crop injury.","ndsu_water");
   }
