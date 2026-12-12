@@ -20,7 +20,8 @@ const path = require('path'), fs = require('fs');
     // all hardness classes, mix messages, water outputs
     ['Soft', 'Moderately hard', 'Hard', 'Very hard', 'Rows with ↺ are out of the usual order.', 'Well done!', '{ok} of {n} in the usual position.', '{p}% more than the water table'].forEach(s => t(s));
     // Choose: shown only when a warning or an empty list appears
-    ['Risk of leaf burn', 'Why strong adjuvants burn leaves', 'No extra adjuvant: use the product as its label says.', 'Use each of these only if your product label allows it. You do not have to add them all.', 'Your spray, and adjuvants that may fit', 'May fit: check the label'].forEach(s => t(s));
+    ['Risk of leaf burn', 'Why strong adjuvants burn leaves', 'No extra adjuvant: use the product as its label says.', 'Use each of these only if your product label allows it. You do not have to add them all.', 'Your spray, and adjuvants that may fit', 'May fit: check the label', 'How these go together'].forEach(s => t(s));
+    Object.values(PAIR_TEXT).forEach(([a, b]) => { t(a); t(b); });
     // strings shown only after a tap (share box status)
     ['Theme: automatic', 'Theme: light', 'Theme: dark'].forEach(s => t(s));
     shareMsg();

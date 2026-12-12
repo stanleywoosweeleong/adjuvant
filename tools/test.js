@@ -188,6 +188,11 @@ else console.log('SKIP webkit: not installed. Run: npx playwright install --with
         // the picture shows the same pH cut-offs as the question
         phPicture: (b => chooseRecipe(b, [], []).includes('pH &gt; ' + PH_ALK) || chooseRecipe(b, [], []).includes('pH > ' + PH_ALK))({ ...Object.fromEntries(QUESTIONS.map(([id, , g]) => [id, qOpts(g)[0][0]])), qPh: 'alk' }),
         phOptions: qOpts(QUESTIONS.find(x => x[0] === 'qPh')[2]).some(o => o[1].includes(PH_ACID)) && qOpts(QUESTIONS.find(x => x[0] === 'qPh')[2]).some(o => o[1].includes(PH_ALK)),
+        // how suggested adjuvants go together: only sourced pairs are "with"; two activators are "pick one"; others say no source
+        pairHppdWith: (r => pairsOf('hppd', r.R).some(x => x.kind === 'with' && [x.a, x.b].sort().join() === 'coc,uan'))(q({ qProd: 'hppd' })),
+        pairAlsOne: (r => pairsOf('als', r.R).some(x => x.kind === 'one' && [x.a, x.b].sort().join() === 'mso,oss'))(q({ qProd: 'als', qWeed: 'wax' })),
+        pairDiffNoSource: (r => pairsOf('glu', r.R).some(x => x.kind === 'diff' && [x.a, x.b].sort().join() === 'ams,oss'))(q({ qProd: 'glu', qWeed: 'wax' })),
+        pairWithOnlyOwnProduct: !pairsOf('ppo', [{ id: 'coc' }, { id: 'uan' }]).some(x => x.kind === 'with'),
         durianFlushEcNoStrong: !q({ qProd: 'ins_s', qCrop: 'durian', qStage: 'flush', qForm: 'ec' }).R.some(r => ['oss', 'mso', 'coc', 'hsoc', 'lec'].includes(r.id)),
       };
     });

@@ -151,6 +151,33 @@ function recommend(q){
   const seen=new Set(); const uniq=R.filter(r=>!seen.has(r.id)&&seen.add(r.id));
   return {R:uniq,W,D};
 }
+/* how two suggested adjuvants go together. "with": a cited source names the two together for this product.
+   "one": both are activators (surfactant or oil: Hazen 2000), so they do the same job. Any other pair does
+   different jobs, and no source we hold names it, so the app says so instead of implying it is a known mix. */
+const PAIR_WITH={gly:{"ams+nis":["ndsu_water"]}, acc:{"ams+coc":["whitford_water"],"ams+mso":["whitford_water"]},
+  als:{"nis+uan":["ndsu_water"],"mso+uan":["ndsu_water","penner2000"]}, hppd:{"coc+uan":["ndsu_water"]}, ff:{"hum+nis":["ifa2013"]}};
+const ACTIVATORS=["nis","oss","coc","mso","hsoc","lec"];
+const PAIR_TEXT={
+  with:["Named together","A source names these two together for this kind of spray. Use both only if your product label allows it."],
+  one:["Same job: pick one","Both help the spray spread over or get into the leaf, so they do the same job. Use the one your label names; use both only if the label names both."],
+  diff:["Different jobs","These do different jobs, but no source we have names them together. Add both only if each label allows it, and jar-test the mix first."]};
+function pairsOf(p,R){
+  const out=[];
+  for(let i=0;i<R.length;i++) for(let j=i+1;j<R.length;j++){
+    const a=R[i].id, b=R[j].id, w=(PAIR_WITH[p]||{})[[a,b].sort().join("+")];
+    out.push({a,b,kind:w?"with":ACTIVATORS.includes(a)&&ACTIVATORS.includes(b)?"one":"diff",refs:w||(ACTIVATORS.includes(a)&&ACTIVATORS.includes(b)?["hazen2000"]:["vt_bse351"])});
+  }
+  return out;
+}
+function pairsHTML(p,R){
+  const P=pairsOf(p,R); if(!P.length) return "";
+  const nm=id=>t(TYPES.find(x=>x.id===id).name);
+  return `<h3 style="margin-top:14px">${t("How these go together")}</h3>`+["with","one","diff"].map(k=>{
+    const g=P.filter(x=>x.kind===k); if(!g.length) return "";
+    const refs=[...new Set(g.flatMap(x=>x.refs))];
+    return `<div class="rec pair-${k}"><h4>${t(PAIR_TEXT[k][0])}</h4><div class="small"><b>${g.map(x=>nm(x.a)+" + "+nm(x.b)).join(" · ")}</b></div><div class="small">${t(PAIR_TEXT[k][1])} ${c(...refs)}</div></div>`;
+  }).join("");
+}
 function renderChoose(){
   const q={}; $$("#view-choose select").forEach(s=>{ q[s.id]=s.value; chooseState[s.id]=s.value; });
   $$("#view-choose [data-who]").forEach(d=>d.hidden=!qShown(d.dataset.who,q.qProd));
@@ -165,7 +192,7 @@ function renderChoose(){
     + `<h3${D.length?' style="margin-top:14px"':""}>${t("Usually fits")}</h3>`
     + (R.length>1?`<p class="small muted">${t("Use each of these only if your product label allows it. You do not have to add them all.")}</p>`:"")
     + (R.length?R.map((r,i)=>`<div class="rec"><h4>${i+1}. ${t(T(r.id).name)}</h4><div class="small">${t(r.why)} ${c(...r.refs)}</div>
-    <div class="small muted">${t("Typical rate")}: ${t(T(r.id).rate)} · <a href="#" data-go="${r.id}">${t("details")}</a></div></div>`).join("")
+    <div class="small muted">${t("Typical rate")}: ${t(T(r.id).rate)} · <a href="#" data-go="${r.id}">${t("details")}</a></div></div>`).join("")+pairsHTML(q.qProd,R)
       :`<div class="okbox">${t("No extra adjuvant: use the product as its label says.")}</div>`)
     + (W.length?`<h3 style="margin-top:14px">${t("Watch out")}</h3>`+W.map(w=>`<div class="cautionbox">${w}</div>`).join(""):"")
     + (q.qProd==="oil"?go("whiteoil","White oil with other adjuvants"):"")

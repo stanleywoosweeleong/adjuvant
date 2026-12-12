@@ -981,5 +981,12 @@
  "Your herbicide already contains a surfactant or oil (the label says so; for example 'fully loaded' glyphosate). Do not add more unless the label asks for it.": "Racun rumpai anda sudah mengandungi surfaktan atau minyak (label menyatakannya; contohnya glifosat 'lengkap'). Jangan tambah lagi kecuali label memintanya.",
  "Ester formulations (usually EC) of hormone-type herbicides usually need no added surfactant: follow the label.": "Formulasi ester (biasanya EC) racun rumpai jenis hormon biasanya tidak perlu surfaktan tambahan: ikut label.",
  "Your spray, and adjuvants that may fit": "Semburan anda, dan adjuvan yang mungkin sesuai",
- "May fit: check the label": "Mungkin sesuai: semak label"
+ "May fit: check the label": "Mungkin sesuai: semak label",
+ "How these go together": "Cara bahan ini digabungkan",
+ "Named together": "Disebut bersama",
+ "A source names these two together for this kind of spray. Use both only if your product label allows it.": "Satu sumber menyebut kedua-dua ini bersama untuk semburan jenis ini. Guna kedua-duanya hanya jika label produk anda membenarkan.",
+ "Same job: pick one": "Kerja yang sama: pilih satu",
+ "Both help the spray spread over or get into the leaf, so they do the same job. Use the one your label names; use both only if the label names both.": "Kedua-duanya membantu semburan merebak di atas daun atau masuk ke dalam daun, jadi kerjanya sama. Guna yang disebut pada label; guna kedua-duanya hanya jika label menyebut kedua-duanya.",
+ "Different jobs": "Kerja yang berbeza",
+ "These do different jobs, but no source we have names them together. Add both only if each label allows it, and jar-test the mix first.": "Kedua-duanya buat kerja yang berbeza, tetapi tiada sumber kami yang menyebutnya bersama. Tambah kedua-duanya hanya jika setiap label membenarkan, dan buat ujian balang dahulu."
 }

@@ -981,5 +981,12 @@
  "Your herbicide already contains a surfactant or oil (the label says so; for example 'fully loaded' glyphosate). Do not add more unless the label asks for it.": "你的除草剂已经含有表面活性剂或油（标签有写明，例如“全配方”草甘膦）。除非标签要求，不要再加。",
  "Ester formulations (usually EC) of hormone-type herbicides usually need no added surfactant: follow the label.": "激素类除草剂的酯类剂型（通常是乳油 EC）一般不需要另加表面活性剂：请依照标签。",
  "Your spray, and adjuvants that may fit": "你的药液，以及可能适合的助剂",
- "May fit: check the label": "可能适合：先看标签"
+ "May fit: check the label": "可能适合：先看标签",
+ "How these go together": "这些怎样搭配",
+ "Named together": "资料把两者一起列出",
+ "A source names these two together for this kind of spray. Use both only if your product label allows it.": "有资料把这两种一起用于这类喷雾。只有产品标签允许时才两种都加。",
+ "Same job: pick one": "作用相同：选一种",
+ "Both help the spray spread over or get into the leaf, so they do the same job. Use the one your label names; use both only if the label names both.": "两种都帮助药液在叶面展开或进入叶片，作用相同。用标签上写明的那一种；只有标签两种都写明时才两种都用。",
+ "Different jobs": "作用不同",
+ "These do different jobs, but no source we have names them together. Add both only if each label allows it, and jar-test the mix first.": "这两种作用不同，但我们手上没有资料把两者一起列出。只有每个标签都允许时才两种都加，并先做瓶试。"
 }
