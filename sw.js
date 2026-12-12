@@ -45,6 +45,9 @@ function refresh(url){
           old ? old.arrayBuffer() : null,
           res.clone().arrayBuffer()
         ]).then(function(b){
+          /* the app is one page: never replace a working copy with a cut-off or wrong one
+             (a dropped connection, or a captive-portal login page answering with 200) */
+          if (url === INDEX && !wholePage(b[1])) return false;
           var changed = !!b[0] && !sameBytes(b[0], b[1]);
           return c.put(url, res).then(function(){ return changed; });
         });
@@ -53,10 +56,23 @@ function refresh(url){
   }).catch(function(){ return false; });
 }
 
+/* a complete copy of this app's page: starts as an HTML document and ends with </html> */
+function wholePage(buf){
+  var s = new TextDecoder().decode(buf);
+  return /^\s*<!doctype html>/i.test(s) && /<\/html>\s*$/i.test(s) && s.indexOf("<!--BUILD-->") >= 0;
+}
+
+/* One refresh at a time: several open windows can each ask to "check" at once; they share the refresh
+   already under way instead of writing the same files over each other. */
+var running = null;
 function refreshShell(){
-  return Promise.all(SHELL.map(refresh)).then(function(changed){
-    return changed[SHELL.indexOf(INDEX)];
-  });
+  if (!running){
+    running = Promise.all(SHELL.map(refresh)).then(function(changed){
+      running = null;
+      return changed[SHELL.indexOf(INDEX)];
+    }, function(err){ running = null; throw err; });
+  }
+  return running;
 }
 
 /* install: precache, then take over at once. Safe because the cache name is

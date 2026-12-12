@@ -176,6 +176,18 @@ else console.log('SKIP webkit: not installed. Run: npx playwright install --with
         ppoRainNoOss: !q({ qProd: 'ppo', qRain: 'soon' }).R.some(r => r.id === 'oss'),
         glyRainOss: q({ qProd: 'gly', qRain: 'soon' }).R.some(r => r.id === 'oss'),
         copperAcidWarn: q({ qProd: 'cu', qPh: 'acid' }).D.length >= 2,          // copper + acidic water: the general and the pH-specific burn warning
+        // pH: untested water with copper asks for a test; an acidifier is a caution, never a list item
+        copperUnknownPh: q({ qProd: 'cu', qPh: 'unk' }).W.some(w => w.includes('6.5')),
+        alkNoAcidifierItem: (r => !r.R.some(x => x.id === 'ph') && r.W.length > 0)(q({ qProd: 'ins_c', qPh: 'alk' })),
+        // herbicides: a built-in surfactant or oil replaces the activator; "label says no adjuvant" means none at all
+        glyBuiltNoNis: (r => !r.R.some(x => ['nis', 'oss', 'mso', 'coc'].includes(x.id)) && r.R.some(x => x.id === 'ams'))(q({ qProd: 'gly', qForm: 'built', qWeed: 'wax' })),
+        labelNoneEmpty: ['gly', 'ins_c', 'cu', 'aux'].every(p => q({ qProd: p, qForm: 'none', qApp: 'uav', qDrift: 'high', qWx: 'dry' }).R.length === 0),
+        auxEsterNoNis: !q({ qProd: 'aux', qForm: 'ec' }).R.some(x => x.id === 'nis'),
+        // rain within the hour: wait; no rain-fastness adjuvant is offered instead
+        rainNowWait: (r => !r.R.some(x => x.id === 'oss') && r.W.length > 0)(q({ qProd: 'gly', qRain: 'now' })),
+        // the picture shows the same pH cut-offs as the question
+        phPicture: (b => chooseRecipe(b, [], []).includes('pH &gt; ' + PH_ALK) || chooseRecipe(b, [], []).includes('pH > ' + PH_ALK))({ ...Object.fromEntries(QUESTIONS.map(([id, , g]) => [id, qOpts(g)[0][0]])), qPh: 'alk' }),
+        phOptions: qOpts(QUESTIONS.find(x => x[0] === 'qPh')[2]).some(o => o[1].includes(PH_ACID)) && qOpts(QUESTIONS.find(x => x[0] === 'qPh')[2]).some(o => o[1].includes(PH_ALK)),
         durianFlushEcNoStrong: !q({ qProd: 'ins_s', qCrop: 'durian', qStage: 'flush', qForm: 'ec' }).R.some(r => ['oss', 'mso', 'coc', 'hsoc', 'lec'].includes(r.id)),
       };
     });
@@ -304,6 +316,21 @@ else console.log('SKIP webkit: not installed. Run: npx playwright install --with
       const r = await pr.catch(e => ({ body: 'REJECTED ' + e.message }));
       check(r.body === want, `worker offline: ${mode} ${url} gave ${r.body}, want ${want}`);
     }
+    // update check: two windows asking at once share one refresh, and a cut-off page never replaces the saved app
+    { const S2 = new Map([['https://x.io/adjuvant/index.html', 'OLD']]), L2 = {}, puts = []; let fetches = 0, body = '<!doctype html><p>cut off';
+      const self2 = { location: self.location, addEventListener: (t, f) => L2[t] = f, clients: { claim() {}, matchAll: async () => [] } };
+      const bytes = x => new TextEncoder().encode(x).buffer;
+      const res = () => ({ ok: true, clone() { return this; }, arrayBuffer: async () => bytes(body) });
+      const c2 = { match: async u => S2.has(key(u)) ? { arrayBuffer: async () => bytes(S2.get(key(u))) } : undefined,
+                   put: async (u, r) => { puts.push(key(u)); S2.set(key(u), new TextDecoder().decode(await r.arrayBuffer())); } };
+      vm.runInNewContext(fs.readFileSync(path.resolve(__dirname, '..', 'sw.js'), 'utf8'),
+        { self: self2, caches: { open: async () => c2 }, URL, Uint8Array, TextDecoder, Promise, Response: class {}, fetch: async () => { fetches++; await new Promise(r => setTimeout(r, 20)); return res(); } });
+      const ask = () => { let pr; L2.message({ data: 'check', waitUntil: x => pr = x }); return pr; };
+      await Promise.all([ask(), ask()]);
+      check(fetches === 7, `worker: two checks at once fetched ${fetches} files, want 7 (one refresh)`);
+      check(S2.get('https://x.io/adjuvant/index.html') === 'OLD', 'worker: a cut-off index.html replaced the saved app');
+      body = '<!doctype html><p>new<!--BUILD-->x<!--/BUILD--></p></html>\n'; await ask();
+      check(S2.get('https://x.io/adjuvant/index.html') === body, 'worker: a complete new index.html was not saved'); }
     // another app on the same origin is not ours: the worker must not answer it
     { let answered = false; L.fetch({ request: { method: 'GET', url: 'https://x.io/otherapp/index.html', mode: 'navigate' }, respondWith: () => answered = true });
       check(!answered, 'worker answers a request for another app on the same origin'); } }

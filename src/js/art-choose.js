@@ -28,7 +28,7 @@ function cropIcon(q,D){
   const p=q.qProd, kind=prodKind(p), herb=kind==="herb", st=q.qStage, burn=D.length>0;
   let s=`<svg viewBox="62 0 180 170" aria-hidden="true"><rect x="62" y="164" width="180" height="6" rx="3" fill="var(--sunk)"/>`;
   if(q.qWx==="dry") s+=`<circle cx="222" cy="24" r="12" fill="var(--amber)"/>`+[0,60,120,180,240,300].map(a=>{const r=a*Math.PI/180;return `<line x1="${(222+16*Math.cos(r)).toFixed(1)}" y1="${(24+16*Math.sin(r)).toFixed(1)}" x2="${(222+22*Math.cos(r)).toFixed(1)}" y2="${(24+22*Math.sin(r)).toFixed(1)}" stroke="var(--amber)" stroke-width="3" stroke-linecap="round"/>`}).join("");
-  if(q.qRain==="soon") s+=cloud(78,0,96,26)+rainLines([96,114,132,150],28,8,20,1);
+  if(q.qRain==="soon"||q.qRain==="now") s+=cloud(78,0,96,26)+rainLines([96,114,132,150],28,8,20,1);
   // crop (or weeds for a herbicide), centred at x=140 on the ground
   const cx=140, g=164, young=st==="flush", flower=st==="flower", fruit=st==="fruit";
   const spots=[];   // where pests or disease spots go: [x,y]
@@ -72,13 +72,15 @@ function chooseRecipe(q,R,D){
   const fig=(svg,cap,cls="")=>`<figure class="rc ${cls}">${svg}<figcaption>${cap}</figcaption></figure>`;
   const op=x=>`<span class="op" aria-hidden="true">${x}</span>`;
   const main=s=>s.replace(/\s*[（(].*[)）]$/,"");
-  const water=t(q.qHard==="hard"?"Hard water":"Water")+(q.qPh==="alk"?" · pH > 7.5":q.qPh==="acid"?" · pH < 6":"");
+  const water=t(q.qHard==="hard"?"Hard water":"Water")+(q.qPh==="alk"?` · pH > ${PH_ALK}`:q.qPh==="acid"?` · pH < ${PH_ACID}`:"");
   const prod=t(PROD_SHORT[p]||(herb?"Herbicide":"Fungicide"));
   const stage=QUESTIONS.find(x=>x[0]==="qStage")[2].find(o=>o[0]===q.qStage);
   const cropName=herb?t("Weeds"):t(qOpts(QUESTIONS.find(x=>x[0]==="qCrop")[2]).find(o=>o[0]===q.qCrop)[1])+(stage?" · "+t(stage[1]).toLowerCase():"");
-  let h=`<h3>${t("What goes in your tank")}</h3><div class="recipe"><div class="rrow">`;
+  /* the adjuvants are options that may fit, each one only if the label allows it: they sit together in a
+     dashed box, not joined with "+", so the picture does not read as "add all of these" */
+  let h=`<h3>${t("Your spray, and adjuvants that may fit")}</h3><div class="recipe"><div class="rrow">`;
   h+=fig(waterIcon(q),water)+op("+")+fig(prodIcon(p),prod);
-  h+=R.length?R.map(r=>{ const T=TYPES.find(x=>x.id===r.id); return op("+")+fig(adjIcon(T),`<b>${main(t(T.name))}</b>`,"adj"); }).join("")
+  h+=R.length?`<div class="maybe"><span class="mlab"><span aria-hidden="true">+ </span>${t("May fit: check the label")}</span><div class="mrow">`+R.map(r=>{ const T=TYPES.find(x=>x.id===r.id); return fig(adjIcon(T),`<b>${main(t(T.name))}</b>`,"adj"); }).join("")+`</div></div>`
     :op("+")+fig(`<svg viewBox="0 0 80 80" aria-hidden="true"><path d="${BOTTLE}" fill="none" stroke="var(--muted)" stroke-width="2.5" stroke-dasharray="5 4"/><path d="M20 20L60 70" stroke="var(--muted)" stroke-width="3"/></svg>`,t("No extra adjuvant"));
   h+=`</div><span class="op down" aria-hidden="true">↓</span><div class="rrow">`+fig(sprayerIcon(q),t(q.qApp==="uav"?"Drone (UAV), low volume":"Ground boom / knapsack"));
   h+=op("→")+fig(cropIcon(q,D),cropName+(D.length?`<br><b class="burnt">⚠ ${t("Risk of leaf burn")}</b>`:""),"crop");

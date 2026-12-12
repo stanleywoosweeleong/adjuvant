@@ -1,5 +1,9 @@
 """Build index.html from src/app.html, inlining translations from i18n/<lang>.json.
-Run after every edit:  python3 tools/build.py
+Run after every edit:
+  python3 tools/build.py --draft && node tools/extract.js && python3 tools/build.py && node tools/test.js
+The plain build is the production build: it stops, and leaves index.html as it was, if i18n/keys.json is missing
+or empty or any translation is missing or broken. --draft writes a page that extract.js can read even with
+translations missing; its footer says "draft", which tools/test.js refuses, so a draft cannot pass as a release.
 src/app.html is the page; each line /*@include <file>*/ in it is replaced by src/<file> (src/styles.css, src/js/*.js),
 in order, so the app still ships as one self-contained index.html with one <script>.
 Keys are the English strings passed to t() in the source. tools/extract.js lists them."""
@@ -18,7 +22,9 @@ have = ['styles.css'] + sorted('js/' + f for f in os.listdir(os.path.join(ROOT, 
 for f in have:
     if INC.count(f) != 1: sys.exit(f'src/{f} is included {INC.count(f)} times in src/app.html (must be once)')
 src = re.sub(r'^[ \t]*/\*@include (\S+)\*/\n', include, src, flags=re.M)
+DRAFT = '--draft' in sys.argv          # --strict is still accepted: it is the default now
 keys = json.load(open(os.path.join(ROOT, 'i18n', 'keys.json'), encoding='utf-8')) if os.path.exists(os.path.join(ROOT, 'i18n', 'keys.json')) else []
+if not keys and not DRAFT: sys.exit('i18n/keys.json is missing or empty: run python3 tools/build.py --draft, then node tools/extract.js')
 data, problems = {}, []
 for lang in ['zh-Hans', 'zh-Hant', 'ms']:
     p = os.path.join(ROOT, 'i18n', lang + '.json')
@@ -27,13 +33,15 @@ for lang in ['zh-Hans', 'zh-Hant', 'ms']:
         if not d.get(k):
             problems.append(f'{lang}: missing {k[:70]!r}')
             continue
-        # placeholders and HTML tags must survive translation
-        for pat in (r'\{\w+\}', r'</?[a-z]+>'):
-            if sorted(re.findall(pat, k)) != sorted(re.findall(pat, d[k])):
-                problems.append(f'{lang}: placeholder/tag mismatch in {k[:70]!r}')
+        # placeholders must all survive (any order); HTML tags must survive in the same order, so a translation
+        # cannot close a tag before it opens it or cross two tags
+        if sorted(re.findall(r'\{\w+\}', k)) != sorted(re.findall(r'\{\w+\}', d[k])):
+            problems.append(f'{lang}: placeholder mismatch in {k[:70]!r}')
+        if re.findall(r'</?[a-z]+>', k) != re.findall(r'</?[a-z]+>', d[k]):
+            problems.append(f'{lang}: HTML tags missing, extra or out of order in {k[:70]!r}')
     data[lang] = {k: d[k] for k in keys if d.get(k)} if keys else d
-# --strict runs after tools/extract.js, so keys.json is current: drop translations the app no longer uses
-if keys and '--strict' in sys.argv:
+# the production build runs after tools/extract.js, so keys.json is current: drop translations the app no longer uses
+if keys and not DRAFT:
     for lang in data:
         p = os.path.join(ROOT, 'i18n', lang + '.json')
         d = json.load(open(p, encoding='utf-8'))
@@ -55,19 +63,23 @@ assert len(STAMP.findall(out)) == 1, 'BUILD marker not found'
 rid = hashlib.sha256(STAMP.sub('', out).encode('utf-8')).hexdigest()[:7]
 prev_p = os.path.join(ROOT, 'index.html')
 prev = STAMP.search(open(prev_p, encoding='utf-8').read()) if os.path.exists(prev_p) else None
-if prev and prev.group(0).endswith(rid + '<!--/BUILD-->'):
-    stamp = prev.group(0)
+# the last release stamp, kept inside a draft's stamp too, so a draft in between does not change the date
+last = re.search(r'(\d{4}-\d{2}-\d{2}) · ([0-9a-f]{7})', prev.group(0)) if prev else None
+if last and last.group(2) == rid:
+    release = last.group(0)
 else:
-    day = datetime.datetime.now(zoneinfo.ZoneInfo('Asia/Kuala_Lumpur')).date().isoformat()
-    stamp = f'<!--BUILD-->{day} · {rid}<!--/BUILD-->'
+    release = datetime.datetime.now(zoneinfo.ZoneInfo('Asia/Kuala_Lumpur')).date().isoformat() + ' · ' + rid
+if DRAFT and last: stamp = f'<!--BUILD-->draft (last release {last.group(0)})<!--/BUILD-->'
+elif DRAFT: stamp = '<!--BUILD-->draft<!--/BUILD-->'
+else: stamp = f'<!--BUILD-->{release}<!--/BUILD-->'
 out = STAMP.sub(lambda m: stamp, out)
 # a strict build never writes index.html when a translation is missing or broken: the last good build stays
-if problems and '--strict' in sys.argv:
+if problems and not DRAFT:
     for p in problems[:40]: print('  ERROR', p)
     if len(problems) > 40: print(f'  … {len(problems) - 40} more')
     sys.exit('index.html NOT written: fix the translations above')
 open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(out)
-print(f'index.html built: {len(keys)} keys, ' + ', '.join(f'{l} {len(v)}' for l, v in data.items()))
+print(('DRAFT ' if DRAFT else '') + f'index.html built: {len(keys)} keys, ' + ', '.join(f'{l} {len(v)}' for l, v in data.items()))
 for p in problems[:40]: print('  WARN', p)
 if len(problems) > 40: print(f'  … {len(problems) - 40} more')
-sys.exit(1 if problems and '--strict' in sys.argv else 0)
+if DRAFT: print('  This is a draft (footer says "draft"). Next: node tools/extract.js, then python3 tools/build.py')
