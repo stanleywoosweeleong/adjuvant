@@ -682,7 +682,6 @@
  "EC, EW or ME (turns milky in water)": "EC, EW atau ME (menjadi putih susu dalam air)",
  "Fill the tank half full of clean water; start agitation": "Isi tangki separuh dengan air bersih; mulakan pengacauan",
  "Foliar fertilizer and micronutrients": "Baja daun dan unsur surih",
- "Foliar fertilizer and micronutrients go in last of all, after the adjuvants.": "Baja daun dan unsur surih dimasukkan paling akhir, selepas adjuvan.",
  "Liquid drift reduction agent": "Agen pengurang hanyutan cecair",
  "Measure the pH of the full tank, then adjust it to the label's range: acidifiers can push it too low. If a label says to buffer the water before adding that product, do so.": "Ukur pH tangki yang penuh, kemudian laraskan ke julat label: pengasid boleh menurunkannya terlalu rendah. Jika label meminta air ditimbal sebelum produk itu dimasukkan, ikutlah.",
  "Not sure": "Tidak pasti",
@@ -969,5 +968,6 @@
  "Without a defoamer, foam spills over and the tank cannot be filled to the mark; with one, the tank fills right to the mark": "Tanpa penyahbuih, buih melimpah dan tangki tidak dapat diisi ke tanda; dengannya, tangki diisi tepat ke tanda",
  "Drops dry and drift": "Titisan kering dan hanyut",
  "More reaches the canopy": "Lebih banyak sampai ke kanopi",
- "Overlap": "Bertindih"
+ "Overlap": "Bertindih",
+ "The last product into the tank, after the adjuvants, when water is the carrier. If a liquid fertilizer such as UAN is the carrier, it goes in first instead.": "Produk terakhir dimasukkan ke dalam tangki, selepas adjuvan, apabila air ialah pembawa. Jika baja cecair seperti UAN ialah pembawa, ia dimasukkan dahulu."
 }

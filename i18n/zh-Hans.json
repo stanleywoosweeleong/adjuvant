@@ -682,7 +682,6 @@
  "EC, EW or ME (turns milky in water)": "EC、EW 或 ME（兑水后变乳白色）",
  "Fill the tank half full of clean water; start agitation": "药桶先装一半清水，开始搅拌",
  "Foliar fertilizer and micronutrients": "叶面肥和微量元素",
- "Foliar fertilizer and micronutrients go in last of all, after the adjuvants.": "叶面肥和微量元素放在最后，在助剂之后。",
  "Liquid drift reduction agent": "液体抗漂移剂",
  "Measure the pH of the full tank, then adjust it to the label's range: acidifiers can push it too low. If a label says to buffer the water before adding that product, do so.": "先测整桶药液的 pH，再调到标签写的范围：酸化剂可能把 pH 压得太低。如果某个标签要求在加入该产品前先缓冲水，就照做。",
  "Not sure": "不确定",
@@ -969,5 +968,6 @@
  "Without a defoamer, foam spills over and the tank cannot be filled to the mark; with one, the tank fills right to the mark": "不加消泡剂，泡沫溢出，药箱加不到刻度；加了就能刚好加到刻度",
  "Drops dry and drift": "雾滴干掉、飘走",
  "More reaches the canopy": "更多到达树冠",
- "Overlap": "重喷"
+ "Overlap": "重喷",
+ "The last product into the tank, after the adjuvants, when water is the carrier. If a liquid fertilizer such as UAN is the carrier, it goes in first instead.": "以水为载体时，它是最后加入药桶的产品，在助剂之后。如果用尿素硝酸铵等液体肥料作载体，就要最先加入。"
 }

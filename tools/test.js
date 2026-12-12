@@ -25,8 +25,8 @@ const check = (ok, what) => { if (!ok) { fails++; console.log('FAIL', what); } }
     await p.goto(FILE);
 
     // pictures on a phone: labels at least 12 units, none runs into another label or off the picture (animations at their final frame)
-    if (width === 390) {
-      const ov = await p.evaluate(async () => {
+    {
+      const ov = await p.evaluate(async phone => {
         const items = [];
         Object.entries(TYPE_ART).forEach(([id, f]) => items.push(['type ' + id, fitCaps(f())]));
         Object.entries(SCENES).forEach(([k, S]) => S.opts.forEach((o, i) => items.push(['scene ' + k + ':' + i, S.draw(i)])));
@@ -41,7 +41,7 @@ const check = (ok, what) => { if (!ok) { fails++; console.log('FAIL', what); } }
         items.forEach(([name], i) => {
           const svg = host.children[i].querySelector('svg'), sr = svg.getBoundingClientRect();
           const R = [...svg.querySelectorAll('text')].filter(t => t.textContent.trim()).map(t => ({ r: t.getBoundingClientRect(), s: t.textContent.trim() }));
-          svg.querySelectorAll('text').forEach(t => { const f = parseFloat(getComputedStyle(t).fontSize); if (f < 12) out.push(name + ': "' + t.textContent.trim() + '" is smaller than 12 on a phone (' + f + ')'); });
+          svg.querySelectorAll('text').forEach(t => { const f = parseFloat(getComputedStyle(t).fontSize); if (phone && f < 12) out.push(name + ': "' + t.textContent.trim() + '" is smaller than 12 on a phone (' + f + ')'); });
           R.forEach(a => { if (a.r.left < sr.left - 1 || a.r.right > sr.right + 1 || a.r.top < sr.top - 1 || a.r.bottom > sr.bottom + 1) out.push(name + ': "' + a.s + '" is cut off'); });
           for (let x = 0; x < R.length; x++) for (let y = x + 1; y < R.length; y++) {
             const a = R[x].r, c = R[y].r;
@@ -50,7 +50,7 @@ const check = (ok, what) => { if (!ok) { fails++; console.log('FAIL', what); } }
         });
         host.remove();
         return out;
-      });
+      }, width < 521);
       check(!ov.length, `${tag} picture labels overlap: ${ov.join('; ')}`);
     }
 
@@ -154,8 +154,8 @@ const check = (ok, what) => { if (!ok) { fails++; console.log('FAIL', what); } }
     await p.close();
   }
   // text contrast, light and dark (English is enough: colours do not depend on language)
-  for (const scheme of ['light', 'dark']) {
-    const p = await b.newPage({ viewport: { width: 390, height: 844 }, colorScheme: scheme });
+  for (const scheme of ['light', 'dark']) for (const cw of [390, 1280]) {
+    const p = await b.newPage({ viewport: { width: cw, height: 844 }, colorScheme: scheme });
     await p.addInitScript(() => localStorage.setItem('adjuvant.lang', 'en'));
     await p.goto(FILE);
     const low = await p.evaluate(() => {
@@ -215,7 +215,7 @@ const check = (ok, what) => { if (!ok) { fails++; console.log('FAIL', what); } }
         document.getElementById('cxHost').remove();
         return out;
       }, [withText, noText]);
-      check(!bad.length, `${scheme} ${lang}: picture labels below 4.5:1 against what is behind them: ${[...new Set(bad)].slice(0, 8).join(' | ')}`);
+      check(!bad.length, `${scheme} ${lang} ${cw}: picture labels below 4.5:1 against what is behind them: ${[...new Set(bad)].slice(0, 8).join(' | ')}`);
     }
     await p.close();
   }

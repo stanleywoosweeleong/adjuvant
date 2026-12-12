@@ -1189,12 +1189,15 @@ function driftSVG(i){
 const PHONE=()=>matchMedia("(max-width:520px)").matches, MINF=()=>PHONE()?12:0;
 const ION={amber:["--amber-soft","--amber","--amber-ink"],drop:["--drop-soft","--drop","--drop-ink"],good:["--good-bg","--good","--good"]};
 // On phones an ion is a pill as wide as its 12-unit label; ionHW is its half-width, att() puts one against a herbicide molecule
-const ionHW=(lab,r)=>PHONE()?Math.max(r+3,(textW(lab,12,800)+10)/2):r;
-const att=(x,lab,r,desk)=>PHONE()?x+15+ionHW(lab,r)-2:x+desk;
+// An ion is a pill as wide as its label (on phones the label is 12 units); ionHW is its half-width, att() puts one against a herbicide molecule
+const ionF=r=>PHONE()?12:r>10?9.5:10;
+const ionHW=(lab,r)=>Math.max(PHONE()?r+3:r,(textW(lab,ionF(r),800)+(PHONE()?10:8))/2);
+const att=(x,lab,r,desk)=>Math.max(x+desk,x+15+ionHW(lab,r)-2);
+const pair=(x,a,ra,b,rb,desk)=>Math.max(x+desk,x+ionHW(a,ra)+ionHW(b,rb)-2);
 const ion=(x,y,r,lab,v,fixed)=>{ const [f,st,ink]=ION[v];
-  if(fixed||!PHONE()) return `<circle cx="${x}" cy="${y}" r="${r}" fill="var(${f})" stroke="var(${st})" stroke-width="2"/><text x="${x}" y="${y+3.5}" text-anchor="middle" font-size="${r>10?9.5:10}" font-weight="800" fill="var(${ink})">${lab}</text>`;
-  const hw=ionHW(lab,r), h=r+3;
-  return `<rect x="${(x-hw).toFixed(1)}" y="${y-h}" width="${(2*hw).toFixed(1)}" height="${2*h}" rx="${h}" fill="var(${f})" stroke="var(${st})" stroke-width="2"/><text x="${x}" y="${y+4.2}" text-anchor="middle" font-size="12" font-weight="800" fill="var(${ink})">${lab}</text>`; };
+  if(fixed) return `<circle cx="${x}" cy="${y}" r="${r}" fill="var(${f})" stroke="var(${st})" stroke-width="2"/><text x="${x}" y="${y+3.5}" text-anchor="middle" font-size="${r>10?9.5:10}" font-weight="800" fill="var(${ink})">${lab}</text>`;
+  const hw=ionHW(lab,r), h=PHONE()?r+3:r;
+  return `<rect x="${(x-hw).toFixed(1)}" y="${y-h}" width="${(2*hw).toFixed(1)}" height="${2*h}" rx="${h}" fill="var(${f})" stroke="var(${st})" stroke-width="2"/><text x="${x}" y="${y+(PHONE()?4.2:3.5)}" text-anchor="middle" font-size="${ionF(r)}" font-weight="800" fill="var(${ink})">${lab}</text>`; };
 const herb=(x,y)=>`<rect x="${x-15}" y="${y-8}" width="30" height="16" rx="8" fill="var(--accent)"/><circle cx="${x-6}" cy="${y}" r="2.4" fill="var(--on-accent)"/><circle cx="${x+5}" cy="${y}" r="2.4" fill="var(--on-accent)"/>`;
 function hardSVG(i){
   let s=`<svg class="art" viewBox="0 0 400 170" role="img" aria-label="${t("Herbicide molecules in hard water, and what reaches the leaf")}">`;
@@ -1214,8 +1217,8 @@ function hardSVG(i){
     });
   } else {
     xs.forEach((x,k)=>{
-      s+=`<g ${anim("an-late",0,-92,4.5,0)}>${herb(x,150)}<g ${anim("an-move",20,14,4.5,0)}>${ion(att(x,"NH₄",10,22),150,10,"NH₄","good")}</g></g>`;
-      s+=ion(x+8,26,10,"Ca","amber")+`<g ${anim("an-move",k%2?-30:34,40,4.5,0)}>${ion(PHONE()?x+8+ionHW("Ca",10)+ionHW("SO₄",11)-2:x+32,26,11,"SO₄","drop")}</g>`;
+      s+=`<g ${anim("an-late",0,-92,4.5,0)}>${herb(x,150)}<g ${anim("an-move",20,14,4.5,0)}>${ion(att(x,"NH₄",10,25),150,10,"NH₄","good")}</g></g>`;
+      s+=ion(x+8,26,10,"Ca","amber")+`<g ${anim("an-move",k%2?-30:34,40,4.5,0)}>${ion(pair(x+8,"Ca",10,"SO₄",11,24),26,11,"SO₄","drop")}</g>`;
     });
   }
   // labels last, outlined, so molecules passing behind them never hide the words
@@ -1531,7 +1534,7 @@ function amsSVG(){
   s+=ion(60,96,9,"NH₄","good")+ion(138,92,9,"SO₄","drop");
   // right: herbicide poured in; each calcium already held by a sulfate
   s+=`<g transform="rotate(-35 356 40)"><path d="M346 22h20v8l6 6v26h-32v-26l6-6z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/></g><path d="M338 56Q326 62 322 74" stroke="var(--accent)" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="6 4" class="an-dash"/>`;
-  [[252,88],[252,120]].forEach(([x,y])=>{ s+=ion(x,y,9,"Ca","amber")+ion(PHONE()?x+ionHW("Ca",9)+ionHW("SO₄",9)-2:x+19,y,9,"SO₄","drop"); });
+  [[252,88],[252,120]].forEach(([x,y])=>{ s+=ion(x,y,9,"Ca","amber")+ion(pair(x,"Ca",9,"SO₄",9,19),y,9,"SO₄","drop"); });
   [[316,92],[316,120]].forEach(([x,y])=>{ s+=herb(x,y)+ion(att(x,"NH₄",8,24),y,8,"NH₄","good"); });
   s+=capL(100,"✓ "+t("Spray grade, fully dissolved"),"--good")+capL(300,"✓ "+t("Sulfate has caught the calcium"),"--good");
   return s+"</svg>"+hardLegend();
@@ -1558,7 +1561,7 @@ function woilSVG(){
 function wcSVG(){
   let s=svgOpen(t("In hard water, calcium locks up the herbicide; a water conditioner wraps the calcium, so the herbicide stays free"))+hdr(t("Hard water"),t("With a conditioner"))+panels2();
   [[50,64],[120,96],[64,124]].forEach(([x,y])=>{ s+=herb(x,y)+ion(att(x,"Ca",9,24),y,9,"Ca","amber"); });
-  [[252,62,0],[348,92,1],[262,124,0]].forEach(([x,y,k])=>{ s+=ion(x,y,9,"Ca","amber")+`<circle cx="${x}" cy="${y}" r="${PHONE()?Math.ceil(ionHW("Ca",9))+5:15}" fill="none" stroke="var(--drop)" stroke-width="3.5" stroke-dasharray="66 28" class="an-spin" style="transform-origin:${x}px ${y}px;transform-box:view-box;animation-duration:${4+k}s"/>`; });
+  [[252,62,0],[348,92,1],[262,124,0]].forEach(([x,y,k])=>{ s+=ion(x,y,9,"Ca","amber")+`<circle cx="${x}" cy="${y}" r="${Math.max(15,Math.ceil(ionHW("Ca",9))+5)}" fill="none" stroke="var(--drop)" stroke-width="3.5" stroke-dasharray="66 28" class="an-spin" style="transform-origin:${x}px ${y}px;transform-box:view-box;animation-duration:${4+k}s"/>`; });
   [[316,60],[300,104],[346,130]].forEach(([x,y])=>{ s+=herb(x,y); });
   s+=capL(100,"✗ "+t("Calcium locks up the herbicide"),"--bad")+capL(300,"✓ "+t("Herbicide stays free"),"--good");
   s+=footer("⚠ "+t("Check the rate against your water test"),"--amber-ink");
@@ -1652,6 +1655,12 @@ function textW(str,size,weight){
   _cv=_cv||document.createElement("canvas").getContext("2d");
   _cv.font=`${weight} ${size}px ${getComputedStyle(document.documentElement).getPropertyValue("--f-body")||"sans-serif"}`;
   return _cv.measureText(str.replace(/<[^>]+>/g,"")).width;
+}
+// Greedy line wrap at spaces, or after Chinese commas and dots, to fit max units
+function wrapLines(str,size,weight,max){
+  const parts=str.match(/[^ 、，·]+[、，·]?\s*|[ ·]+/g)||[str], out=[]; let cur="";
+  parts.forEach(p=>{ const next=cur+p; if(cur&&textW(next.trim(),size,weight)>max){ out.push(cur.trim()); cur=p.trimStart(); } else cur=next; });
+  if(cur.trim()) out.push(cur.trim()); return out;
 }
 function split2(str){
   const sp=[...str.matchAll(/ /g)].map(m=>m.index);
@@ -1863,7 +1872,7 @@ function treeList(){
 }
 function treeSVG(){
   const W=760,H=300;
-  const node=(x,y,w,txt,cls,id)=>`<g class="tn" ${id?`data-go="${id}" style="cursor:pointer"`:""}><rect x="${x}" y="${y}" width="${w}" height="34" rx="9" fill="var(--${cls}-soft)" stroke="var(--${cls})"/><text x="${x+w/2}" y="${y+22}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">${txt}</text></g>`;
+  const node=(x,y,w,txt,cls,id)=>`<g class="tn" ${id?`data-go="${id}" style="cursor:pointer"`:""}><rect x="${x}" y="${y}" width="${w}" height="34" rx="9" fill="var(--${cls}-soft)" stroke="var(--${cls})"/><text x="${x+w/2}" y="${y+22}" text-anchor="middle" font-size="${(()=>{let f=13; while(f>11&&textW(txt,f,700)>w-12) f-=.5; return f;})()}" font-weight="700" fill="var(--ink)">${txt}</text></g>`;
   const line=(x1,y1,x2,y2)=>`<path d="M${x1} ${y1} C ${x1} ${(y1+y2)/2}, ${x2} ${(y1+y2)/2}, ${x2} ${y2}" stroke="var(--line)" stroke-width="2" fill="none"/>`;
   let s=`<div class="treewrap"><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${t("Adjuvant classification tree")}" style="max-height:340px">`;
   s+=line(380,44,190,90)+line(380,44,570,90);
@@ -1881,10 +1890,10 @@ function treeSVG(){
   s+=node(572,170,96,t("Deposition"),"amber","dep");
   s+=node(672,170,84,t("Others"),"amber","def");
   s+=node(4,250,46,ab("NIS"),"accent","nis")+node(54,250,46,ab("OSS"),"accent","oss")+node(104,250,60,t("Cationic"),"accent","cat")+node(168,250,60,t("Anionic"),"accent","ani");
-  s+=`<text x="238" y="271" font-size="12" fill="var(--muted)">${t("COC · MSO · white oil")}</text>`;
-  s+=`<text x="372" y="225" font-size="12" fill="var(--muted)">${t("AMS, chelators, buffers")}</text>`;
-  s+=`<text x="560" y="225" font-size="12" fill="var(--muted)">${t("stickers, humectants")}</text>`;
-  s+=`<text x="560" y="243" font-size="12" fill="var(--muted)">${t("defoamers, compatibility, UV, markers")}</text>`;
+  // examples: each note hangs from its own box (Oils gets a branch, since the surfactant lines fill the space under it)
+  s+=line(190,204,250,256)+`<text x="240" y="271" font-size="12" fill="var(--muted)">${t("COC · MSO · white oil")}</text>`;
+  const note=(cx,w,txt)=>wrapLines(txt,12,400,w+6).map((l,i)=>`<text x="${cx}" y="${222+i*15}" text-anchor="middle" font-size="12" fill="var(--muted)">${l}</text>`).join("");
+  s+=note(420,96,t("AMS, chelators, buffers"))+note(620,96,t("stickers, humectants"))+note(714,84,t("defoamers, compatibility, UV, markers"));
   return s+"</svg></div>";
 }
 
@@ -2339,7 +2348,7 @@ const FIRST_LAST = {
        ["oss","A surfactant too: add near the end, then spray promptly, since it breaks down outside pH 6–8.",["knoche1994"]],
        ["coc","Oil added early can coat dry particles so they do not disperse.",["whitford_adj","mcmullan2000"]],
        ["dep","Usually added at the end, once the pesticides are fully mixed in.",["mcmullan2000"]],
-       ["ff","Foliar fertilizer and micronutrients go in last of all, after the adjuvants.",["cornell_psep"],"Foliar fertilizer and micronutrients"],
+       ["ff","The last product into the tank, after the adjuvants, when water is the carrier. If a liquid fertilizer such as UAN is the carrier, it goes in first instead.",["cornell_psep"],"Foliar fertilizer and micronutrients"],
        ["ph","Measure the pH of the full tank, then adjust it to the label's range: acidifiers can push it too low. If a label says to buffer the water before adding that product, do so.",["ppp122","whitford_water"]]],
 };
 function firstLastCard(){
@@ -2541,7 +2550,7 @@ function jarStepSVG(k){
     s+=`<g class="an-tip">${jarBody(cx,y0,w,h,liquid(cx,y0,w,h,y0+44,"var(--accent)",.3),true)}</g>`;
     s+=`<text x="${cx}" y="${y0-22}" text-anchor="middle" font-size="18" font-weight="800" fill="var(--ink)">↻ ×10</text>`;
     [[40,"--amber-soft","--amber"],[78,"--accent-soft","--accent"],[116,"--drop-soft","--drop"]].forEach(([x,f,st],i)=>{
-      s+=bot(x-20,70,.5,f,st)+`<text x="${x}" y="${70+48}" text-anchor="middle" font-size="14" font-weight="800" fill="var(--ink)">${i+1}</text>`;
+      s+=bot(x-20,70,.5,f,st)+`<text x="${x}" y="${70+54}" text-anchor="middle" font-size="14" font-weight="800" fill="var(--ink)">${i+1}</text>`;
       s+=`<circle cx="${x}" cy="62" r="5" fill="var(--accent)" class="an-pop" style="animation-delay:${i*.5}s"/>`; });
     s+=`<path d="M40 136H116" stroke="var(--muted)" stroke-width="2.5"/><path d="M110 130l8 6l-8 6" stroke="var(--muted)" stroke-width="2.5" fill="none"/>`;
   }
