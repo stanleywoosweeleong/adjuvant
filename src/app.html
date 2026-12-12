@@ -1274,16 +1274,6 @@ const leafSVG=i=>leafFx(FX[i]);
 
 /* Types tab: one small picture per type (types without one show none) */
 function tankBox(x,y,w,h,inner){ return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.5"/>${inner}`; }
-const lab2=(a,b)=>`<text x="100" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--muted)">${t("Without")}</text><text x="300" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--muted)">${t("With")}</text>`;
-function woilSVG(){   // white oil covers soft-bodied pests on the leaf
-  let s=`<svg class="art" viewBox="0 0 400 140" role="img" aria-label="${t("White oil covering scale insects and mites on a leaf")}">`;
-  s+=`<rect x="0" y="100" width="400" height="8" fill="var(--wax)"/><rect x="0" y="108" width="400" height="32" fill="var(--leaf)"/>`;
-  [[90,"s"],[160,"m"],[220,"s"],[290,"m"],[340,"m"]].forEach(([x,k])=>{
-    s+=k==="s"?`<path d="M${x-18} 100Q${x} 70 ${x+18} 100Z" fill="var(--burn)"/><path d="M${x-9} 92Q${x} 82 ${x+9} 92" stroke="var(--wax)" stroke-width="2" fill="none"/>`
-      :`<ellipse cx="${x}" cy="94" rx="7" ry="5" fill="var(--bad)"/>${[-5,0,5].map(o=>`<path d="M${x+o} 97l-2 4M${x+o} 97l2 4" stroke="var(--ink)" stroke-width="1.3"/>`).join("")}`; });
-  s+=`<path d="M40 100Q200 58 360 100Z" fill="var(--amber)" opacity=".3" class="an-wipe"/>`;
-  return s+"</svg>";
-}
 function phSVG(){     // pH scale: most pesticides last longest at 5–7; alkaline water splits some apart
   let s=`<svg class="art" viewBox="0 0 400 140" role="img" aria-label="${t("pH scale from 4 to 10: pesticides last longest between 5 and 7, and some break apart in alkaline water")}">`;
   const X=p=>30+(p-4)*56.7;
@@ -1299,54 +1289,6 @@ function phSVG(){     // pH scale: most pesticides last longest at 5–7; alkali
   s+=`<g ${anim("an-move",8,0,3,0)}><rect x="${x-17}" y="28" width="15" height="16" rx="7" fill="var(--accent)"/></g><g ${anim("an-move",-8,0,3,0)}><rect x="${x+2}" y="28" width="15" height="16" rx="7" fill="var(--accent)"/></g>`;
   s+=`<path d="M${x-8} 24l3 6l-4 4l3 6" stroke="var(--bad)" stroke-width="2" fill="none"/>`;
   s+=`<path d="M${X(9)} 126Q${X(8)} 138 ${X(6.6)} 126" stroke="var(--muted)" stroke-width="2.5" fill="none" stroke-dasharray="8 6" class="an-dash"/><path d="M${X(6.6)+2} 120l-6 6l8 3" stroke="var(--muted)" stroke-width="2.5" fill="none"/>`;
-  return s+"</svg>";
-}
-function defSVG(){
-  let s=`<svg class="art" viewBox="0 0 400 140" role="img" aria-label="${t("Two spray tanks: one full of foam, one with the foam broken")}">`+lab2();
-  s+=tankBox(50,30,100,104,`<rect x="53" y="70" width="94" height="61" rx="9" fill="var(--drop)" opacity=".35"/>`);
-  for(let k=0;k<16;k++) s+=`<circle cx="${58+(k%8)*12}" cy="${k<8?64:52}" r="${7-(k%3)}" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.5"/>`;
-  for(let k=0;k<4;k++) s+=`<circle cx="${70+k*20}" cy="${40-(k%2)*6}" r="5" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.5"/>`;
-  s+=tankBox(250,30,100,104,`<rect x="253" y="60" width="94" height="71" rx="9" fill="var(--drop)" opacity=".35"/>`);
-  for(let k=0;k<3;k++) s+=`<circle cx="${275+k*25}" cy="58" r="4" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.5" class="an-blink" style="animation-delay:${-k*.3}s"/>`;
-  return s+"</svg>";
-}
-function compSVG(){
-  let s=`<svg class="art" viewBox="0 0 400 140" role="img" aria-label="${t("Two jars: in one the mix separates into layers and clumps, in the other it stays evenly mixed")}">`+lab2();
-  const jar=x=>`<path d="M${x-38} 34h76v92a10 10 0 0 1 -10 10h-56a10 10 0 0 1 -10 -10z" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`;
-  s+=`<rect x="64" y="46" width="72" height="18" fill="var(--amber)" opacity=".5"/><rect x="64" y="64" width="72" height="50" fill="var(--drop)" opacity=".3"/><path d="M64 114h72v12a8 8 0 0 1 -8 8h-56a8 8 0 0 1 -8 -8z" fill="var(--burn)" opacity=".8"/>`;
-  for(const [x,y] of [[78,108],[96,110],[118,106],[86,100]]) s+=`<circle cx="${x}" cy="${y}" r="4" fill="var(--burn)"/>`;
-  s+=jar(100);
-  s+=`<path d="M264 46h72v80a8 8 0 0 1 -8 8h-56a8 8 0 0 1 -8 -8z" fill="var(--accent)" opacity=".25"/>`;
-  for(let k=0;k<12;k++) s+=`<circle cx="${272+(k%4)*18}" cy="${60+Math.floor(k/4)*24+(k%2)*8}" r="2.5" fill="var(--accent)" class="an-blink" style="animation-duration:2.4s;animation-delay:${(-k*.2).toFixed(1)}s"/>`;
-  s+=jar(300);
-  return s+"</svg>";
-}
-function uvSVG(){
-  let s=`<svg class="art" viewBox="0 0 400 140" role="img" aria-label="${t("Sunlight on spray deposits: unprotected deposits fade, protected ones last")}">`+lab2();
-  s+=`<circle cx="200" cy="34" r="14" fill="var(--amber)"/>`;
-  for(const x of [70,130,270,330]) s+=`<line x1="${200+(x-200)*.15}" y1="50" x2="${x}" y2="${x<200?92:86}" stroke="var(--amber)" stroke-width="2.5" stroke-dasharray="8 6" class="an-dash"/>`;
-  s+=`<rect x="0" y="104" width="400" height="8" fill="var(--wax)"/><rect x="0" y="112" width="400" height="28" fill="var(--leaf)"/>`;
-  [60,100,140].forEach((x,k)=>s+=`<ellipse cx="${x}" cy="100" rx="14" ry="4.5" fill="var(--accent)" class="an-fade" style="animation-delay:${-k*.6}s"/>`);
-  s+=`<path d="M236 98Q300 80 364 98" stroke="var(--amber)" stroke-width="4" fill="none" opacity=".8"/>`;
-  [260,300,340].forEach(x=>s+=`<ellipse cx="${x}" cy="100" rx="14" ry="4.5" fill="var(--accent)"/>`);
-  return s+"</svg>";
-}
-function ulvSVG(){
-  let s=`<svg class="art" viewBox="0 0 400 150" role="img" aria-label="${t("A spray drone over a tree, carrying fine spray down into the canopy")}">`;
-  s+=`<rect x="0" y="140" width="400" height="10" fill="var(--sunk)"/><rect x="194" y="104" width="12" height="38" fill="var(--burn)"/><ellipse cx="200" cy="96" rx="78" ry="32" fill="var(--leaf)"/><ellipse cx="160" cy="88" rx="30" ry="18" fill="var(--leaf)" stroke="var(--cell)" stroke-width="1.5" opacity=".9"/><ellipse cx="240" cy="90" rx="30" ry="18" fill="var(--leaf)" stroke="var(--cell)" stroke-width="1.5" opacity=".9"/>`;
-  s+=`<rect x="176" y="14" width="48" height="14" rx="6" fill="var(--ink)"/><line x1="140" y1="18" x2="260" y2="18" stroke="var(--ink)" stroke-width="3"/>`;
-  for(const x of [140,260]) s+=`<g class="an-flip"><ellipse cx="${x}" cy="12" rx="22" ry="3" fill="var(--muted)"/></g>`;
-  for(const x of [186,214]) s+=`<rect x="${x-3}" y="28" width="6" height="6" fill="var(--ink)"/>`;
-  s+=`<path d="M184 34L150 76H250L216 34Z" fill="var(--drop)" opacity=".15"/>`;
-  [[160,72],[180,80],[200,70],[220,82],[240,74],[196,92],[172,96],[226,96]].forEach(([x,y],k)=>s+=`<circle cx="${x}" cy="${y}" r="2.6" fill="var(--drop)" stroke="var(--surface)" ${anim("an-fall",(k%2?14:200-x)*.5,36-y,1.6,(-k*.2).toFixed(1))}/>`);
-  return s+"</svg>";
-}
-function markSVG(){   // looking down on rows: the dye shows where the spray has already gone
-  let s=`<svg class="art" viewBox="0 0 400 140" role="img" aria-label="${t("Crop rows seen from above, with blue dye showing the part already sprayed")}">`;
-  s+=`<rect x="0" y="10" width="400" height="120" rx="12" fill="var(--sunk)"/>`;
-  for(let r=0;r<4;r++) for(let k=0;k<12;k++) s+=`<circle cx="${24+k*32}" cy="${30+r*28}" r="9" fill="var(--leaf)"/>`;
-  s+=`<rect x="4" y="14" width="236" height="112" rx="10" fill="var(--drop)" opacity=".35" class="an-wipe"/>`;
-  s+=`<path d="M240 18V122" stroke="var(--drop-ink)" stroke-width="2.5" stroke-dasharray="6 5"/>`;
   return s+"</svg>";
 }
 /* Organosilicone (super-spreader): the same drop seen from above on water, NIS and OSS; and the cut-away view of
@@ -1584,9 +1526,146 @@ function amsSVG(){
   s+=capL(100,"✓ "+t("Spray grade, fully dissolved"),"--good")+capL(300,"✓ "+t("Sulfate has caught the calcium"),"--good");
   return s+"</svg>"+hardLegend();
 }
+/* Labelled two-panel pictures for the white oil, water conditioner, VRA, defoamer, compatibility, UV,
+   drone and marker cards, each drawn from its card's text */
+const sunAt=(x,y,r=9)=>`<g class="an-spin" style="transform-origin:${x}px ${y}px;transform-box:view-box">${[0,60,120,180,240,300].map(a=>{const q=a*Math.PI/180;return `<line x1="${(x+(r+4)*Math.cos(q)).toFixed(1)}" y1="${(y+(r+4)*Math.sin(q)).toFixed(1)}" x2="${(x+(r+9)*Math.cos(q)).toFixed(1)}" y2="${(y+(r+9)*Math.sin(q)).toFixed(1)}" stroke="var(--amber)" stroke-width="2.5" stroke-linecap="round"/>`}).join("")}</g><circle cx="${x}" cy="${y}" r="${r}" fill="var(--amber)"/>`;
+const leafStrip=(x0,x1,y=112)=>`<rect x="${x0}" y="${y}" width="${x1-x0}" height="5" fill="var(--wax)"/><rect x="${x0}" y="${y+5}" width="${x1-x0}" height="20" fill="var(--leaf)"/>`;
+const footer=(txt,col="--muted",y=190)=>`<text x="200" y="${y}" text-anchor="middle" font-size="12" font-weight="700" fill="var(${col})">${txt}</text>`;
+const svgOpen=(label,h=196)=>`<svg class="art" viewBox="0 0 400 ${h}" role="img" aria-label="${label}">`;
+
+function woilSVG(){
+  let s=svgOpen(t("White oil covers and smothers scale insects and mites; in the heat, or with another oil on top, it burns the leaf"),176)+hdr(t("On the pest"),t("Heat or another oil"))+panels2();
+  s+=leafStrip(10,188);
+  s+=`<path d="M30 112a14 11 0 0 1 28 0z" fill="var(--burn)"/><path d="M110 112a14 11 0 0 1 28 0z" fill="var(--burn)"/>`;
+  [[82,108],[160,108]].forEach(([x,y])=>{ s+=`<ellipse cx="${x}" cy="${y}" rx="6" ry="4" fill="var(--bad)"/><path d="M${x-5} ${y+3}l-3 4M${x} ${y+4}v4M${x+5} ${y+3}l3 4" stroke="var(--bad)" stroke-width="1.5"/>`; });
+  s+=`<path d="M14 112Q20 88 44 92T96 94T148 92T186 112Z" fill="var(--amber-soft)" fill-opacity=".35" stroke="var(--amber)" stroke-width="1.5"/>`;
+  s+=sunAt(370,48)+bot(214,30,.5,"--amber-soft","--amber")+`<text x="248" y="62" font-size="18" font-weight="800" fill="var(--muted)">+</text>`+bot(258,30,.5,"--accent-soft","--accent");
+  s+=`<rect x="212" y="112" width="178" height="5" fill="var(--wax)" opacity=".5"/>`+[214,274,334].map(x=>`<rect x="${x}" y="119" width="54" height="20" rx="6" fill="var(--burn)" opacity=".85"/>`).join("");
+  s+=`<path d="M214 112Q300 92 388 112Z" fill="var(--amber-soft)" fill-opacity=".75" stroke="var(--amber)" stroke-width="1.5"/>`;
+  s+=capL(100,"✓ "+t("Smothers soft-bodied pests"),"--good")+capL(300,"✗ "+t("Burns the leaf"),"--bad");
+  return s+"</svg>";
+}
+function wcSVG(){
+  let s=svgOpen(t("In hard water, calcium locks up the herbicide; a water conditioner wraps the calcium, so the herbicide stays free"))+hdr(t("Hard water"),t("With a conditioner"))+panels2();
+  [[50,64],[120,96],[64,124]].forEach(([x,y])=>{ s+=herb(x,y)+ion(x+24,y,9,"Ca","amber"); });
+  [[252,62,0],[348,92,1],[262,124,0]].forEach(([x,y,k])=>{ s+=ion(x,y,9,"Ca","amber")+`<circle cx="${x}" cy="${y}" r="15" fill="none" stroke="var(--drop)" stroke-width="3.5" stroke-dasharray="66 28" class="an-spin" style="transform-origin:${x}px ${y}px;transform-box:view-box;animation-duration:${4+k}s"/>`; });
+  [[316,60],[300,104],[346,130]].forEach(([x,y])=>{ s+=herb(x,y); });
+  s+=capL(100,"✗ "+t("Calcium locks up the herbicide"),"--bad")+capL(300,"✓ "+t("Herbicide stays free"),"--good");
+  s+=footer("⚠ "+t("Check the rate against your water test"),"--amber-ink");
+  return s+"</svg>"+wcLegend();
+}
+function vraSVG(){
+  let s=svgOpen(t("USA only. If the dicamba spray turns acidic, it turns to vapour and moves off; a VRA holds the pH up, so it stays on the target"))+hdr(t("Spray turns acidic"),t("With a VRA"))+panels2();
+  const crop=(x0)=>[0,1,2,3,4].map(k=>`<path d="M${x0+k*34} 132q-7-22 0-30q7 8 0 30z" fill="var(--leaf)"/><circle cx="${x0+k*34}" cy="108" r="3.5" fill="var(--accent)"/>`).join("")+`<rect x="${x0-14}" y="132" width="170" height="8" fill="var(--line)"/>`;
+  s+=crop(30)+crop(232);
+  [40,74,108,142].forEach((x,k)=>{ s+=`<path d="M${x} 96q6-8 0-16t0-16q6-8 12-12" stroke="var(--muted)" stroke-width="2" fill="none" class="an-fade" style="animation-delay:${k*.4}s"/>`; });
+  s+=`<path d="M120 48h52M164 42l8 6l-8 6" stroke="var(--muted)" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  const badge=(x,txt,col)=>`<rect x="${x-34}" y="32" width="68" height="20" rx="10" fill="var(--surface)" stroke="var(${col})" stroke-width="2"/><text x="${x}" y="46" text-anchor="middle" font-size="12" font-weight="800" fill="var(${col})">${txt}</text>`;
+  s+=badge(60,"pH ↓","--bad")+badge(300,"pH ✓","--good");
+  s+=capL(100,"✗ "+t("Turns to vapour, moves off"),"--bad")+capL(300,"✓ "+t("Stays on the target"),"--good");
+  s+=footer(t("USA only: listed products used with dicamba"));
+  return s+"</svg>";
+}
+function defSVG(){
+  let s=svgOpen(t("Without a defoamer, foam spills over and the tank cannot be filled to the mark; with one, the tank fills right to the mark"))+hdr(t("Without"),t("With"))+panels2();
+  const tank=x=>`<path d="M${x-50} 50v78a8 8 0 0 0 8 8h84a8 8 0 0 0 8-8v-78" fill="none" stroke="var(--ink)" stroke-width="2.5"/><path d="M${x+50} 76h10" stroke="var(--ink)" stroke-width="2"/><text x="${x+62}" y="72" font-size="11" font-weight="700" fill="var(--muted)">100 L</text>`;
+  s+=`<rect x="52" y="96" width="96" height="38" fill="var(--drop-soft)"/>`+tank(100);
+  [[60,92],[74,88],[88,92],[102,86],[116,90],[130,88],[144,92],[66,78],[82,74],[98,72],[114,76],[130,74],[74,62],[92,58],[110,60],[126,62],[100,46],[118,48],[84,46],[148,60],[156,72],[158,86],[160,100],[44,58],[42,74],[40,90]].forEach(([x,y],k)=>{ s+=`<circle cx="${x}" cy="${y}" r="${5+k%3}" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.2"/>`; });
+  s+=`<rect x="252" y="76" width="96" height="58" fill="var(--drop-soft)"/>`+[268,300,330].map(x=>`<circle cx="${x}" cy="80" r="3" fill="var(--surface)" stroke="var(--muted)" stroke-width="1"/>`).join("")+tank(300);
+  s+=capL(100,"✗ "+t("Foam spills; hard to fill right"),"--bad")+capL(300,"✓ "+t("Fills right to the mark"),"--good");
+  s+=footer(t("Add it at the start of filling: prevention beats cure"));
+  return s+"</svg>";
+}
+function compSVG(){
+  let s=svgOpen(t("A pesticide mixed with liquid fertilizer separates and clumps without a compatibility agent; with one it stays mixed. Always jar-test first"))+hdr(t("Without"),t("With"))+panels2();
+  const pour=x=>bot(x-46,28,.42,"--accent-soft","--accent")+`<text x="${x-4}" y="52" font-size="16" font-weight="800" fill="var(--muted)">+</text>`+`<path d="M${x+10} 32h22l4 6v20h-30v-20z" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2"/>`;
+  const jar=x=>`<path d="M${x-30} 66v62a6 6 0 0 0 6 6h48a6 6 0 0 0 6-6v-62" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`;
+  s+=pour(100)+pour(300);
+  s+=`<rect x="72" y="76" width="56" height="56" fill="var(--accent)" opacity=".2"/><rect x="72" y="76" width="56" height="14" fill="var(--amber)" opacity=".7"/><rect x="72" y="118" width="56" height="14" fill="var(--burn)" opacity=".85"/>`+[[86,112],[104,114],[116,110]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="var(--burn)"/>`).join("")+jar(100);
+  s+=`<rect x="272" y="76" width="56" height="56" fill="var(--accent)" opacity=".3"/>`+[[284,88],[300,96],[316,86],[290,110],[310,118],[320,104],[282,124],[302,126]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.5" fill="var(--accent)"/>`).join("")+jar(300);
+  s+=capL(100,"✗ "+t("Separates and clumps"),"--bad")+capL(300,"✓ "+t("Stays mixed"),"--good");
+  s+=footer("⚠ "+t("Always jar-test first (Mixing tab)"),"--amber-ink");
+  return s+"</svg>";
+}
+function uvSVG(){
+  let s=svgOpen(t("Sunlight kills a biological such as Bt on the leaf; a UV protectant shields it so it lasts longer"))+hdr(t("Without"),t("With"))+panels2();
+  s+=sunAt(200,58,12);
+  [[60,108],[100,108],[140,108]].forEach(([x,y])=>{ s+=`<path d="M186 66L${x} ${y-6}" stroke="var(--amber)" stroke-width="2" stroke-dasharray="5 4" class="an-dash"/>`; });
+  [[260,96],[300,92],[340,96]].forEach(([x,y])=>{ s+=`<path d="M214 66L${x} ${y-8}" stroke="var(--amber)" stroke-width="2" stroke-dasharray="5 4" class="an-dash"/>`; });
+  s+=leafStrip(10,188)+leafStrip(212,390);
+  const spore=(x,y,dead)=>`<rect x="${x-8}" y="${y-4}" width="16" height="8" rx="4" fill="var(--accent)" ${dead?`opacity=".3"`:""}/>`+(dead?`<path d="M${x-4} ${y-6}l8 12" stroke="var(--bad)" stroke-width="1.8"/>`:"");
+  [[40,108],[76,108],[118,108],[156,108]].forEach(([x,y])=>{ s+=spore(x,y,true); });
+  [[246,108],[282,108],[322,108],[358,108]].forEach(([x,y])=>{ s+=spore(x,y,false); });
+  s+=`<path d="M232 104Q300 80 372 104" stroke="var(--amber)" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  s+=capL(100,"✗ "+t("Sunlight kills it"),"--bad")+capL(300,"✓ "+t("Lasts longer on the leaf"),"--good");
+  s+=footer(t("For biologicals such as Bt: check it does not harm them"));
+  return s+"</svg>";
+}
+function ulvSVG(){
+  let s=svgOpen(t("From a drone, tiny drops dry up and drift before they land; with a drone adjuvant, more of the spray reaches the canopy"))+hdr(t("Without"),t("With"))+panels2();
+  const drone=x=>`<rect x="${x-14}" y="32" width="28" height="9" rx="4" fill="var(--ink)"/><path d="M${x-30} 34h60" stroke="var(--ink)" stroke-width="2.5"/><ellipse cx="${x-30}" cy="31" rx="10" ry="2.5" fill="var(--muted)"/><ellipse cx="${x+30}" cy="31" rx="10" ry="2.5" fill="var(--muted)"/>`;
+  const crown=x=>`<ellipse cx="${x}" cy="124" rx="56" ry="18" fill="var(--leaf)"/><rect x="${x-4}" y="138" width="8" height="10" fill="var(--burn)"/>`;
+  s+=drone(100)+drone(300)+crown(100)+crown(300);
+  // left: drops shrink as they fall, and the small ones drift
+  [[92,56,4],[104,70,3],[98,84,2.2],[112,96,1.5],[128,86,1.5],[146,74,1.5],[160,66,1.5]].forEach(([x,y,r])=>{ s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="var(--drop)" opacity="${r<2?.5:.85}"/>`; });
+  s+=`<path d="M134 54h36M162 48l8 6l-8 6" stroke="var(--muted)" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  // right: drops keep their size and land in the canopy
+  [[292,56],[306,70],[296,84],[310,96]].forEach(([x,y],k)=>{ s+=`<circle cx="${x}" cy="${y}" r="4" fill="var(--drop)" class="an-fall" style="--fx:0px;--fy:-20px;--d:2s;animation-delay:${k*.3}s"/>`; });
+  [[276,120],[300,116],[324,122],[290,130],[314,130]].forEach(([x,y])=>{ s+=`<ellipse cx="${x}" cy="${y}" rx="6" ry="3" fill="var(--drop)" opacity=".8"/>`; });
+  s+=capL(100,"✗ "+t("Drops dry and drift"),"--bad")+capL(300,"✓ "+t("More reaches the canopy"),"--good");
+  s+=footer("⚠ "+t("Not every adjuvant helps: jar-test; drone rules apply"),"--amber-ink");
+  return s+"</svg>";
+}
+function markSVG(){
+  let s=svgOpen(t("A spray marker dye shows where you have sprayed, so skips and overlaps show; a tank cleaner washes residues out before you spray a sensitive crop"))+hdr(t("Spray marker"),t("Tank cleaner"))+panels2();
+  // left: two dyed passes with a skipped strip and an overlap
+  s+=`<rect x="14" y="34" width="62" height="108" fill="var(--drop)" opacity=".35"/><rect x="92" y="34" width="62" height="108" fill="var(--drop)" opacity=".35"/><rect x="140" y="34" width="14" height="108" fill="var(--drop)" opacity=".35"/>`;
+  for(let r=0;r<5;r++) for(let c=0;c<7;c++) s+=`<circle cx="${26+c*24}" cy="${46+r*22}" r="5" fill="var(--leaf)"/>`;
+  s+=`<path d="M76 34v108M92 34v108" stroke="var(--bad)" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+  const pill=(x,y,txt,col)=>`<rect x="${x-26}" y="${y-12}" width="52" height="17" rx="8" fill="var(--surface)" stroke="var(${col})" stroke-width="1.5"/><text x="${x}" y="${y+1}" text-anchor="middle" font-size="11" font-weight="800" fill="var(${col})">${txt}</text>`;
+  s+=pill(84,135,t("Skip"),"--bad")+pill(147,44,t("Overlap"),"--amber-ink");
+  // right: a tank being rinsed with cleaner, then a sensitive seedling is safe
+  s+=`<path d="M230 56v68a8 8 0 0 0 8 8h68a8 8 0 0 0 8-8v-68" fill="none" stroke="var(--ink)" stroke-width="2.5"/><rect x="232" y="90" width="80" height="40" fill="var(--drop-soft)"/>`;
+  [[246,84],[262,80],[280,86],[296,80],[256,96],[288,98]].forEach(([x,y],k)=>{ s+=`<circle cx="${x}" cy="${y}" r="4" fill="var(--surface)" stroke="var(--muted)" stroke-width="1" class="an-bub" style="animation-delay:${k*.3}s"/>`; });
+  s+=`<path d="M246 40Q258 46 262 62" stroke="var(--drop)" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="6 4" class="an-dash"/>`;
+  s+=`<path d="M322 100h20M336 94l6 6l-6 6" stroke="var(--muted)" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+  s+=`<path d="M368 132v-20M368 116q-12-2-14-14q12 0 14 14M368 112q12-2 14-14q-12 0-14 14" stroke="var(--leaf)" stroke-width="2.5" fill="var(--leaf)"/><rect x="352" y="132" width="32" height="6" fill="var(--burn)"/>`;
+  s+=capL(100,"✓ "+t("See skips and overlaps"),"--good")+capL(300,"✓ "+t("Clean before sensitive crops"),"--good");
+  s+=footer(t("Follow the cleaning steps on the herbicide label"));
+  return s+"</svg>";
+}
+/* Captions under the pictures are centred in their panel. A translation can be longer than the English, so
+   each centred caption is measured: if it is too wide for its panel it wraps onto two lines, and if it is
+   still too wide it gets a little smaller (not below 10 px). */
+let _cv=null;
+function textW(str,size,weight){
+  _cv=_cv||document.createElement("canvas").getContext("2d");
+  _cv.font=`${weight} ${size}px ${getComputedStyle(document.documentElement).getPropertyValue("--f-body")||"sans-serif"}`;
+  return _cv.measureText(str.replace(/<[^>]+>/g,"")).width;
+}
+function split2(str){
+  const sp=[...str.matchAll(/ /g)].map(m=>m.index);
+  if(!sp.length){ const m=Math.ceil(str.length/2); return [str.slice(0,m),str.slice(m)]; }   // Chinese: no spaces
+  const mid=str.length/2, i=sp.reduce((a,b)=>Math.abs(b-mid)<Math.abs(a-mid)?b:a);
+  return [str.slice(0,i),str.slice(i+1)];
+}
+function fitCaps(svg){
+  return svg.replace(/<text x="([\d.]+)" y="([\d.]+)" text-anchor="middle" font-size="([\d.]+)"((?: font-weight="\d+")?)([^>]*)>([^<]*)<\/text>/g,(m,x,y,fs,fw,rest,txt)=>{
+    x=+x; y=+y; fs=+fs; const w=fw?+fw.match(/\d+/)[0]:400, max=2*Math.min(x-4,396-x)-6;
+    if(max<=0||textW(txt,fs,w)<=max) return m;
+    if(x===200){   // a full-width footer: make it smaller rather than add a line
+      let size=fs; while(size>9.5&&textW(txt,size,w)>max) size-=.5;
+      return m.replace(`font-size="${fs}"`,`font-size="${size}"`+(textW(txt,size,w)>max?` textLength="${max}" lengthAdjust="spacingAndGlyphs"`:""));
+    }
+    const two=split2(txt); let size=fs;
+    while(size>10&&Math.max(textW(two[0],size,w),textW(two[1],size,w))>max) size-=.5;
+    const d=size*.62;
+    return `<text x="${x}" y="${(y-d).toFixed(1)}" text-anchor="middle" font-size="${size}"${fw}${rest}><tspan x="${x}">${two[0]}</tspan><tspan x="${x}" dy="${(size*1.2).toFixed(1)}">${two[1]}</tspan></text>`;
+  });
+}
 const TYPE_ART={nis:nisSVG,cat:catSVG,ani:aniSVG,oss:ossSVG,
   lec:lecSVG,coc:()=>oilSVG("coc"),mso:()=>oilSVG("mso"),hsoc:()=>oilSVG("hsoc"),vo:()=>oilSVG("vo"),uan:uanSVG,
-  woil:woilSVG,ams:amsSVG,wc:()=>hardSVG(2)+wcLegend(),ph:phSVG,dra:draSVG,dep:depSVG,hum:humSVG,
+  woil:woilSVG,ams:amsSVG,wc:wcSVG,vra:vraSVG,ph:phSVG,dra:draSVG,dep:depSVG,hum:humSVG,
   def:defSVG,comp:compSVG,uv:uvSVG,ulv:ulvSVG,mark:markSVG};
 
 /* Choose tab: a picture of the answers (crop and stage, pest, weather, sprayer, water) and of what goes in the tank */
@@ -1824,7 +1903,7 @@ function typeCard(x){
   return `<details class="type" id="type-${x.id}" data-cls="${x.cls}">
    <summary><span class="ic" style="background:var(--${col}-soft);color:var(--${col==="amber"?"amber-ink":col})">${x.ic}</span>
      <span class="tn"><b>${tileName(t(x.name))}</b><span class="rt">${t(x.short)}</span></span></summary>
-   <div class="body">${TYPE_ART[x.id]?`<div class="tart">${TYPE_ART[x.id]()}</div>`:""}<dl>
+   <div class="body">${TYPE_ART[x.id]?`<div class="tart">${fitCaps(TYPE_ART[x.id]())}</div>`:""}<dl>
      <dt>${t("What it is")}</dt><dd>${t(x.what)}</dd>
      <dt>${t("How it works")}</dt><dd>${t(x.how)}</dd>
      <dt>${t("Typical rate")}</dt><dd>${t(x.rate)}</dd>
