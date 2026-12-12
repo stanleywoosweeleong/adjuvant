@@ -4,7 +4,7 @@
 //   no page errors or console errors (missing citations warn in the console),
 //   no sideways scrolling in any section, every link target exists,
 //   folded cards open and close, illustration switches redraw, and a few Choose answers that must never change.
-// Also: text contrast of at least 4.5:1 in light and dark mode, the water calculators'
+// Also: text contrast of at least 4.5:1 in light and dark mode (picture labels measured against the pixels behind them), the water calculators'
 // numbers, and the offline worker (run in a simulated worker with no network).
 const { chromium } = require('playwright');
 const path = require('path');
@@ -170,6 +170,53 @@ const check = (ok, what) => { if (!ok) { fails++; console.log('FAIL', what); } }
       return [...out].slice(0, 8);
     });
     check(!low.length, `${scheme}: low contrast ${low.join(' | ')}`);
+
+    // picture labels: contrast against the pixels behind the letters (drawn once with labels, once without)
+    for (const lang of LANGS) {
+      await p.evaluate(l => { localStorage.setItem('adjuvant.lang', l); }, lang); await p.reload();
+      await p.evaluate(async () => {
+        const items = [];
+        Object.values(TYPE_ART).forEach(f => items.push(fitCaps(f())));
+        Object.values(SCENES).forEach(S => S.opts.forEach((o, i) => items.push(S.draw(i))));
+        for (let k = 0; k < 5; k++) items.push(jarStepSVG(k));
+        Object.values(SAFE_ART).forEach(f => items.push(f()));
+        show('types');
+        const host = document.createElement('div'); host.id = 'cxHost';
+        document.querySelector('section.view.on').prepend(host);
+        host.innerHTML = items.map(h => '<div class="tart">' + h + '</div>').join('');
+        document.querySelectorAll('body *').forEach(e => { if (getComputedStyle(e).position === 'fixed') e.style.visibility = 'hidden'; });
+        await new Promise(r => setTimeout(r, 50)); document.getAnimations().forEach(a => a.cancel());
+      });
+      const host = await p.$('#cxHost');
+      const withText = (await host.screenshot()).toString('base64');
+      await p.addStyleTag({ content: '#cxHost svg text{visibility:hidden!important}' });
+      const noText = (await host.screenshot()).toString('base64');
+      const bad = await p.evaluate(async ([a64, b64]) => {
+        const load = async s => { const im = new Image(); im.src = 'data:image/png;base64,' + s; await im.decode();
+          const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0); return x.getImageData(0, 0, im.width, im.height); };
+        const A = await load(a64), B = await load(b64), hr = document.getElementById('cxHost').getBoundingClientRect(), S = A.width / hr.width;
+        const lin = v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }, L = c => .2126 * lin(c[0]) + .7152 * lin(c[1]) + .0722 * lin(c[2]);
+        const CR = (a, b) => { const x = L(a), y = L(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+        const out = [];
+        document.querySelectorAll('#cxHost svg text').forEach(t => {
+          if (!t.textContent.trim()) return;
+          const cs = getComputedStyle(t), fc = (cs.fill.match(/[\d.]+/g) || []).slice(0, 3).map(Number); if (fc.length < 3) return;
+          const r = t.getBoundingClientRect(), vals = [];
+          if (cs.stroke !== 'none' && cs.paintOrder.includes('stroke')) vals.push(CR(fc, cs.stroke.match(/[\d.]+/g).slice(0, 3).map(Number)));
+          else for (let y = Math.max(0, (r.top - hr.top) * S | 0); y < Math.min(A.height, (r.bottom - hr.top) * S); y++)
+            for (let x = Math.max(0, (r.left - hr.left) * S | 0); x < Math.min(A.width, (r.right - hr.left) * S); x++) {
+              const i = (y * A.width + x) * 4; const a = [A.data[i], A.data[i + 1], A.data[i + 2]], b = [B.data[i], B.data[i + 1], B.data[i + 2]];
+              if (CR(a, fc) < 1.35 && CR(a, b) > 1.35) vals.push(CR(fc, b));   // a letter pixel: looks like the label colour, and differs from the background
+            }
+          if (vals.length < 3) return;
+          vals.sort((p, q) => p - q); const lo = vals[Math.floor(vals.length * .1)];
+          if (lo < 4.5) out.push(`"${t.textContent.trim().slice(0, 24)}" ${lo.toFixed(2)}`);
+        });
+        document.getElementById('cxHost').remove();
+        return out;
+      }, [withText, noText]);
+      check(!bad.length, `${scheme} ${lang}: picture labels below 4.5:1 against what is behind them: ${[...new Set(bad)].slice(0, 8).join(' | ')}`);
+    }
     await p.close();
   }
 

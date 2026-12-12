@@ -68,7 +68,7 @@ python3 tools/build.py
 
 `extract.js` (needs Playwright) writes `i18n/keys.json`; `build.py` reports every key that is missing from `i18n/zh-Hans.json`, `i18n/zh-Hant.json` or `i18n/ms.json`, or whose `{placeholders}` or `<b>`/`<i>` tags do not match. Add those, then build again. `python3 tools/build.py --strict` also removes translations the app no longer uses (run it after `extract.js`, so the key list is current).
 
-Then check the built app (needs Playwright). It opens every section in all four languages at phone and desktop width and fails on page errors, sideways scrolling, broken links or citations, folded cards that do not open, or a change in a few key Choose answers. It also checks text contrast (at least 4.5:1) in light and dark mode, the water calculators' numbers, that on a phone no picture label is smaller than 12 units or runs into another or off the edge, and that the offline worker serves the saved app with no network:
+Then check the built app (needs Playwright). It opens every section in all four languages at phone and desktop width and fails on page errors, sideways scrolling, broken links or citations, folded cards that do not open, or a change in a few key Choose answers. It also checks text contrast (at least 4.5:1) in light and dark mode, including every picture label measured against the pixels behind its letters in all four languages, the water calculators' numbers, that on a phone no picture label is smaller than 12 units or runs into another or off the edge, and that the offline worker serves the saved app with no network:
 
 ```
 node tools/test.js
@@ -89,4 +89,4 @@ tools/extract.js        Lists the strings to translate
 tools/test.js           Smoke test of the built app
 ```
 
-Illustrations are inline SVG drawn with theme colours, so they work in light and dark mode. Each moving part is drawn where it ends up, and the animation only brings it there: with “reduce motion” switched on in the phone’s settings, the still picture tells the same story. On phones no picture label is smaller than 12 units (the ion circles grow to fit), and long captions wrap instead of shrinking.
+Illustrations are inline SVG drawn with theme colours, so they work in light and dark mode. Each moving part is drawn where it ends up, and the animation only brings it there: with “reduce motion” switched on in the phone’s settings, the still picture tells the same story. On phones no picture label is smaller than 12 units (ions become pills as wide as their label), and long captions wrap instead of shrinking.
