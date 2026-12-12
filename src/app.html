@@ -286,7 +286,15 @@ details.card.fold>summary{min-height:44px}details.card.fold[open]>summary{margin
 @media(min-width:720px){.scenes{grid-template-columns:1fr 1fr}}
 .seg.many{flex-wrap:wrap}.seg.many button{flex:1 1 30%}
 .tart{margin:0 0 10px;padding:6px 10px;background:var(--bg);border-radius:12px}.tart .art{max-width:440px}
-.art.pic{max-width:520px}
+.recipe{display:flex;flex-direction:column;align-items:center;gap:2px}
+.rrow{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:8px 2px}
+.op.down{margin:0;width:auto;line-height:1}
+.rc{margin:0;width:96px;text-align:center;font-size:13.5px;line-height:1.3}
+.rc svg{display:block;width:68px;height:68px;margin:0 auto 4px}
+.rc.crop{width:130px}.rc.crop svg{width:118px;height:111px}
+.rc .burnt{color:var(--bad)}
+.op{align-self:center;font:800 22px var(--f-display);color:var(--muted);width:14px;text-align:center;margin-top:-18px}
+@media (prefers-reduced-motion:no-preference){.rc{animation:anPop .45s ease-out both}.rrow>:nth-child(1){animation-delay:0.00s}.rrow>:nth-child(2){animation-delay:0.08s}.rrow>:nth-child(3){animation-delay:0.16s}.rrow>:nth-child(4){animation-delay:0.24s}.rrow>:nth-child(5){animation-delay:0.32s}.rrow>:nth-child(6){animation-delay:0.40s}.rrow>:nth-child(7){animation-delay:0.48s}.rrow>:nth-child(8){animation-delay:0.56s}.rrow>:nth-child(9){animation-delay:0.64s}.rrow>:nth-child(10){animation-delay:0.72s}.rrow>:nth-child(11){animation-delay:0.80s}.rrow>:nth-child(12){animation-delay:0.88s}.rrow>:nth-child(13){animation-delay:0.96s}}
 .jlist{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px 18px}
 @media(min-width:720px){.jlist{grid-template-columns:1fr 1fr}}
 .jlist li{display:flex;gap:10px;align-items:flex-start}
@@ -1304,18 +1312,37 @@ const TYPE_ART={nis:()=>leafFx("spread"),cat:()=>leafFx("spread"),ani:()=>leafFx
   def:defSVG,comp:compSVG,uv:uvSVG,ulv:ulvSVG,mark:markSVG};
 
 /* Choose tab: a picture of the answers (crop and stage, pest, weather, sprayer, water) and of what goes in the tank */
-function choosePic(q,R,D){
+/* Choose tab: the answer as a recipe, read left to right with a caption under each picture:
+   water + your product + the adjuvants that usually fit = sprayer → crop */
+const BOTTLE="M30 14h20v10l8 8v38a6 6 0 0 1-6 6H28a6 6 0 0 1-6-6V32l8-8z";
+function prodIcon(p){   // a product bottle with a symbol for what it is
+  const k=prodKind(p), fungi=FUNGI.includes(p);
+  let sym=k==="herb"?`<path d="M34 62l-4-14M40 62v-18M46 62l4-14" stroke="var(--leaf)" stroke-width="3" stroke-linecap="round"/>`
+    :fungi?`<circle cx="34" cy="50" r="5" fill="var(--burn)"/><circle cx="46" cy="56" r="4" fill="var(--burn)"/><circle cx="44" cy="44" r="3" fill="var(--burn)"/>`
+    :k==="pest"?`<ellipse cx="40" cy="52" rx="8" ry="6" fill="var(--ink)"/><path d="M33 47l-5-4M47 47l5-4M32 53h-6M48 53h6M33 58l-5 4M47 58l5 4" stroke="var(--ink)" stroke-width="2"/>`
+    :`<path d="M40 64Q26 52 40 40Q54 52 40 64Z" fill="var(--leaf)"/>`;
+  return `<svg viewBox="0 0 80 80" aria-hidden="true"><path d="${BOTTLE}" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.5"/><rect x="28" y="8" width="24" height="7" rx="2" fill="var(--ink)"/>${sym}</svg>`;
+}
+function adjIcon(T){
+  const act=T.cls==="act", c=act?"--accent":"--amber";
+  return `<svg viewBox="0 0 80 80" aria-hidden="true"><path d="${BOTTLE}" fill="var(${c}-soft)" stroke="var(${c})" stroke-width="2.5"/><rect x="28" y="8" width="24" height="7" rx="2" fill="var(${c})"/><text x="40" y="57" text-anchor="middle" font-size="${T.ic.length>3?12:15}" font-weight="800" fill="var(${act?"--accent":"--amber-ink"})">${T.ic}</text></svg>`;
+}
+function waterIcon(q){
+  let s=`<svg viewBox="0 0 80 80" aria-hidden="true"><clipPath id="wclip"><path d="M16 12h48v54a6 6 0 0 1-6 6H22a6 6 0 0 1-6-6z"/></clipPath>`;
+  s+=`<g clip-path="url(#wclip)"><path class="an-wave" d="M-4 30q6-4 12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0v44H-4z" fill="var(--drop)" opacity=".45"/></g>`;
+  s+=`<path d="M14 10h52v56a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8z" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`;
+  if(q.qHard==="hard") [[28,56],[50,62],[42,44]].forEach(([x,y])=>s+=ion(x,y,8,"Ca","amber"));
+  return s+"</svg>";
+}
+function sprayerIcon(q){
+  if(q.qApp==="uav") return `<svg viewBox="0 0 80 80" aria-hidden="true"><line x1="8" y1="28" x2="72" y2="28" stroke="var(--ink)" stroke-width="3"/><rect x="26" y="22" width="28" height="12" rx="5" fill="var(--ink)"/>${[8,72].map(x=>`<g class="an-flip"><ellipse cx="${x}" cy="22" rx="12" ry="2.5" fill="var(--muted)"/></g>`).join("")}<path d="M34 36L22 70H58L46 36Z" fill="var(--drop)" opacity=".35"/></svg>`;
+  return `<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="28" cy="14" r="7" fill="var(--ink)"/><path d="M28 22v28M28 50l-7 24M28 50l7 24M28 30l22 6" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><rect x="10" y="22" width="13" height="24" rx="4" fill="var(--accent)"/><path d="M50 36L70 28" stroke="var(--muted)" stroke-width="3" stroke-linecap="round"/><path d="M70 28L78 22L79 44Z" fill="var(--drop)" opacity=".4"/></svg>`;
+}
+function cropIcon(q,D){
   const p=q.qProd, kind=prodKind(p), herb=kind==="herb", st=q.qStage, burn=D.length>0;
-  let s=`<svg class="art pic" viewBox="0 0 400 190" role="img" aria-label="${t("Picture of your answers: the crop, the weather, the sprayer and what goes in the tank")}">`;
-  s+=`<rect x="0" y="164" width="290" height="26" rx="6" fill="var(--sunk)"/>`;
-  // weather
-  const sx=246, sy=30;
-  if(q.qWx==="dry") s+=`<g class="an-spin"><circle cx="${sx}" cy="${sy}" r="15" fill="var(--amber)"/>${[0,45,90,135,180,225,270,315].map(a=>{const r=a*Math.PI/180;return `<line x1="${(sx+20*Math.cos(r)).toFixed(1)}" y1="${(sy+20*Math.sin(r)).toFixed(1)}" x2="${(sx+28*Math.cos(r)).toFixed(1)}" y2="${(sy+28*Math.sin(r)).toFixed(1)}" stroke="var(--amber)" stroke-width="3" stroke-linecap="round"/>`}).join("")}</g>`
-    +[40,120,200].map(x=>`<path d="M${x} 158q6-6 12 0t12 0t12 0" stroke="var(--amber)" stroke-width="2" fill="none" class="an-blink" style="animation-duration:1.8s"/>`).join("");
-  else s+=`<circle cx="${sx}" cy="${sy}" r="12" fill="var(--amber)"/>`;
-  if(q.qWx==="humid") s+=`<ellipse cx="${sx-14}" cy="${sy+8}" rx="30" ry="8" fill="var(--line)" opacity=".8"/><ellipse cx="${sx+12}" cy="${sy+14}" rx="24" ry="6" fill="var(--line)" opacity=".8"/>`;
-  if(q.qRain==="soon") s+=cloud(130,2,110,30)+rainLines([150,170,190,210],34,9,40,1);
-  if(q.qDrift==="high") s+=`<path d="M214 70H268M224 84H276" stroke="var(--muted)" stroke-width="2" stroke-dasharray="8 6" class="an-dash"/><path d="M250 136l16-13l16 13Z" fill="var(--muted)"/><rect x="253" y="135" width="26" height="29" fill="var(--surface)" stroke="var(--muted)" stroke-width="2"/>`;
+  let s=`<svg viewBox="62 0 180 170" aria-hidden="true"><rect x="62" y="164" width="180" height="6" rx="3" fill="var(--sunk)"/>`;
+  if(q.qWx==="dry") s+=`<circle cx="222" cy="24" r="12" fill="var(--amber)"/>`+[0,60,120,180,240,300].map(a=>{const r=a*Math.PI/180;return `<line x1="${(222+16*Math.cos(r)).toFixed(1)}" y1="${(24+16*Math.sin(r)).toFixed(1)}" x2="${(222+22*Math.cos(r)).toFixed(1)}" y2="${(24+22*Math.sin(r)).toFixed(1)}" stroke="var(--amber)" stroke-width="3" stroke-linecap="round"/>`}).join("");
+  if(q.qRain==="soon") s+=cloud(78,0,96,26)+rainLines([96,114,132,150],28,8,20,1);
   // crop (or weeds for a herbicide), centred at x=140 on the ground
   const cx=140, g=164, young=st==="flush", flower=st==="flower", fruit=st==="fruit";
   const spots=[];   // where pests or disease spots go: [x,y]
@@ -1324,7 +1351,7 @@ function choosePic(q,R,D){
     s+=`<path d="M136 ${g}q-18-10-20-28q18 4 20 28zM136 ${g}q18-10 20-28q-18 4-20 28z" fill="var(--leaf)"/>`;
     if(q.qWeed==="wax") s+=`<path d="M122 132l4 6M150 132l-4 6" stroke="var(--surface)" stroke-width="2" stroke-linecap="round"/>`;
   } else if(q.qCrop==="durian"){
-    s+=`<rect x="${cx-6}" y="96" width="12" height="${g-96}" fill="var(--burn)"/><ellipse cx="${cx}" cy="80" rx="62" ry="38" fill="var(--leaf)"/><ellipse cx="${cx-30}" cy="72" rx="26" ry="18" fill="var(--leaf)" stroke="var(--cell)" stroke-width="1.5"/><ellipse cx="${cx+28}" cy="70" rx="26" ry="18" fill="var(--leaf)" stroke="var(--cell)" stroke-width="1.5"/>`;
+    s+=`<rect x="${cx-6}" y="96" width="12" height="${g-96}" fill="var(--burn)"/><ellipse cx="${cx}" cy="80" rx="62" ry="38" fill="var(--leaf)"/><ellipse cx="${cx-30}" cy="72" rx="26" ry="18" fill="var(--leaf)"/><ellipse cx="${cx+28}" cy="70" rx="26" ry="18" fill="var(--leaf)"/>`;
     if(young) for(const [x,y] of [[-40,50],[-10,44],[20,46],[46,56]]) s+=`<ellipse cx="${cx+x}" cy="${y}" rx="9" ry="5" fill="var(--wax)"/>`;
     if(flower) for(const x of [-40,-20,10,34,50]) s+=`<circle cx="${cx+x}" cy="114" r="4" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>`;
     if(fruit) for(const x of [-34,20,44]) s+=`<circle cx="${cx+x}" cy="116" r="9" fill="var(--wax)" stroke="var(--leaf)" stroke-width="3" stroke-dasharray="2 2"/>`;
@@ -1346,31 +1373,30 @@ function choosePic(q,R,D){
     if(fruit) for(const x of [-16,10,30]) s+=`<path d="M${cx+x} 124q3 14 -2 22" stroke="${q.qCrop==="chilli"?"var(--bad)":"var(--amber)"}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
     spots.push([cx-30,q.qWhere==="under"?126:110],[cx+24,q.qWhere==="under"?124:88],[cx+38,130]);
   }
-  if(burn) s+=`<g class="an-blink" style="animation-duration:1.6s"><path d="M${cx+76} 92l14 24h-28z" fill="var(--bad)"/><text x="${cx+76}" y="113" text-anchor="middle" font-size="15" font-weight="800" fill="var(--surface)">!</text></g>`;
+  if(burn) s+=`<g class="an-blink" style="animation-duration:1.6s"><path d="M${cx+80} 112l15 26h-30z" fill="var(--bad)"/><text x="${cx+80}" y="134" text-anchor="middle" font-size="15" font-weight="800" fill="var(--surface)">!</text></g>`;
   if(!herb){
     if(kind==="pest") spots.forEach(([x,y])=>s+=`<g class="an-bob"><ellipse cx="${x}" cy="${y}" rx="4.5" ry="3" fill="var(--ink)"/><path d="M${x-3} ${y+2}l-3 3M${x+3} ${y+2}l3 3M${x} ${y-3}l0-3" stroke="var(--ink)" stroke-width="1.2"/></g>`);
     if(FUNGI.includes(p)) spots.forEach(([x,y])=>s+=`<circle cx="${x}" cy="${y}" r="5" fill="var(--burn)" stroke="var(--wax)" stroke-width="1.5"/>`);
   }
-  // sprayer
-  if(q.qApp==="uav"){
-    const dx=cx, dy=18;
-    s+=`<rect x="${dx-18}" y="${dy-4}" width="36" height="11" rx="5" fill="var(--ink)"/><line x1="${dx-46}" y1="${dy}" x2="${dx+46}" y2="${dy}" stroke="var(--ink)" stroke-width="3"/>`;
-    for(const x of [dx-46,dx+46]) s+=`<g class="an-flip"><ellipse cx="${x}" cy="${dy-5}" rx="16" ry="2.5" fill="var(--muted)"/></g>`;
-    if(q.qRain!=="soon") s+=`<path d="M${dx-8} ${dy+8}L${dx-36} 60H${dx+36}L${dx+8} ${dy+8}Z" fill="var(--drop)" opacity=".3"/>`;
-  } else {
-    s+=`<circle cx="30" cy="92" r="9" fill="var(--ink)"/><path d="M30 102v32M30 134l-8 30M30 134l8 30M30 110l26 6" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><rect x="8" y="102" width="16" height="28" rx="4" fill="var(--accent)"/>`;
-    s+=`<path d="M56 116L84 104" stroke="var(--muted)" stroke-width="3" stroke-linecap="round"/><path d="M84 104L112 96L114 130Z" fill="var(--drop)" opacity=".2"/>`;
-  }
-  // the tank, and the adjuvants that usually fit dropping into it
-  s+=`<rect x="300" y="86" width="90" height="98" rx="14" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.5"/><rect x="303" y="112" width="84" height="69" rx="11" fill="var(--drop)" opacity=".35"/>`;
-  if(q.qHard==="hard") [[318,160],[350,170],[372,150]].forEach(([x,y])=>s+=ion(x,y,9,"Ca","amber"));
-  if(q.qPh!=="n") s+=`<text x="345" y="134" text-anchor="middle" font-size="14" font-weight="800" fill="var(--ink)">${q.qPh==="alk"?"pH > 7.5":"pH < 6"}</text>`;
-  const shown=R.slice(0,3), w=shown.length>2?28:36;
-  shown.forEach((r,k)=>{ const T=TYPES.find(x=>x.id===r.id), act=T.cls==="act", n=shown.length, x=345-(n*(w+4)-4)/2+k*(w+4);
-    s+=`<g ${anim("an-move",0,-30,2.2,0).replace(/animation-delay:0s/,`animation-delay:${k*.25}s;animation-iteration-count:1`)}><rect x="${x}" y="46" width="${w}" height="34" rx="6" fill="var(${act?"--accent-soft":"--amber-soft"})" stroke="var(${act?"--accent":"--amber"})" stroke-width="2"/><rect x="${x+w/2-5}" y="40" width="10" height="7" fill="var(${act?"--accent":"--amber"})"/><text x="${x+w/2}" y="67" text-anchor="middle" font-size="${T.ic.length>3?8.5:10}" font-weight="800" fill="var(${act?"--accent":"--amber-ink"})">${T.ic}</text></g>`; });
-  if(R.length>3) s+=`<text x="392" y="38" text-anchor="end" font-size="13" font-weight="700" fill="var(--muted)">+${R.length-3}</text>`;
-  if(!R.length) s+=`<text x="345" y="72" text-anchor="middle" font-size="26" font-weight="800" fill="var(--good)">✓</text>`;
   return s+"</svg>";
+}
+const PROD_SHORT={ins_c:"Insecticide",ins_s:"Insecticide",mite:"Miticide",oil:"White oil",bio:"Biological",ff:"Foliar fertilizer",bs:"Biostimulant"};
+function chooseRecipe(q,R,D){
+  const p=q.qProd, kind=prodKind(p), herb=kind==="herb";
+  const fig=(svg,cap,cls="")=>`<figure class="rc ${cls}">${svg}<figcaption>${cap}</figcaption></figure>`;
+  const op=x=>`<span class="op" aria-hidden="true">${x}</span>`;
+  const main=s=>s.replace(/\s*[（(].*[)）]$/,"");
+  const water=t(q.qHard==="hard"?"Hard water":"Water")+(q.qPh==="alk"?" · pH > 7.5":q.qPh==="acid"?" · pH < 6":"");
+  const prod=t(PROD_SHORT[p]||(herb?"Herbicide":"Fungicide"));
+  const stage=QUESTIONS.find(x=>x[0]==="qStage")[2].find(o=>o[0]===q.qStage);
+  const cropName=herb?t("Weeds"):t(qOpts(QUESTIONS.find(x=>x[0]==="qCrop")[2]).find(o=>o[0]===q.qCrop)[1])+(stage?" · "+t(stage[1]).toLowerCase():"");
+  let h=`<h3>${t("What goes in your tank")}</h3><div class="recipe"><div class="rrow">`;
+  h+=fig(waterIcon(q),water)+op("+")+fig(prodIcon(p),prod);
+  h+=R.length?R.map(r=>{ const T=TYPES.find(x=>x.id===r.id); return op("+")+fig(adjIcon(T),`<b>${main(t(T.name))}</b>`,"adj"); }).join("")
+    :op("+")+fig(`<svg viewBox="0 0 80 80" aria-hidden="true"><path d="${BOTTLE}" fill="none" stroke="var(--muted)" stroke-width="2.5" stroke-dasharray="5 4"/><path d="M20 20L60 70" stroke="var(--muted)" stroke-width="3"/></svg>`,t("No extra adjuvant"));
+  h+=`</div><span class="op down" aria-hidden="true">↓</span><div class="rrow">`+fig(sprayerIcon(q),t(q.qApp==="uav"?"Drone (UAV), low volume":"Ground boom / knapsack"));
+  h+=op("→")+fig(cropIcon(q,D),cropName+(D.length?`<br><b class="burnt">⚠ ${t("Risk of leaf burn")}</b>`:""),"crop");
+  return h+"</div></div>";
 }
 
 const SCENES={
@@ -1696,7 +1722,7 @@ function renderChoose(){
   $$("#view-choose .selwrap").forEach(w=>{ const s=w.querySelector("select"); w.firstChild.textContent=s.options[s.selectedIndex].text; });
   $("#qMoreNow").textContent=Q_MORE.map(id=>{ const s=$("#"+id); return s.options[s.selectedIndex].text; }).join(" · ");
   const {R,W,D}=recommend(q);
-  $("#choosePic").innerHTML=choosePic(q,R,D);
+  $("#choosePic").innerHTML=chooseRecipe(q,R,D);
   const T=id=>TYPES.find(x=>x.id===id);
   const go=(id,lab)=>`<a class="more" href="#mix" data-to="${id}">${t(lab)} ›</a>`;
   $("#chooseOut").innerHTML =

@@ -798,7 +798,6 @@
  "On the leaf: what each one does": "在叶面上：每种助剂的作用",
  "Pause": "暂停",
  "Penetrant or oil": "渗透剂或油类",
- "Picture of your answers: the crop, the weather, the sprayer and what goes in the tank": "你的答案图示：作物、天气、喷雾器，以及要加进药桶的东西",
  "Play": "播放",
  "Replay": "重播",
  "Spreader": "展着剂",
@@ -810,5 +809,16 @@
  "With": "有",
  "Without": "没有",
  "Without help, the spray beads up on the waxy leaf, covers little of it, and only a little of the active gets in.": "没有助剂时，药液在蜡质叶面上聚成水珠，覆盖面小，只有少量有效成分能进入。",
- "pH scale from 4 to 10: pesticides last longest between 5 and 7, and some break apart in alkaline water": "pH 刻度 4 到 10：农药在 5 到 7 之间最持久，有些在碱性水中会分解"
+ "pH scale from 4 to 10: pesticides last longest between 5 and 7, and some break apart in alkaline water": "pH 刻度 4 到 10：农药在 5 到 7 之间最持久，有些在碱性水中会分解",
+ "Biological": "生物农药",
+ "Biostimulant": "生物刺激素",
+ "Foliar fertilizer": "叶面肥",
+ "Fungicide": "杀菌剂",
+ "Insecticide": "杀虫剂",
+ "Miticide": "杀螨剂",
+ "No extra adjuvant": "不另加助剂",
+ "Water": "水",
+ "Weeds": "杂草",
+ "What goes in your tank": "你的药桶里要放什么",
+ "White oil": "白油"
 }

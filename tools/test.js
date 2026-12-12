@@ -68,7 +68,7 @@ const check = (ok, what) => { if (!ok) { fails++; console.log('FAIL', what); } }
       sl.value = 0; sl.dispatchEvent(new Event('input'));
       document.querySelectorAll('#typeList details').forEach(d => { const id = d.id.slice(5);
         if (TYPE_ART[id] && !d.querySelector('.tart svg[role=img][aria-label]')) out.push('type ' + id + ': no picture'); });
-      if (!document.querySelector('#choosePic svg[role=img]')) out.push('choose: no picture');
+      if (document.querySelectorAll('#choosePic .recipe figure figcaption').length < 4) out.push('choose: the tank recipe is missing pictures or captions');
       picked = []; renderMix(); const n0 = document.querySelector('#mixTank svg').getAttribute('aria-label');
       picked = [...ORDER.keys()]; renderMix(); const n1 = document.querySelector('#mixTank svg').getAttribute('aria-label');
       if (n0 === n1) out.push('tank label does not change');

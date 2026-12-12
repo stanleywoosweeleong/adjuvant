@@ -798,7 +798,6 @@
  "On the leaf: what each one does": "Di atas daun: apa yang dilakukan setiap satu",
  "Pause": "Jeda",
  "Penetrant or oil": "Penembus atau minyak",
- "Picture of your answers: the crop, the weather, the sprayer and what goes in the tank": "Gambar jawapan anda: tanaman, cuaca, penyembur dan apa yang dimasukkan ke dalam tangki",
  "Play": "Main",
  "Replay": "Main semula",
  "Spreader": "Penyebar",
@@ -810,5 +809,16 @@
  "With": "Dengan",
  "Without": "Tanpa",
  "Without help, the spray beads up on the waxy leaf, covers little of it, and only a little of the active gets in.": "Tanpa bantuan, semburan membentuk manik pada daun berlilin, meliputi sedikit sahaja, dan hanya sedikit bahan aktif yang masuk.",
- "pH scale from 4 to 10: pesticides last longest between 5 and 7, and some break apart in alkaline water": "Skala pH dari 4 hingga 10: racun perosak paling tahan antara 5 dan 7, dan sesetengahnya terurai dalam air beralkali"
+ "pH scale from 4 to 10: pesticides last longest between 5 and 7, and some break apart in alkaline water": "Skala pH dari 4 hingga 10: racun perosak paling tahan antara 5 dan 7, dan sesetengahnya terurai dalam air beralkali",
+ "Biological": "Biologi",
+ "Biostimulant": "Biostimulan",
+ "Foliar fertilizer": "Baja foliar",
+ "Fungicide": "Racun kulat",
+ "Insecticide": "Racun serangga",
+ "Miticide": "Racun hama",
+ "No extra adjuvant": "Tiada adjuvan tambahan",
+ "Water": "Air",
+ "Weeds": "Rumpai",
+ "What goes in your tank": "Apa yang dimasukkan ke dalam tangki anda",
+ "White oil": "Minyak putih"
 }
