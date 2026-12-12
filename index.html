@@ -947,8 +947,7 @@ function viewOverview(){
     <div class="card"><h3><span class="pill util">${t("Utility / special-purpose")}</span></h3>
       <p>${t("Change the physical properties of the spray mix or fix problems in it: water conditioners, buffers, drift control, deposition aids, defoamers, compatibility agents, humectants, markers.")}${c("mcmullan2000")}</p></div>
   </div>
-  <div class="card">
-    <h3>${t("Adjuvant or inert ingredient?")}</h3>
+  <details class="card fold"><summary><h3>${t("Adjuvant or inert ingredient?")}</h3></summary>
     <p>${t("A pesticide product is its active ingredient plus other ingredients. The label calls these “other ingredients” or “inert ingredients”: any substance other than the active ingredient that is intentionally included in the product, such as emulsifiers, solvents, carriers, aerosol propellants, fragrances and dyes.")}${c("epa_inert")}</p>
     <div class="ai3">
       <div class="okbox"><b>${t("Built-in (in-can) adjuvant")}</b> · ${t("is an adjuvant")}<br>${t("A surfactant, oil or wetter put into the product to make the spray work better, such as the surfactant in many glyphosate products.")}${c("hazen2000","green2007")}</div>
@@ -956,7 +955,7 @@ function viewOverview(){
       <div class="note"><b>${t("Other formulants")}</b> · ${t("not adjuvants")}<br>${t("Solvents, carriers, fillers, dyes, fragrances and propellants make the product a stable, usable liquid or powder, but do not change how the spray works on the target.")}${c("epa_inert","hazen2000")}</div>
     </div>
     <p class="small">${t("Read the “other ingredients” and directions before adding a tank-mix adjuvant. If the product already contains a surfactant and the label does not call for more, an extra one wastes money and can raise the risk of crop injury.")}${c("curran1999","penner2000")}</p>
-  </div>
+  </details>
   <div class="card">
     <h3>${t("Why droplets need help — try it")}</h3>
     <p class="small muted">${t("Slide right to add a stronger surfactant. Surface tension falls from 72 mN/m (plain water) to about 20 mN/m (organosilicone), and the drop goes from beading up on the waxy leaf to spreading flat. (Teaching sketch: contact angles are illustrative.)")}</p>
@@ -969,8 +968,7 @@ ${mythOss()}
 ${mythSoap()}
 ${mythLec()}
 ${mythUlv()}
-  <div class="card">
-    <h3>${t("Key terms")}</h3>
+  <details class="card fold"><summary><h3>${t("Key terms")}</h3></summary>
     <dl class="small terms">
       <dt>${t("Surfactant")}</dt><dd>${t("\"Surface-active agent\": lowers surface tension between water and leaf, oil or air.")}${c("hazen2000")}</dd>
       <dt>${t("Spreader / wetter")}</dt><dd>${t("Makes droplets cover more leaf area.")}</dd>
@@ -980,7 +978,7 @@ ${mythUlv()}
       <dt>${t("Antagonism")}</dt><dd>${t("When something in the tank (e.g. Ca²⁺ in hard water) lowers pesticide activity.")}${c("thelen1995")}</dd>
       <dt>${t("Carrier")}</dt><dd>${t("The liquid the pesticide is diluted in — usually water, sometimes liquid fertilizer.")}</dd>
     </dl>
-  </div>
+  </details>
   ${abbrCard()}
   <div class="note"><b>${t("The label is the law.")}</b> ${t("Always use the adjuvant type and rate the pesticide label names. This app summarises general research and extension guidance.")}${c("curran1999","whitford_adj")}</div>`;
 }
@@ -1085,10 +1083,10 @@ function viewCompare(){
     <div id="cmpOut" class="noab"></div>
   </div>
   <div class="grid g2">
-   <div class="card"><h3>${t("NIS vs organosilicone")}</h3><p>${t("Both are surfactants. NIS gives good wetting with very low crop risk. Organosilicones spread far further and can enter stomata, cutting the rain-free period — useful when rain is near, but they are pH-sensitive and can run off if overdosed.")}${c("knoche1994","field1988")}</p></div>
-   <div class="card"><h3>${t("Sticker vs spreader")}</h3><p>${t("A spreader (non-ionic surfactant or organosilicone) makes each droplet cover more leaf. A sticker (latex, pinolene) helps the deposit stay on in rain. Copper, mancozeb and chlorothalonil protect as a film on the leaf, so a sticker suits them better than a super-spreader.")}${c("deputter2016","psu_rain","pnw_adj")}</p></div>
-   <div class="card"><h3>${t("Activator vs utility")}</h3><p>${t("An activator changes how well the pesticide works on the target; a utility adjuvant fixes the spray mix or the application (pH, foam, drift, compatibility). Many products combine both roles.")}${c("hazen2000","mcmullan2000")}</p></div>
-   <div class="card"><h3>${t("COC vs MSO (herbicides)")}</h3><p>${t("Both are oil + emulsifier. MSO (esterified seed oil) dissolves leaf wax more readily, so it gives more uptake on drought-stressed weeds with thick cuticles — but also more crop injury in hot, humid weather. COC is the milder default for many grass herbicides.")}${c("penner2000","curran1999")}</p></div>
+   <details class="card fold"><summary><h3>${t("NIS vs organosilicone")}</h3></summary><p>${t("Both are surfactants. NIS gives good wetting with very low crop risk. Organosilicones spread far further and can enter stomata, cutting the rain-free period — useful when rain is near, but they are pH-sensitive and can run off if overdosed.")}${c("knoche1994","field1988")}</p></details>
+   <details class="card fold"><summary><h3>${t("Sticker vs spreader")}</h3></summary><p>${t("A spreader (non-ionic surfactant or organosilicone) makes each droplet cover more leaf. A sticker (latex, pinolene) helps the deposit stay on in rain. Copper, mancozeb and chlorothalonil protect as a film on the leaf, so a sticker suits them better than a super-spreader.")}${c("deputter2016","psu_rain","pnw_adj")}</p></details>
+   <details class="card fold"><summary><h3>${t("Activator vs utility")}</h3></summary><p>${t("An activator changes how well the pesticide works on the target; a utility adjuvant fixes the spray mix or the application (pH, foam, drift, compatibility). Many products combine both roles.")}${c("hazen2000","mcmullan2000")}</p></details>
+   <details class="card fold"><summary><h3>${t("COC vs MSO (herbicides)")}</h3></summary><p>${t("Both are oil + emulsifier. MSO (esterified seed oil) dissolves leaf wax more readily, so it gives more uptake on drought-stressed weeds with thick cuticles — but also more crop injury in hot, humid weather. COC is the milder default for many grass herbicides.")}${c("penner2000","curran1999")}</p></details>
   </div>`;
 }
 function cmpHTML(a,b){
@@ -1275,8 +1273,7 @@ function viewWater(){
    <div id="hardOut"></div>
   </div>
 
-  <div class="card">
-   <h3>${t("2 · Density of water by temperature")}</h3>
+  <details class="card fold"><summary><h3>${t("2 · Density of water by temperature")}</h3></summary>
    <p class="small">${t("Pure, air-free water is densest at about 4 °C. Values from the international reference equation.")}${c("tanaka2001")}</p>
    <label for="tSlider">${t("Water temperature")}: <span id="tVal">${S.tSlider}</span> °C</label>
    <input type="range" id="tSlider" min="0" max="40" value="${S.tSlider}" step="1">
@@ -1285,7 +1282,7 @@ function viewWater(){
    <details><summary class="small"><b>${t("Table")}</b></summary>
     <div class="tscroll" style="margin-top:8px"><table><thead><tr><th>${t("Temp")}</th><th>${t("Density (g/mL)")}</th><th>kg/m³</th></tr></thead><tbody>${tbl}</tbody></table></div></details>
    <div class="note small">${t("Across normal spraying temperatures, water density changes by less than 0.5%, so it barely affects nozzle output. What matters is the density (specific gravity) of the <i>mix</i>, below.")}</div>
-  </div>
+  </details>
 
   <div class="card">
    <h3>${t("3 · Spray-mix density and nozzle output")}</h3>
@@ -1525,17 +1522,15 @@ function viewMix(){
   <p class="lede">${t("The order products go into the tank affects whether they mix. A common sequence follows formulation type (often remembered as \"W-A-L-E-S\": wettable powders, agitate, liquid flowables, emulsifiables, solutions/surfactants). Labels can specify a different order — follow them.")}${c("whitford_adj","mcmullan2000")}</p>
   <div class="warnbox">${t("Mix two or more products in one tank only when every product’s label allows that mix. If a label does not allow it, spray the products separately. The order below is for mixes the labels allow.")}${c("whitford_adj")}</div>
   ${firstLastCard()}
-  <div class="card">
-   <h3>${t("Put them in order — try it")}</h3>
+  <details class="card fold"><summary><h3>${t("Put them in order — try it")}</h3></summary>
    <p class="small muted">${t("Tap the steps in the order you would add them.")}</p>
    <div class="note small">${t("This is the general order. An adjuvant whose own label says to add it first goes in at the start, before the pesticides: the label wins.")}</div>
    <div class="pool" id="pool"></div>
    <ol class="order" id="picked" style="list-style:none;padding:0"></ol>
    <div class="row" style="flex:0"><button class="btn ghost" id="mixReset" style="flex:0 0 auto">${t("Reset")}</button><button class="btn" id="mixShow" style="flex:0 0 auto">${t("Show answer")}</button></div>
    <div id="mixMsg"></div>
-  </div>
-  <div class="card">
-   <h3>${t("Jar test (before any new mix)")}</h3>
+  </details>
+  <details class="card fold"><summary><h3>${t("Jar test (before any new mix)")}</h3></summary>
    <ol class="small">
     <li>${t("Use a clear 1 L glass jar with a lid and the same water (or fertilizer carrier) you will spray.")}</li>
     <li>${t("Add the carrier in proportion to the spray volume, and scale every product the same way.")}</li>
@@ -1544,7 +1539,7 @@ function viewMix(){
     <li>${t("If it separates but remixes easily with shaking, agitation may be enough; if it gels or clumps, try a compatibility agent or do not mix.")}</li>
    </ol>
    <p class="small muted">${c("whitford_adj","mcmullan2000")}</p>
-  </div>
+  </details>
   ${safeCards()}
   <a class="card mythlink" href="#overview" data-to="myths"><b>${t("Common myths")}</b><span class="small muted">${t("Organosilicone as fertilizer, dish soap, lecithin as plant food, drone spraying as ULV: see the Overview")}</span><span class="go" aria-hidden="true">›</span></a>
   <div class="warnbox">${t("Wear the PPE on the label while mixing. Never mix concentrates together without water.")}</div>`;
