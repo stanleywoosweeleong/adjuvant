@@ -42,7 +42,6 @@
  "Bio-based & green surfactants": "生物基与绿色表面活性剂",
  "Biologicals such as <i>Bacillus thuringiensis</i> and insect viruses.": "生物农药，如<i>苏云金芽孢杆菌</i>和昆虫病毒。",
  "Break foam so tanks fill accurately and pumps do not cavitate.": "消除泡沫，使药箱加注准确、泵不发生气蚀。",
- "Buffer alkaline water to the pH range the label states, to slow alkaline hydrolysis.": "将碱性水缓冲至标签规定的 pH 范围，以减缓碱性水解。",
  "Built into many glyphosate products ('fully loaded' formulations).": "已内置于许多草甘膦产品中（“全配方”制剂）。",
  "Built-in ('in-can') adjuvants": "内置（“罐内”）助剂",
  "Calcium (ppm)": "钙（ppm）",
@@ -470,7 +469,6 @@
  "Products that already work like an adjuvant": "本身已具助剂作用的产品",
  "Read the label. If it says no adjuvant is needed, or names one, follow it.": "先看标签。如果标签说不需要助剂，或指定了某种助剂，就照做。",
  "Safe habits": "安全习惯",
- "Spray before rain, not after, and allow at least about 4 hours to dry. About 25 mm of rain washes off roughly half of a protectant fungicide; in frequent rain, shorten the spray interval.": "在下雨前喷，不要在雨后补；至少让药液干约 4 小时。约 25 毫米的雨会冲掉保护性杀菌剂的一半左右；经常下雨时，请缩短喷药间隔。",
  "Systemic and translaminar insecticides must get into the leaf: a spreader helps cover it, where the label allows. If the label names a penetrant or oil, use that one.": "内吸和渗透性杀虫剂必须进入叶片：在标签允许时，展着剂帮助覆盖叶片。如果标签指定了渗透剂或油，就用那一种。",
  "Systemic fungicide (azoxystrobin, hexaconazole…)": "内吸性杀菌剂（嘧菌酯、己唑醇…）",
  "Systemic or translaminar insecticide (abamectin, emamectin, imidacloprid…)": "内吸或渗透性杀虫剂（阿维菌素、甲氨基阿维菌素、吡虫啉…）",
@@ -914,7 +912,6 @@
  "Use the label rate, and check the pesticide's own label: some fungicide labels warn against high rates of oil or silicone adjuvants.": "使用标签用量，并看农药本身的标签：有些杀菌剂标签警告不要加高用量的油类或有机硅助剂。",
  "<b>Glyphosate with a built-in surfactant</b> ('fully loaded') already has surfactant. Add more only if the label says so.": "<b>含内置表面活性剂的草甘膦</b>（“全配方”产品）已经含有表面活性剂。只有标签要求时才再加。",
  "Many farmers put several products in one tank. In a survey of 20 rice farmers in Kelantan, each used 4–12 liquid products in a season, often several on the same day. In Southeast Asia, farmers advised by pesticide shops used far more pesticide than others.": "许多农民把几种产品放进同一桶。吉兰丹一项针对 20 位稻农的调查中，每人一季使用 4–12 种液体产品，常有几种在同一天喷。在东南亚，听农药店建议的农民，用药量远多于其他人。",
- "Alkaline water breaks down some insecticides, especially organophosphates and carbamates: at pH 8, malathion loses half its strength in about 19 hours and carbaryl in 2–3 days. Bring the water to the pH range on the label.": "碱性水会分解部分杀虫剂，尤其是有机磷类和氨基甲酸酯类：在 pH 8 时，马拉硫磷约 19 小时就失去一半药力，甲萘威约 2–3 天。请把水调到标签写的 pH 范围。",
  "<b>Chemical:</b> fertilizers and acidifiers change the pH; alkaline water breaks down some insecticides; copper burns more in acid water; calcium forms sludge with sulfate or phosphate; keep Bt mixes at pH 4.5–8.": "<b>化学问题：</b>肥料和酸化剂会改变 pH；碱性水会分解部分杀虫剂；铜在酸性水中更易造成药害；钙会与硫酸盐或磷酸盐形成沉淀；Bt 药液要保持在 pH 4.5–8。",
  "A surfactant too: add near the end, then spray promptly, since it breaks down in acidic or strongly alkaline water.": "它也是表面活性剂：在接近最后时加入，然后尽快喷施，因为它在酸性或强碱性水中会分解。",
  "<b>An acidifier and organosilicone</b> work against each other: organosilicone breaks down in acidic water.": "<b>酸化剂和有机硅</b>互相抵消：有机硅在酸性水中会分解。",
@@ -968,5 +965,12 @@
  "After the dry products and before the liquid pesticides. Some guides and labels put AMS in first, straight into the water. Either way, dissolve it completely before the liquid pesticides go in, so the sulfate meets the calcium and magnesium in hard water before the pesticide does.": "在干剂之后、液体农药之前加入。有些指南和标签要求最先加硫酸铵，直接加进水里。不论哪种，都要在液体农药加入之前让它完全溶解，让硫酸根先结合硬水里的钙和镁，再让农药进来。",
  "Some drift-control, deposition-aid and multi-purpose adjuvant blends are made to go in early. Example: lecithin-based penetrants (lecithin + alcohol ethoxylate + propionic acid), whose labels say to add them to the water before the pesticide when they are used to lower the pH. The adjuvant's own label wins over the general order.": "有些防飘、沉积助剂和多功能助剂混剂本来就设计为早加入。例如：卵磷脂类渗透剂（卵磷脂 + 脂肪醇聚氧乙烯醚 + 丙酸），用来降低 pH 时，其标签说明要在加农药之前先加入水中。助剂自己的标签优先于一般顺序。",
  "Measure the pH of the full tank, then adjust it to the label's range: acidifiers can push it too low. If a label says to buffer the water before adding that product, do so. Some labels do not allow pH adjusters at all.": "先测整桶药液的 pH，再调到标签写的范围：酸化剂可能把 pH 压得太低。如果某个标签要求在加入该产品前先缓冲水，就照做。有些标签完全不允许使用 pH 调节剂。",
- "The order products go into the tank affects whether they mix. A common sequence follows formulation type (often remembered as \"W-A-L-E-S\": wettable powders, agitate, liquid flowables, emulsifiables, surfactants and other adjuvants). Labels can specify a different order — follow them.": "产品加入药箱的顺序影响能否混匀。常见顺序按剂型排列（常记为“W-A-L-E-S”：可湿性粉剂、搅拌、液体悬浮剂、乳油、表面活性剂和其他助剂）。标签可能规定不同的顺序——请遵循标签。"
+ "The order products go into the tank affects whether they mix. A common sequence follows formulation type (often remembered as \"W-A-L-E-S\": wettable powders, agitate, liquid flowables, emulsifiables, surfactants and other adjuvants). Labels can specify a different order — follow them.": "产品加入药箱的顺序影响能否混匀。常见顺序按剂型排列（常记为“W-A-L-E-S”：可湿性粉剂、搅拌、液体悬浮剂、乳油、表面活性剂和其他助剂）。标签可能规定不同的顺序——请遵循标签。",
+ "Follow the rain-free time on the label. If rain is likely sooner, wait and spray later: an adjuvant does not make a spray rainproof.": "遵守标签上的降雨间隔时间。如果在此之前可能下雨，就改天再喷：助剂不能让药液防雨。",
+ "Spray before rain, not after. Follow the rain-free time on the label; if it gives none, allow at least about 4 hours to dry. About 25 mm of rain washes off roughly half of a protectant fungicide; in frequent rain, shorten the spray interval.": "在下雨前喷，不要在雨后喷。遵守标签上的降雨间隔时间；标签没写的话，至少留约 4 小时让药液干。约 25 mm 的雨会冲掉保护性杀菌剂的一半左右；常下雨时要缩短喷药间隔。",
+ "Alkaline water breaks down some insecticides, especially organophosphates and carbamates: at pH 8, malathion loses half its strength in about 19 hours and carbaryl in 2–3 days. Many others are stable. Adjust the pH only if your product is one of these or its label gives a pH range, and then only into that range.": "碱性水会分解部分杀虫剂，尤其是有机磷和氨基甲酸酯类：在 pH 8 时，马拉硫磷约 19 小时就失去一半药力，甲萘威约 2–3 天。很多其他杀虫剂是稳定的。只有当你的产品属于这些类别，或标签写明 pH 范围时，才调整 pH，而且只调到那个范围。",
+ "If the label gives a pH range, buffer alkaline water into it, to slow alkaline hydrolysis. If it gives none, leave the pH alone.": "如果标签写明 pH 范围，就把碱性水缓冲到这个范围，以减慢碱性水解。标签没写的话，就不要调 pH。",
+ "To cut drift, use larger droplets (nozzle and pressure) and spray in calm weather. Add a drift agent only if the product label allows it.": "要减少飘移，就用较大的雾滴（靠喷头和压力调整），并在无风时喷。只有产品标签允许时才加防飘剂。",
+ "Enter a valid number in each box marked in red.": "请在每个标红的格子里输入有效的数字。",
+ "Use each of these only if your product label allows it. You do not have to add them all.": "每一种都只在产品标签允许时才用。不必全部都加。"
 }

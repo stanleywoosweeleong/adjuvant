@@ -11,6 +11,10 @@
 var CACHE_PREFIX = "adjuvant-";        /* unique to THIS app — see activate */
 var CACHE = "adjuvant-shell";          /* fixed name; never changes between deploys */
 var INDEX = "./index.html";
+var SCOPE = new URL("./", self.location.href).href;   /* this app's folder on the shared origin */
+
+/* look only in this app's own cache: Cache Storage is shared by every app on the origin */
+function cached(req){ return caches.open(CACHE).then(function(c){ return c.match(req); }); }
 
 var SHELL = [
   INDEX,
@@ -106,18 +110,21 @@ self.addEventListener("fetch", function(e){
      .html address, not of an icon opened in a tab), the start address
      "./" (Chrome fetches it to check the installed app works offline), or
      "./index.html". All are answered with the saved index.html. */
-  var scope = new URL("./", self.location.href).href;
+  /* other apps on the same origin (e.g. /otherapp/…) are not ours to answer or cache */
+  if (url.href.indexOf(SCOPE) !== 0) return;
+  var scope = SCOPE;
   var isPage = url.pathname.slice(-1) === "/" || /\.html$/.test(url.pathname);
   var isApp = (req.mode === "navigate" && isPage) || url.href === scope ||
               url.href === new URL(INDEX, self.location.href).href;
   if (isApp){
     e.respondWith(
-      caches.match(INDEX).then(function(hit){
+      cached(INDEX).then(function(hit){
         if (hit) return hit;
         return fetch(req).then(function(res){
           if (res.ok){
             var copy = res.clone();
-            caches.open(CACHE).then(function(c){ c.put(INDEX, copy); });
+            /* keep the worker alive until the copy is saved; a failed save is not an error for the page */
+            e.waitUntil(caches.open(CACHE).then(function(c){ return c.put(INDEX, copy); }).catch(function(){}));
           }
           return res;
         });
@@ -127,12 +134,12 @@ self.addEventListener("fetch", function(e){
   }
 
   e.respondWith(
-    caches.match(req).then(function(hit){
+    cached(req).then(function(hit){
       if (hit) return hit;
       return fetch(req).then(function(res){
         if (res && res.status === 200 && res.type === "basic"){
           var copy = res.clone();
-          caches.open(CACHE).then(function(c){ c.put(req, copy); });
+          e.waitUntil(caches.open(CACHE).then(function(c){ return c.put(req, copy); }).catch(function(){}));
         }
         return res;
       });

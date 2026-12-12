@@ -146,6 +146,16 @@ const check = (ok, what) => { if (!ok) { fails++; console.log('FAIL', what); } }
         odNoOil: (r => r.D.length > 0 && !r.R.some(x => ['oss', 'mso', 'coc', 'hsoc', 'lec', 'nis'].includes(x.id)))(q({ qProd: 'ins_c', qForm: 'od' })),
         gaAms: q({ qProd: 'glu' }).R.some(r => r.id === 'ams'),                  // glufosinate gets AMS
         phosNoAdd: (r => r.R.length === 0 && r.D.length > 0)(q({ qProd: 'phos', qCrop: 'durian' })), // phosphonate: no added adjuvant, burn warning
+        // later rules (weather, drone, drift) must not add an adjuvant back to "add nothing" products
+        phosDroneNoAdd: q({ qProd: 'phos', qApp: 'uav', qWx: 'dry' }).R.length === 0,
+        phosDriftNoAdd: q({ qProd: 'phos', qDrift: 'high' }).R.length === 0,
+        oilDriftNoAdd: (r => r.R.length === 0 && r.W.length > 0)(q({ qProd: 'oil', qDrift: 'high' })),
+        // the organosilicone rain study is on glyphosate: no organosilicone for other herbicides before rain
+        gluRainNoOss: !q({ qProd: 'glu', qRain: 'soon' }).R.some(r => r.id === 'oss'),
+        ppoRainNoOss: !q({ qProd: 'ppo', qRain: 'soon' }).R.some(r => r.id === 'oss'),
+        glyRainOss: q({ qProd: 'gly', qRain: 'soon' }).R.some(r => r.id === 'oss'),
+        copperAcidWarn: q({ qProd: 'cu', qPh: 'acid' }).D.length >= 2,          // copper + acidic water: the general and the pH-specific burn warning
+        durianFlushEcNoStrong: !q({ qProd: 'ins_s', qCrop: 'durian', qStage: 'flush', qForm: 'ec' }).R.some(r => ['oss', 'mso', 'coc', 'hsoc', 'lec'].includes(r.id)),
       };
     });
     for (const [k, v] of Object.entries(choose)) check(v, `${tag} Choose rule ${k}`);
@@ -235,10 +245,21 @@ const check = (ok, what) => { if (!ok) { fails++; console.log('FAIL', what); } }
       const flow = document.querySelectorAll('#densOut .big')[2].textContent;
       set('dCarrier', 'custom'); set('dCustom', -1);
       const nan = document.querySelector('#densOut').textContent.includes('NaN');
-      return { hard, flow, nan }; });
+      const err = id => document.getElementById(id).getAttribute('aria-invalid') === 'true';
+      const negSG = !document.querySelector('#densOut .big') && err('dCustom');      // bad SG: no result, box marked
+      set('dCarrier', '1.00'); set('dSG', '');
+      const emptySG = !document.querySelector('#densOut .big') && err('dSG');
+      set('dSG', 1.2);
+      const backSG = !!document.querySelector('#densOut .big') && !err('dSG');
+      set('wCa', -5);
+      const negCa = !document.querySelector('#hardOut .big') && err('wCa');
+      set('wCa', ''); const emptyCa = !document.querySelector('#hardOut .big');
+      set('wCa', 100); set('wFe', ''); const optFe = !!document.querySelector('#hardOut .big');
+      return { hard, flow, nan, negSG, emptySG, backSG, negCa, emptyCa, optFe }; });
     check(w.hard === '332 ppm', `water: hardness for Ca 100 + Mg 20 should be 332 ppm, got ${w.hard}`);
     check(w.flow === '0.884 L/min', `water: UAN 28% flow should be 0.884 L/min, got ${w.flow}`);
     check(!w.nan, 'water: a negative SG shows NaN');
+    for (const k of ['negSG', 'emptySG', 'backSG', 'negCa', 'emptyCa', 'optFe']) check(w[k], `water: input check ${k}`);
     await p.close(); }
   await b.close();
 
@@ -247,14 +268,18 @@ const check = (ok, what) => { if (!ok) { fails++; console.log('FAIL', what); } }
     const store = new Map([['https://x.io/adjuvant/index.html', 'APP']]), L = {};
     const self = { location: { href: 'https://x.io/adjuvant/sw.js', origin: 'https://x.io' }, addEventListener: (t, f) => L[t] = f, clients: { claim() {} } };
     const key = r => typeof r === 'string' ? new URL(r, self.location.href).href : r.url;
-    const caches = { match: async r => store.has(key(r)) ? { body: store.get(key(r)) } : undefined, open: async () => ({ put: async () => {} }) };
+    const match = async r => store.has(key(r)) ? { body: store.get(key(r)) } : undefined;
+    const caches = { match: async () => { throw new Error('the worker must look only in its own cache'); }, open: async () => ({ match, put: async () => {} }) };
     vm.runInNewContext(fs.readFileSync(path.resolve(__dirname, '..', 'sw.js'), 'utf8'),
       { self, caches, URL, Uint8Array, Promise, Response: class { constructor(b, o) { this.body = b; this.status = o.status; } }, fetch: async () => { throw new TypeError('Failed to fetch'); } });
     for (const [url, mode, want] of [['https://x.io/adjuvant/', 'navigate', 'APP'], ['https://x.io/adjuvant/', 'cors', 'APP'], ['https://x.io/adjuvant/icons/x.png', 'no-cors', 'Offline']]) {
       let pr; L.fetch({ request: { method: 'GET', url, mode }, respondWith: x => pr = x });
       const r = await pr.catch(e => ({ body: 'REJECTED ' + e.message }));
       check(r.body === want, `worker offline: ${mode} ${url} gave ${r.body}, want ${want}`);
-    } }
+    }
+    // another app on the same origin is not ours: the worker must not answer it
+    { let answered = false; L.fetch({ request: { method: 'GET', url: 'https://x.io/otherapp/index.html', mode: 'navigate' }, respondWith: () => answered = true });
+      check(!answered, 'worker answers a request for another app on the same origin'); } }
 
   console.log(fails ? `${fails} failed` : 'all passed');
   process.exit(fails ? 1 : 0);

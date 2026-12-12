@@ -122,6 +122,7 @@ th{font-weight:700;background:var(--sunk);position:sticky;top:0}
 .tscroll table th:first-child{background:var(--sunk)}
 label{font-weight:600;font-size:14px;display:block;margin:10px 0 4px}
 input[type=number],select,input[type=text]{font:16px var(--f-body);padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+input[aria-invalid=true]{border:2px solid var(--bad)}
 /* sliders drawn by hand: iOS Safari ignores accent-color, and its default handle is white on a pale track,
    which looks see-through. Solid accent handle with a white ring and shadow; the track fills up to the handle (--p). */
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;margin:4px 0;background:transparent;cursor:pointer}
@@ -2102,18 +2103,20 @@ function recommend(q){
   if(herb){
     // hormone-type herbicides (synthetic auxins such as 2,4-D): labels name NIS or no adjuvant, and no cited source shows organosilicone helps them
     if(q.qWeed==="wax" && p!=="aux" && !R.some(r=>r.id==="oss")) add("oss","Organosilicone wets hairy or waxy leaves that other surfactants cannot (check the label allows it).",["knoche1994"]);
-    if(q.qRain==="soon" && p!=="aux" && !R.some(r=>r.id==="oss")) add("oss","Organosilicone carries the spray into the leaf pores. In one study it cut glyphosate's rain-free time to 2 hours or less, from up to 10 hours (check the label allows it).",["field1988"]);
+    // the rain-fastness study (field1988) is on glyphosate: do not extend it to other herbicides
+    if(q.qRain==="soon" && p==="gly" && !R.some(r=>r.id==="oss")) add("oss","Organosilicone carries the spray into the leaf pores. In one study it cut glyphosate's rain-free time to 2 hours or less, from up to 10 hours (check the label allows it).",["field1988"]);
+    if(q.qRain==="soon") warn("Follow the rain-free time on the label. If rain is likely sooner, wait and spray later: an adjuvant does not make a spray rainproof.");
     if(q.qHard==="hard" && !R.some(r=>r.id==="ams") && p!=="aux") add("wc","Hard water antagonises weak-acid pesticides; condition it first.",["whitford_water","thelen1995"]);
     if(q.qWx==="humid" && R.some(r=>r.id==="mso")) warn("MSO in hot weather raises the risk of crop injury.","ndsu_water");
   }
   /* ---------- insecticides, fungicides and nutrition: water, coverage, crop ---------- */
   if(!herb){
-    if(q.qPh==="alk" && ["ins_c","ins_s","mite"].includes(p)) add("ph","Alkaline water breaks down some insecticides, especially organophosphates and carbamates: at pH 8, malathion loses half its strength in about 19 hours and carbaryl in 2–3 days. Bring the water to the pH range on the label.",["missouri_ph","whitford_water"]);
-    if(q.qPh==="alk" && ["fp","fs"].includes(p)) add("ph","Buffer alkaline water to the pH range the label states, to slow alkaline hydrolysis.",["whitford_water","mcmullan2000"]);
+    if(q.qPh==="alk" && ["ins_c","ins_s","mite"].includes(p)) add("ph","Alkaline water breaks down some insecticides, especially organophosphates and carbamates: at pH 8, malathion loses half its strength in about 19 hours and carbaryl in 2–3 days. Many others are stable. Adjust the pH only if your product is one of these or its label gives a pH range, and then only into that range.",["missouri_ph","whitford_water"]);
+    if(q.qPh==="alk" && ["fp","fs"].includes(p)) add("ph","If the label gives a pH range, buffer alkaline water into it, to slow alkaline hydrolysis. If it gives none, leave the pH alone.",["whitford_water","mcmullan2000"]);
     if(pest && q.qWhere==="under") warn("Pests and disease under the leaves are hit only where spray lands: aim the spray at the undersides and use enough water. An adjuvant does not replace coverage.","whitford_adj");
     if(pest && (q.qWhere==="canopy"||["durian","palm"].includes(q.qCrop))) warn("Tall trees and dense canopies: coverage depends on the sprayer, the nozzle and the water volume. An adjuvant cannot fix poor coverage.","whitford_adj");
     if(q.qRain==="soon" && (fungi||INSECT.includes(p))){ if(fungi && p!=="fs" && p!=="phos") add("dep","A sticker helps a protectant stay on the leaf in rain.",["deputter2016","psu_rain"]);
-       warn("Spray before rain, not after, and allow at least about 4 hours to dry. About 25 mm of rain washes off roughly half of a protectant fungicide; in frequent rain, shorten the spray interval.","psu_rain"); }
+       warn("Spray before rain, not after. Follow the rain-free time on the label; if it gives none, allow at least about 4 hours to dry. About 25 mm of rain washes off roughly half of a protectant fungicide; in frequent rain, shorten the spray interval.","psu_rain"); }
     if(pest && q.qCrop==="palm") warn("Oil palm: a motorised knapsack reaches palms up to about 7 years old, and a tractor sprayer up to about 15–17 years on flat land. Poor coverage has made bagworm outbreaks worse; taller palms are treated by trunk injection, drone or aircraft.","wood2019","mazmira2022");
     if(p==="bio" && q.qCrop==="palm") warn("Bt against bagworm: spray while most larvae are young, not when most are late instars or pupae. In an MPOB drone trial, Bt at about 0.6 L per acre in about 12 L of spray per acre, flown 2–3 m above the canopy, cut larvae by over 90%.","noorhazwani2017","mazmira2022");
     if(q.qCrop==="durian" && q.qStage==="flush" && ["ins_s","ins_c"].includes(p)) warn("Durian psyllid feeds on the young flush. In Thai trials, systemic insecticides sprayed at leaf flush controlled it well even in continuous rain, without burning the leaves.","th_psyllid");
@@ -2138,6 +2141,10 @@ function recommend(q){
   if(q.qApp==="uav") warn("Drone sprays use very low volumes; deposition depends strongly on volume and droplet size. Use products the label allows for aerial/UAV application.","wang2019");
   if(q.qCrop==="paddy" && !herb) warn("Paddy: in a survey of 20 farmers in Kelantan, each used 4–12 liquid products, often several on the same day. Mix only what the labels allow.","wong2025");
   if(q.qMix==="many") warn("The more products in one tank, the higher the risk that they will not mix (sludge) or will harm the crop. Jar-test first and add one product at a time.","vt_bse351","dipel2010");
+  /* final safety filter, after every rule above has added what it adds: white oil and phosphonate take no
+     extra adjuvant (white oil is itself a spreader-penetrant; phosphonate: test any adjuvant first), so the
+     weather and drift rules must not put one back */
+  if(p==="oil"||p==="phos"){ R.length=0; if(q.qDrift==="high") warn("To cut drift, use larger droplets (nozzle and pressure) and spray in calm weather. Add a drift agent only if the product label allows it.","epa_drt","hilz2013"); }
   const seen=new Set(); const uniq=R.filter(r=>!seen.has(r.id)&&seen.add(r.id));
   return {R:uniq,W,D};
 }
@@ -2153,6 +2160,7 @@ function renderChoose(){
   $("#chooseOut").innerHTML =
       (D.length?`<h3>${t("Risk of leaf burn")}</h3>`+D.map(w=>`<div class="warnbox">${w}</div>`).join("")+go("burn","Why strong adjuvants burn leaves"):"")
     + `<h3${D.length?' style="margin-top:14px"':""}>${t("Usually fits")}</h3>`
+    + (R.length>1?`<p class="small muted">${t("Use each of these only if your product label allows it. You do not have to add them all.")}</p>`:"")
     + (R.length?R.map((r,i)=>`<div class="rec"><h4>${i+1}. ${t(T(r.id).name)}</h4><div class="small">${t(r.why)} ${c(...r.refs)}</div>
     <div class="small muted">${t("Typical rate")}: ${t(T(r.id).rate)} · <a href="#" data-go="${r.id}">${t("details")}</a></div></div>`).join("")
       :`<div class="okbox">${t("No extra adjuvant: use the product as its label says.")}</div>`)
@@ -2256,8 +2264,14 @@ function viewWater(){
 }
 function renderWater(){
   $$("#view-water input,#view-water select").forEach(el=>{ if(el.id in waterState) waterState[el.id]=el.value; });
-  const v=id=>Math.max(0,parseFloat($("#"+id).value)||0);
-  const Ca=v("wCa"),Mg=v("wMg"),Na=v("wNa"),K=v("wK"),Fe=v("wFe");
+  /* read a box: a number within its own min/max, or null (marked red). Never replace a bad entry with
+     another number: a result from a value the grower did not mean is worse than no result. Empty counts
+     as 0 only where the box is optional. */
+  const rd=(id,opt)=>{ const el=$("#"+id), s=el.value.trim(), x=s===""?(opt?0:NaN):Number(s);
+    const ok=Number.isFinite(x)&&x>=+el.min&&(el.max===""||x<=+el.max); el.setAttribute("aria-invalid",String(!ok)); return ok?x:null; };
+  const bad=`<div class="warnbox">${t("Enter a valid number in each box marked in red.")}</div>`;
+  const Ca=rd("wCa"),Mg=rd("wMg"),Na=rd("wNa"),K=rd("wK"),Fe=rd("wFe",true);
+  if([Ca,Mg,Na,K,Fe].includes(null)) $("#hardOut").innerHTML=bad; else {
   const hard=2.497*Ca+4.118*Mg;
   const cls=hard<=60?["Soft","good"]:hard<=120?["Moderately hard","good"]:hard<=180?["Hard","warn"]:["Very hard","bad"];
   const lb=0.005*Na+0.002*K+0.009*Ca+0.014*Mg+0.042*Fe;
@@ -2268,15 +2282,17 @@ function renderWater(){
     <div><span class="small">${t("AMS to neutralise cations")}</span><b class="big">${gL.toFixed(1)} g/L</b><span class="small">${t("of spray")}</span></div>
     <div><span class="small">${t("Usual label rate (at least 10 g/L)")}</span><b class="big">${(minLb*1.19826).toFixed(1)} g/L</b><span class="small">${t("of spray")}</span></div>
    </div></div>
-   <p class="small muted">${t("Many glyphosate labels say about 10–20 g per litre. NDSU says about 5 g per litre overcomes most hard-water problems. (The NDSU equation is in US units; the app converts it to g/L.)")}${c("ndsu_water","unl_ams")} ${t("Dissolve AMS completely before adding the herbicide.")}</p>`;
+   <p class="small muted">${t("Many glyphosate labels say about 10–20 g per litre. NDSU says about 5 g per litre overcomes most hard-water problems. (The NDSU equation is in US units; the app converts it to g/L.)")}${c("ndsu_water","unl_ams")} ${t("Dissolve AMS completely before adding the herbicide.")}</p>`; }
   const tc=+$("#tSlider").value; $("#tVal").textContent=tc;
   const r=rhoWater(tc);
   $("#rhoOut").innerHTML=`<div class="out"><b class="big">${(r/1000).toFixed(5)} g/mL</b><span class="small">${r.toFixed(2)} kg/m³ · ${t("{p}% lighter than at 4 °C",{p:Math.max(0,(1-r/rhoWater(4))*100).toFixed(2)})}</span></div>`;
   $("#rhoChart").innerHTML=rhoChart(tc);
   ["#hardOut","#rhoOut","#densOut"].forEach(id=>{ const el=$(id); delete el.dataset.ab; annotate(el); });
   const car=$("#dCarrier").value; $("#dCustom").disabled=car!=="custom";
-  const sgC=car==="custom"?Math.max(0.5,parseFloat($("#dCustom").value)||1):parseFloat(car);
-  const pct=Math.min(100,v("dPct"))/100, sgP=Math.max(0.5,parseFloat($("#dSG").value)||1), flow=v("dFlow");
+  const sgC=car==="custom"?rd("dCustom"):parseFloat(car); if(car!=="custom") $("#dCustom").removeAttribute("aria-invalid");
+  const pP=rd("dPct"), sgP=rd("dSG"), flow=rd("dFlow");
+  if([sgC,pP,sgP,flow].includes(null)){ $("#densOut").innerHTML=bad; return; }
+  const pct=pP/100;
   const sg=sgC*(1-pct)+sgP*pct; const f=Math.sqrt(sg);
   $("#densOut").innerHTML=`<div class="out"><div class="row">
    <div><span class="small">${t("Mix specific gravity")}</span><b class="big">${sg.toFixed(3)}</b><span class="small">${t("{d} kg/L at 25 °C",{d:(sg*rhoWater(25)/1000).toFixed(3)})}</span></div>
