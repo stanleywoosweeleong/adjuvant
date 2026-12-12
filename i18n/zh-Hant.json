@@ -880,5 +880,11 @@
  "Pesticides and adjuvants mixed in water, a few percent of the tank. The difference is under 1%.": "農藥和助劑兌在水裡，只佔藥箱的百分之幾。差別不到 1%。",
  "Pump to the pressure you normally spray at, then spray into a measuring jug for exactly 1 minute.": "打氣到平時噴藥的壓力，然後對著量杯噴整整 1 分鐘。",
  "Show the numbers": "檢視資料",
- "The same nozzle sprays for 1 minute: plain water fills the jug to 1.00 L, a heavy mix only to about 0.88 L": "同一個噴頭噴 1 分鐘：清水裝滿到 1.00 升，較重的藥液只到約 0.88 升"
+ "The same nozzle sprays for 1 minute: plain water fills the jug to 1.00 L, a heavy mix only to about 0.88 L": "同一個噴頭噴 1 分鐘：清水裝滿到 1.00 升，較重的藥液只到約 0.88 升",
+ "A non-ionic surfactant molecule has a water-loving head with no charge and an oil-loving tail; on the leaf, these molecules make a beaded drop spread out": "非離子型界面活性劑分子有一個不帶電、親水的頭部和一條親油的尾巴；在葉片上，這些分子讓成珠的水滴攤開",
+ "Head: likes water": "頭部：親水",
+ "Tail: likes oil and wax": "尾巴：親油和蠟",
+ "No + or − charge": "不帶正電或負電",
+ "One molecule": "一個分子",
+ "Spreads, gentle on leaves": "攤開，對葉片溫和"
 }
