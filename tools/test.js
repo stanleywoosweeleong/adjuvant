@@ -160,6 +160,10 @@ const check = (ok, what) => { if (!ok) { fails++; console.log('FAIL', what); } }
     });
     for (const [k, v] of Object.entries(choose)) check(v, `${tag} Choose rule ${k}`);
 
+    // release stamp in the footer: date and 7-digit id from the build, label in this language
+    { const v = await p.evaluate(() => [document.getElementById('verId').textContent, document.getElementById('verLbl').textContent]);
+      check(/^\d{4}-\d{2}-\d{2} · [0-9a-f]{7}$/.test(v[0]), `${tag} release stamp is "${v[0]}"`);
+      check(lang === 'en' || v[1] !== 'Version', `${tag} "Version" not translated`); }
     check(!errs.length, `${tag} errors ${errs.join(' | ')}`);
     await p.close();
   }

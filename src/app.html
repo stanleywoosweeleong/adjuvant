@@ -426,6 +426,7 @@ details.card.fold>summary{min-height:44px}details.card.fold[open]>summary{margin
 .wb-row{margin:-4px 0 4px;color:var(--muted);font-size:.92rem}
 .wb-link{font-weight:700;color:var(--accent);white-space:nowrap}
 .wb-foot{max-width:1080px;margin:0 auto;padding:0 16px 24px;text-align:center}
+.wb-ver{margin:0;color:var(--muted);font-size:.8rem}
 .deep{margin-top:14px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--sunk)}
 .deep h4{margin:0 0 6px;font-size:15px}
 .deep ul{margin:0;padding-left:20px}.deep li{margin:6px 0}
@@ -461,7 +462,9 @@ details.card.fold>summary{min-height:44px}details.card.fold[open]>summary{margin
 </header>
 <main id="main"></main>
 <!-- Woo Brothers standard: a plain link in the HTML, no nofollow, link text never translated -->
-<footer class="wb-foot" id="wbFoot"><p class="wb-row"><span class="wb-more">More apps:</span> <a class="wb-link" href="https://woobrothers.my/" translate="no">Woo Brothers · woobrothers.my</a></p></footer>
+<footer class="wb-foot" id="wbFoot"><p class="wb-row"><span class="wb-more">More apps:</span> <a class="wb-link" href="https://woobrothers.my/" translate="no">Woo Brothers · woobrothers.my</a></p>
+<!-- build date (Malaysia time) and release id (start of the content hash): filled in by tools/build.py -->
+<p class="wb-ver"><span id="verLbl">Version</span> <span translate="no" id="verId"><!--BUILD-->dev<!--/BUILD--></span></p></footer>
 <div id="shareDlg" class="sheet" role="dialog" aria-modal="true" aria-labelledby="shareTitle" hidden>
   <div class="sheet-card">
     <button type="button" class="sheet-x" id="shareClose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
@@ -2743,6 +2746,7 @@ function chrome(){
   $("#shareClose").setAttribute("aria-label",t("Close")); $("#shareClose").title=t("Close");
   /* "More apps:" is translated; the link text "Woo Brothers · woobrothers.my" never is.
      A full-width Chinese colon carries its own space, so no space after it in Chinese. */
+  $("#verLbl").textContent=t("Version");
   $$(".wb-more").forEach(e=>{ e.textContent=t("More apps:"); if(e.nextSibling&&e.nextSibling.nodeType===3) e.nextSibling.textContent=LANG.startsWith("zh")?"":" "; });
   $("#toastmsg").textContent = t("A new version is ready");
   $("#toastgo").textContent = t("Refresh");

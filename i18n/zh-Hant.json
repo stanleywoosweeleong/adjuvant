@@ -972,5 +972,6 @@
  "If the label gives a pH range, buffer alkaline water into it, to slow alkaline hydrolysis. If it gives none, leave the pH alone.": "如果標籤寫明 pH 範圍，就把鹼性水緩衝到這個範圍，以減慢鹼性水解。標籤沒寫的話，就不要調 pH。",
  "To cut drift, use larger droplets (nozzle and pressure) and spray in calm weather. Add a drift agent only if the product label allows it.": "要減少飄散，就用較大的霧滴（靠噴頭和壓力調整），並在無風時噴。只有產品標籤允許時才加減少飄散劑。",
  "Enter a valid number in each box marked in red.": "請在每個標紅的格子裡輸入有效的數字。",
- "Use each of these only if your product label allows it. You do not have to add them all.": "每一種都只在產品標籤允許時才用。不必全部都加。"
+ "Use each of these only if your product label allows it. You do not have to add them all.": "每一種都只在產品標籤允許時才用。不必全部都加。",
+ "Version": "版本"
 }

@@ -972,5 +972,6 @@
  "If the label gives a pH range, buffer alkaline water into it, to slow alkaline hydrolysis. If it gives none, leave the pH alone.": "Jika label memberi julat pH, timbal air beralkali ke dalam julat itu untuk melambatkan hidrolisis alkali. Jika tiada, jangan ubah pH.",
  "To cut drift, use larger droplets (nozzle and pressure) and spray in calm weather. Add a drift agent only if the product label allows it.": "Untuk mengurangkan hanyutan, guna titisan lebih besar (muncung dan tekanan) dan sembur ketika angin tenang. Tambah agen kawalan hanyutan hanya jika label produk membenarkannya.",
  "Enter a valid number in each box marked in red.": "Masukkan nombor yang sah dalam setiap kotak bertanda merah.",
- "Use each of these only if your product label allows it. You do not have to add them all.": "Guna setiap satu hanya jika label produk anda membenarkannya. Anda tidak perlu menambah semuanya."
+ "Use each of these only if your product label allows it. You do not have to add them all.": "Guna setiap satu hanya jika label produk anda membenarkannya. Anda tidak perlu menambah semuanya.",
+ "Version": "Versi"
 }
