@@ -97,6 +97,7 @@ const REFS = [
  ["noorhazwani2017","Noorhazwani, K., Siti Ramlah, A.A., Mohamed Mazmira, M.M., et al. (2017). Controlling <i>Metisa plana</i> Walker (Lepidoptera: Psychidae) outbreak using <i>Bacillus thuringiensis</i> at an oil palm plantation in Slim River, Perak, Malaysia. <i>Journal of Oil Palm Research</i> 29(1): 47–54.","https://jopr.mpob.gov.my/controlling-metisa-plana-walker-lepidoptera-psychidae-outbreak-using-bacillus-thuringiensis-at-an-oil-palm-plantation-in-slim-river-perak-malaysia/"],
  ["th_psyllid","Sutthiarom, S., Wongnikong, W., Plodkornburee, W., Manasmankong, B. Efficacy of some insecticides for controlling durian psyllid (<i>Allocaridara malayensis</i>). Thai Department of Agriculture, research report (trials 2010–2012), in Thai.","https://www.doa.go.th/plan/wp-content/uploads/2021/04/2141.1.4การคัดสารป้องกันกำจัดเพลี้ยไก่แจ้ทุเรียน-Allocaridara-malayensis.pdf"],
  ["purdue_mix","Purdue University. <i>Tank mixes</i>. Facts for Fancy Fruit, Purdue Horticulture.","https://fff.hort.purdue.edu/article/tank-mixes/"],
+ ["reddy1992","Reddy, K.N., Singh, M. (1992). Organosilicone adjuvant effects on glyphosate efficacy and rainfastness. <i>Weed Technology</i> 6(2): 361–365.","https://doi.org/10.1017/S0890037X00034874"],
 ];
 const REFIDX = {}; REFS.forEach((r,i)=>REFIDX[r[0]]=i+1);
 function c(...keys){

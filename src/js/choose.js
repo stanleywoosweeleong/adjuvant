@@ -102,12 +102,16 @@ function recommend(q){
     // hormone-type herbicides (synthetic auxins such as 2,4-D): labels name NIS or no adjuvant, and no cited source shows organosilicone helps them
     if(q.qWeed==="wax" && p!=="aux" && !R.some(r=>r.id==="oss")) add("oss","Organosilicone wets hairy or waxy leaves that other surfactants cannot (check the label allows it).",["knoche1994"]);
     // the rain-fastness study (field1988) is on glyphosate: do not extend it to other herbicides
-    if(q.qRain==="soon" && p==="gly" && !R.some(r=>r.id==="oss")) add("oss","Organosilicone carries the spray into the leaf pores. In one study it cut glyphosate's rain-free time to 2 hours or less, from up to 10 hours (check the label allows it).",["field1988"]);
+    if(q.qRain==="soon" && p==="gly" && !R.some(r=>r.id==="oss")) add("oss","Organosilicone carries the spray into the leaf pores. In studies it shortened glyphosate's rain-free time on several weeds (in one, to 2 hours or less, from up to 10 hours), but it did not help on barnyardgrass. Check the label allows it.",["field1988","reddy1992"]);
     if(q.qRain==="soon") warn("Follow the rain-free time on the label. If rain is likely sooner, wait and spray later: an adjuvant does not make a spray rainproof.");
     if(q.qHard==="hard" && !R.some(r=>r.id==="ams") && p!=="aux") add("wc","Hard water antagonises weak-acid pesticides; condition it first.",["whitford_water","thelen1995"]);
     if(q.qWx==="humid" && R.some(r=>r.id==="mso")) warn("MSO in hot weather raises the risk of crop injury.","ndsu_water");
     // what the product already carries: a built-in surfactant or oil replaces the activator; AMS, UAN, water conditioner and drift agent stay
     if(q.qForm==="built"){ for(let i=R.length-1;i>=0;i--) if([...STRONG,"nis"].includes(R[i].id)) R.splice(i,1); warn("Your herbicide already contains a surfactant or oil (the label says so; for example 'fully loaded' glyphosate). Do not add more unless the label asks for it.","ndsu_water"); }
+    // a sticker holds spray on the leaf surface (protectants); a herbicide must get into the leaf
+    if(["soon","unk"].includes(q.qRain)) warn("A sticker does not make a herbicide rainproof. Stickers hold spray on the leaf surface, which helps fungicides and insecticides that work there; a herbicide works only after it gets into the leaf, and some stickers can slow that. Add a sticker only if the herbicide label names one.","psu_spray","mcmullan2000");
+    // the organosilicone rain studies, for a glyphosate that already carries its own surfactant
+    if(q.qRain==="soon" && p==="gly" && q.qForm==="built") warn("Organosilicone and rain: in studies, organosilicone added to glyphosate shortened its rain-free time on several weeds (in one, to 2 hours or less, from up to 10 hours), but it did not help on barnyardgrass. Your glyphosate already contains a surfactant: add organosilicone only if its label allows it, at the label rate.","field1988","reddy1992");
     if(q.qForm==="ec" && p==="aux"){ for(let i=R.length-1;i>=0;i--) if(R[i].id==="nis") R.splice(i,1); warn("Ester formulations (usually EC) of hormone-type herbicides usually need no added surfactant: follow the label.","ndsu_water"); }
   }
   /* ---------- insecticides, fungicides and nutrition: water, coverage, crop ---------- */
