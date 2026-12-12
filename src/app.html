@@ -1344,6 +1344,28 @@ function markSVG(){   // looking down on rows: the dye shows where the spray has
   s+=`<path d="M240 18V122" stroke="var(--drop-ink)" stroke-width="2.5" stroke-dasharray="6 5"/>`;
   return s+"</svg>";
 }
+/* Cationic surfactant: usually already inside the glyphosate bottle; strong uptake into the leaf, but harsher
+   on leaves and on fish than most non-ionics */
+const catPin=(x,y,a)=>{ const c=Math.cos(a), d=Math.sin(a);
+  return `<line x1="${x}" y1="${y}" x2="${(x+13*c).toFixed(1)}" y2="${(y+13*d).toFixed(1)}" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>`
+   +`<circle cx="${x}" cy="${y}" r="5.5" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.6"/><path d="M${x-2.6} ${y}h5.2M${x} ${y-2.6}v5.2" stroke="var(--amber-ink)" stroke-width="1.8" stroke-linecap="round"/>`; };
+function catSVG(){
+  let s=`<svg class="art" viewBox="0 0 400 166" role="img" aria-label="${t("Cationic surfactant: already inside many glyphosate bottles; on the leaf it pushes the herbicide in strongly, but it is harsher on leaves and harmful to fish")}">`+hdr(t("In the bottle"),t("In the field"));
+  s+=`<rect x="4" y="26" width="190" height="136" rx="12" fill="var(--sunk)"/><rect x="206" y="26" width="190" height="136" rx="12" fill="var(--sunk)"/>`;
+  // left: a herbicide bottle with the surfactant already mixed in
+  s+=bot(40,26,1.5,"--drop-soft","--drop");
+  [[88,86,.6,0],[112,96,2.4,.5],[92,114,-.6,1],[114,126,3.6,1.5]].forEach(([x,y,a,dl])=>{ s+=`<g class="an-bob" style="animation-delay:${dl}s">${catPin(x,y,a)}</g>`; });
+  // right: a drop spread on the leaf, pushing herbicide in; one cell burned; runoff water with a fish
+  s+=`<rect x="212" y="68" width="178" height="6" fill="var(--wax)"/>`;
+  [214,274,334].forEach((x,k)=>{ s+=`<rect x="${x}" y="76" width="54" height="24" rx="7" fill="var(${k===2?"--burn":"--cell"})" stroke="var(--leaf)" stroke-width="1.5"${k===2?` opacity=".85"`:""}/>`; });
+  s+=`<path d="M230 68Q300 40 370 68Z" fill="var(--drop)" fill-opacity=".55"/>`;
+  [[252,58,-2.2],[278,52,-1.8],[304,50,-1.5],[330,52,-1.2],[354,59,-.9]].forEach(([x,y,a])=>{ s+=catPin(x,y,a); });
+  [262,300,338].forEach(x=>{ s+=`<path d="M${x} 66v22" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 4" class="an-dash"/><path d="M${x-4} 84l4 5l4-5" stroke="var(--accent)" stroke-width="2.5" fill="none" stroke-linecap="round"/>`; });
+  s+=`<rect x="212" y="110" width="178" height="46" rx="8" fill="var(--drop-soft)"/><path d="M216 118q10-5 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0" stroke="var(--drop)" stroke-width="1.6" fill="none" opacity=".7"/>`;
+  s+=`<g class="an-bob"><ellipse cx="292" cy="136" rx="17" ry="8" fill="var(--muted)"/><path d="M308 136l12-8v16z" fill="var(--muted)"/><circle cx="282" cy="134" r="2" fill="var(--surface)"/></g>`;
+  s+=`<path d="M352 145l13-24l13 24z" fill="var(--bad)"/><text x="365" y="142" text-anchor="middle" font-size="13" font-weight="800" fill="var(--surface)">!</text>`;
+  return s+`</svg><div class="lg small"><span><i style="background:var(--amber-soft);border-color:var(--amber)"></i>+ ${t("Cationic surfactant head")}</span><span><i class="sq" style="background:var(--burn);border-color:var(--burn)"></i>${t("Leaf burn")}</span><span><b style="color:var(--bad)">⚠</b> ${t("Harmful to fish")}</span></div>`;
+}
 /* Anionic surfactant: each pesticide particle wears a coat of surfactant with negatively charged heads.
    In soft water the like charges push the particles apart; in hard water calcium (2+) bridges two heads,
    so the particles clump and sink. */
@@ -1370,7 +1392,7 @@ function aniSVG(){
   s+=`<text x="300" y="176" text-anchor="middle" font-size="13" font-weight="700" fill="var(--bad)">✗ ${t("Calcium makes clumps")}</text>`;
   return s+`</svg><div class="lg small"><span><i style="background:var(--accent);border-color:var(--accent)"></i>${t("Pesticide particle")}</span><span><i style="background:var(--drop-soft);border-color:var(--drop)"></i>− ${t("Anionic surfactant head")}</span><span><i style="background:var(--amber-soft);border-color:var(--amber)"></i>Ca²⁺ ${t("calcium")}</span></div>`;
 }
-const TYPE_ART={nis:()=>leafFx("spread"),cat:()=>leafFx("spread"),ani:aniSVG,oss:()=>leafFx("oss"),
+const TYPE_ART={nis:()=>leafFx("spread"),cat:catSVG,ani:aniSVG,oss:()=>leafFx("oss"),
   lec:()=>leafFx("pen"),coc:()=>leafFx("pen"),mso:()=>leafFx("pen"),hsoc:()=>leafFx("pen"),vo:()=>leafFx("pen"),uan:()=>leafFx("pen"),
   woil:woilSVG,ams:()=>hardSVG(1),wc:()=>hardSVG(2),ph:phSVG,dra:()=>driftSVG(1),dep:()=>leafFx("stick"),hum:()=>leafFx("hum"),
   def:defSVG,comp:compSVG,uv:uvSVG,ulv:ulvSVG,mark:markSVG};
