@@ -609,6 +609,7 @@ const REFS = [
  ["ppp122","Whitford, F., Olds, M., et al. (2018). <i>Avoid tank mixing errors: a guide to applying the principles of compatibility and mixing sequence</i>. Purdue Extension PPP-122.","https://ag.purdue.edu/department/extension/ppp/resources/ppp-publications/mobile/ppp-1221.html"],
  ["vt_bse351","Ling, E., Parson, R., Frank, D., Mohamed, D., Kline, K., et al. (2024). <i>Understanding spray tank mixing practices</i>. Virginia Cooperative Extension BSE-351.","https://pubs.ext.vt.edu/BSE/bse-351/bse-351.html"],
  ["psu_mix","Brackenrich, J. Proper tank mixing procedures. Penn State Extension.","https://extension.psu.edu/proper-tank-mixing-procedures"],
+ ["psu_spray","Penn State Extension (updated 2022). <i>Spray adjuvants</i>.","https://extension.psu.edu/spray-adjuvants"],
  ["cornell_psep","Cornell Cooperative Extension Pesticide Safety Education Program (2024). <i>General pesticide tank mixing order</i> (handout, based on Purdue PPP-86 and PPP-122).","https://uvm.edu/d10-files/documents/2024-11/PSEP_VTPA23CentrellaMixingOrderHandout.pdf"],
  ["agrifos_label","Agri-Fos Systemic Fungicide (potassium phosphite), product label, US EPA Reg. No. 71962-1 (2020): acidic, do not use acidifying compatibility agents; test adjuvants, copper and foliar fertilizers before mixing; no other material in trunk injections; do not spray above 35 °C or on moisture-stressed trees.","https://www3.epa.gov/pesticides/chem_search/ppls/071962-00001-20201218.pdf"],
  ["pilbeam2000","Pilbeam, R.A., Colquhoun, I.J., Shearer, B., Hardy, G.E.St J. (2000). Phosphite concentration: its effect on phytotoxicity symptoms and colonisation by <i>Phytophthora cinnamomi</i> in three understorey species of <i>Eucalyptus marginata</i> forest. <i>Australasian Plant Pathology</i> 29: 86–95.","https://doi.org/10.1071/AP00016"],
@@ -668,7 +669,7 @@ const TYPES = [
     ["Its Chinese name means “organic silicon” and sounds like the Chinese words for organic fertilizer and silicon fertilizer, so many growers believe it feeds the crop. It does not. In chemistry, “organo-” only means the silicon atoms carry carbon groups. It has nothing to do with organic farming or organic fertilizer."],
     ["Plants take up silicon only as dissolved silicic acid, Si(OH)₄, through root transporters. In an organosilicone the silicon is locked in a stable silicon–oxygen chain (siloxane) that the plant cannot use as a nutrient.",["ma2006"]],
     ["The amount is tiny. At 0.1% in 80 L of spray per acre you apply about 80 mL of product, of which only around 10 g is silicon. A silicon fertilizer supplies silicon by the kilogram."],
-    ["Why it can look like a fertilizer: it is often sold as a “foliar fertilizer booster”, or already mixed into foliar feeds. It makes the feed spread and enter the leaf faster, so the crop greens up, but the nutrients came from the fertilizer.",["knoche1994","stock1993"]],
+    ["Why it can look like a fertilizer: it is often sold as a “foliar fertilizer booster”, or already mixed into foliar feeds. It can help the feed spread and get into the leaf, but it adds no nutrients itself.",["knoche1994","stock1993"]],
     ["In short: organosilicone is an activator adjuvant (a surfactant). On its own it adds no nutrition, costs money and can scorch leaves.",["hazen2000","pnw_adj"]]]},
    {kind:"warn",h:"When not to use it: plant stage and situation",items:[
     ["<b>Seedlings, new flush and young, soft leaves.</b> The wax layer (cuticle) is thin and the stomata are many, so far more spray floods in. Partner products then reach injurious doses: leaf burn, spotting, crinkling.",["knoche1994","stock1993"]],
@@ -1064,7 +1065,7 @@ const clsName = cls => cls==="act" ? t("Activator") : t("Utility");
 function viewOverview(){
   return `
   <h2>${t("What is an adjuvant?")}</h2>
-  <p class="lede">${t("An adjuvant is anything added to a pesticide spray — in the formulation or in the tank — to make it work better or to make it easier to apply. Adjuvants are not pesticides themselves and are usually not registered as pesticides.")}${c("hazen2000","astm")}</p>
+  <p class="lede">${t("An adjuvant is anything added to a pesticide spray — in the formulation or in the tank — to make it work better or to make it easier to apply. Adjuvants are not pesticides themselves and are usually not registered as pesticides.")}${c("hazen2000","penner2000","astm","psu_spray")}</p>
   <div class="kpis">
     <div class="kpi"><b>72 → 20</b><span>${t("mN/m: surface tension of water vs. with an organosilicone")}${c("knoche1994")}</span></div>
     <div class="kpi"><b>${t("2 classes")}</b><span>${t("activators and utility (special-purpose) adjuvants")}${c("hazen2000")}</span></div>
@@ -1081,16 +1082,16 @@ function viewOverview(){
     <div class="card"><h3><span class="pill act">${t("Activators")}</span></h3>
       <p>${t("Increase the biological activity of the pesticide: better wetting, spreading, penetration of the cuticle, and uptake. Surfactants, oils (COC, MSO, HSOC) and nitrogen fertilizers (AMS, UAN).")}${c("penner2000")}</p></div>
     <div class="card"><h3><span class="pill util">${t("Utility / special-purpose")}</span></h3>
-      <p>${t("Change the physical properties of the spray mix or fix problems in it: water conditioners, buffers, drift control, deposition aids, defoamers, compatibility agents, humectants, markers.")}${c("mcmullan2000")}</p></div>
+      <p>${t("Change the physical properties of the spray mix or fix problems in it: water conditioners, buffers, drift control, deposition aids, defoamers, compatibility agents, humectants, markers.")}${c("mcmullan2000","young")}</p></div>
   </div>
   <details class="card fold"><summary><h3>${t("Adjuvant or inert ingredient?")}</h3></summary>
     <p>${t("A pesticide product is its active ingredient plus other ingredients. The label calls these “other ingredients” or “inert ingredients”: any substance other than the active ingredient that is intentionally included in the product, such as emulsifiers, solvents, carriers, aerosol propellants, fragrances and dyes.")}${c("epa_inert")}</p>
     <div class="ai3">
       <div class="okbox"><b>${t("Built-in (in-can) adjuvant")}</b> · ${t("is an adjuvant")}<br>${t("A surfactant, oil or wetter put into the product to make the spray work better, such as the surfactant in many glyphosate products.")}${c("hazen2000","green2007")}</div>
       <div class="okbox"><b>${t("Tank-mix adjuvant")}</b> · ${t("is an adjuvant")}<br>${t("Bought separately and added to the spray tank: AMS, NIS, MSO, buffers, drift agents and so on.")}${c("hazen2000","astm")}</div>
-      <div class="note"><b>${t("Other formulants")}</b> · ${t("not adjuvants")}<br>${t("Solvents, carriers, fillers, dyes, fragrances and propellants make the product a stable, usable liquid or powder, but do not change how the spray works on the target.")}${c("epa_inert","hazen2000")}</div>
+      <div class="note"><b>${t("Other formulants")}</b> · ${t("not adjuvants")}<br>${t("Solvents, carriers, fillers, dyes, fragrances and propellants are there mainly to make the product a stable liquid or powder that is easy to mix.")}${c("epa_inert","hazen2000")}</div>
     </div>
-    <p class="small">${t("Read the “other ingredients” and directions before adding a tank-mix adjuvant. If the product already contains a surfactant and the label does not call for more, an extra one wastes money and can raise the risk of crop injury.")}${c("curran1999","penner2000")}</p>
+    <p class="small">${t("Read the “other ingredients” and directions before adding a tank-mix adjuvant. If the product already contains a surfactant and the label does not call for more, an extra one wastes money and can raise the risk of crop injury.")}${c("curran1999","penner2000","psu_spray")}</p>
   </details>
   <div class="card">
     <h3>${t("Why droplets need help — try it")}</h3>
@@ -1987,7 +1988,7 @@ function viewCompare(){
    <details class="card fold"><summary><h3>${t("NIS vs organosilicone")}</h3></summary><p>${t("Both are surfactants. NIS gives good wetting with very low crop risk. Organosilicones spread far further and can enter stomata, cutting the rain-free period — useful when rain is near, but they are pH-sensitive and can run off if overdosed.")}${c("knoche1994","field1988")}</p></details>
    <details class="card fold"><summary><h3>${t("Sticker vs spreader")}</h3></summary><p>${t("A spreader (non-ionic surfactant or organosilicone) makes each droplet cover more leaf. A sticker (latex, pinolene) helps the deposit stay on in rain. Copper, mancozeb and chlorothalonil protect as a film on the leaf, so a sticker suits them better than a super-spreader.")}${c("deputter2016","psu_rain","pnw_adj")}</p></details>
    <details class="card fold"><summary><h3>${t("Activator vs utility")}</h3></summary><p>${t("An activator changes how well the pesticide works on the target; a utility adjuvant fixes the spray mix or the application (pH, foam, drift, compatibility). Many products combine both roles.")}${c("hazen2000","mcmullan2000")}</p></details>
-   <details class="card fold"><summary><h3>${t("COC vs MSO (herbicides)")}</h3></summary><p>${t("Both are oil + emulsifier. MSO (esterified seed oil) dissolves leaf wax more readily, so it gives more uptake on drought-stressed weeds with thick cuticles — but also more crop injury in hot, humid weather. COC is the milder default for many grass herbicides.")}${c("penner2000","curran1999")}</p></details>
+   <details class="card fold"><summary><h3>${t("COC vs MSO (herbicides)")}</h3></summary><p>${t("Both are oil + emulsifier. MSO (esterified seed oil) dissolves leaf wax more readily, so it gives more uptake on drought-stressed weeds with thick cuticles — but also more crop injury in hot weather. COC is the milder default for many grass herbicides.")}${c("penner2000","curran1999","ndsu_water")}</p></details>
   </div>`;
 }
 function cmpHTML(a,b){
@@ -2385,25 +2386,25 @@ function mythOss(){ return `<details class="card myth">
 /* the lecithin myth card (Overview only: one copy of each myth) */
 function mythLec(){ return `<details class="card myth">
     <summary><h3>${t("Myth: “a lecithin adjuvant is natural plant food”")}</h3></summary>
-    <p>${t("No. It helps the pesticide work, but it carries only a few grams of phosphorus per acre. And “natural” does not mean harmless: the concentrate can seriously damage eyes.")}${c("li700_au","li700_sds")}</p>
+    <p>${t("No. It helps the pesticide work, but it carries only a few grams of phosphorus per acre (worked out from the label). And “natural” does not mean harmless: the concentrate can seriously damage eyes.")}${c("li700_au","li700_sds")}</p>
     <a class="more" href="#types" data-go="lec">${t("More: lecithin-based penetrants")} ›</a>
   </details>`; }
 /* the dish soap myth card (Overview only: one copy of each myth) */
 /* dish soap is not an adjuvant (nor an NIS: it is mostly anionic), so its full explanation lives here, not in a type card */
 const SOAP_MORE=[
    {kind:"myth",h:"Why dish soap (洗洁精) is not an adjuvant",items:[
-    ["Dish soap does contain surfactants, mostly anionic (negatively charged) ones, so it does lower surface tension. That is why people try it. But it is made for greasy plates, not for leaves or pesticides, and extension guides say not to use products made for household use.",["jordan_ws7"]],
-    ["<b>Too weak, and the strength is unknown.</b> Most liquid detergents contain only about 10–20% surfactant, and the bottle does not say how much. Herbicide labels that ask for a surfactant usually want one with at least 75–80% active ingredient.",["jordan_ws7"]],
-    ["<b>Scum in hard water.</b> Household soaps and detergents combine with the calcium and magnesium in hard water to form a precipitate or scum. That wastes the surfactant and can block filters and nozzles; agricultural surfactants do not do this.",["jordan_ws7","whitford_water"]],
-    ["<b>Foam.</b> Anionic surfactants foam strongly: the tank overflows, measuring is poor and the pump draws in air.",["jordan_ws7","mcmullan2000"]],
-    ["<b>Extra ingredients.</b> Salt (added as a thickener), fragrance, dye, preservatives and sometimes antibacterial agents, none of them tested on crops."],
-    ["<b>It strips leaf wax.</b> A grease cutter can damage the waxy cuticle of crop leaves, causing scorch and letting the herbicide into the crop as well as the weed.",["stock1993"]],
+    ["Dish soap does contain surfactants, so it does lower surface tension. That is why people try it. But it is made for greasy plates, not for leaves or pesticides, and extension guides say not to use products made for household use.",["jordan_ws7"]],
+    ["<b>Too weak, and the strength is unknown.</b> Most liquid detergents contain only about 10–20% surfactant, and the bottle does not say how much. Herbicide labels that ask for a surfactant usually want one with 75% or more active ingredient.",["jordan_ws7"]],
+    ["<b>Scum in hard water.</b> Household soaps and detergents combine with the calcium and magnesium in hard water to form a precipitate or scum. That wastes the surfactant and can block filters and nozzles; agricultural surfactants do not do this.",["jordan_ws7"]],
+    ["<b>Foam.</b> Soap foams a lot, which makes mixing and spraying hard and can upset the sprayer.",["jordan_ws7"]],
+    ["<b>Extra ingredients.</b> Detergents also contain things such as salt, fragrance and dye, which can react with the herbicide and reduce weed control.",["jordan_ws7"]],
+    ["<b>It can injure the crop.</b> Using the wrong surfactant can raise the risk of crop injury.",["psu_spray"]],
     ["<b>Charge clash.</b> Negatively charged surfactants can pair with positively charged herbicides such as diquat and reduce their activity.",["hazen2000"]],
-    ["<b>Off-label.</b> When a label names the adjuvant type and quality, dish soap does not meet it, so a failed spray or crop injury is at your own risk.",["jordan_ws7"]]]},
+    ["<b>Off-label.</b> When a label names the adjuvant type and quality, dish soap does not meet it. Using it goes against the label, and a failed spray or crop injury is your loss.",["jordan_ws7","psu_spray"]]]},
    {kind:"warn",h:"Dishwasher (machine) detergent is worse",items:[
-    ["Machine dishwasher detergent is strongly alkaline (soda ash, silicates, sometimes bleach). In the tank it speeds up the breakdown of many pesticides (alkaline hydrolysis), and it can burn leaves. Never use it.",["whitford_water"]]]},
+    ["Machine dishwasher detergent is strongly alkaline. Alkaline water breaks down some insecticides and fungicides (alkaline hydrolysis). Never use it.",["whitford_water"]]]},
    {kind:"ok",h:"What to use instead",items:[
-    ["A labelled non-ionic surfactant at the label rate, often 0.25% v/v (250 mL per 100 L of spray). Per acre it costs far less than one failed herbicide spray.",["jordan_ws7","curran1999"]]]}];
+    ["A labelled non-ionic surfactant at the label rate, often 0.25% v/v (250 mL per 100 L of spray). It costs far less than spraying again.",["ndsu_water","jordan_ws7"]]]}];
 function mythSoap(){ const [why,...rest]=SOAP_MORE; return `<details class="card myth">
     <summary><h3>${t("Myth: “dish soap works as an adjuvant”")}</h3></summary>
     ${deepList(why.items)}
@@ -2413,7 +2414,7 @@ function mythSoap(){ const [why,...rest]=SOAP_MORE; return `<details class="card
 /* the ULV myth card (Overview only: one copy of each myth) */
 function mythUlv(){ return `<details class="card myth">
     <summary><h3>${t("Myth: “drone spraying is ULV, so any pesticide works with less water”")}</h3></summary>
-    <p>${t("No. Most farm drones spray about 4–11 L per acre: low volume, not ultra-low volume. True ULV products are special oil-based products sprayed undiluted; cutting the water for an ordinary product makes it evaporate and drift.")}${c("matthews2014","fao_ulv")}</p>
+    <p>${t("No. Most farm drones spray about 4–11 L per acre: very low volume, not ultra-low volume. True ULV products are special products sprayed undiluted; cutting the water for an ordinary product makes it evaporate and drift.")}${c("wang2019","matthews2014","fao_ulv")}</p>
     <a class="more" href="#types" data-go="ulv">${t("More: ULV and drone adjuvants")} ›</a>
   </details>`; }
 /* "Mixing safely" cards on the Mixing tab: the one home for leaf burn, built-in adjuvants, white oil and
