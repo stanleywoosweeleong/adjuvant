@@ -26,6 +26,8 @@ const path = require('path'), fs = require('fs');
     shareMsg();
     ['Link copied', "Couldn't copy automatically. The link is selected; copy it from there."].forEach(s => t(s));
     for (const st of [20, 30, 40, 72]) dropSVG(st);
+    // illustrations: every state of every switchable scene, and the mixing tank's label
+    Object.values(SCENES).forEach(S => S.opts.forEach((o, i) => { t(o); S.draw(i); S.cap[i](); }));
     COMPARE.forEach(r => cmpHTML(r.k, r.k));
     picked = [...ORDER.keys()]; renderWater(); renderMix(); picked = []; renderMix(); chrome();
     return [...KEYS];

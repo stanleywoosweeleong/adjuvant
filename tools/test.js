@@ -3,7 +3,7 @@
 // Checks, in every language at phone (390 px) and desktop (1280 px) width:
 //   no page errors or console errors (missing citations warn in the console),
 //   no sideways scrolling in any section, every link target exists,
-//   folded cards open and close, and a few Choose answers that must never change.
+//   folded cards open and close, illustration switches redraw, and a few Choose answers that must never change.
 // Also: text contrast of at least 4.5:1 in light and dark mode, the water calculators'
 // numbers, and the offline worker (run in a simulated worker with no network).
 const { chromium } = require('playwright');
@@ -45,6 +45,28 @@ const check = (ok, what) => { if (!ok) { fails++; console.log('FAIL', what); } }
         d.querySelector('summary').click(); return d.open ? 'ok' : 'did not open'; }, sel);
       check(r === 'ok', `${tag} fold ${sel}: ${r}`);
     }
+
+    // illustrations: every switch button redraws its picture and caption; the mixing tank follows the game
+    const art = await p.evaluate(() => {
+      const out = [];
+      document.querySelectorAll('.scene').forEach(sc => {
+        show(sc.closest('section.view').id.slice(5));
+        const seen = new Set();
+        sc.querySelectorAll('.seg button').forEach(bt => { bt.click();
+          if (bt.getAttribute('aria-pressed') !== 'true') out.push(sc.dataset.scene + ': button not pressed');
+          if (!sc.querySelector('.sv svg[role=img][aria-label]')) out.push(sc.dataset.scene + ': no picture');
+          seen.add(sc.querySelector('.scap').textContent); });
+        if (seen.size !== sc.querySelectorAll('.seg button').length) out.push(sc.dataset.scene + ': captions repeat');
+        sc.querySelector('.seg button').click();
+      });
+      picked = []; renderMix(); const n0 = document.querySelector('#mixTank svg').getAttribute('aria-label');
+      picked = [...ORDER.keys()]; renderMix(); const n1 = document.querySelector('#mixTank svg').getAttribute('aria-label');
+      if (n0 === n1) out.push('tank label does not change');
+      if (!document.querySelector('#mixTank .an-pop')) out.push('tank: no stars when all are in order');
+      picked = []; renderMix();
+      return out;
+    });
+    check(!art.length, `${tag} illustrations ${art.join(' | ')}`);
 
     // Choose answers that must not change
     const choose = await p.evaluate(() => {
