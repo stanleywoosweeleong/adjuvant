@@ -820,5 +820,15 @@
  "Water": "水",
  "Weeds": "杂草",
  "What goes in your tank": "你的药桶里要放什么",
- "White oil": "白油"
+ "White oil": "白油",
+ "+ another oil or penetrant": "+ 另一种油或渗透剂",
+ "+ strong adjuvant": "+ 强效助剂",
+ "A product that already contains an adjuvant, plus another adjuvant: the benefit hardly grows, the risk of leaf burn grows a lot": "本身已含助剂的产品再加一种助剂：效果几乎没有提高，伤叶风险却大增",
+ "Benefit": "效果",
+ "Burn risk": "伤叶风险",
+ "Many product bottles poured into one tank, with clumps forming at the bottom": "很多瓶产品倒进同一个药桶，桶底结块",
+ "Product alone": "只用产品",
+ "Two leaves with a dead pest on each: the leaf sprayed with the product alone is green, the one with a strong adjuvant added has brown burn spots": "两片叶子上各有一只被杀死的害虫：只喷产品的叶子是绿的，加了强效助剂的叶子出现褐色灼伤斑",
+ "White oil alone": "只用白油",
+ "White oil alone leaves a thin film on the leaf; another oil or penetrant on top stacks the films and burns the leaf cells": "只用白油在叶面留下一层薄膜；再加另一种油或渗透剂，油膜叠加，会灼伤叶片细胞"
 }

@@ -820,5 +820,15 @@
  "Water": "Air",
  "Weeds": "Rumpai",
  "What goes in your tank": "Apa yang dimasukkan ke dalam tangki anda",
- "White oil": "Minyak putih"
+ "White oil": "Minyak putih",
+ "+ another oil or penetrant": "+ minyak atau penembus lain",
+ "+ strong adjuvant": "+ adjuvan kuat",
+ "A product that already contains an adjuvant, plus another adjuvant: the benefit hardly grows, the risk of leaf burn grows a lot": "Produk yang sudah mengandungi adjuvan, ditambah adjuvan lain: manfaatnya hampir tidak bertambah, risiko daun terbakar bertambah banyak",
+ "Benefit": "Manfaat",
+ "Burn risk": "Risiko terbakar",
+ "Many product bottles poured into one tank, with clumps forming at the bottom": "Banyak botol produk dituang ke dalam satu tangki, dengan ketulan terbentuk di dasar",
+ "Product alone": "Produk sahaja",
+ "Two leaves with a dead pest on each: the leaf sprayed with the product alone is green, the one with a strong adjuvant added has brown burn spots": "Dua helai daun, setiap satu dengan perosak yang mati: daun yang disembur produk sahaja kekal hijau, daun yang ditambah adjuvan kuat mempunyai tompok terbakar berwarna perang",
+ "White oil alone": "Minyak putih sahaja",
+ "White oil alone leaves a thin film on the leaf; another oil or penetrant on top stacks the films and burns the leaf cells": "Minyak putih sahaja meninggalkan selaput nipis pada daun; minyak atau penembus lain di atasnya menindih selaput dan membakar sel daun"
 }

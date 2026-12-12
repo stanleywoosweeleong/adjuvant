@@ -2000,9 +2000,59 @@ const SAFE_MIX=[
     ["<b>Only one oil or solvent carrier per tank:</b> an EC, an OD, white oil or crop oil. Two of them stack oils and solvents and raise the risk of leaf burn.",["pnw_adj"]],
     ["<b>An acidifier and organosilicone</b> work against each other: organosilicone breaks down outside about pH 6–8.",["knoche1994"]]]}]},
 ];
+/* Mixing safety cards: one picture each */
+const bot=(x,y,sc,f,st,lab="")=>`<g transform="translate(${x} ${y}) scale(${sc})"><path d="${BOTTLE}" fill="var(${f})" stroke="var(${st})" stroke-width="${(2.5/sc).toFixed(1)}"/><rect x="28" y="8" width="24" height="7" rx="2" fill="var(${st})"/>${lab?`<text x="40" y="56" text-anchor="middle" font-size="${lab.length>3?12:15}" font-weight="800" fill="var(${st==="--amber"?"--amber-ink":st})">${lab}</text>`:""}</g>`;
+const hdr=(a,b)=>`<text x="100" y="18" text-anchor="middle" font-size="14" font-weight="700" fill="var(--muted)">${a}</text><text x="300" y="18" text-anchor="middle" font-size="14" font-weight="700" fill="var(--muted)">${b}</text>`;
+/* a pest the spray has killed: on its back, legs up */
+const bug=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="12" ry="8" fill="var(--ink)"/><circle cx="${x-12}" cy="${y}" r="5" fill="var(--ink)"/><path d="M${x-6} ${y-6}l-3-9M${x} ${y-7}v-10M${x+6} ${y-6}l3-9" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/>`;
+function burnSafeSVG(){
+  let s=`<svg class="art" viewBox="0 0 400 160" role="img" aria-label="${t("Two leaves with a dead pest on each: the leaf sprayed with the product alone is green, the one with a strong adjuvant added has brown burn spots")}">`+hdr(t("Product alone"),t("+ strong adjuvant"));
+  for(const cx of [100,300]){
+    s+=`<path d="M${cx-78} 95Q${cx} 32 ${cx+78} 95Q${cx} 158 ${cx-78} 95Z" fill="var(--leaf)"/><path d="M${cx-78} 95Q${cx} 92 ${cx+78} 95" stroke="var(--cell)" stroke-width="2" fill="none" opacity=".7"/>`;
+    s+=bug(cx-20,84);
+  }
+  s+=`<g class="an-glow" style="--d:4s">`+[[326,74,9],[350,100,7],[296,112,10],[270,92,6],[338,120,6]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="var(--burn)"/>`).join("")+`</g>`;
+  return s+"</svg>";
+}
+function builtinSVG(){
+  let s=`<svg class="art" viewBox="0 0 400 150" role="img" aria-label="${t("A product that already contains an adjuvant, plus another adjuvant: the benefit hardly grows, the risk of leaf burn grows a lot")}">`;
+  s+=bot(6,30,1.15,"--surface","--ink")+`<text x="52" y="78" text-anchor="middle" font-size="17" font-weight="800" fill="var(--ink)">EC</text>`;
+  for(const [x,y] of [[40,104],[52,98],[64,104],[46,114],[60,114]]) s+=`<circle cx="${x}" cy="${y}" r="2.6" fill="var(--accent)"/><line x1="${x}" y1="${y}" x2="${x}" y2="${y-7}" stroke="var(--ink)" stroke-width="1.4"/>`;
+  s+=`<text x="112" y="86" text-anchor="middle" font-size="26" font-weight="800" fill="var(--muted)">+</text>`+bot(112,30,1.15,"--accent-soft","--accent","NIS");
+  s+=`<text x="222" y="86" text-anchor="middle" font-size="26" font-weight="800" fill="var(--muted)">=</text>`;
+  s+=`<text x="244" y="44" font-size="14" font-weight="700" fill="var(--ink)">${t("Benefit")}</text><rect x="244" y="52" width="110" height="16" rx="4" fill="var(--accent)"/><rect x="354" y="52" width="10" height="16" rx="3" fill="var(--accent)" opacity=".5" class="an-wipe"/>`;
+  s+=`<text x="244" y="100" font-size="14" font-weight="700" fill="var(--bad)">${t("Burn risk")}</text><rect x="244" y="108" width="36" height="16" rx="4" fill="var(--bad)"/><rect x="280" y="108" width="110" height="16" rx="4" fill="var(--bad)" opacity=".75" class="an-wipe"/>`;
+  return s+"</svg>";
+}
+function woilSafeSVG(){
+  let s=`<svg class="art" viewBox="0 0 400 150" role="img" aria-label="${t("White oil alone leaves a thin film on the leaf; another oil or penetrant on top stacks the films and burns the leaf cells")}">`+hdr(t("White oil alone"),t("+ another oil or penetrant"));
+  for(const x0 of [10,210]){
+    s+=`<rect x="${x0}" y="88" width="180" height="7" fill="var(--wax)"/>`;
+    for(let k=0;k<4;k++) s+=`<rect x="${x0+2+k*45}" y="97" width="41" height="22" rx="7" fill="var(--cell)" stroke="var(--leaf)" stroke-width="1.5"/>`;
+    for(let k=0;k<7;k++) s+=`<circle cx="${x0+12+k*26}" cy="${k%2?140:132}" r="10" fill="var(--cell)" stroke="var(--leaf)" stroke-width="1.5"/>`;
+  }
+  s+=`<path d="M24 88Q100 66 176 88Z" fill="var(--amber)" opacity=".35"/>`;
+  s+=`<path d="M220 88Q300 56 380 88Z" fill="var(--amber)" opacity=".35"/><path d="M232 80Q300 40 368 80Q300 70 232 80Z" fill="var(--drop)" opacity=".45" class="an-move" style="--fx:0px;--fy:-30px;--d:4s"/>`;
+  s+=`<g class="an-glow" style="--d:4s">`;
+  for(let k=0;k<4;k++) s+=`<rect x="${212+k*45}" y="97" width="41" height="22" rx="7" fill="var(--burn)"/>`;
+  for(let k=1;k<6;k++) s+=`<circle cx="${222+k*26}" cy="${k%2?140:132}" r="10" fill="var(--burn)" opacity=".75"/>`;
+  return s+"</g></svg>";
+}
+function cocktailSVG(){
+  let s=`<svg class="art" viewBox="0 0 400 160" role="img" aria-label="${t("Many product bottles poured into one tank, with clumps forming at the bottom")}">`;
+  const C=[["--accent-soft","--accent"],["--amber-soft","--amber"],["--surface","--ink"],["--drop-soft","--drop"]];
+  [16,62,108,154,200,246,292,338].forEach((x,k)=>{ const [f,st]=C[k%4]; s+=`<g ${anim("an-move",0,-14,3,(-k*.25).toFixed(2))}>${bot(x,4,.55,f,st)}</g>`; });
+  for(const x of [38,84,130,176,222,268,314,360]) s+=`<path d="M${x} 52Q${(x+200)/2} 70 200 84" stroke="var(--muted)" stroke-width="1.8" fill="none" stroke-dasharray="5 5" class="an-dash" opacity=".7"/>`;
+  s+=`<rect x="140" y="84" width="120" height="72" rx="12" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.5"/><rect x="143" y="100" width="114" height="53" rx="9" fill="var(--drop)" opacity=".35"/>`;
+  s+=[[160,144,7],[182,148,5],[206,143,8],[232,147,6],[196,132,4],[222,128,3]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="var(--burn)"/>`).join("");
+  s+=`<g class="an-blink" style="animation-duration:1.6s"><path d="M290 100l16 28h-32z" fill="var(--bad)"/><text x="290" y="124" text-anchor="middle" font-size="16" font-weight="800" fill="var(--surface)">!</text></g>`;
+  return s+"</svg>";
+}
+const SAFE_ART={burn:burnSafeSVG,builtin:builtinSVG,whiteoil:woilSafeSVG,cocktail:cocktailSVG};
 function safeCards(){
   return `<h3 class="myths-h" id="safe">${t("Mixing safely")}</h3>`+SAFE_MIX.map(x=>`<details class="card safe" id="${x.id}">
     <summary><h3>${t(x.h)}</h3></summary>
+    ${SAFE_ART[x.id]?`<div class="tart">${SAFE_ART[x.id]()}</div>`:""}
     <p>${t(x.lede[0])}${c(...x.lede[1])}</p>
     ${deepBoxes(x.more)}
     ${x.go?`<a class="more" href="#types" data-go="${x.go}">${t("More: what white oil is and how to choose it")} ›</a>`:""}
