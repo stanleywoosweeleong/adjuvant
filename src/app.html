@@ -632,7 +632,7 @@ const TYPES = [
   what:"The most widely used spray adjuvant. A surfactant molecule with no electrical charge: an oil-loving tail and a water-loving head, typically alcohol ethoxylates, alkyl polyglucosides or (older) alkylphenol ethoxylates.",
   how:"Lowers the surface tension of spray water (about 72 mN/m) to roughly 30–35 mN/m, so droplets spread over the leaf instead of beading, and helps the active ingredient move into the waxy cuticle.",
   short:"0.25–0.5% v/v",
-  rate:"0.25–0.5% v/v (2.5–5 mL per litre of spray). Choose products with ≥80% active surfactant.",
+  rate:"0.25–0.5% v/v (2.5–5 mL per litre of spray). Choose one with at least 75–80% active surfactant; the label may name the minimum.",
   use:"Many fungicides and insecticides where the label allows; post-emergence herbicides such as glyphosate products with no built-in surfactant, 2,4-D and many sulfonylureas.",
   caution:"Lowest crop-injury risk among activators, but weaker cuticle penetration than oils. Products differ widely in quality; 'NIS' on a label does not tell you the % active. Dish soap is not a substitute: see “Common myths” on the Overview.",
   refs:["hazen2000","penner2000","curran1999","stock1993"]},
@@ -655,11 +655,11 @@ const TYPES = [
  {id:"oss",ic:"OSS",cls:"act",name:"Organosilicone surfactant (super-spreader)",
   what:"Trisiloxane ethoxylates: silicone-based surfactants that push surface tension down to about 20–23 mN/m, far lower than conventional surfactants.",
   how:"Droplets 'flash' across the leaf. At low surface tension the spray can flood the stomata and enter the leaf within minutes (stomatal infiltration), which shortens the rain-free period.",
-  short:"0.05–0.25% v/v",
-  rate:"Often about 0.05–0.25% v/v (0.5–2.5 mL per litre of spray); labels range from 0.025% to 0.5%.",
+  short:"0.025–0.1% v/v",
+  rate:"Pure organosilicone: often about 0.025–0.1% v/v (0.25–1 mL per litre of spray). Blends with oil or NIS are used at higher rates (about 0.125–0.5%): follow their label. Above about 0.1% of pure organosilicone, crop leaves are often damaged.",
   use:"Hard-to-wet, hairy or waxy weeds; when rain is expected soon; fungicides/insecticides that need full coverage; often blended with NIS or MSO.",
   caution:"Plant stage, water pH, spray volume and dose all matter: see “When not to use it” below.",
-  refs:["knoche1994","field1988","stock1993","zabkiewicz2000","young"],
+  refs:["knoche1994","field1988","stock1993","zabkiewicz2000","young","pnw_adj"],
   more:[
    {kind:"myth",h:"Is organosilicone a fertilizer? No.",items:[
     ["Its Chinese name means “organic silicon” and sounds like the Chinese words for organic fertilizer and silicon fertilizer, so many growers believe it feeds the crop. It does not. In chemistry, “organo-” only means the silicon atoms carry carbon groups. It has nothing to do with organic farming or organic fertilizer."],
@@ -891,7 +891,7 @@ const TYPES = [
 // Qualitative scores 1–5 are an editorial synthesis of the cited reviews, not measured data.
 const COMPARE = [
  {k:"NIS",st:"30–35",rate:"0.25–0.5% v/v",wet:3,pen:2,rain:2,safe:5,best:"Insecticides and fungicides where the label asks for it; glyphosate products without surfactant",refs:["penner2000","curran1999"]},
- {k:"OSS",st:"20–23",rate:"0.05–0.25% v/v",wet:5,pen:3,rain:5,safe:3,best:"Pests under the leaves or in a dense canopy; rain soon. Lowest label rate",refs:["knoche1994","field1988","cowles2000"]},
+ {k:"OSS",st:"20–23",rate:"0.025–0.1% v/v",wet:5,pen:3,rain:5,safe:3,best:"Pests under the leaves or in a dense canopy; rain soon. Lowest label rate",refs:["knoche1994","field1988","cowles2000"]},
  {k:"DEP",n:"Sticker",st:"—",rate:"Per label",wet:2,pen:1,rain:4,safe:5,best:"Copper, mancozeb and other protectant fungicides that stay on the leaf",refs:["deputter2016","psu_rain","pnw_adj"]},
  {k:"COC",st:"~30–35",rate:"1% v/v",wet:3,pen:4,rain:3,safe:3,best:"Mainly herbicides: grass herbicides (ACCase), PPO, HPPD",refs:["penner2000","curran1999","ndsu_water"]},
  {k:"MSO",st:"~30–35",rate:"0.5–1% v/v",wet:3,pen:5,rain:3,safe:2,best:"Mainly herbicides: same as COC, on stressed or large weeds",refs:["penner2000","young"]},
@@ -2390,7 +2390,7 @@ function mythLec(){ return `<details class="card myth">
 const SOAP_MORE=[
    {kind:"myth",h:"Why dish soap (洗洁精) is not an adjuvant",items:[
     ["Dish soap does contain surfactants, mostly anionic (negatively charged) ones, so it does lower surface tension. That is why people try it. But it is made for greasy plates, not for leaves or pesticides, and extension guides say not to use products made for household use.",["jordan_ws7"]],
-    ["<b>Too weak, and the strength is unknown.</b> Most liquid detergents contain only about 10–20% surfactant, and the bottle does not say how much. Herbicide labels that ask for a surfactant usually want one with 75% or more active ingredient.",["jordan_ws7"]],
+    ["<b>Too weak, and the strength is unknown.</b> Most liquid detergents contain only about 10–20% surfactant, and the bottle does not say how much. Herbicide labels that ask for a surfactant usually want one with at least 75–80% active ingredient.",["jordan_ws7"]],
     ["<b>Scum in hard water.</b> Household soaps and detergents combine with the calcium and magnesium in hard water to form a precipitate or scum. That wastes the surfactant and can block filters and nozzles; agricultural surfactants do not do this.",["jordan_ws7","whitford_water"]],
     ["<b>Foam.</b> Anionic surfactants foam strongly: the tank overflows, measuring is poor and the pump draws in air.",["jordan_ws7","mcmullan2000"]],
     ["<b>Extra ingredients.</b> Salt (added as a thickener), fragrance, dye, preservatives and sometimes antibacterial agents, none of them tested on crops."],
