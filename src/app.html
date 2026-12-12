@@ -1118,6 +1118,9 @@ ${mythUlv()}
    brings it there, so with "reduce motion" switched on the still picture tells the same story.
    Colours come from the theme variables, so light and dark mode both work. */
 const calm=()=>!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+/* Short local name for an abbreviation. English (and Malay) labels use the letters, so those stay;
+   Chinese readers get a Chinese name. The key's English text is the abbreviation itself. */
+const ab=k=>t(`${k} (abbreviation)`).replace(" (abbreviation)","");
 const typeName=id=>t((TYPES.find(x=>x.id===id)||{}).name||id);
 /* an-move/an-fall/an-late start at (x+fx, y+fy) and end at the drawn place */
 const anim=(cls,fx,fy,d,dl)=>`class="${cls}" style="--fx:${Math.round(fx)}px;--fy:${Math.round(fy)}px;--d:${d}s;animation-delay:${dl}s"`;
@@ -1500,8 +1503,8 @@ function treeList(){
   const row=a=>`<div class="trow">${a.join("")}</div>`;
   return `<div class="tlist">${n(t("Adjuvants"),"drop")}`+kids([
     n(t("Activators"),"accent")+kids([
-      n(t("Surfactants"),"accent")+row([n("NIS","accent","nis"),n("OSS","accent","oss"),n(t("Cationic"),"accent","cat")]),
-      n(t("Oils"),"accent")+row([n("COC","accent","coc"),n("MSO","accent","mso"),n(t("White oil"),"accent","woil")]),
+      n(t("Surfactants"),"accent")+row([n(ab("NIS"),"accent","nis"),n(ab("OSS"),"accent","oss"),n(t("Cationic"),"accent","cat")]),
+      n(t("Oils"),"accent")+row([n(ab("COC"),"accent","coc"),n(ab("MSO"),"accent","mso"),n(t("White oil"),"accent","woil")]),
       n(t("N-fertilizer"),"accent","ams")]),
     n(t("Utility"),"amber")+kids([
       n(t("Water cond."),"amber","wc")+note(t("AMS, chelators, buffers")),
@@ -1528,7 +1531,7 @@ function treeSVG(){
   s+=node(472,170,96,t("Drift / VRA"),"amber","dra");
   s+=node(572,170,96,t("Deposition"),"amber","dep");
   s+=node(672,170,84,t("Others"),"amber","def");
-  s+=node(4,250,52,"NIS","accent","nis")+node(60,250,52,"OSS","accent","oss")+node(116,250,64,t("Cationic"),"accent","cat");
+  s+=node(4,250,52,ab("NIS"),"accent","nis")+node(60,250,52,ab("OSS"),"accent","oss")+node(116,250,64,t("Cationic"),"accent","cat");
   s+=`<text x="190" y="270" font-size="12" fill="var(--muted)">${t("COC · MSO · white oil")}</text>`;
   s+=`<text x="372" y="225" font-size="12" fill="var(--muted)">${t("AMS, chelators, buffers")}</text>`;
   s+=`<text x="560" y="225" font-size="12" fill="var(--muted)">${t("stickers, humectants")}</text>`;
@@ -1597,7 +1600,8 @@ function deepBoxes(more){
 const deepList=items=>`<ul>${items.map(([txt,refs])=>`<li>${t(txt)}${refs?c(...refs):""}</li>`).join("")}</ul>`;
 
 function viewCompare(){
-  const cmpName=r=>r.n?t(r.n):r.k;
+  const CMP_TYPE={NIS:"nis",OSS:"oss",COC:"coc",MSO:"mso",AMS:"ams",DRA:"dra"};
+  const cmpName=r=>r.n?t(r.n):LANG&&LANG.startsWith("zh")&&CMP_TYPE[r.k]?typeName(CMP_TYPE[r.k]):r.k;
   const rows = COMPARE.map(r=>`<tr><td><b>${cmpName(r)}</b></td><td>${r.st}</td><td>${t(r.rate)}</td>
     <td class="dots" title="${r.wet}/5">${dots(r.wet)}</td><td class="dots">${dots(r.pen)}</td><td class="dots">${dots(r.rain)}</td><td class="dots">${dots(r.safe)}</td>
     <td class="small">${t(r.best)} ${c(...r.refs)}</td></tr>`).join("");
