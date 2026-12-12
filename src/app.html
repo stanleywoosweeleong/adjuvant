@@ -602,15 +602,16 @@ const TYPES = [
   use:"Mainly herbicides, where a seed-based oil is preferred and the label allows 'crop oil'.",
   caution:"Generally weaker than MSO on difficult weeds.",
   refs:["penner2000","hazen2000"]},
- {id:"woil",ic:"WO",cls:"act",name:"White oil (矿物油, petroleum spray oil)",
-  what:"A highly refined petroleum (mineral) oil. It is a pesticide in its own right, and spray oils are also used as tank adjuvants.",
+ {id:"woil",ic:"WO",cls:"act",name:"White oil (白油, spray oil)",
+  what:"A spray oil that is a pesticide in its own right and is also used as a tank adjuvant. Most white oil is a highly refined petroleum (mineral) oil, but not all: some spray oils are made from plant oils such as soybean, cottonseed, sesame or neem. The label says which kind it is.",
   how:"Kills scale insects, aphids, mites and other small soft-bodied pests that it covers. Added to another pesticide, it acts like other spray oils.",
   short:"Per label",
   rate:"Use the rate on the oil's own label; as an adjuvant, only where the pesticide label allows oil.",
   use:"Scale insects, aphids, mites and other soft-bodied pests, where the label lists them.",
-  caution:"Burns leaves in the heat, on stressed plants, near sulfur sprays, and when another adjuvant is added on top: see “White oil (矿物油) with other adjuvants” on the Mixing tab.",
+  caution:"Burns leaves in the heat, on stressed plants, near sulfur sprays, and when another adjuvant is added on top: see “White oil (白油) with other adjuvants” on the Mixing tab.",
   more:[{kind:"ok",h:"Choosing it",items:[
-    ["Choose oil with an unsulfonated residue (UR) of 92% or more: below 92 it is more likely to burn.",["agnello2002"]]]}],
+    ["<b>Petroleum oil:</b> choose one with an unsulfonated residue (UR) of 92% or more: below 92 it is more likely to burn.",["agnello2002","uconn_oil"]],
+    ["<b>Plant-based oil:</b> it is less refined, and may damage leaves more than a highly refined petroleum oil. Try it on a few plants first.",["uconn_oil"]]]}],
   refs:["agnello2002","pnw_adj","uconn_oil"]},
  {id:"ams",ic:"AMS",cls:"act",name:"Ammonium sulfate (AMS)",
   what:"A nitrogen fertilizer salt used in spray grade (fine, pure) form; also sold as liquid AMS.",
@@ -1101,7 +1102,7 @@ const HERB=["glu","gly","acc","als","ppo","hppd","aux"], INSECT=["ins_c","ins_s"
 const prodKind=p=>HERB.includes(p)?"herb":INSECT.includes(p)||FUNGI.includes(p)?"pest":"nutr";
 const QUESTIONS = [
  ["qProd","What are you spraying?",[
-   {g:"Insecticides and miticides",o:[["ins_c","Contact insecticide (pyrethroid, organophosphate, carbamate)"],["ins_s","Systemic or translaminar insecticide (abamectin, emamectin, imidacloprid…)"],["mite","Miticide (for mites)"],["oil","White oil / spray oil (矿物油)"],["bio","Biological (Bt, Beauveria, virus)"]]},
+   {g:"Insecticides and miticides",o:[["ins_c","Contact insecticide (pyrethroid, organophosphate, carbamate)"],["ins_s","Systemic or translaminar insecticide (abamectin, emamectin, imidacloprid…)"],["mite","Miticide (for mites)"],["oil","White oil / spray oil (白油)"],["bio","Biological (Bt, Beauveria, virus)"]]},
    {g:"Fungicides",o:[["cu","Copper fungicide"],["fp","Other protectant fungicide (mancozeb, chlorothalonil)"],["fs","Systemic fungicide (azoxystrobin, hexaconazole…)"]]},
    {g:"Nutrition",o:[["ff","Foliar fertilizer (NPK, boron, calcium, zinc…)"],["bs","Biostimulant (seaweed, amino acids, humic or fulvic acid)"]]},
    {g:"Herbicides",o:[["glu","Glufosinate-ammonium (GA)"],["gly","Glyphosate"],["acc","Grass herbicide (ACCase: clethodim, quizalofop…)"],["als","ALS herbicide (sulfonylurea, imidazolinone)"],["ppo","Contact PPO herbicide (fomesafen, lactofen…)"],["hppd","HPPD herbicide (mesotrione, tembotrione…)"],["aux","Auxin (2,4-D, dicamba, triclopyr)"]]}]],
@@ -1236,7 +1237,7 @@ function renderChoose(){
     <div class="small muted">${t("Typical rate")}: ${t(T(r.id).rate)} · <a href="#" data-go="${r.id}">${t("details")}</a></div></div>`).join("")
       :`<div class="okbox">${t("No extra adjuvant: use the product as its label says.")}</div>`)
     + (W.length?`<h3 style="margin-top:14px">${t("Watch out")}</h3>`+W.map(w=>`<div class="cautionbox">${w}</div>`).join(""):"")
-    + (q.qProd==="oil"?go("whiteoil","White oil (矿物油) with other adjuvants"):"")
+    + (q.qProd==="oil"?go("whiteoil","White oil (白油) with other adjuvants"):"")
     + (prodKind(q.qProd)==="pest"&&["ec","od","built"].includes(q.qForm)?go("builtin","When the product already contains an adjuvant"):"")
     + (q.qMix==="many"?go("cocktail","Mixing many products in one tank"):"")
     + `<div class="note">${t("Read the label first. If the label names an adjuvant type or rate, that is what to use.")}</div>`;
@@ -1459,7 +1460,7 @@ const SAFE_MIX=[
    {kind:"myth",h:"Known trouble",items:[
     ["<b>Copper + surfactant or acidifier:</b> copper burn, worst on young leaves and in slow-drying weather.",["johnson2013","mcgrath2022"]],
     ["<b>Systemic fungicide + organosilicone or oil:</b> some labels (for example azoxystrobin) warn of crop injury, especially in heat.",["quadris_top"]],
-    ["<b>White oil in the heat, on stressed plants or near a sulfur spray:</b> see “White oil (矿物油) with other adjuvants” below.",["uconn_oil"]],
+    ["<b>White oil in the heat, on stressed plants or near a sulfur spray:</b> see “White oil (白油) with other adjuvants” below.",["uconn_oil"]],
     ["<b>Foliar fertilizer + organosilicone:</b> leaf burn was common in studies; strong salt solutions also burn in hot, dry air.",["ifa2013"]],
     ["<b>Young flush and new leaves</b> take up more and burn more easily.",["johnson2013","ifa2013"]]]},
    {kind:"note",h:"Safe habits",items:[
@@ -1478,7 +1479,7 @@ const SAFE_MIX=[
    {kind:"ok",h:"What to do",items:[
     ["Read the label. If it says no adjuvant is needed, or names one, follow it.",["pnw_adj"]],
     ["If the label is silent, start with no extra activator, or the mildest one at the lowest rate, and try it on a few plants first.",["pnw_adj","uconn_oil"]]]}]},
- {id:"whiteoil",h:"White oil (矿物油) with other adjuvants",
+ {id:"whiteoil",h:"White oil (白油) with other adjuvants",
   lede:["White oil is itself a spray oil, so any adjuvant added on top stacks with it.",["pnw_adj"]],go:"woil",
   more:[
    {kind:"warn",h:"Adding another adjuvant to white oil",items:[
