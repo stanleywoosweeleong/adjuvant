@@ -87,6 +87,13 @@ self.addEventListener("activate", function(e){
    - same-origin  → cache first, then network, and cache what comes back
    - cross-origin → left alone (API calls etc. are the page's business)
    Freshness is handled by the "check" message, not here. */
+/* No cached copy and no network: answer with a plain error response instead
+   of a rejected promise (which the browser reports as an uncaught error). */
+function offline(){
+  return new Response("Offline", { status: 503, statusText: "Offline",
+    headers: { "Content-Type": "text/plain" } });
+}
+
 self.addEventListener("fetch", function(e){
   var req = e.request;
   if (req.method !== "GET") return;
@@ -95,7 +102,13 @@ self.addEventListener("fetch", function(e){
   try { url = new URL(req.url); } catch (err) { return; }
   if (url.origin !== self.location.origin) return;
 
-  if (req.mode === "navigate"){
+  /* The app itself, asked for by any name: a page load, the start address
+     "./" (Chrome fetches it to check the installed app works offline), or
+     "./index.html". All are answered with the saved index.html. */
+  var scope = new URL("./", self.location.href).href;
+  var isApp = req.mode === "navigate" || url.href === scope ||
+              url.href === new URL(INDEX, self.location.href).href;
+  if (isApp){
     e.respondWith(
       caches.match(INDEX).then(function(hit){
         if (hit) return hit;
@@ -106,7 +119,7 @@ self.addEventListener("fetch", function(e){
           }
           return res;
         });
-      })
+      }).catch(offline)
     );
     return;
   }
@@ -121,7 +134,7 @@ self.addEventListener("fetch", function(e){
         }
         return res;
       });
-    })
+    }).catch(offline)
   );
 });
 
