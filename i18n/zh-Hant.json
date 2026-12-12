@@ -20,7 +20,6 @@
  "Activators": "活化劑",
  "Actual nozzle flow": "實際噴頭流量",
  "Add a little at a time to a target pH, measured with a meter or strips.": "少量逐次加入，以 pH 計或試紙測量至目標 pH。",
- "Add the carrier in proportion to the spray volume, and scale every product the same way.": "依噴霧量按比例加入稀釋液，並以相同比例調整每項產品用量。",
  "Adjuvant classification tree": "助劑分類樹",
  "Adjuvants": "助劑",
  "Adjuvants for drone (UAV) spraying": "無人機（UAV）噴藥用助劑",
@@ -968,5 +967,6 @@
  "Rain-safe sooner": "更快不怕雨",
  "Seen from above, the same drop stays a bead with water, spreads with a non-ionic surfactant and spreads much further with organosilicone; in cut-away, organosilicone spray flows into an open pore, so rain soon after washes less of it off": "從上面看，同樣大小的水滴：清水保持成珠，加非離子型界面活性劑會攤開，加有機矽攤得更開；剖面圖中，有機矽藥液流進張開的氣孔，所以不久後下雨沖掉的較少",
  "Let stand 10–15 minutes. Look for flakes, gel, oily layers, sludge or heat.": "靜置 10–15 分鐘。觀察是否出現絮片、膠狀物、油層、沉渣或發熱。",
- "In trials, many worked no better than ordinary crop oil (COC).": "試驗中，很多產品的效果並不比普通作物油（COC）好。"
+ "In trials, many worked no better than ordinary crop oil (COC).": "試驗中，很多產品的效果並不比普通作物油（COC）好。",
+ "Fill the jar about half full (about 500 mL) with the carrier. Scale every product to this amount, in the same ratio as in the tank.": "在罐中加入稀釋液至約半滿（約 500 mL）。按與藥桶相同的比例，把每項產品換算到這個量。"
 }

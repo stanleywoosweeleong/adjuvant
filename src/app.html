@@ -2550,9 +2550,9 @@ function jarStepSVG(k){
     s+=jarBody(cx,y0,w,h);
     s+=`<path d="M276 96h62l-7 62h-48z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.5"/><path d="M280 106h54l-5 48h-44z" fill="var(--drop)" opacity=".45"/><path d="M276 96q31-34 62 0" stroke="var(--ink)" stroke-width="2.5" fill="none"/>`;
   }
-  if(k===1){   // pour the carrier up to the mark
-    s+=jarBody(cx,y0,w,h,`<g class="an-late" style="--fx:0px;--fy:70px;--d:3s;animation-iteration-count:1;animation-fill-mode:both">${liquid(cx,y0,w,h,y0+50)}</g>`);
-    s+=`<path d="M${cx-w/2} ${y0+50}h-12" stroke="var(--ink)" stroke-width="2"/><text x="${cx-w/2-16}" y="${y0+55}" text-anchor="end" font-size="15" font-weight="800" fill="var(--ink)">1 L</text>`;
+  if(k===1){   // fill the 1 L jar about half full (PPP-107: 17 oz in a quart jar; VT: half full)
+    s+=jarBody(cx,y0,w,h,`<g class="an-late" style="--fx:0px;--fy:60px;--d:3s;animation-iteration-count:1;animation-fill-mode:both">${liquid(cx,y0,w,h,y0+60)}</g>`);
+    s+=`<path d="M${cx-w/2} ${y0+60}h-12" stroke="var(--ink)" stroke-width="2"/><text x="${cx-w/2-16}" y="${y0+65}" text-anchor="end" font-size="15" font-weight="800" fill="var(--ink)">500 mL</text>`;
     s+=`<g transform="translate(0 12) rotate(-50 310 36)"><path d="M280 10h60l-6 52h-48z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.5"/><path d="M283 24h54l-5 36h-44z" fill="var(--drop)" opacity=".45"/></g>`;
     s+=`<path d="M268 58Q${cx+22} 52 ${cx+18} ${y0+44}" stroke="var(--drop)" stroke-width="6" fill="none" stroke-linecap="round" opacity=".7" stroke-dasharray="10 6" class="an-dash"/>`;
   }
@@ -2570,10 +2570,9 @@ function jarStepSVG(k){
     s+=`<path d="M306 92V64" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round" class="an-hand"/><path d="M306 92h16" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round"/><circle cx="306" cy="92" r="4" fill="var(--ink)"/>`;
     s+=`<text x="306" y="152" text-anchor="middle" font-size="15" font-weight="800" fill="var(--ink)">${t("10–15 min")}</text>`;
   }
-  if(k===4){   // left: separates but mixes again when shaken; right: gel or clumps
+  if(k===4){   // compare: left mixes evenly (OK); right has clumps (start again). VT BSE-351 fig. 5
     const a=120,b=290,ww=74,hh=96,yy=46;
-    s+=`<g class="an-shake">`+jarBody(a,yy,ww,hh,`<rect x="${a-37}" y="${yy+30}" width="74" height="70" fill="var(--accent)" opacity=".28"/><rect x="${a-37}" y="${yy+30}" width="74" height="24" fill="var(--amber)" opacity=".55" class="an-fade" style="--d:3s"/>`,true)+`</g>`;
-    s+=`<path d="M${a-60} ${yy+40}l-8 8l8 8M${a+60} ${yy+40}l8 8l-8 8" stroke="var(--muted)" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+    s+=jarBody(a,yy,ww,hh,`<rect x="${a-37}" y="${yy+30}" width="74" height="70" fill="var(--accent)" opacity=".28"/>`,true);
     s+=jarBody(b,yy,ww,hh,`<rect x="${b-37}" y="${yy+30}" width="74" height="70" fill="var(--accent)" opacity=".22"/>`+[[-18,86,9],[4,90,11],[22,84,8],[-6,72,7],[14,70,6]].map(([dx,dy,r])=>`<circle cx="${b+dx}" cy="${yy+dy}" r="${r}" fill="var(--burn)" opacity=".85"/>`).join(""),true);
     s+=tick(a,yy+hh+10,"ok")+tick(b,yy+hh+10,"bad");
   }
@@ -2622,7 +2621,7 @@ function viewMix(){
    <div class="jarctl"><button type="button" class="btn playbtn" id="jarPlay"></button><span class="jarsteps" role="group" aria-label="${t("Jar test steps")}">${[1,2,3,4,5].map(n=>`<button type="button" class="chip" data-j="${n-1}" aria-pressed="${n===1}">${n}</button>`).join("")}</span></div>
    <ol class="small jarlist">
     <li>${t("Use a clear 1 L glass jar with a lid and the same water (or fertilizer carrier) you will spray.")}</li>
-    <li>${t("Add the carrier in proportion to the spray volume, and scale every product the same way.")}</li>
+    <li>${t("Fill the jar about half full (about 500 mL) with the carrier. Scale every product to this amount, in the same ratio as in the tank.")}</li>
     <li>${t("Add each product in proportion, in the tank order above; cap and turn the jar over several times after each.")}</li>
     <li>${t("Let stand 10–15 minutes. Look for flakes, gel, oily layers, sludge or heat.")}</li>
     <li>${t("If it separates, clumps or gels, start again with a compatibility agent, or do not mix these products.")}</li>
