@@ -58,8 +58,15 @@ Edit the files in **`src/`**, never `index.html`. The build joins them into the 
 | `src/js/references.js` | `REFS`, the numbered sources, and `c()` for citing them |
 | `src/js/types.js` | `TYPES`: the adjuvant types and their cards |
 | `src/js/content.js` | `COMPARE` rows, `NEWS` items, `ABBR` abbreviations |
-| `src/js/views.js` | The Overview and Types tabs |
-| `src/js/illustrations.js` | The animated SVG pictures |
+| `src/js/views.js` | The Overview and Types tabs (page layout) |
+| `src/js/art-common.js` | Helpers every picture uses: animation, labels that fit their panel on any language, phone text size |
+| `src/js/art-overview.js` | Overview pictures: tank-to-leaf journey, the types tree, the surface-tension drop |
+| `src/js/art-compare.js` | Compare pictures: wind and drift, what each adjuvant does on the leaf |
+| `src/js/art-water.js` | Water picture: hard water and AMS |
+| `src/js/art-scenes.js` | The switchable "see it happen" scenes (must come after the Compare and Water pictures) |
+| `src/js/art-types.js` | One picture per adjuvant type card |
+| `src/js/art-choose.js` | Choose tab: the answer drawn as a recipe |
+| `src/js/art-mix.js` | Mixing tab: the tank that fills as you play the order game |
 | `src/js/cards.js` | The boxes under a card (myth, warning, ok, note) and the Compare bars |
 | `src/js/choose.js` | Choose tab: the questions and `recommend()`, the decision and safety rules |
 | `src/js/water.js` | Water tab: hardness, AMS and density calculators |

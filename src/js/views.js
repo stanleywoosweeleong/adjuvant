@@ -75,3 +75,33 @@ ${mythUlv()}
   <div class="note"><b>${t("The label is the law.")}</b> ${t("Always use the adjuvant type and rate the pesticide label names. This app summarises general research and extension guidance.")}${c("curran1999","whitford_adj")}</div>`;
 }
 
+/* Types tab */
+function viewTypes(){
+  return `
+  <h2>${t("Types of adjuvant")}</h2>
+  <p class="lede">${t("{n} kinds of adjuvant, what each does, typical rates and cautions. Rates are typical ranges from extension and review literature; the pesticide label decides.",{n:TYPES.length})}${c("young","curran1999")}</p>
+  <div class="tbar"><input type="text" class="search" id="typeSearch" placeholder="${t("Search (e.g. glyphosate, drift, rain, pH)…")}" aria-label="${t("Search types")}">
+  <div class="chips" id="typeFilter">
+    <button class="chip" aria-pressed="true" data-f="all">${t("All")}</button>
+    <button class="chip" aria-pressed="false" data-f="act">${t("Activators")}</button>
+    <button class="chip" aria-pressed="false" data-f="util">${t("Utility")}</button>
+  </div></div>
+  <div id="typeList">${["act","util"].map(k=>{ const L=TYPES.filter(x=>x.cls===k);
+    return `<div class="tgroup" data-cls="${k}"><h3><span class="pill ${k}">${k==="act"?t("Activators"):t("Utility / special-purpose")}</span><span class="n">${L.length}</span></h3>${L.map(typeCard).join("")}</div>`; }).join("")}</div>`;
+}
+/* "Organosilicone surfactant (super-spreader)" → main name + a smaller bracket part, which phones hide while the tile is closed */
+function tileName(n){ const m=n.match(/^(.*?)\s*([（(].*[)）])$/); return m?`${m[1]}${LANG.startsWith("zh")?"":" "}<span class="sub">${m[2]}</span>`:n; }
+function typeCard(x){
+  const col = x.cls==="act"?"accent":"amber";
+  return `<details class="type" id="type-${x.id}" data-cls="${x.cls}">
+   <summary><span class="ic" style="background:var(--${col}-soft);color:var(--${col==="amber"?"amber-ink":col})">${x.ic}</span>
+     <span class="tn"><b>${tileName(t(x.name))}</b><span class="rt">${t(x.short)}</span></span></summary>
+   <div class="body">${TYPE_ART[x.id]?`<div class="tart">${fitCaps(TYPE_ART[x.id]())}</div>`:""}<dl>
+     <dt>${t("What it is")}</dt><dd>${t(x.what)}</dd>
+     <dt>${t("How it works")}</dt><dd>${t(x.how)}</dd>
+     <dt>${t("Typical rate")}</dt><dd>${t(x.rate)}</dd>
+     <dt>${t("Used with")}</dt><dd>${t(x.use)}</dd>
+     <dt>${t("Cautions")}</dt><dd>${t(x.caution)}</dd>
+     <dt>${t("Sources")}</dt><dd>${c(...x.refs)}</dd>
+   </dl>${deepBoxes(x.more)}</div></details>`;
+}
