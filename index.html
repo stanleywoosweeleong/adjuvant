@@ -149,11 +149,12 @@ input[type=range]:focus-visible::-moz-range-thumb{outline:3px solid var(--amber)
    An opened tile takes the full row; the others close up around it (dense flow). */
 .tbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 12px}
 .tbar .search{flex:1 1 260px;margin:0}.tbar .chips{margin:0}
-.tgroup{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));grid-auto-flow:row dense;gap:8px;margin:0 0 16px}
+/* one tile per row on every screen: an opened tile grows straight down in place, so nothing moves sideways */
+.tgroup{display:grid;grid-template-columns:1fr;gap:6px;margin:0 0 16px;max-width:860px}
 .tgroup h3{grid-column:1/-1;margin:4px 0 0;font-size:15px;color:var(--muted);display:flex;align-items:center;gap:8px}
 .tgroup h3 .n{font:700 12px var(--f-mono);background:var(--sunk);border-radius:99px;padding:2px 8px}
-@media(max-width:599px){.tgroup{grid-template-columns:1fr 1fr;gap:6px}}
 details.type{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:0;min-width:0}
+details.type[open]{grid-column:1/-1}
 details.type summary{list-style:none;cursor:pointer;padding:10px;display:flex;gap:10px;align-items:center;height:100%;box-sizing:border-box}
 details.type summary::-webkit-details-marker{display:none}
 details.type summary .ic{flex:none;width:36px;height:36px;border-radius:9px;display:grid;place-items:center;font:800 12px var(--f-mono)}
@@ -161,12 +162,12 @@ details.type summary .tn{min-width:0;display:flex;flex-direction:column;gap:2px}
 details.type summary .tn b{font-size:14.5px;line-height:1.3}
 details.type summary .tn .sub{font-weight:600;color:var(--muted);font-size:.92em}
 details.type summary .rt{font-size:12.5px;color:var(--muted);line-height:1.3}
-@media(max-width:599px){details.type summary{padding:8px;gap:8px}details.type summary .ic{width:30px;height:30px;font-size:10.5px;border-radius:8px}details.type summary .tn b{font-size:13.5px}details.type:not([open]) summary .rt,details.type:not([open]) summary .sub{display:none}}
+@media(max-width:599px){details.type summary{padding:8px;gap:8px}details.type summary .ic{width:30px;height:30px;font-size:10.5px;border-radius:8px}details.type summary .tn b{font-size:13.5px}details.type:not([open]) summary .sub{display:none}}
 details.type[open] summary{border-bottom:1px solid var(--line);height:auto}
 details.type[open] summary .tn b{font-size:16px}
 details.type .body{padding:12px 16px 16px}
-details.type dl,#typeDlg dl{display:grid;grid-template-columns:130px 1fr;gap:6px 12px;margin:0}
-@media(max-width:560px){details.type dl,#typeDlg dl{grid-template-columns:1fr}details.type dt,#typeDlg dt{margin-top:6px}}
+details.type dl{display:grid;grid-template-columns:130px 1fr;gap:6px 12px;margin:0}
+@media(max-width:560px){details.type dl{grid-template-columns:1fr}details.type dt{margin-top:6px}}
 dt{font-weight:700;color:var(--muted);font-size:14px}
 dd{margin:0}
 .terms{display:grid;grid-template-columns:minmax(110px,160px) 1fr;gap:6px 14px}
@@ -285,7 +286,7 @@ details.card.fold>summary{min-height:44px}details.card.fold[open]>summary{margin
 .scenes .card{margin:0}
 @media(min-width:720px){.scenes{grid-template-columns:1fr 1fr}}
 .seg.many{flex-wrap:wrap}.seg.many button{flex:1 1 30%}
-.tart{margin:0 0 10px;padding:6px 10px;background:var(--bg);border-radius:12px}.tart .art{max-width:440px}
+.tart{margin:0 0 10px;max-width:520px;padding:6px 10px;background:var(--bg);border-radius:12px}.tart .art{max-width:440px}
 .recipe{display:flex;flex-direction:column;align-items:center;gap:2px}
 .rrow{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:8px 2px}
 .op.down{margin:0;width:auto;line-height:1}
@@ -375,13 +376,6 @@ details.card.fold>summary{min-height:44px}details.card.fold[open]>summary{margin
 @media (min-width:600px){.sheet{align-items:center}.sheet-card{border-radius:20px}}
 .sheet-x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}.sheet-x svg{width:22px;height:22px}
 .sheet-card h2{margin:4px 44px 0;font-size:1.2rem}
-/* a type's details open in this panel, so the tile grid under it never moves */
-.sheet-card.tcard{display:block;justify-items:stretch;width:min(780px,100%);text-align:left;padding-top:14px}
-.tcard .th{display:flex;align-items:center;gap:12px;margin:0 52px 12px 0;min-height:44px}
-.tcard .th .ic{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font:800 12px var(--f-mono)}
-.tcard .th h2{margin:0;font-size:1.15rem;line-height:1.3}.tcard .th .sub{font-weight:600;color:var(--muted);font-size:.9em}
-.tcard .th .rt{display:block;font-size:13.5px;color:var(--muted);font-weight:400;margin-top:2px}
-@media (prefers-reduced-motion:no-preference){.sheet:not([hidden]) .tcard{animation:sheetUp .22s ease-out}@keyframes sheetUp{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}}
 /* the QR always sits on pure white, whatever the theme, or phones may not scan it */
 .qr-box{background:#fff;padding:12px;border-radius:16px;width:min(232px,66vw);box-sizing:border-box;box-shadow:0 0 0 1px var(--line)}
 .qr-box svg{display:block;width:100%;height:auto}
@@ -431,12 +425,6 @@ details.card.fold>summary{min-height:44px}details.card.fold[open]>summary{margin
 <main id="main"></main>
 <!-- Woo Brothers standard: a plain link in the HTML, no nofollow, link text never translated -->
 <footer class="wb-foot" id="wbFoot"><p class="wb-row"><span class="wb-more">More apps:</span> <a class="wb-link" href="https://woobrothers.my/" translate="no">Woo Brothers · woobrothers.my</a></p></footer>
-<div id="typeDlg" class="sheet" role="dialog" aria-modal="true" aria-labelledby="typeDlgTitle" hidden>
-  <div class="sheet-card tcard">
-    <button type="button" class="sheet-x" id="typeClose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
-    <div class="th" id="typeDlgHead"></div><div id="typeDlgBody"></div>
-  </div>
-</div>
 <div id="shareDlg" class="sheet" role="dialog" aria-modal="true" aria-labelledby="shareTitle" hidden>
   <div class="sheet-card">
     <button type="button" class="sheet-x" id="shareClose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
@@ -2101,10 +2089,7 @@ function wireShare(){
   $("#themeBtn").onclick=()=>applyTheme({auto:"light",light:"dark",dark:"auto"}[THEME]);
   $("#shareBtn").onclick=openShare; $("#shareClose").onclick=closeShare;
   $("#shareDlg").addEventListener("click",e=>{ if(e.target===$("#shareDlg")) closeShare(); });
-  document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ closeShare(); closeTypeSheet(); } });
-  $("#typeClose").onclick=()=>closeTypeSheet();
-  /* backdrop closes; a link inside (a citation, another type, another tab) closes the panel first, then does its job */
-  $("#typeDlg").addEventListener("click",e=>{ if(e.target===$("#typeDlg")||e.target.closest("a")) closeTypeSheet(); });
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeShare(); });
   $("#shareCopy").onclick=()=>{
     const u=$("#shareUrl");
     const fallback=()=>{ u.focus(); const r=document.createRange(); r.selectNodeContents(u); const sel=getSelection(); sel.removeAllRanges(); sel.addRange(r);
@@ -2199,33 +2184,8 @@ function show(id,opts={}){
 function openType(id){
   show("types",{});
   const q=$("#typeSearch"); if(q&&q.value){ q.value=""; q.dispatchEvent(new Event("input")); $$("#typeList details[open]").forEach(o=>o.open=false); }
-  const d=$("#type-"+id); if(!d) return;
-  d.scrollIntoView({block:"center"});   // so the tile is in view when the panel closes
-  openTypeSheet(d);
-}
-/* A type's details open in a panel over the page (from the bottom on a phone, in the middle on a
-   wide screen), so the tile grid never reflows. Its .body is moved into the panel and put back on close. */
-let typeOpen=null, typeBack=null;
-const PAGE=()=>[$("header"),$("main"),$("#wbFoot"),$("#dock")];
-function openTypeSheet(d){
-  closeTypeSheet(true);
-  if(!typeOpen) typeBack=document.activeElement;
-  typeOpen=d;
-  const sm=d.querySelector("summary"), ic=sm.querySelector(".ic"), nm=sm.querySelector(".tn b"), rt=sm.querySelector(".rt");
-  $("#typeDlgHead").innerHTML=`<span class="ic" style="${ic.getAttribute("style")}">${ic.innerHTML}</span><h2 id="typeDlgTitle">${nm.innerHTML}<span class="rt">${rt.innerHTML}</span></h2>`;
-  $("#typeDlgBody").appendChild(d.querySelector(".body"));
-  $("#typeClose").setAttribute("aria-label",t("Close"));
-  PAGE().forEach(n=>n.inert=true); document.body.classList.add("picking");
-  const dlg=$("#typeDlg"); dlg.hidden=false; dlg.querySelector(".tcard").scrollTop=0;
-  setTimeout(()=>$("#typeClose").focus(),30);
-}
-function closeTypeSheet(keep){
-  if(!typeOpen) return;
-  const b=$("#typeDlgBody .body"); if(b) typeOpen.appendChild(b);
-  if(keep) return;   // another type is about to open in its place
-  typeOpen=null; $("#typeDlg").hidden=true;
-  PAGE().forEach(n=>n.inert=false); document.body.classList.remove("picking");
-  if(typeBack&&typeBack.focus&&document.contains(typeBack)) typeBack.focus({preventScroll:true});
+  const d=$("#type-"+id); if(!d) return; $$("#typeList details[open]").forEach(o=>{ if(o!==d) o.open=false; }); d.open=true;
+  setTimeout(()=>d.scrollIntoView({behavior:"smooth",block:"start"}),50);
 }
 function setLang(l){
   if(!LANGS[l]) return false;
@@ -2290,15 +2250,25 @@ function wireViews(){
       if(v<52) stRaf=requestAnimationFrame(step); else stop(); };
     stRaf=requestAnimationFrame(step); lab(); };
   lab(); dv();
-  let f="all";
+  let f="all", lastQ="";
   const filt=()=>{const q=$("#typeSearch").value.toLowerCase().trim();
-    $$("#typeList details").forEach(d=>{const okC=f==="all"||d.dataset.cls===f; const okQ=!q||d.textContent.toLowerCase().includes(q); d.style.display=okC&&okQ?"":"none";});
+    if(lastQ&&!q) $$("#typeList details[open]").forEach(o=>o.open=false);   // search cleared: close the matches it opened
+    lastQ=q;
+    $$("#typeList details").forEach(d=>{const okC=f==="all"||d.dataset.cls===f; const okQ=!q||d.textContent.toLowerCase().includes(q); d.style.display=okC&&okQ?"":"none"; if(q&&okC&&okQ) d.open=true;});
     $$("#typeList .tgroup").forEach(g=>g.style.display=[...g.querySelectorAll("details")].some(d=>d.style.display!=="none")?"":"none");};
+  /* an opened tile moves to a full row of its own: keep its title in view */
   /* myth cards (Overview) and safe-mixing cards (Mixing): one open at a time */
   document.querySelectorAll("details.card.myth,details.card.safe").forEach(d=>d.addEventListener("toggle",()=>{ if(d.open) d.closest("section.view").querySelectorAll("details.card.myth[open],details.card.safe[open]").forEach(o=>{ if(o!==d) o.open=false; }); }));
-  /* a tile opens its panel instead of opening in place */
-  closeTypeSheet();
-  $$("#typeList details>summary").forEach(sm=>sm.onclick=e=>{ e.preventDefault(); openTypeSheet(sm.parentElement); });
+  /* one open at a time (except while searching, when every match opens): opening a type, by tap or from a
+     myth card's link, closes the one opened before, so the page never grows into a long stack of open cards */
+  /* Closing a card above the one tapped would pull the page up under the finger: close it just before the
+     tap opens the new one, then scroll by the same amount, so the tapped title stays exactly where it was. */
+  $$("#typeList details").forEach(d=>d.querySelector("summary").addEventListener("click",()=>{
+    if(d.open||$("#typeSearch").value) return;
+    const sm=d.querySelector("summary"), y0=sm.getBoundingClientRect().top;
+    $$("#typeList details[open]").forEach(o=>o.open=false);
+    const dy=sm.getBoundingClientRect().top-y0; if(dy) window.scrollBy(0,dy);
+  }));
   $("#typeFilter").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;f=b.dataset.f;$$("#typeFilter .chip").forEach(x=>x.setAttribute("aria-pressed",x===b));filt();};
   $("#typeSearch").oninput=filt;
   const cmp=()=>{ $("#cmpOut").innerHTML=cmpHTML($("#cmpA").value,$("#cmpB").value); annotate($("#cmpOut")); };

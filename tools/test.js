@@ -78,22 +78,23 @@ const check = (ok, what) => { if (!ok) { fails++; console.log('FAIL', what); } }
     });
     check(!art.length, `${tag} illustrations ${art.join(' | ')}`);
 
-    // Types: a tile opens its details in a panel; the tile grid must not move, and closing puts the details back
+    // Types: cards open inline, one per row. Opening a card closes the one above it without moving the tapped title.
     const tp = await p.evaluate(() => {
-      show('types'); const out = [];
-      const pos = () => [...document.querySelectorAll('#typeList details')].map(d => { const r = d.getBoundingClientRect(); return Math.round(r.x) + ',' + Math.round(r.y + scrollY); }).join('|');
-      const before = pos(); const d = document.getElementById('type-ani');
-      d.querySelector('summary').click();
-      if (document.getElementById('typeDlg').hidden) out.push('panel did not open');
-      if (!document.querySelector('#typeDlgBody .body')) out.push('panel is empty');
-      if (pos() !== before) out.push('tile grid moved');
-      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
-      if (!document.getElementById('typeDlg').hidden) out.push('Escape did not close it');
-      if (!d.querySelector('.body')) out.push('details not put back');
-      openType('woil'); if (document.getElementById('typeDlg').hidden) out.push('openType did not open the panel');
-      closeTypeSheet(); return out;
+      show('types'); const out = []; const ds = [...document.querySelectorAll('#typeList details')];
+      const xs = () => ds.map(d => Math.round(d.getBoundingClientRect().x)).join();
+      const x0 = xs();
+      ds[1].querySelector('summary').click();
+      if (!ds[1].open) out.push('tapped card did not open');
+      if (xs() !== x0) out.push('cards moved sideways');
+      const sm = ds[6].querySelector('summary'); sm.scrollIntoView({ block: 'center' });
+      const y0 = Math.round(sm.getBoundingClientRect().top); sm.click();
+      if (ds[1].open) out.push('the earlier card stayed open');
+      if (!ds[6].open) out.push('second card did not open');
+      const y1 = Math.round(sm.getBoundingClientRect().top);
+      if (Math.abs(y1 - y0) > 1) out.push(`tapped title moved ${y1 - y0}px`);
+      ds[6].open = false; window.scrollTo(0, 0); return out;
     });
-    check(!tp.length, `${tag} type panel ${tp.join(' | ')}`);
+    check(!tp.length, `${tag} type cards ${tp.join(' | ')}`);
 
     // Choose answers that must not change
     const choose = await p.evaluate(() => {
