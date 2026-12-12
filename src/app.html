@@ -1344,7 +1344,33 @@ function markSVG(){   // looking down on rows: the dye shows where the spray has
   s+=`<path d="M240 18V122" stroke="var(--drop-ink)" stroke-width="2.5" stroke-dasharray="6 5"/>`;
   return s+"</svg>";
 }
-const TYPE_ART={nis:()=>leafFx("spread"),cat:()=>leafFx("spread"),ani:()=>leafFx("spread"),oss:()=>leafFx("oss"),
+/* Anionic surfactant: each pesticide particle wears a coat of surfactant with negatively charged heads.
+   In soft water the like charges push the particles apart; in hard water calcium (2+) bridges two heads,
+   so the particles clump and sink. */
+function aniParticle(x,y){
+  let s="";
+  for(let k=0;k<6;k++){ const a=k*Math.PI/3, c=Math.cos(a), d=Math.sin(a);
+    const x1=x+12*c, y1=y+12*d, hx=x+23.5*c, hy=y+23.5*d;
+    s+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${(x+19*c).toFixed(1)}" y2="${(y+19*d).toFixed(1)}" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>`
+      +`<circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="5" fill="var(--drop-soft)" stroke="var(--drop)" stroke-width="1.6"/><path d="M${(hx-2.4).toFixed(1)} ${hy.toFixed(1)}h4.8" stroke="var(--drop-ink)" stroke-width="1.8" stroke-linecap="round"/>`; }
+  return s+`<circle cx="${x}" cy="${y}" r="12" fill="var(--accent)"/>`;
+}
+function aniSVG(){
+  let s=`<svg class="art" viewBox="0 0 400 186" role="img" aria-label="${t("Anionic surfactant around pesticide particles: in soft water they stay apart; in hard water calcium binds them into clumps")}">`+hdr(t("Soft water"),t("Hard water"));
+  s+=`<rect x="4" y="26" width="190" height="130" rx="12" fill="var(--sunk)"/><rect x="206" y="26" width="190" height="130" rx="12" fill="var(--sunk)"/>`;
+  // soft water: particles spread through the water, pushed apart
+  [[48,68,0],[152,68,.6],[100,124,1.2]].forEach(([x,y,dl])=>{ s+=`<g class="an-bob" style="animation-delay:${dl}s">${aniParticle(x,y)}</g>`; });
+  s+=`<path d="M80 68h40M80 68l6-4M80 68l6 4M120 68l-6-4M120 68l-6 4" stroke="var(--muted)" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  // hard water: calcium sits between two heads and holds the particles together at the bottom
+  const A=[268,126],B=[328,126],C=[298,74];
+  let g=aniParticle(...A)+aniParticle(...B)+aniParticle(...C);
+  [[298,126],[283,100],[313,100]].forEach(([x,y])=>{ g+=ion(x,y,8,"Ca","amber"); });
+  s+=`<g ${anim("an-late",0,-10,4.5,0)}>${g}</g>`;
+  s+=`<text x="100" y="176" text-anchor="middle" font-size="13" font-weight="700" fill="var(--good)">✓ ${t("Particles stay apart")}</text>`;
+  s+=`<text x="300" y="176" text-anchor="middle" font-size="13" font-weight="700" fill="var(--bad)">✗ ${t("Calcium makes clumps")}</text>`;
+  return s+`</svg><div class="lg small"><span><i style="background:var(--accent);border-color:var(--accent)"></i>${t("Pesticide particle")}</span><span><i style="background:var(--drop-soft);border-color:var(--drop)"></i>− ${t("Anionic surfactant head")}</span><span><i style="background:var(--amber-soft);border-color:var(--amber)"></i>Ca²⁺ ${t("calcium")}</span></div>`;
+}
+const TYPE_ART={nis:()=>leafFx("spread"),cat:()=>leafFx("spread"),ani:aniSVG,oss:()=>leafFx("oss"),
   lec:()=>leafFx("pen"),coc:()=>leafFx("pen"),mso:()=>leafFx("pen"),hsoc:()=>leafFx("pen"),vo:()=>leafFx("pen"),uan:()=>leafFx("pen"),
   woil:woilSVG,ams:()=>hardSVG(1),wc:()=>hardSVG(2),ph:phSVG,dra:()=>driftSVG(1),dep:()=>leafFx("stick"),hum:()=>leafFx("hum"),
   def:defSVG,comp:compSVG,uv:uvSVG,ulv:ulvSVG,mark:markSVG};

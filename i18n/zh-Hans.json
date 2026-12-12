@@ -853,5 +853,11 @@
  "OSS (abbreviation)": "有机硅",
  "COC (abbreviation)": "作物油",
  "MSO (abbreviation)": "甲酯化植物油",
- "Anionic": "阴离子"
+ "Anionic": "阴离子",
+ "Soft water": "软水",
+ "Particles stay apart": "颗粒保持分散",
+ "Calcium makes clumps": "钙使颗粒结块",
+ "Pesticide particle": "农药颗粒",
+ "Anionic surfactant head": "阴离子表面活性剂的头部",
+ "Anionic surfactant around pesticide particles: in soft water they stay apart; in hard water calcium binds them into clumps": "包围农药颗粒的阴离子表面活性剂：在软水中颗粒保持分散；在硬水中钙把它们结成团块"
 }
