@@ -77,6 +77,14 @@ details.card.safe summary::after{content:"";flex:none;width:9px;height:9px;borde
 details.card.safe[open] summary::after{transform:rotate(-135deg);margin:4px 4px 0 0}
 details.card.safe summary:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}details.card.safe .deep.warn{background:var(--amber-soft)}
 #view-choose [data-who][hidden]{display:none}
+/* Choose: the whole chosen answer shows, wrapping onto more lines; the real select sits on top, invisible,
+   so tapping still opens the phone's own list */
+#view-choose .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0 14px}
+.selwrap{position:relative;min-height:44px;padding:9px 36px 9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:16px/1.35 var(--f-body)}
+.selwrap::after{content:"";position:absolute;right:15px;top:50%;width:8px;height:8px;margin-top:-6px;border-right:2.5px solid var(--muted);border-bottom:2.5px solid var(--muted);transform:rotate(45deg);pointer-events:none}
+.selwrap select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+.selwrap:focus-within{outline:3px solid var(--amber);outline-offset:2px}
+.selshow{display:block}
 .qmore{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}.qmore>summary{cursor:pointer;font-weight:700;font-size:15px;padding:6px 0}
 .qmore>summary .small{display:block;font-weight:400;margin-top:2px}.qmore[open]>summary .small{display:none}
 .card.myth>ul{margin:0 0 6px;padding-left:20px}.card.myth>ul li{margin:6px 0}.card.myth .deep{margin:10px 0}
@@ -270,7 +278,6 @@ details.card.fold>summary{min-height:44px}details.card.fold[open]>summary{margin
   .tag{font-size:12.5px;line-height:1.35}
   #langbtn{padding:0 10px}
   #langcur .long{display:none}
-  #view-choose .row>*{flex-basis:100%}
 }
 @media(max-width:400px){
   header{padding-left:12px;padding-right:12px}
@@ -864,7 +871,7 @@ const LANGIDX = {"en":0,"zh-Hans":1,"zh-Hant":2,"ms":3};
 const abName = k => ABBR[k][LANGIDX[LANG]];
 const AB_RE = new RegExp("(?<![A-Za-z0-9/])(" + Object.keys(ABBR).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\\/]/g,"\\$&")).join("|") + ")(?![A-Za-z0-9])","g");
 const AB_TAP_ONLY = new Set(["v/v","w/v"]);  // long formulas: explained on tap, not inline
-const AB_SKIP = "svg,select,option,button,input,textarea,sup,a,abbr,script,style,.ic,ol.refs,.noab,h1,#langpick,#langmenu,summary";
+const AB_SKIP = "svg,select,option,.selshow,button,input,textarea,sup,a,abbr,script,style,.ic,ol.refs,.noab,h1,#langpick,#langmenu,summary";
 const AB_BLOCK = ".kpi,.rec,.ev,details.type,.it,.warnbox,.note,.okbox,.card,section.view";
 /* Spell out the first use of each abbreviation in every block, in words, e.g. 硫酸铵（AMS）. No underlines or tips:
    the full list is in the Abbreviations card on the Overview. Headings, labels and big numbers are never spelled out. */
@@ -1137,7 +1144,7 @@ const qShown=(who,p)=>!who||(who==="crop"?prodKind(p)!=="herb":prodKind(p)===who
 const chooseState = {};
 function viewChoose(){
   const opt=(id,o)=>`<option value="${o[0]}" ${chooseState[id]===o[0]?"selected":""}>${t(o[1])}</option>`;
-  const sel=(id,lab,opts,who)=>`<div data-who="${who||""}"><label for="${id}">${t(lab)}</label><select id="${id}">${opts.map(o=>o.g?`<optgroup label="${t(o.g)}">${o.o.map(x=>opt(id,x)).join("")}</optgroup>`:opt(id,o)).join("")}</select></div>`;
+  const sel=(id,lab,opts,who)=>`<div data-who="${who||""}"><label for="${id}">${t(lab)}</label><div class="selwrap"><span class="selshow" aria-hidden="true"></span><select id="${id}">${opts.map(o=>o.g?`<optgroup label="${t(o.g)}">${o.o.map(x=>opt(id,x)).join("")}</optgroup>`:opt(id,o)).join("")}</select></div></div>`;
   return `
   <h2>${t("Which adjuvant? A starting point")}</h2>
   <p class="lede">${t("Answer a few questions to see which adjuvant types usually fit, and why. This follows general extension guidance — the pesticide label always overrides it.")}${c("curran1999","penner2000","whitford_adj")}</p>
@@ -1245,6 +1252,7 @@ function recommend(q){
 function renderChoose(){
   const q={}; $$("#view-choose select").forEach(s=>{ q[s.id]=s.value; chooseState[s.id]=s.value; });
   $$("#view-choose [data-who]").forEach(d=>d.hidden=!qShown(d.dataset.who,q.qProd));
+  $$("#view-choose .selwrap").forEach(w=>{ const s=w.querySelector("select"); w.firstChild.textContent=s.options[s.selectedIndex].text; });
   $("#qMoreNow").textContent=Q_MORE.map(id=>{ const s=$("#"+id); return s.options[s.selectedIndex].text; }).join(" · ");
   const {R,W,D}=recommend(q);
   const T=id=>TYPES.find(x=>x.id===id);
