@@ -482,6 +482,14 @@ const REFS = [
  ["schreinemachers2017","Schreinemachers, P., et al. (2017). Too much to handle? Pesticide dependence of smallholder vegetable farmers in Southeast Asia. <i>Science of the Total Environment</i> 593–594: 470–477.","https://worldveg.tind.io/record/57641/files/too%20hot%20to%20handle-main.pdf"],
  ["ppp122","Whitford, F., Olds, M., et al. (2018). <i>Avoid tank mixing errors: a guide to applying the principles of compatibility and mixing sequence</i>. Purdue Extension PPP-122.","https://ag.purdue.edu/department/extension/ppp/resources/ppp-publications/ppp-122.html"],
  ["cornell_psep","Cornell Cooperative Extension Pesticide Safety Education Program (2024). <i>General pesticide tank mixing order</i> (handout, based on Purdue PPP-86 and PPP-122).","https://uvm.edu/d10-files/documents/2024-11/PSEP_VTPA23CentrellaMixingOrderHandout.pdf"],
+ ["agrifos_label","Agri-Fos Systemic Fungicide (potassium phosphite), product label, US EPA Reg. No. 71962-1 (2020): acidic, do not use acidifying compatibility agents; test adjuvants, copper and foliar fertilizers before mixing; no other material in trunk injections; do not spray above 35 °C or on moisture-stressed trees.","https://www3.epa.gov/pesticides/chem_search/ppls/071962-00001-20201218.pdf"],
+ ["pilbeam2000","Pilbeam, R.A., Colquhoun, I.J., Shearer, B., Hardy, G.E.St J. (2000). Phosphite concentration: its effect on phytotoxicity symptoms and colonisation by <i>Phytophthora cinnamomi</i> in three understorey species of <i>Eucalyptus marginata</i> forest. <i>Australasian Plant Pathology</i> 29: 86–95.","https://doi.org/10.1071/AP00016"],
+ ["guest2004","Guest, D.I., Nguyen Minh Chau, Sangchote, S., Vawdrey, L., Diczbalis, Y. (2004). Integrated management of Phytophthora diseases of durian: recommendations and benefit–cost analysis. In Drenth, A., Guest, D.I. (eds), <i>Diversity and Management of Phytophthora in Southeast Asia</i>, ACIAR Monograph 114, pp. 222–226.","https://era.dpi.qld.gov.au/id/eprint/10666/"],
+ ["diczbalis2004","Diczbalis, Y., Vawdrey, L., et al., Guest, D.I. (2004). Durian tree phenology and the control of Phytophthora diseases of durian using phosphonate trunk injection. In <i>Diversity and Management of Phytophthora in Southeast Asia</i>, ACIAR Monograph 114, pp. 206–221.","https://era.daf.qld.gov.au/id/eprint/10665/"],
+ ["wood2019","Wood, B.J., Norman Kamarudin (2019). Bagworm (Lepidoptera: Psychidae) infestation in the centennial of the Malaysian oil palm industry – a review of causes and control. <i>Journal of Oil Palm Research</i> 31(3): 364–380.","https://doi.org/10.21894/jopr.2019.0032"],
+ ["mazmira2022","Mohamed Mazmira, M.M., Noorhazwani, K., Nur Robaatul, M.A.N., Mohd Fahmi, K. (2022). Effectiveness of <i>Bacillus thuringiensis</i> aerial spraying against the bagworm <i>Metisa plana</i> using drone. <i>Journal of Oil Palm Research</i> 34(2): 276–288.","https://doi.org/10.21894/jopr.2021.0045"],
+ ["noorhazwani2017","Noorhazwani, K., Siti Ramlah, A.A., Mohamed Mazmira, M.M., et al. (2017). Controlling <i>Metisa plana</i> outbreak using <i>Bacillus thuringiensis</i> at an oil palm plantation in Slim River, Perak. <i>Journal of Oil Palm Research</i> 29(1): 47–54.","https://doi.org/10.21894/jopr.2017.2901.05"],
+ ["th_psyllid","Sutthiarom, S., Wongnikong, W., Plodkornburee, W., Manasmankong, B. Efficacy of some insecticides for controlling durian psyllid (<i>Allocaridara malayensis</i>). Thai Department of Agriculture, research report (trials 2010–2012), in Thai.","https://www.doa.go.th/plan/wp-content/uploads/2021/04/2141.1.4การคัดสารป้องกันกำจัดเพลี้ยไก่แจ้ทุเรียน-Allocaridara-malayensis.pdf"],
  ["purdue_mix","Purdue University. <i>Tank mixes</i>. Facts for Fancy Fruit, Purdue Horticulture.","https://fff.hort.purdue.edu/article/tank-mixes/"],
 ];
 const REFIDX = {}; REFS.forEach((r,i)=>REFIDX[r[0]]=i+1);
@@ -1101,12 +1109,12 @@ function cmpHTML(a,b){
 /* ---------- Choose (rule-based helper) ---------- */
 /* What are you spraying? Insecticides and fungicides first: that is where Malaysian farmers spend on adjuvants.
    Questions marked "crop" or "pest" show only for those products, "herb" only for herbicides. */
-const HERB=["glu","gly","acc","als","ppo","hppd","aux"], INSECT=["ins_c","ins_s","mite","oil","bio"], FUNGI=["cu","fp","fs"];
+const HERB=["glu","gly","acc","als","ppo","hppd","aux"], INSECT=["ins_c","ins_s","mite","oil","bio"], FUNGI=["cu","fp","fs","phos"];
 const prodKind=p=>HERB.includes(p)?"herb":INSECT.includes(p)||FUNGI.includes(p)?"pest":"nutr";
 const QUESTIONS = [
  ["qProd","What are you spraying?",[
    {g:"Insecticides and miticides",o:[["ins_c","Contact insecticide (pyrethroid, organophosphate, carbamate)"],["ins_s","Systemic or translaminar insecticide (abamectin, emamectin, imidacloprid…)"],["mite","Miticide (for mites)"],["oil","White oil / spray oil"],["bio","Biological (Bt, Beauveria, virus)"]]},
-   {g:"Fungicides",o:[["cu","Copper fungicide"],["fp","Other protectant fungicide (mancozeb, chlorothalonil)"],["fs","Systemic fungicide (azoxystrobin, hexaconazole…)"]]},
+   {g:"Fungicides",o:[["cu","Copper fungicide"],["fp","Other protectant fungicide (mancozeb, chlorothalonil)"],["fs","Systemic fungicide (azoxystrobin, hexaconazole…)"],["phos","Phosphonate or fosetyl-aluminium (for Phytophthora)"]]},
    {g:"Nutrition",o:[["ff","Foliar fertilizer (NPK, boron, calcium, zinc…)"],["bs","Biostimulant (seaweed, amino acids, humic or fulvic acid)"]]},
    {g:"Herbicides",o:[["glu","Glufosinate-ammonium (GA)"],["gly","Glyphosate"],["acc","Grass herbicide (ACCase: clethodim, quizalofop…)"],["als","ALS herbicide (sulfonylurea, imidazolinone)"],["ppo","Contact PPO herbicide (fomesafen, lactofen…)"],["hppd","HPPD herbicide (mesotrione, tembotrione…)"],["aux","Auxin (2,4-D, triclopyr)"]]}]],
  ["qCrop","Crop",[["durian","Durian"],["palm","Oil palm"],["chilli","Chilli and vegetables"],["paddy","Paddy (rice)"],["other","Other crop"]],"crop"],
@@ -1163,6 +1171,10 @@ function recommend(q){
      warn("Do not add a super-spreader (organosilicone): it thins the protective film and makes more spray run off the leaf.","ifa2013"); }
   if(p==="fs"){ add("nis","Many systemic fungicides need no extra adjuvant: add a non-ionic surfactant only if the label asks for one.",["quadris_top","pnw_adj"]);
      burn("Some systemic fungicide labels (for example azoxystrobin) warn that silicone or oil adjuvants can injure the crop, especially in high temperatures, and limit the adjuvant rate. Do not add organosilicone or oil unless the label allows it.","quadris_top"); }
+  if(p==="phos"){ burn("Phosphonate is acidic: do not add an acidifier, and test any other adjuvant first. Sprayed on leaves, phosphonate burned leaf tips from about 0.4% in some crops: keep to the label rate, and do not spray above about 35 °C or on stressed trees.","agrifos_label","pilbeam2000");
+     warn("Phosphonate with copper or foliar fertilizer is not always compatible and can burn: jar-test, spray a few plants and check them 3 days later before mixing in the tank.","agrifos_label");
+     if(q.qCrop==="durian") warn("Durian Phytophthora (canker, fruit rot): trunk injection of potassium phosphonate, neutralised to pH 6.5–7 and given at leaf flush, controlled canker better than foliar sprays. Inject in the morning. Inject it with water only: no adjuvant.","guest2004","diczbalis2004","agrifos_label");
+     else warn("Inject or drench phosphonate with water only: no adjuvant.","agrifos_label"); }
   /* ---------- nutrition ---------- */
   if(p==="ff"){ add("hum","Nutrients enter the leaf only while the spray is wet: a humectant keeps it wet for longer.",["ifa2013"]);
      add("nis","A mild surfactant helps the spray wet the leaf; nutrient sprays with an adjuvant work better than without.",["ifa2013"]);
@@ -1200,8 +1212,11 @@ function recommend(q){
     if(q.qPh==="alk" && ["fp","fs"].includes(p)) add("ph","Buffer alkaline water to the pH range the label states, to slow alkaline hydrolysis.",["whitford_water","mcmullan2000"]);
     if(pest && q.qWhere==="under") warn("Pests and disease under the leaves are hit only where spray lands: point the nozzle up into the underside and use enough water. An adjuvant does not replace coverage.","whitford_adj");
     if(pest && (q.qWhere==="canopy"||["durian","palm"].includes(q.qCrop))) warn("Tall trees and dense canopies: coverage depends mostly on the sprayer, the nozzle and the water volume, not on the adjuvant.","whitford_adj");
-    if(q.qRain==="soon" && (fungi||INSECT.includes(p))){ if(fungi && p!=="fs") add("dep","A sticker helps a protectant stay on the leaf in rain.",["deputter2016","psu_rain"]);
+    if(q.qRain==="soon" && (fungi||INSECT.includes(p))){ if(fungi && p!=="fs" && p!=="phos") add("dep","A sticker helps a protectant stay on the leaf in rain.",["deputter2016","psu_rain"]);
        warn("Spray before rain, not after, and allow at least about 4 hours to dry. About 25 mm of rain washes off roughly half of a protectant fungicide; in frequent rain, shorten the spray interval.","psu_rain"); }
+    if(pest && q.qCrop==="palm") warn("Oil palm: a motorised knapsack reaches palms up to about 7 years old, and a tractor sprayer up to about 15–17 years on flat land. Poor coverage has made bagworm outbreaks worse; taller palms are treated by trunk injection, drone or aircraft.","wood2019");
+    if(p==="bio" && q.qCrop==="palm") warn("Bt against bagworm: spray while most larvae are young, not when most are late instars or pupae. In an MPOB drone trial, Bt at about 0.6 L per acre in about 12 L of spray per acre, flown 2–3 m above the canopy, cut larvae by over 90%.","noorhazwani2017","mazmira2022");
+    if(q.qCrop==="durian" && q.qStage==="flush" && ["ins_s","ins_c"].includes(p)) warn("Durian psyllid feeds on the young flush. In Thai trials, systemic insecticides sprayed at leaf flush controlled it well even in continuous rain, without burning the leaves.","th_psyllid");
     if(q.qCrop==="chilli") warn("Chilli and vegetables are picked often: keep to the pre-harvest interval on the label. A survey of Malaysian lowland vegetable growers found many harvesting only a few days after the last spray.","abubakar2016");
     if(q.qStage==="flower") warn("Flowering: organosilicone adjuvants impaired honey bee learning in laboratory tests. Keep them out of sprays at bloom, and spray when bees are not foraging.","ciarlo2012","mullin2016");
   }

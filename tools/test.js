@@ -55,6 +55,7 @@ const check = (ok, what) => { if (!ok) { fails++; console.log('FAIL', what); } }
         ecNoStrong: !q({ qProd: 'ins_c', qForm: 'ec' }).R.some(r => ['oss', 'mso', 'coc', 'hsoc', 'lec', 'nis', 'dep'].includes(r.id)),
         odNoOil: (r => r.D.length > 0 && !r.R.some(x => ['oss', 'mso', 'coc', 'hsoc', 'lec', 'nis'].includes(x.id)))(q({ qProd: 'ins_c', qForm: 'od' })),
         gaAms: q({ qProd: 'glu' }).R.some(r => r.id === 'ams'),                  // glufosinate gets AMS
+        phosNoAdd: (r => r.R.length === 0 && r.D.length > 0)(q({ qProd: 'phos', qCrop: 'durian' })), // phosphonate: no added adjuvant, burn warning
       };
     });
     for (const [k, v] of Object.entries(choose)) check(v, `${tag} Choose rule ${k}`);

@@ -737,5 +737,13 @@
  "USA only. Buffering adjuvants (acetate- or carbonate-based) required with over-the-top dicamba to keep spray pH up and reduce vapour drift.": "僅限美國。頂噴麥草畏須使用的緩衝型助劑（醋酸鹽或碳酸鹽型），用於保持藥液 pH 偏高、減少蒸氣飄移。",
  "Spot spraying; after spraying auxins (e.g. 2,4-D) or sulfonylureas before sensitive crops.": "局部噴施；噴施生長素類（如 2,4-地）或磺醯尿素類後，再噴敏感作物之前。",
  "Auxin (2,4-D, triclopyr)": "生長素類（2,4-地、三氯比）",
- "Dissolve AMS completely before adding the herbicide.": "先將 AMS 完全溶解後再加入除草劑。"
+ "Dissolve AMS completely before adding the herbicide.": "先將 AMS 完全溶解後再加入除草劑。",
+ "Phosphonate or fosetyl-aluminium (for Phytophthora)": "亞磷酸鹽或三乙膦酸鋁（防疫黴病）",
+ "Phosphonate is acidic: do not add an acidifier, and test any other adjuvant first. Sprayed on leaves, phosphonate burned leaf tips from about 0.4% in some crops: keep to the label rate, and do not spray above about 35 °C or on stressed trees.": "亞磷酸鹽本身偏酸：不要再加酸化劑，其他助劑也要先試。葉面噴施時，有些作物在約 0.4% 起就出現葉尖灼傷：按標籤用量，氣溫高於約 35 °C 或樹勢受脅迫時不要噴。",
+ "Phosphonate with copper or foliar fertilizer is not always compatible and can burn: jar-test, spray a few plants and check them 3 days later before mixing in the tank.": "亞磷酸鹽與銅製劑或葉面肥不一定相容，還可能燒葉：先做瓶試，噴幾株，3 天后檢查，再在藥桶裡混配。",
+ "Durian Phytophthora (canker, fruit rot): trunk injection of potassium phosphonate, neutralised to pH 6.5–7 and given at leaf flush, controlled canker better than foliar sprays. Inject in the morning. Inject it with water only: no adjuvant.": "榴蓮疫黴病（潰瘍、果腐）：在抽新葉時樹幹注射中和到 pH 6.5–7 的亞磷酸鉀，防治潰瘍的效果優於葉面噴施。在早上注射。注射液只用水配：不加助劑。",
+ "Inject or drench phosphonate with water only: no adjuvant.": "注射或淋根的亞磷酸鹽只用水配：不加助劑。",
+ "Oil palm: a motorised knapsack reaches palms up to about 7 years old, and a tractor sprayer up to about 15–17 years on flat land. Poor coverage has made bagworm outbreaks worse; taller palms are treated by trunk injection, drone or aircraft.": "油棕：機動揹負式噴霧器最多隻能噴到約 7 年樹齡的棕櫚，拖拉機噴霧器在平地上可到約 15–17 年。噴霧覆蓋不良曾使袋蟲爆發更嚴重；更高的棕櫚用樹幹注射、無人機或飛機施藥。",
+ "Bt against bagworm: spray while most larvae are young, not when most are late instars or pupae. In an MPOB drone trial, Bt at about 0.6 L per acre in about 12 L of spray per acre, flown 2–3 m above the canopy, cut larvae by over 90%.": "用 Bt 防治袋蟲：要在多數幼蟲還小時噴，不要等到多數已是高齡幼蟲或蛹。在 MPOB 的無人機試驗中，每英畝約 0.6 L Bt、兌約 12 L 藥液，在樹冠上方 2–3 m 飛行噴施，幼蟲減少九成以上。",
+ "Durian psyllid feeds on the young flush. In Thai trials, systemic insecticides sprayed at leaf flush controlled it well even in continuous rain, without burning the leaves.": "榴蓮木蝨危害新抽的嫩葉。在泰國的試驗中，在抽新葉時噴施內吸性殺蟲劑，即使連續下雨也防治良好，而且沒有燒葉。"
 }
