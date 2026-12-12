@@ -1,0 +1,167 @@
+/* ---------- Choose (rule-based helper) ---------- */
+/* What are you spraying? Insecticides and fungicides first: that is where Malaysian farmers spend on adjuvants.
+   Questions marked "crop" or "pest" show only for those products, "herb" only for herbicides. */
+const HERB=["glu","gly","acc","als","ppo","hppd","aux"], INSECT=["ins_c","ins_s","mite","oil","bio"], FUNGI=["cu","fp","fs","phos"];
+const prodKind=p=>HERB.includes(p)?"herb":INSECT.includes(p)||FUNGI.includes(p)?"pest":"nutr";
+const QUESTIONS = [
+ ["qProd","What are you spraying?",[
+   {g:"Insecticides and miticides",o:[["ins_c","Contact insecticide (pyrethroid, organophosphate, carbamate)"],["ins_s","Systemic or translaminar insecticide (abamectin, emamectin, imidacloprid…)"],["mite","Miticide (for mites)"],["oil","White oil / spray oil"],["bio","Biological (Bt, Beauveria, virus)"]]},
+   {g:"Fungicides",o:[["cu","Copper fungicide"],["fp","Other protectant fungicide (mancozeb, chlorothalonil)"],["fs","Systemic fungicide (azoxystrobin, hexaconazole…)"],["phos","Phosphonate or fosetyl-aluminium (for Phytophthora)"]]},
+   {g:"Nutrition",o:[["ff","Foliar fertilizer (NPK, boron, calcium, zinc…)"],["bs","Biostimulant (seaweed, amino acids, humic or fulvic acid)"]]},
+   {g:"Herbicides",o:[["glu","Glufosinate-ammonium (GA)"],["gly","Glyphosate"],["acc","Grass herbicide (ACCase: clethodim, quizalofop…)"],["als","ALS herbicide (sulfonylurea, imidazolinone)"],["ppo","Contact PPO herbicide (fomesafen, lactofen…)"],["hppd","HPPD herbicide (mesotrione, tembotrione…)"],["aux","Hormone-type herbicide (2,4-D, triclopyr)"]]}]],
+ ["qCrop","Crop",[["durian","Durian"],["palm","Oil palm"],["chilli","Chilli and vegetables"],["paddy","Paddy (rice)"],["other","Other crop"]],"crop"],
+ ["qStage","Crop stage",[["mature","Mature, hardened leaves"],["flush","Young flush or new leaves"],["flower","Flowering"],["fruit","Young fruit"]],"crop"],
+ ["qWhere","Where is the pest or disease?",[["top","On the upper leaf surface"],["under","Under the leaves (thrips, mites, whitefly)"],["canopy","Inside a tall or dense canopy"]],"pest"],
+ ["qForm","What type of product is it? (code after the name on the label)",[["unk","Not sure"],["ec","EC, EW or ME (turns milky in water)"],["od","OD (oil dispersion)"],["part","WP, WG, SC or CS (powder, granules or particles)"],["sl","SL, SP or SG (dissolves clear)"],["built","Any type, but the label says it already contains an adjuvant"]],"pest"],
+ ["qWeed","Weed leaf surface",[["norm","Normal leaves"],["wax","Waxy or hairy (e.g. grasses, lambsquarters, tough broadleaves)"]],"herb"],
+ ["qWx","Weather / plant stress",[["ok","Good growing conditions"],["dry","Hot (above about 32 °C), dry, or plants wilting"],["humid","Hot & humid (crop injury risk)"]]],
+ ["qMix","How many products in the tank?",[["one","Just this one"],["two","Two"],["many","Three or more"]]],
+ ["qRain","Rain expected",[["no","Not within 6 hours"],["soon","Within 1–6 hours"]]],
+ ["qHard","Water hardness",[["soft","Soft (< 120 ppm CaCO₃) or unknown"],["hard","Hard (> 120 ppm) / bore-well water"]]],
+ ["qPh","Water pH",[["n","6–7 or unknown"],["alk","Above 7 (alkaline)"],["acid","Below 6 (acidic)"]]],
+ ["qDrift","Drift risk",[["low","Low"],["high","Sensitive crops, homes or water nearby"]]],
+ ["qApp","Application",[["boom","Ground boom / knapsack"],["uav","Drone (UAV), low volume"]]],
+];
+const Q_MORE=["qRain","qHard","qPh","qDrift","qApp"];   // folded under "More conditions" to keep the phone screen short
+const qOpts=opts=>opts.flatMap(o=>o.g?o.o:[o]);   // options without their groups
+const qShown=(who,p)=>!who||(who==="crop"?prodKind(p)!=="herb":prodKind(p)===who);
+const chooseState = {};
+function viewChoose(){
+  const opt=(id,o)=>`<option value="${o[0]}" ${chooseState[id]===o[0]?"selected":""}>${t(o[1])}</option>`;
+  const sel=(id,lab,opts,who)=>`<div data-who="${who||""}"><label for="${id}">${t(lab)}</label><div class="selwrap"><span class="selshow" aria-hidden="true"></span><select id="${id}">${opts.map(o=>o.g?`<optgroup label="${t(o.g)}">${o.o.map(x=>opt(id,x)).join("")}</optgroup>`:opt(id,o)).join("")}</select></div></div>`;
+  return `
+  <h2>${t("Which adjuvant? A starting point")}</h2>
+  <p class="lede">${t("Answer a few questions to see which adjuvant types usually fit, and why. This follows general extension guidance — the pesticide label always overrides it.")}${c("ndsu_water","penner2000","whitford_adj")}</p>
+  <div class="card"><div class="row">${QUESTIONS.filter(q=>!Q_MORE.includes(q[0])).map(q=>sel(...q)).join("")}</div>
+   <details class="qmore"><summary>${t("More conditions: rain, water, drift, sprayer")}<span class="small muted" id="qMoreNow"></span></summary>
+    <div class="row">${QUESTIONS.filter(q=>Q_MORE.includes(q[0])).map(q=>sel(...q)).join("")}</div></details></div>
+  <div class="card" id="choosePic"></div>
+  <div id="chooseOut"></div>`;
+}
+const STRONG=["oss","mso","coc","hsoc","lec"];
+function recommend(q){
+  const R=[], W=[], D=[];
+  const add=(id,why,refs)=>R.push({id,why,refs});
+  const warn=(s,...refs)=>W.push(t(s)+(refs.length?c(...refs):""));
+  const burn=(s,...refs)=>D.push(t(s)+c(...refs));
+  const p=q.qProd, kind=prodKind(p), herb=kind==="herb", pest=kind==="pest", fungi=FUNGI.includes(p);
+  const young=!herb&&["flush","flower","fruit"].includes(q.qStage), hot=q.qWx==="dry";
+  /* ---------- insecticides and miticides ---------- */
+  if(p==="ins_c") add("nis","Contact insecticides work only where they touch the pest: a spreader helps the spray cover the leaf, where the label allows.",["hazen2000","whitford_adj"]);
+  if(p==="ins_s") add("nis","Systemic and translaminar insecticides must get into the leaf: a spreader helps cover it, where the label allows. If the label names a penetrant or oil, use that one.",["hazen2000","whitford_adj"]);
+  if(p==="mite"){ add("nis","Mites live under the leaves, so the spray must reach there: a spreader helps cover the leaf, where the label allows.",["hazen2000"]);
+     if(q.qWhere==="under"&&!young&&!hot&&!["ec","od","built"].includes(q.qForm)) add("oss","Organosilicones carry spray into hidden places and can kill some mites by themselves, but they raise the risk of leaf burn: lowest label rate only.",["cowles2000","pnw_adj"]); }
+  if(p==="oil"){ burn("White oil already helps the spray spread and get into the leaf. Do not add organosilicone, a penetrant blend or another oil on top: together they can burn leaves.","pnw_adj","agnello2002");
+ }
+  if(p==="bio"){ add("uv","Sunlight inactivates many biologicals; a UV protectant extends activity.",["hazen2000"]);
+     warn("Keep a Bt tank between pH 4.5 and 8, and spray it within 24 hours of mixing.","dipel2010");
+     warn("A living product (such as Bt) can lose strength in the wrong mix: keep the tank pH in the range on its label, and add only adjuvants its label allows.","dipel2010"); }
+  /* ---------- fungicides ---------- */
+  if(p==="cu"){ add("dep","Copper is a protectant that sits on the leaf: a sticker helps it stay on in rain.",["deputter2016","psu_rain"]);
+     burn("Do not add an acidifier, a lecithin blend with acid, or a strong surfactant to copper. Acid water dissolves more copper, and surfactants push it into the leaf: both cause copper burn, worst on young leaves and in slow-drying weather.","johnson2013","mcgrath2022");
+     if(q.qPh==="acid") burn("Your water is acidic. A copper label warns that spray water below pH 6.5 can burn the crop: raise it to about pH 6.5–7 with a buffer, as the label says, before spraying copper.","cu_label","mcgrath2022"); }
+  if(p==="fp"){ add("dep","Mancozeb and chlorothalonil protect as a film on the leaf: a sticker helps the film survive rain.",["deputter2016","psu_rain"]);
+     warn("Do not add a super-spreader (organosilicone): it spreads the spray too thin, and more of it runs off the leaf.","ifa2013"); }
+  if(p==="fs"){ add("nis","Many systemic fungicides need no extra adjuvant: add a non-ionic surfactant only if the label asks for one.",["quadris_top","pnw_adj"]);
+     burn("Some systemic fungicide labels (for example Quadris Top, with azoxystrobin) warn that high rates of silicone or oil adjuvants can injure the crop, especially in high temperatures, and limit the adjuvant rate. Do not add organosilicone or oil unless the label allows it.","quadris_top"); }
+  if(p==="phos"){ burn("Phosphonate is acidic: do not add an acidifier, and test any other adjuvant first. Sprayed on leaves, phosphonate burned leaf tips from about 0.2–0.4% in some plants: keep to the label rate, and do not spray above about 35 °C or on stressed trees.","agrifos_label","pilbeam2000");
+     warn("Phosphonate with copper or foliar fertilizer is not always compatible and can burn: jar-test, spray a few plants and check them 3 days later before mixing in the tank.","agrifos_label");
+     if(q.qCrop==="durian") warn("Durian Phytophthora (canker, fruit rot): trunk injection of potassium phosphonate, neutralised to pH 6.5–7 and given at leaf flush, controlled canker better than foliar sprays. Inject in the morning. Inject it with water only: no adjuvant.","guest2004","diczbalis2004","agrifos_label");
+     else warn("Inject phosphonate with water only: no adjuvant. For a soil drench, follow the label.","agrifos_label"); }
+  /* ---------- nutrition ---------- */
+  if(p==="ff"){ add("hum","Nutrients enter the leaf only while the spray is wet: a humectant keeps it wet for longer.",["ifa2013"]);
+     add("nis","A mild surfactant helps the spray wet the leaf; nutrient sprays with an adjuvant work better than without.",["ifa2013"]);
+     burn("Organosilicones with foliar fertilizer often caused leaf burn in studies. If you use one at all, use less of it and lower the nutrient dose.","ifa2013");
+     warn("Spray when it is cool and humid, not in the midday heat: heat dries the spray, stops uptake and leaves strong salts that burn leaves.","ifa2013");
+     if(q.qMix!=="one") warn("Calcium fertilizers form a sludge with sulfate or phosphate fertilizers (calcium nitrate + potassium sulfate makes gypsum): do not mix them in one tank.","ucanr_ppt","ucanr_precip"); }
+  if(p==="bs"){ warn("Biostimulants (seaweed, amino acids, humic and fulvic acids) help the plant cope with stress; they are not fertilizers or adjuvants, and results vary from farm to farm.","dujardin2015","li2022");
+     warn("We found no study showing that seaweed or amino acids make a pesticide stronger or work as a spreader. Follow the product label."); }
+  /* ---------- herbicides ---------- */
+  if(p==="gly"){ add("ams","Sulfate binds Ca²⁺/Mg²⁺ that otherwise tie up glyphosate; ammonium increases uptake.",["thelen1995","nalewaja1993","ndsu_water"]);
+     add("nis","Only if your glyphosate product has no built-in surfactant (check the label: 'fully loaded' products need none).",["ndsu_water"]);
+     warn("Muddy water makes glyphosate weaker (it sticks to clay and other particles): use clean water.","whitford_water"); }
+  if(p==="glu"){ add("ams","AMS is widely recommended with glufosinate and helps in hard water.",["ndsu_water","unl_ams","whitford_water"]); warn("Glufosinate kills only where it touches: use medium droplets and cover the weeds well.","ndsu_water"); }
+  if(p==="acc"){ if(hot) add("mso","An oil adjuvant goes with ACCase grass herbicides. MSO gives better uptake through the thick cuticles of drought-stressed grasses.",["ndsu_water","penner2000"]);
+     else add("coc","An oil adjuvant (COC or MSO) is the usual partner for ACCase grass herbicides; COC is the milder one.",["ndsu_water","penner2000"]);
+     if(q.qHard==="hard") add("ams","In hard water, some grass herbicide labels also allow AMS or UAN: add it only if your label says so.",["whitford_water"]); }
+  if(p==="als"){ if(q.qWeed==="wax"||hot) add("mso","Oil adjuvants (MSO/COC) increase uptake on tough or stressed weeds where the label allows.",["ndsu_water","penner2000"]);
+     else add("nis","Many sulfonylureas are labelled with NIS, often with UAN or AMS.",["ndsu_water"]);
+     add("uan","Ammonium nitrogen (UAN or AMS) commonly improves ALS herbicide activity where allowed.",["ndsu_water","penner2000"]);
+     if(q.qPh==="acid") warn("Sulfonylureas (for example metsulfuron) work best in water at about pH 7–8. In acidic water they dissolve less and break down faster: do not acidify.","whitford_water","whitford_adj"); }
+  if(p==="hppd"){ add("coc","Mesotrione labels name COC (or NIS) plus UAN or AMS, and several say not to use MSO; tembotrione names MSO. Follow your product's label.",["ndsu_water"]); add("uan","UAN or AMS with the adjuvant boosts activity.",["ndsu_water","penner2000"]); }
+  if(p==="ppo"){ add(q.qWx==="humid"?"nis":"coc","Contact PPO herbicides are used with the adjuvant on their label (COC, MSO or NIS). In hot, humid weather the milder NIS lowers the risk of crop burn.",["ndsu_water"]); warn("Contact products need coverage: avoid very coarse droplets.","ndsu_water"); }
+  if(p==="aux"){ add("nis","Amine (salt) formulations are often used with NIS; ester formulations usually need none.",["ndsu_water"]);
+     add("dra","Hormone-type herbicides injure sensitive neighbouring crops; use drift reduction (and DRAs where the label requires them).",["hilz2013"]);
+     warn("Clean the tank thoroughly afterwards — hormone-type herbicide residues injure sensitive crops.","ndsu_water"); }
+  if(herb){
+    // hormone-type herbicides (synthetic auxins such as 2,4-D): labels name NIS or no adjuvant, and no cited source shows organosilicone helps them
+    if(q.qWeed==="wax" && p!=="aux" && !R.some(r=>r.id==="oss")) add("oss","Organosilicone wets hairy or waxy leaves that other surfactants cannot (check the label allows it).",["knoche1994"]);
+    // the rain-fastness study (field1988) is on glyphosate: do not extend it to other herbicides
+    if(q.qRain==="soon" && p==="gly" && !R.some(r=>r.id==="oss")) add("oss","Organosilicone carries the spray into the leaf pores. In one study it cut glyphosate's rain-free time to 2 hours or less, from up to 10 hours (check the label allows it).",["field1988"]);
+    if(q.qRain==="soon") warn("Follow the rain-free time on the label. If rain is likely sooner, wait and spray later: an adjuvant does not make a spray rainproof.");
+    if(q.qHard==="hard" && !R.some(r=>r.id==="ams") && p!=="aux") add("wc","Hard water antagonises weak-acid pesticides; condition it first.",["whitford_water","thelen1995"]);
+    if(q.qWx==="humid" && R.some(r=>r.id==="mso")) warn("MSO in hot weather raises the risk of crop injury.","ndsu_water");
+  }
+  /* ---------- insecticides, fungicides and nutrition: water, coverage, crop ---------- */
+  if(!herb){
+    if(q.qPh==="alk" && ["ins_c","ins_s","mite"].includes(p)) add("ph","Alkaline water breaks down some insecticides, especially organophosphates and carbamates: at pH 8, malathion loses half its strength in about 19 hours and carbaryl in 2–3 days. Many others are stable. Adjust the pH only if your product is one of these or its label gives a pH range, and then only into that range.",["missouri_ph","whitford_water"]);
+    if(q.qPh==="alk" && ["fp","fs"].includes(p)) add("ph","If the label gives a pH range, buffer alkaline water into it, to slow alkaline hydrolysis. If it gives none, leave the pH alone.",["whitford_water","mcmullan2000"]);
+    if(pest && q.qWhere==="under") warn("Pests and disease under the leaves are hit only where spray lands: aim the spray at the undersides and use enough water. An adjuvant does not replace coverage.","whitford_adj");
+    if(pest && (q.qWhere==="canopy"||["durian","palm"].includes(q.qCrop))) warn("Tall trees and dense canopies: coverage depends on the sprayer, the nozzle and the water volume. An adjuvant cannot fix poor coverage.","whitford_adj");
+    if(q.qRain==="soon" && (fungi||INSECT.includes(p))){ if(fungi && p!=="fs" && p!=="phos") add("dep","A sticker helps a protectant stay on the leaf in rain.",["deputter2016","psu_rain"]);
+       warn("Spray before rain, not after. Follow the rain-free time on the label; if it gives none, allow at least about 4 hours to dry. About 25 mm of rain washes off roughly half of a protectant fungicide; in frequent rain, shorten the spray interval.","psu_rain"); }
+    if(pest && q.qCrop==="palm") warn("Oil palm: a motorised knapsack reaches palms up to about 7 years old, and a tractor sprayer up to about 15–17 years on flat land. Poor coverage has made bagworm outbreaks worse; taller palms are treated by trunk injection, drone or aircraft.","wood2019","mazmira2022");
+    if(p==="bio" && q.qCrop==="palm") warn("Bt against bagworm: spray while most larvae are young, not when most are late instars or pupae. In an MPOB drone trial, Bt at about 0.6 L per acre in about 12 L of spray per acre, flown 2–3 m above the canopy, cut larvae by over 90%.","noorhazwani2017","mazmira2022");
+    if(q.qCrop==="durian" && q.qStage==="flush" && ["ins_s","ins_c"].includes(p)) warn("Durian psyllid feeds on the young flush. In Thai trials, systemic insecticides sprayed at leaf flush controlled it well even in continuous rain, without burning the leaves.","th_psyllid");
+    if(q.qCrop==="chilli") warn("Chilli and vegetables are picked often: keep to the pre-harvest interval on the label. A survey of Malaysian lowland vegetable growers found many harvesting only a few days after the last spray.","abubakar2016");
+    if(q.qStage==="flower") warn("Flowering: organosilicone adjuvants impaired honey bee learning in laboratory tests. Keep them out of sprays at bloom, and spray when bees are not foraging.","ciarlo2012","mullin2016");
+  }
+  /* ---------- leaf burn: these remove strong adjuvants from the list ---------- */
+  const dropStrong=()=>{ for(let i=R.length-1;i>=0;i--) if(STRONG.includes(R[i].id)) R.splice(i,1); };
+  if(pest && p!=="oil" && (q.qForm==="ec"||q.qForm==="built")){ burn("Your product already carries its own solvents or surfactants (an EC, or the label says so). Adding organosilicone or oil on top stacks penetrants and raises the risk of leaf burn: add no extra activator unless the label asks for it.","whitford_adj","pnw_adj","quadris_top");
+     const hadDep=R.some(r=>r.id==="dep");
+     for(let i=R.length-1;i>=0;i--) if([...STRONG,"nis",...(q.qForm==="ec"?["dep"]:[])].includes(R[i].id)) R.splice(i,1);
+     if(q.qForm==="ec" && hadDep) warn("A sticker gives no benefit to an EC.","pnw_adj"); }
+  if(pest && p!=="oil" && q.qForm==="od"){ burn("An OD product is already oil-based: the active ingredient is carried in oil. Do not add crop oil, MSO, white oil or organosilicone on top unless the label asks for it: stacked oils and penetrants raise the risk of leaf burn.","cipac_codes","pnw_adj");
+     for(let i=R.length-1;i>=0;i--) if([...STRONG,"nis"].includes(R[i].id)) R.splice(i,1); }
+  if(young){ burn("Young flush, flowers and young fruit burn easily. Leave out strong adjuvants (organosilicone, oils, penetrant blends), or use the lowest label rate, and try the mix on a few plants first.","johnson2013","mcgrath2022","cu_label","pnw_adj","uconn_oil"); dropStrong(); }
+  if(!herb && hot){ burn("Hot weather or wilting plants: oils and strong adjuvants burn leaves more. Do not spray oils above about 32 °C or on drought-stressed plants; spray in the cool part of the day.","uconn_oil","quadris_top","mcgrath2022"); dropStrong(); }
+  /* ---------- everything ---------- */
+  if(q.qPh==="alk" && R.some(r=>r.id==="oss") && !R.some(r=>r.id==="ph")) warn("Organosilicones break down in strongly alkaline or acidic water: mix and spray promptly.","knoche1994");
+  if(R.some(r=>r.id==="ph") && R.some(r=>r.id==="oss")) warn("An acidifier and organosilicone work against each other: organosilicone breaks down in acidic water and lasts best at about pH 6–8. Bring the water only to about pH 6–7, then mix and spray promptly.","knoche1994");
+  if((hot || q.qApp==="uav") && p!=="oil") add("hum","Humectants slow droplet drying in hot, dry air or with the fine droplets of low-volume drone spraying.",["hazen2000","wang2019"]);
+  if(q.qDrift==="high" && !R.some(r=>r.id==="dra")) add("dra","Increases droplet size and cuts driftable fines; choose a nozzle that works with it.",["hilz2013","epa_drt"]);
+  if(q.qApp==="uav") warn("Drone sprays use very low volumes; deposition depends strongly on volume and droplet size. Use products the label allows for aerial/UAV application.","wang2019");
+  if(q.qCrop==="paddy" && !herb) warn("Paddy: in a survey of 20 farmers in Kelantan, each used 4–12 liquid products, often several on the same day. Mix only what the labels allow.","wong2025");
+  if(q.qMix==="many") warn("The more products in one tank, the higher the risk that they will not mix (sludge) or will harm the crop. Jar-test first and add one product at a time.","vt_bse351","dipel2010");
+  /* final safety filter, after every rule above has added what it adds: white oil and phosphonate take no
+     extra adjuvant (white oil is itself a spreader-penetrant; phosphonate: test any adjuvant first), so the
+     weather and drift rules must not put one back */
+  if(p==="oil"||p==="phos"){ R.length=0; if(q.qDrift==="high") warn("To cut drift, use larger droplets (nozzle and pressure) and spray in calm weather. Add a drift agent only if the product label allows it.","epa_drt","hilz2013"); }
+  const seen=new Set(); const uniq=R.filter(r=>!seen.has(r.id)&&seen.add(r.id));
+  return {R:uniq,W,D};
+}
+function renderChoose(){
+  const q={}; $$("#view-choose select").forEach(s=>{ q[s.id]=s.value; chooseState[s.id]=s.value; });
+  $$("#view-choose [data-who]").forEach(d=>d.hidden=!qShown(d.dataset.who,q.qProd));
+  $$("#view-choose .selwrap").forEach(w=>{ const s=w.querySelector("select"); w.firstChild.textContent=s.options[s.selectedIndex].text; });
+  $("#qMoreNow").textContent=Q_MORE.map(id=>{ const s=$("#"+id); return s.options[s.selectedIndex].text; }).join(" · ");
+  const {R,W,D}=recommend(q);
+  $("#choosePic").innerHTML=chooseRecipe(q,R,D);
+  const T=id=>TYPES.find(x=>x.id===id);
+  const go=(id,lab)=>`<a class="more" href="#mix" data-to="${id}">${t(lab)} ›</a>`;
+  $("#chooseOut").innerHTML =
+      (D.length?`<h3>${t("Risk of leaf burn")}</h3>`+D.map(w=>`<div class="warnbox">${w}</div>`).join("")+go("burn","Why strong adjuvants burn leaves"):"")
+    + `<h3${D.length?' style="margin-top:14px"':""}>${t("Usually fits")}</h3>`
+    + (R.length>1?`<p class="small muted">${t("Use each of these only if your product label allows it. You do not have to add them all.")}</p>`:"")
+    + (R.length?R.map((r,i)=>`<div class="rec"><h4>${i+1}. ${t(T(r.id).name)}</h4><div class="small">${t(r.why)} ${c(...r.refs)}</div>
+    <div class="small muted">${t("Typical rate")}: ${t(T(r.id).rate)} · <a href="#" data-go="${r.id}">${t("details")}</a></div></div>`).join("")
+      :`<div class="okbox">${t("No extra adjuvant: use the product as its label says.")}</div>`)
+    + (W.length?`<h3 style="margin-top:14px">${t("Watch out")}</h3>`+W.map(w=>`<div class="cautionbox">${w}</div>`).join(""):"")
+    + (q.qProd==="oil"?go("whiteoil","White oil with other adjuvants"):"")
+    + (prodKind(q.qProd)==="pest"&&["ec","od","built"].includes(q.qForm)?go("builtin","When the product already contains an adjuvant"):"")
+    + (q.qMix==="many"?go("cocktail","Mixing many products in one tank"):"")
+    + `<div class="note">${t("Read the label first. If the label names an adjuvant type or rate, that is what to use.")}</div>`;
+  annotate($("#chooseOut"));
+}
+

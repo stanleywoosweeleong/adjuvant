@@ -1,9 +1,23 @@
 """Build index.html from src/app.html, inlining translations from i18n/<lang>.json.
 Run after every edit:  python3 tools/build.py
-Keys are the English strings passed to t() in src/app.html. tools/extract.js lists them."""
+src/app.html is the page; each line /*@include <file>*/ in it is replaced by src/<file> (src/styles.css, src/js/*.js),
+in order, so the app still ships as one self-contained index.html with one <script>.
+Keys are the English strings passed to t() in the source. tools/extract.js lists them."""
 import json, os, re, sys
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 src = open(os.path.join(ROOT, 'src', 'app.html'), encoding='utf-8').read()
+def include(m):
+    f = os.path.join(ROOT, 'src', m.group(1))
+    if not os.path.isfile(f): sys.exit(f'src/app.html includes {m.group(1)}, which does not exist')
+    s = open(f, encoding='utf-8').read()
+    if '/*@include' in s: sys.exit(f'src/{m.group(1)}: includes work only in src/app.html')
+    return s if s.endswith('\n') else s + '\n'
+INC = re.findall(r'^[ \t]*/\*@include (\S+)\*/$', src, flags=re.M)
+# every source file is included exactly once: a file left out would silently drop from the app
+have = ['styles.css'] + sorted('js/' + f for f in os.listdir(os.path.join(ROOT, 'src', 'js')) if f.endswith('.js'))
+for f in have:
+    if INC.count(f) != 1: sys.exit(f'src/{f} is included {INC.count(f)} times in src/app.html (must be once)')
+src = re.sub(r'^[ \t]*/\*@include (\S+)\*/\n', include, src, flags=re.M)
 keys = json.load(open(os.path.join(ROOT, 'i18n', 'keys.json'), encoding='utf-8')) if os.path.exists(os.path.join(ROOT, 'i18n', 'keys.json')) else []
 data, problems = {}, []
 for lang in ['zh-Hans', 'zh-Hant', 'ms']:
