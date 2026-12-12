@@ -2104,7 +2104,7 @@ function recommend(q){
   }
   /* ---------- insecticides, fungicides and nutrition: water, coverage, crop ---------- */
   if(!herb){
-    if(q.qPh==="alk" && ["ins_c","ins_s","mite"].includes(p)) add("ph","Alkaline water breaks down many insecticides: at pH 8, malathion loses half its strength in about 19 hours and carbaryl in 2–3 days. Bring the water to the pH range on the label.",["missouri_ph","whitford_water"]);
+    if(q.qPh==="alk" && ["ins_c","ins_s","mite"].includes(p)) add("ph","Alkaline water breaks down some insecticides, especially organophosphates and carbamates: at pH 8, malathion loses half its strength in about 19 hours and carbaryl in 2–3 days. Bring the water to the pH range on the label.",["missouri_ph","whitford_water"]);
     if(q.qPh==="alk" && ["fp","fs"].includes(p)) add("ph","Buffer alkaline water to the pH range the label states, to slow alkaline hydrolysis.",["whitford_water","mcmullan2000"]);
     if(pest && q.qWhere==="under") warn("Pests and disease under the leaves are hit only where spray lands: aim the spray at the undersides and use enough water. An adjuvant does not replace coverage.","whitford_adj");
     if(pest && (q.qWhere==="canopy"||["durian","palm"].includes(q.qCrop))) warn("Tall trees and dense canopies: coverage depends on the sprayer, the nozzle and the water volume. An adjuvant cannot fix poor coverage.","whitford_adj");
@@ -2351,7 +2351,7 @@ const FIRST_LAST = {
       ["dra","After the suspensions and emulsions, and before EC, OD and SL. Pumps break the polymers apart, so keep the pumping short. For the same reason many drift-agent labels say to add it last: then do that.",["cornell_psep","ppp122","vt_bse351","hilz2013"]],
       "EC, OD and SL."],
  last:[["nis","Adjuvants go in after the pesticides. Surfactants foam when agitated, so adding them late keeps foam down.",["cornell_psep","psu_mix","vt_bse351","whitford_adj"]],
-       ["oss","A surfactant too: add near the end, then spray promptly, since it breaks down outside pH 6–8.",["knoche1994"]],
+       ["oss","A surfactant too: add near the end, then spray promptly, since it breaks down in acidic or strongly alkaline water.",["knoche1994"]],
        ["coc","Add it near the end, after the pesticides. Oil added early can coat dry particles so they do not disperse.",["ppp122","whitford_adj","mcmullan2000"]],
        ["dep","Usually added at the end, once the pesticides are fully mixed in.",["mcmullan2000"]],
        ["ff","The last product into the tank, after the adjuvants, when water is the carrier. If a liquid fertilizer such as UAN is the carrier, it goes in first instead.",["cornell_psep"],"Foliar fertilizer and micronutrients"],
@@ -2421,7 +2421,7 @@ function mythUlv(){ return `<details class="card myth">
    many-product mixes. The Choose tab's warnings link here (data-to) instead of repeating them. */
 const SAFE_MIX=[
  {id:"burn",h:"Leaf burn from strong adjuvants",
-  lede:["A strong adjuvant does not only push the pesticide into the pest or the disease: it pushes it into the crop too. A product that is safe on its own can burn leaves, flowers or young fruit once a strong adjuvant is added.",["pnw_adj"]],
+  lede:["A strong adjuvant does not only push the pesticide into the pest or the disease: it pushes it into the crop too. A product that is safe on its own can burn leaves, flowers or young fruit once a strong adjuvant is added.",["whitford_adj","pnw_adj"]],
   more:[
    {kind:"warn",h:"Most likely to burn",items:[
     ["Organosilicone (super-spreader) above 0.1%: it carries chemicals in through the leaf pores (stomata) and often damages the leaf.",["pnw_adj"]],
@@ -2438,43 +2438,43 @@ const SAFE_MIX=[
     ["Stay at or below the label rate, and do not spray in the heat of the day or on stressed or wilting plants.",["pnw_adj","uconn_oil","quadris_top"]],
     ["Try a new mix on a few plants before spraying the whole crop. A jar test shows sludge and separation, not leaf burn.",["uconn_oil","dipel2010"]]]}]},
  {id:"builtin",h:"When the product already contains an adjuvant",
-  lede:["Many products already carry their own adjuvants. Adding another activator on top stacks them: little extra benefit, and more risk of burn.",["pnw_adj"]],
+  lede:["Many products already carry their own adjuvants. Adding another activator on top stacks them: little extra benefit, and more risk of burn.",["whitford_adj"]],
   more:[
    {kind:"note",h:"Products that already work like an adjuvant",items:[
     ["<b>EC (emulsifiable concentrate, turns milky in water):</b> its solvents and emulsifiers already carry it into the leaf. Tank adjuvants are meant to complement these, not repeat them, and a sticker gives no benefit to an EC.",["pnw_adj"]],
-    ["<b>OD (oil dispersion):</b> the active ingredient is carried in oil, so adding crop oil, MSO or white oil stacks oil on oil.",["cipac_codes","pnw_adj"]],
+    ["<b>OD (oil dispersion):</b> the active ingredient is already carried in oil. Add more oil only if the label says so.",["cipac_codes","whitford_adj"]],
     ["<b>Crop oil concentrate (COC)</b> is already oil plus about 15–20% surfactant, and <b>white oil</b> is itself a spreader and penetrant.",["pnw_adj","agnello2002"]],
     ["<b>Ready-made blends</b>, such as organosilicone + methylated seed oil, are already two activators in one bottle.",["pnw_adj"]],
     ["<b>Some foliar fertilizers and biostimulant blends</b> already contain surfactants, lecithin or humectants.",["ifa2013"]],
-    ["<b>Glyphosate with a built-in surfactant</b> ('fully loaded') needs none added.",["curran1999"]]]},
+    ["<b>Glyphosate with a built-in surfactant</b> ('fully loaded') already has surfactant. Add more only if the label says so.",["curran1999","ndsu_water"]]]},
    {kind:"ok",h:"What to do",items:[
     ["Read the label. If it says no adjuvant is needed, or names one, follow it.",["pnw_adj"]],
-    ["If the label is silent, start with no extra activator, or the mildest one at the lowest rate, and try it on a few plants first.",["pnw_adj","uconn_oil"]]]}]},
+    ["If the label is silent, it is safest to start with no extra activator, or the mildest one at the lowest rate, and to test the mix on a small area first.",["whitford_adj"]]]}]},
  {id:"whiteoil",h:"White oil with other adjuvants",
   lede:["White oil is itself a spray oil, so any adjuvant added on top stacks with it.",["pnw_adj"]],go:"woil",
   more:[
    {kind:"warn",h:"Adding another adjuvant to white oil",items:[
-    ["Organosilicone, a non-ionic surfactant, MSO or a penetrant blend on top of white oil stacks two penetrants. Oils and strong surfactants both damage the leaf wax, so the risk of burn rises. No trial has measured this exact mix: if you must, use the lowest rates and try it on a few plants first.",["pnw_adj"]],
-    ["Adding white oil to an EC insecticide does the same: the EC already carries its own solvents.",["pnw_adj"]]]},
+    ["Organosilicone, a non-ionic surfactant, MSO or a penetrant blend on top of white oil stacks two penetrants. Oils and strong surfactants both soften or damage the leaf wax, so the risk of burn rises. We found no trial on this exact mix: if you must, use the lowest rates and try it on a few plants first.",["pnw_adj","whitford_adj"]],
+    ["Adding white oil to an EC insecticide does the same: the EC already carries its own solvents.",["agnello2002"]]]},
    {kind:"myth",h:"Never",items:[
     ["Never with sulfur, and not within 2 weeks of a sulfur spray (longer for some plants).",["uconn_oil"]],
     ["Not above about 32 °C, and not on drought-stressed plants: they burn more easily.",["uconn_oil","agnello2002"]]]},
    {kind:"ok",h:"Using it",items:[
-    ["Use the label rate, and check the pesticide's own label: some fungicide labels warn against oil adjuvants.",["quadris_top"]]]}]},
+    ["Use the label rate, and check the pesticide's own label: some fungicide labels warn against high rates of oil or silicone adjuvants.",["quadris_top"]]]}]},
  {id:"cocktail",h:"Mixing many products in one tank",
-  lede:["Many farmers put several products in one tank. In a Kelantan rice survey each farmer used 4–12 liquid products, several sprayed on the same day. In Southeast Asia, farmers advised by pesticide shops used far more pesticide than others.",["wong2025","schreinemachers2017"]],
+  lede:["Many farmers put several products in one tank. In a survey of 20 rice farmers in Kelantan, each used 4–12 liquid products in a season, often several on the same day. In Southeast Asia, farmers advised by pesticide shops used far more pesticide than others.",["wong2025","schreinemachers2017"]],
   more:[
    {kind:"warn",h:"What goes wrong",items:[
-    ["<b>Physical:</b> sludge, gel, layers and blocked nozzles. The more products, the more chance of trouble.",["purdue_mix"]],
-    ["<b>Chemical:</b> fertilizers and acidifiers change the pH; alkaline water breaks down many insecticides; copper burns more in acid water; calcium forms sludge with sulfate or phosphate; Bt loses activity outside pH 4.5–8.",["missouri_ph","mcgrath2022","ucanr_ppt","dipel2010"]],
-    ["<b>On the crop:</b> products can work against each other, and leaf burn becomes more likely. Many products, foliar fertilizers included, already contain adjuvants, so adding more can cause extra burn. Several EC products plus an adjuvant pile up surfactants.",["purdue_mix","ifa2013","pnw_adj"]]]},
+    ["<b>Physical:</b> sludge, gel, layers and blocked nozzles. The more products, the more chance of trouble.",["vt_bse351","purdue_mix"]],
+    ["<b>Chemical:</b> fertilizers and acidifiers change the pH; alkaline water breaks down some insecticides; copper burns more in acid water; calcium forms sludge with sulfate or phosphate; keep Bt mixes at pH 4.5–8.",["missouri_ph","mcgrath2022","ucanr_ppt","ucanr_precip","dipel2010"]],
+    ["<b>On the crop:</b> products can work against each other, and leaf burn becomes more likely. Many products, foliar fertilizers included, already contain adjuvants, so adding more can cause extra burn. Several EC products plus an adjuvant pile up surfactants.",["whitford_adj","purdue_mix","ifa2013","pnw_adj"]]]},
    {kind:"ok",h:"Safe habits",items:[
     ["Mix products only when every label allows it; otherwise spray them separately.",["whitford_adj"]],
     ["Use as few products as possible. Jar-test first, then add one product at a time with the tank at least half full of water and the agitator running.",["purdue_mix","dipel2010","whitford_adj"]],
     ["Mix only what you will spray the same day.",["dipel2010"]]]},
    {kind:"myth",h:"Pairs that do not go together",items:[
-    ["<b>Only one oil or solvent carrier per tank:</b> an EC, an OD, white oil or crop oil. Two of them stack oils and solvents and raise the risk of leaf burn.",["pnw_adj"]],
-    ["<b>An acidifier and organosilicone</b> work against each other: organosilicone breaks down outside about pH 6–8.",["knoche1994"]]]}]},
+    ["<b>Each oil-based product adds oil and solvent:</b> an EC, an OD, white oil or crop oil. Combine them only if the labels allow it, and test on a few plants first.",["agnello2002","whitford_adj"]],
+    ["<b>An acidifier and organosilicone</b> work against each other: organosilicone breaks down in acidic water.",["knoche1994"]]]}]},
 ];
 /* Mixing safety cards: one picture each */
 const bot=(x,y,sc,f,st,lab="")=>`<g transform="translate(${x} ${y}) scale(${sc})"><path d="${BOTTLE}" fill="var(${f})" stroke="var(${st})" stroke-width="${(2.5/sc).toFixed(1)}"/><rect x="28" y="8" width="24" height="7" rx="2" fill="var(${st})"/>${lab?`<text x="40" y="56" text-anchor="middle" font-size="${lab.length>3?12:15}" font-weight="800" fill="var(${st==="--amber"?"--amber-ink":st})">${lab}</text>`:""}</g>`;
@@ -2554,7 +2554,7 @@ function jarStepSVG(k){
   }
   if(k===2){   // one product at a time, in tank order; cap and turn over 10 times after each
     s+=`<g class="an-tip">${jarBody(cx,y0,w,h,liquid(cx,y0,w,h,y0+44,"var(--accent)",.3),true)}</g>`;
-    s+=`<text x="${cx}" y="${y0-22}" text-anchor="middle" font-size="18" font-weight="800" fill="var(--ink)">↻ ×10</text>`;
+    s+=`<text x="${cx}" y="${y0-22}" text-anchor="middle" font-size="18" font-weight="800" fill="var(--ink)">↻</text>`;
     [[40,"--amber-soft","--amber"],[78,"--accent-soft","--accent"],[116,"--drop-soft","--drop"]].forEach(([x,f,st],i)=>{
       s+=bot(x-20,70,.5,f,st)+`<text x="${x}" y="${70+54}" text-anchor="middle" font-size="14" font-weight="800" fill="var(--ink)">${i+1}</text>`;
       s+=`<circle cx="${x}" cy="62" r="5" fill="var(--accent)" class="an-pop" style="animation-delay:${i*.5}s"/>`; });
@@ -2619,12 +2619,12 @@ function viewMix(){
    <ol class="small jarlist">
     <li>${t("Use a clear 1 L glass jar with a lid and the same water (or fertilizer carrier) you will spray.")}</li>
     <li>${t("Add the carrier in proportion to the spray volume, and scale every product the same way.")}</li>
-    <li>${t("Add each product in proportion, in the tank order above; cap and invert 10 times after each.")}</li>
+    <li>${t("Add each product in proportion, in the tank order above; cap and turn the jar over several times after each.")}</li>
     <li>${t("Let stand 15–30 minutes. Look for flakes, gel, oily layers, sludge or heat.")}</li>
-    <li>${t("If it separates but remixes easily with shaking, agitation may be enough; if it gels or clumps, try a compatibility agent or do not mix.")}</li>
+    <li>${t("If it separates, clumps or gels, start again with a compatibility agent, or do not mix these products.")}</li>
    </ol>
    ${jarLooks()}
-   <p class="small muted">${c("whitford_adj","mcmullan2000")}</p>
+   <p class="small muted">${c("whitford_adj","dipel2010","vt_bse351","mcmullan2000")}</p>
   </details>
   ${safeCards()}
   <a class="card mythlink" href="#overview" data-to="myths"><b>${t("Common myths")}</b><span class="small muted">${t("Organosilicone as fertilizer, dish soap, lecithin as plant food, drone spraying as ULV: see the Overview")}</span><span class="go" aria-hidden="true">›</span></a>
