@@ -375,7 +375,7 @@ details.card.fold>summary{min-height:44px}details.card.fold[open]>summary{margin
 "use strict";
 /* ============================== LANGUAGE ==============================
    English text is the key. Translations live in i18n/<lang>.json and are inlined
-   below by tools/build_i18n.py. Reference entries (REFS) stay in their original language. */
+   below by tools/build.py. Reference entries (REFS) stay in their original language. */
 const I18N = /*I18N*/{}/*/I18N*/;
 const LANGS = {"en":"English","zh-Hans":"简体中文","zh-Hant":"繁體中文","ms":"Bahasa Melayu"};
 const LANGS_SHORT = {"en":"EN","zh-Hans":"简","zh-Hant":"繁","ms":"BM"};
@@ -619,7 +619,7 @@ const TYPES = [
   short:"10–20 g per litre",
   rate:"10–20 g per litre of spray (1–2% w/v), or as calculated from a water test.",
   use:"Mainly herbicides: glufosinate-ammonium (GA) and glyphosate first; also 2,4-D amine and many ALS and HPPD products where the label allows.",
-  caution:"Must be dissolved first, before the herbicide. Not compatible with some dicamba labels (raises volatility). Can corrode and add dust; use spray grade only.",
+  caution:"Dissolve it completely before the liquid herbicide goes in. Not compatible with some dicamba labels (raises volatility). Can corrode and add dust; use spray grade only.",
   refs:["thelen1995","nalewaja1993","ndsu_water","purdue_ams","unl_ams"]},
  {id:"uan",ic:"UAN",cls:"act",name:"Urea ammonium nitrate (UAN 28% / 32%)",
   what:"Liquid nitrogen fertilizer used as an adjuvant.",
@@ -1205,10 +1205,11 @@ function recommend(q){
   }
   /* ---------- leaf burn: these remove strong adjuvants from the list ---------- */
   const dropStrong=()=>{ for(let i=R.length-1;i>=0;i--) if(STRONG.includes(R[i].id)) R.splice(i,1); };
-  if(pest && (q.qForm==="ec"||q.qForm==="built")){ burn("Your product already carries its own solvents or surfactants (an EC, or the label says so). Adding organosilicone or oil on top stacks penetrants and raises the risk of leaf burn: add no extra activator unless the label asks for it.","pnw_adj","quadris_top");
+  if(pest && p!=="oil" && (q.qForm==="ec"||q.qForm==="built")){ burn("Your product already carries its own solvents or surfactants (an EC, or the label says so). Adding organosilicone or oil on top stacks penetrants and raises the risk of leaf burn: add no extra activator unless the label asks for it.","pnw_adj","quadris_top");
+     const hadDep=R.some(r=>r.id==="dep");
      for(let i=R.length-1;i>=0;i--) if([...STRONG,"nis",...(q.qForm==="ec"?["dep"]:[])].includes(R[i].id)) R.splice(i,1);
-     if(q.qForm==="ec") warn("A sticker gives no benefit to an EC.","pnw_adj"); }
-  if(pest && q.qForm==="od"){ burn("An OD product is already oil-based: the active ingredient is carried in oil. Do not add crop oil, MSO, white oil or organosilicone on top unless the label asks for it: stacked oils and penetrants raise the risk of leaf burn.","cipac_codes","pnw_adj");
+     if(q.qForm==="ec" && hadDep) warn("A sticker gives no benefit to an EC.","pnw_adj"); }
+  if(pest && p!=="oil" && q.qForm==="od"){ burn("An OD product is already oil-based: the active ingredient is carried in oil. Do not add crop oil, MSO, white oil or organosilicone on top unless the label asks for it: stacked oils and penetrants raise the risk of leaf burn.","cipac_codes","pnw_adj");
      for(let i=R.length-1;i>=0;i--) if([...STRONG,"nis"].includes(R[i].id)) R.splice(i,1); }
   if(young){ burn("Young flush, flowers and young fruit burn easily. Leave out strong adjuvants (organosilicone, oils, penetrant blends), or use the lowest label rate, and try the mix on a few plants first.","johnson2013","mcgrath2022","pnw_adj","uconn_oil"); dropStrong(); }
   if(!herb && hot){ burn("Hot weather or wilting plants: oils and strong adjuvants burn leaves more. Do not spray oils above about 32 °C or on drought-stressed plants; spray in the cool part of the day.","uconn_oil","quadris_top","mcgrath2022"); dropStrong(); }
@@ -1330,13 +1331,13 @@ function renderWater(){
   $("#rhoChart").innerHTML=rhoChart(tc);
   ["#hardOut","#rhoOut","#densOut"].forEach(id=>{ const el=$(id); delete el.dataset.ab; annotate(el); });
   const car=$("#dCarrier").value; $("#dCustom").disabled=car!=="custom";
-  const sgC=car==="custom"?(parseFloat($("#dCustom").value)||1):parseFloat(car);
-  const pct=Math.min(100,v("dPct"))/100, sgP=parseFloat($("#dSG").value)||1, flow=v("dFlow");
+  const sgC=car==="custom"?Math.max(0.5,parseFloat($("#dCustom").value)||1):parseFloat(car);
+  const pct=Math.min(100,v("dPct"))/100, sgP=Math.max(0.5,parseFloat($("#dSG").value)||1), flow=v("dFlow");
   const sg=sgC*(1-pct)+sgP*pct; const f=Math.sqrt(sg);
   $("#densOut").innerHTML=`<div class="out"><div class="row">
    <div><span class="small">${t("Mix specific gravity")}</span><b class="big">${sg.toFixed(3)}</b><span class="small">${t("{d} kg/L at {tc} °C",{d:(sg*r/1000).toFixed(3),tc})}</span></div>
    <div><span class="small">${t("Conversion factor (√SG)")}</span><b class="big">${f.toFixed(3)}</b></div>
-   <div><span class="small">${t("Actual nozzle flow")}</span><b class="big">${(flow/f).toFixed(3)} L/min</b><span class="small">${t("{p}% less than the water table",{p:((1-1/f)*100).toFixed(1)})}</span></div>
+   <div><span class="small">${t("Actual nozzle flow")}</span><b class="big">${(flow/f).toFixed(3)} L/min</b><span class="small">${f>=1?t("{p}% less than the water table",{p:((1-1/f)*100).toFixed(1)}):t("{p}% more than the water table",{p:((1/f-1)*100).toFixed(1)})}</span></div>
    </div></div>
    <p class="small muted">${t("To get the target rate, pick the nozzle by its <i>water</i> rate = target × {f}. Mix SG is a volume-weighted estimate; real mixtures can differ slightly.",{f:f.toFixed(3)})}</p>`;
 }

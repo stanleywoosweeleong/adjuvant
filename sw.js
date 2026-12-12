@@ -102,11 +102,13 @@ self.addEventListener("fetch", function(e){
   try { url = new URL(req.url); } catch (err) { return; }
   if (url.origin !== self.location.origin) return;
 
-  /* The app itself, asked for by any name: a page load, the start address
+  /* The app itself, asked for by any name: a page load (of a folder or an
+     .html address, not of an icon opened in a tab), the start address
      "./" (Chrome fetches it to check the installed app works offline), or
      "./index.html". All are answered with the saved index.html. */
   var scope = new URL("./", self.location.href).href;
-  var isApp = req.mode === "navigate" || url.href === scope ||
+  var isPage = url.pathname.slice(-1) === "/" || /\.html$/.test(url.pathname);
+  var isApp = (req.mode === "navigate" && isPage) || url.href === scope ||
               url.href === new URL(INDEX, self.location.href).href;
   if (isApp){
     e.respondWith(
