@@ -23,7 +23,7 @@ function viewOverview(){
     <div class="kpi"><b>72 → 20</b><span>${t("mN/m: surface tension of water vs. with an organosilicone")}${c("knoche1994")}</span></div>
     <div class="kpi"><b>${t("2 classes")}</b><span>${t("activators and utility (special-purpose) adjuvants")}${c("hazen2000")}</span></div>
     <div class="kpi"><b>1–2%</b><span>${t("usual AMS rate with glyphosate (10–20 g per litre)")}${c("ndsu_water","unl_ams")}</span></div>
-    <div class="kpi"><b>0.1%</b><span>${t("organosilicone above this often damages leaves")}${c("pnw_adj")}</span></div>
+    <div class="kpi"><b>0.1%</b><span>${t("pure organosilicone above this often damages leaves")}${c("pnw_adj")}</span></div>
   </div>
   ${journeyCard()}
   <div class="card">

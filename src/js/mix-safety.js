@@ -5,7 +5,7 @@ const SAFE_MIX=[
   lede:["A strong adjuvant does not only push the pesticide into the pest or the disease: it pushes it into the crop too. A product that is safe on its own can burn leaves, flowers or young fruit once a strong adjuvant is added.",["whitford_adj","pnw_adj"]],
   more:[
    {kind:"warn",h:"Most likely to burn",items:[
-    ["Organosilicone (super-spreader) above 0.1%: it carries chemicals in through the leaf pores (stomata) and often damages the leaf.",["pnw_adj"]],
+    ["Pure organosilicone (super-spreader) above 0.1%: it carries chemicals in through the leaf pores (stomata) and often damages the leaf.",["pnw_adj"]],
     ["Methylated seed oil (MSO) and other seed-oil esters, crop oil concentrate (COC) and tallowamine surfactants damage the waxy cuticle, and so do most spreaders at high rates.",["pnw_adj"]]]},
    {kind:"ok",h:"Gentler at or below the label rate",items:[
     ["At or below the label rate, polyglucoside, lecithin (a phospholipid), sorbitan, linear alcohol, latex, pinolene, drying oil and wax adjuvants should not burn the crop in most situations.",["pnw_adj"]]]},

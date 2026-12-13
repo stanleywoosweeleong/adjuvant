@@ -1,5 +1,5 @@
 {
- "src": "f76dbb8b322c3e2a",
+ "src": "be6f67fc12d2ed43",
  "keys": [
   "\"Surface-active agent\": lowers surface tension between water and leaf, oil or air.",
   "+ another oil or penetrant",
@@ -622,7 +622,6 @@
   "Only with products and labels that name them.",
   "Or work it out from the label numbers (specific gravity)",
   "Organosilicone",
-  "Organosilicone (super-spreader) above 0.1%: it carries chemicals in through the leaf pores (stomata) and often damages the leaf.",
   "Organosilicone and rain: in studies, organosilicone added to glyphosate shortened its rain-free time on several weeds (in one, to 2 hours or less, from up to 10 hours), but it did not help on barnyardgrass. Your glyphosate already contains a surfactant: add organosilicone only if its label allows it, at the label rate.",
   "Organosilicone as fertilizer, dish soap, lecithin as plant food, drone spraying as ULV: see the Overview",
   "Organosilicone breaks down in acidic water and lasts best at about pH 6–8, so do not add an acidifier for its sake. If your pesticide label asks for a lower pH, follow the label; if that is below about pH 6, choose another adjuvant the label allows instead of organosilicone. Spray the mix promptly.",
@@ -692,6 +691,7 @@
   "Protectant fungicides and insecticides that stay on the leaf surface; foliar nutrients.",
   "Pump to the pressure you normally spray at, then spray into a measuring jug for exactly 1 minute.",
   "Pumps break the polymers apart, so keep the pumping short. If its label says to add it last, do that.",
+  "Pure organosilicone (super-spreader) above 0.1%: it carries chemicals in through the leaf pores (stomata) and often damages the leaf.",
   "Pure organosilicone: often about 0.025–0.1% v/v (0.25–1 mL per litre of spray). Blends with oil or NIS are used at higher rates (about 0.125–0.5%): follow their label. Above about 0.1% of pure organosilicone, crop leaves are often damaged.",
   "Pure, air-free water is densest at about 4 °C. Values from the international reference equation.",
   "Put them in order — try it",
@@ -1011,9 +1011,9 @@
   "not adjuvants",
   "of spray",
   "or",
-  "organosilicone above this often damages leaves",
   "pH down to 4–5",
   "pH scale from 3 to 10: most pesticides work best between 4 and 7, and some break apart in alkaline water",
+  "pure organosilicone above this often damages leaves",
   "section {n} of {t}",
   "stickers, humectants",
   "sulfate",

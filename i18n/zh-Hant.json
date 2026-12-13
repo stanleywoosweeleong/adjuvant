@@ -455,7 +455,6 @@
  "Nutrition": "營養",
  "Oil palm": "油棕",
  "On the upper leaf surface": "在葉片正面",
- "Organosilicone (super-spreader) above 0.1%: it carries chemicals in through the leaf pores (stomata) and often damages the leaf.": "有機矽（超級展著劑）濃度高於 0.1% 時，會把藥劑經葉片氣孔帶進去，常常傷害葉片。",
  "Organosilicones carry spray into hidden places and can kill some mites by themselves, but they raise the risk of leaf burn: lowest label rate only.": "有機矽能把藥液帶進隱蔽處，本身也能殺死一些蟎，但會增加葉片灼傷風險：只用標籤的最低用量。",
  "Organosilicones with foliar fertilizer often caused leaf burn in studies. If you use one at all, use less of it and lower the nutrient dose.": "研究中，有機矽與葉面肥一起常造成葉片灼傷。如果要用，就少用一些，並降低營養用量。",
  "Other crop": "其他作物",
@@ -526,7 +525,6 @@
  "Using it": "怎麼用",
  "White oil is itself a spray oil, so any adjuvant added on top stacks with it.": "白油本身就是噴霧油，再加任何助劑都會和它疊加。",
  "Your water is acidic. A copper label warns that spray water below pH 6.5 can burn the crop: raise it to about pH 6.5–7 with a buffer, as the label says, before spraying copper.": "你的水是酸性的。銅製劑標籤警告，pH 低於 6.5 的水會傷害作物：噴銅之前，請按標籤用緩衝劑把 pH 調到約 6.5–7。",
- "organosilicone above this often damages leaves": "有機矽超過這個濃度常會傷葉",
  "Adjuvant": "助劑",
  "Theme: automatic": "主題：自動",
  "Theme: light": "主題：淺色",
@@ -1024,5 +1022,7 @@
  "Postpone spraying": "暫緩噴藥",
  "Rain is likely within an hour: wait, and spray after it has passed and the leaves are dry. Spray now only if the label's rain-free time is shorter than the time left before the rain starts.": "1 小時內可能下雨：先等一等，等雨停、葉子乾了再噴。只有當標籤上的降雨間隔時間比離下雨剩下的時間更短時，才現在噴。",
  "The adjuvants below are for your next spraying window.": "下面的助劑是給你下一次可以噴藥時用的。",
- "10–15 min": "10–15 分鐘"
+ "10–15 min": "10–15 分鐘",
+ "pure organosilicone above this often damages leaves": "純有機矽超過這個濃度常會傷葉",
+ "Pure organosilicone (super-spreader) above 0.1%: it carries chemicals in through the leaf pores (stomata) and often damages the leaf.": "純有機矽（超級展著劑）濃度高於 0.1% 時，會把藥劑經葉片氣孔帶進去，常常傷害葉片。"
 }

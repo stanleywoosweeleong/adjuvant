@@ -455,7 +455,6 @@
  "Nutrition": "Nutrisi",
  "Oil palm": "Kelapa sawit",
  "On the upper leaf surface": "Di permukaan atas daun",
- "Organosilicone (super-spreader) above 0.1%: it carries chemicals in through the leaf pores (stomata) and often damages the leaf.": "Organosilikon (penyebar super) melebihi 0.1%: ia membawa bahan kimia masuk melalui liang daun (stomata) dan kerap merosakkan daun.",
  "Organosilicones carry spray into hidden places and can kill some mites by themselves, but they raise the risk of leaf burn: lowest label rate only.": "Organosilikon membawa semburan ke tempat tersembunyi dan boleh membunuh sesetengah hama dengan sendirinya, tetapi ia meningkatkan risiko daun terbakar: kadar label terendah sahaja.",
  "Organosilicones with foliar fertilizer often caused leaf burn in studies. If you use one at all, use less of it and lower the nutrient dose.": "Dalam kajian, organosilikon dengan baja daun kerap menyebabkan daun terbakar. Jika digunakan juga, kurangkan kadarnya dan rendahkan dos nutrien.",
  "Other crop": "Tanaman lain",
@@ -526,7 +525,6 @@
  "Using it": "Menggunakannya",
  "White oil is itself a spray oil, so any adjuvant added on top stacks with it.": "Minyak putih itu sendiri ialah minyak semburan, jadi sebarang adjuvan yang ditambah akan bertindih dengannya.",
  "Your water is acidic. A copper label warns that spray water below pH 6.5 can burn the crop: raise it to about pH 6.5–7 with a buffer, as the label says, before spraying copper.": "Air anda berasid. Label kuprum memberi amaran bahawa air semburan di bawah pH 6.5 boleh mencederakan tanaman: naikkan kepada kira-kira pH 6.5–7 dengan penimbal, seperti yang dinyatakan label, sebelum menyembur kuprum.",
- "organosilicone above this often damages leaves": "organosilikon melebihi kadar ini sering merosakkan daun",
  "Adjuvant": "Adjuvan",
  "Theme: automatic": "Tema: automatik",
  "Theme: light": "Tema: cerah",
@@ -1024,5 +1022,7 @@
  "Postpone spraying": "Tangguhkan semburan",
  "Rain is likely within an hour: wait, and spray after it has passed and the leaves are dry. Spray now only if the label's rain-free time is shorter than the time left before the rain starts.": "Hujan mungkin turun dalam sejam: tunggu, dan sembur selepas hujan berhenti dan daun kering. Sembur sekarang hanya jika tempoh bebas hujan pada label lebih pendek daripada masa yang tinggal sebelum hujan turun.",
  "The adjuvants below are for your next spraying window.": "Adjuvan di bawah adalah untuk masa sesuai anda menyembur seterusnya.",
- "10–15 min": "10–15 minit"
+ "10–15 min": "10–15 minit",
+ "pure organosilicone above this often damages leaves": "organosilikon tulen melebihi kadar ini sering merosakkan daun",
+ "Pure organosilicone (super-spreader) above 0.1%: it carries chemicals in through the leaf pores (stomata) and often damages the leaf.": "Organosilikon tulen (penyebar super) melebihi 0.1%: ia membawa bahan kimia masuk melalui liang daun (stomata) dan kerap merosakkan daun."
 }
