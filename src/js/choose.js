@@ -19,7 +19,7 @@ const QUESTIONS = [
  ["qForm","What type of product is it? (code after the name on the label)",[["unk","Not sure"],["ec","EC, EW or ME (turns milky in water)"],["od","OD (oil dispersion)"],["part","WP, WG, SC or CS (powder, granules or particles)"],["sl","SL, SP or SG (dissolves clear)"],["built","Any type, but the label says it already contains an adjuvant"],["none","Any type, but the label says to add no adjuvant"]],"pestherb"],
  ["qEster","Ester or salt? (the word after the active ingredient on the label, e.g. 2,4-D amine)",[["unk","Not sure"],["ester","Ester"],["salt","Amine or other salt"]],"aux"],
  ["qWeed","Weed leaf surface",[["norm","Normal leaves"],["wax","Waxy or hairy (e.g. grasses, lambsquarters, tough broadleaves)"]],"herb"],
- ["qWx","Weather / plant stress",[["ok","Good growing conditions"],["dry","Hot (above about 32 °C), dry, or plants wilting"],["humid","Hot & humid (crop injury risk)"]]],
+ ["qWx","Weather / plant stress",[["ok","Good growing conditions"],["dry","Hot (above about 32 °C) with dry air"],["wilt","Plants wilting or drought-stressed"],["humid","Hot & humid (crop injury risk)"]]],
  ["qMix","How many products in the tank?",[["one","Just this one"],["two","Two"],["many","Three or more"]]],
  ["qRain","Rain expected",[["no","Not within 6 hours"],["soon","Within 1–6 hours"],["now","Within 1 hour"],["unk","Not sure"]]],
  ["qHard","Water hardness",[["unk","Not tested"],["soft","Soft or moderately hard (up to 120 ppm CaCO₃)"],["hard","Hard (above 120 ppm CaCO₃)"]]],
@@ -43,6 +43,7 @@ function viewChoose(){
   <div class="card"><div class="row">${QUESTIONS.filter(q=>!Q_MORE.includes(q[0])).map(q=>sel(...q)).join("")}</div>
    <details class="qmore"><summary>${t("More conditions: rain, water, drift, sprayer")}<span class="small muted" id="qMoreNow"></span></summary>
     <div class="row">${QUESTIONS.filter(q=>Q_MORE.includes(q[0])).map(q=>sel(...q)).join("")}</div></details></div>
+  <div id="chooseStatus"></div>
   <div class="card" id="choosePic"></div>
   <div id="chooseOut"></div>`;
 }
@@ -60,7 +61,9 @@ function recommend(q0){
   // the label says to add no adjuvant: nothing is listed, and advice to add one is not shown either
   const noAdj=(pest||herb)&&q.qForm==="none";
   const tips=[], tip=(s,...refs)=>{ tips.push(s); if(!noAdj) warn(s,...refs); };
-  const young=!herb&&["flush","flower","fruit"].includes(q.qStage), hot=q.qWx==="dry", heat=hot||q.qWx==="humid";
+  const young=!herb&&["flush","flower","fruit"].includes(q.qStage), hot=q.qWx==="dry", stress=hot||q.qWx==="wilt", heat=stress||q.qWx==="humid";
+  /* hot: hot, dry air (sprays dry fast: humectant). stress: also wilting or drought-stressed plants (thick
+     cuticles on weeds: MSO). heat: any of these or hot & humid (leaf burn: no oils or strong adjuvants) */
   /* ---------- insecticides and miticides ---------- */
   if(p==="ins_c") add("nis","Contact insecticides work only where they touch the pest: a spreader helps the spray cover the leaf, where the label allows.",["hazen2000","whitford_adj"]);
   if(p==="ins_s") add("nis","Systemic and translaminar insecticides must get into the leaf: a spreader helps cover it, where the label allows. If the label names a penetrant or oil, use that one.",["hazen2000","whitford_adj"]);
@@ -100,14 +103,15 @@ function recommend(q0){
      add("nis","Only if your glyphosate product has no built-in surfactant (check the label: 'fully loaded' products need none).",["ndsu_water"]);
      warn("Muddy water makes glyphosate weaker (it sticks to clay and other particles): use clean water.","whitford_water"); }
   if(p==="glu"){ add("ams","AMS is widely recommended with glufosinate and helps in hard water.",["ndsu_water","unl_ams","whitford_water"]); warn("Glufosinate kills only where it touches: use medium droplets and cover the weeds well.","ndsu_water"); }
-  if(p==="acc"){ if(hot) add("mso","An oil adjuvant goes with ACCase grass herbicides. MSO gives better uptake through the thick cuticles of drought-stressed grasses.",["ndsu_water","penner2000"]);
+  if(p==="acc"){ if(stress) add("mso","An oil adjuvant goes with ACCase grass herbicides. MSO gives better uptake through the thick cuticles of drought-stressed grasses.",["ndsu_water","penner2000"]);
      else add("coc","An oil adjuvant (COC or MSO) is the usual partner for ACCase grass herbicides; COC is the milder one.",["ndsu_water","penner2000"]);
      if(q.qHard==="hard") add("ams","In hard water, some grass herbicide labels also allow AMS or UAN: add it only if your label says so.",["whitford_water"],true); }
-  if(p==="als"){ if(q.qWeed==="wax"||hot) add("mso","Oil adjuvants (MSO/COC) increase uptake on tough or stressed weeds where the label allows.",["ndsu_water","penner2000"]);
+  if(p==="als"){ if(q.qWeed==="wax"||stress) add("mso","Oil adjuvants (MSO/COC) increase uptake on tough or stressed weeds where the label allows.",["ndsu_water","penner2000"]);
      else add("nis","Many sulfonylureas are labelled with NIS, often with UAN or AMS.",["ndsu_water"]);
      add("uan","Ammonium nitrogen (UAN or AMS) commonly improves ALS herbicide activity where allowed.",["ndsu_water","penner2000"]);
      if(q.qPh==="acid") warn("Sulfonylureas (for example metsulfuron) work best in water at about pH 7–8. In acidic water they dissolve less and break down faster: do not acidify.","whitford_water","whitford_adj"); }
-  if(p==="hppd"){ add("coc","Mesotrione labels name COC (or NIS) plus UAN or AMS, and several say not to use MSO; tembotrione names MSO. Follow your product's label.",["ndsu_water"]); add("uan","UAN or AMS with the adjuvant boosts activity.",["ndsu_water","penner2000"]); }
+  /* HPPD actives differ (mesotrione: COC or NIS, several labels say no MSO; tembotrione: MSO): the oil is label-dependent */
+  if(p==="hppd"){ add("coc","Mesotrione labels name COC (or NIS) plus UAN or AMS, and several say not to use MSO; tembotrione names MSO. Follow your product's label.",["ndsu_water"],true); add("uan","UAN or AMS with the adjuvant boosts activity.",["ndsu_water","penner2000"]); }
   if(p==="ppo"){ add(q.qWx==="humid"?"nis":"coc","Contact PPO herbicides are used with the adjuvant on their label (COC, MSO or NIS). In hot, humid weather the milder NIS lowers the risk of crop burn.",["ndsu_water"]); warn("Contact products need coverage: avoid very coarse droplets.","ndsu_water"); }
   if(p==="aux"){ add("nis","Amine (salt) formulations are often used with NIS; ester formulations usually need none.",["ndsu_water"]);
      add("dra","Hormone-type herbicides injure sensitive neighbouring crops; use drift reduction (and DRAs where the label requires them).",["hilz2013"]);
@@ -167,7 +171,6 @@ function recommend(q0){
   if(q.qDrift==="high" && !R.some(r=>r.id==="dra")) add("dra","Increases droplet size and cuts driftable fines; choose a nozzle that works with it.",["hilz2013","epa_drt"]);
   if(q.qApp==="uav") warn("Drone sprays use very low volumes; deposition depends strongly on volume and droplet size. Use products the label allows for aerial/UAV application.","wang2019");
   if(q.qCrop==="paddy" && !herb) warn("Paddy: in a survey of 20 farmers in Kelantan, each used 4–12 liquid products, often several on the same day. Mix only what the labels allow.","wong2025");
-  if(q.qRain==="now") warn("Rain is likely within an hour: wait, and spray after it has passed and the leaves are dry. Spray now only if the label's rain-free time is shorter than that.");
   if(q.qRain==="unk") warn("Check the weather forecast before you spray: rain soon after spraying can wash the product off.","psu_rain");
   if(q.qMix==="many") warn("The more products in one tank, the higher the risk that they will not mix (sludge) or will harm the crop. Jar-test first and add one product at a time.","vt_bse351","dipel2010");
   /* final safety filter, after every rule above has added what it adds: white oil and phosphonate take no
@@ -182,7 +185,8 @@ function recommend(q0){
   if(herb && q.qForm==="od") R.forEach(r=>{ if([...STRONG,"nis"].includes(r.id)) r.lab=true; });
   if(p==="aux" && q.qEster==="unk") R.forEach(r=>{ if(r.id==="nis") r.lab=true; });
   const seen=new Set(); const uniq=R.filter(r=>!seen.has(r.id)&&seen.add(r.id));
-  return {R:uniq,W,D,tips};
+  /* rain within an hour: "Postpone spraying" above everything else; the adjuvants are for the next spraying window */
+  return {R:uniq,W,D,tips,postpone:q.qRain==="now"};
 }
 /* how two suggested adjuvants go together. "with": a cited source names the two together for this product.
    "one": both are activators (surfactant or oil: Hazen 2000), so they do the same job. Any other pair does
@@ -216,7 +220,8 @@ function renderChoose(){
   $$("#view-choose [data-who]").forEach(d=>d.hidden=!qShown(d.dataset.who,q.qProd));
   $$("#view-choose .selwrap").forEach(w=>{ const s=w.querySelector("select"); w.firstChild.textContent=s.options[s.selectedIndex].text; });
   $("#qMoreNow").textContent=Q_MORE.map(id=>{ const s=$("#"+id); return s.options[s.selectedIndex].text; }).join(" · ");
-  const {R,W,D}=recommend(q);
+  const {R,W,D,postpone}=recommend(q);
+  $("#chooseStatus").innerHTML=postpone?`<div class="warnbox stopbox"><h3>${t("Postpone spraying")}</h3><p>${t("Rain is likely within an hour: wait, and spray after it has passed and the leaves are dry. Spray now only if the label's rain-free time is shorter than the time left before the rain starts.")}</p><p class="small">${t("The adjuvants below are for your next spraying window.")}</p></div>`:"";
   $("#choosePic").innerHTML=chooseRecipe(visibleQ(q),R,D);
   const T=id=>TYPES.find(x=>x.id===id);
   const go=(id,lab)=>`<a class="more" href="#mix" data-to="${id}">${t(lab)} ›</a>`;

@@ -198,7 +198,13 @@ else console.log('SKIP webkit: not installed. Run: npx playwright install --with
         glyBuiltNoNis: (r => !r.R.some(x => ['nis', 'oss', 'mso', 'coc'].includes(x.id)) && r.R.some(x => x.id === 'ams'))(q({ qProd: 'gly', qForm: 'built', qWeed: 'wax' })),
         labelNoneEmpty: ['gly', 'ins_c', 'cu', 'aux'].every(p => q({ qProd: p, qForm: 'none', qApp: 'uav', qDrift: 'high', qWx: 'dry' }).R.length === 0),
         // rain within the hour: wait; no rain-fastness adjuvant is offered instead
-        rainNowWait: (r => !r.R.some(x => x.id === 'oss') && r.W.length > 0)(q({ qProd: 'gly', qRain: 'now' })),
+        rainNowWait: (r => !r.R.some(x => x.id === 'oss') && r.postpone)(q({ qProd: 'gly', qRain: 'now' })),
+        rainSoonNoPostpone: !q({ qProd: 'gly', qRain: 'soon' }).postpone,
+        // sixth review: wilting is not dry air (no humectant), but still keeps oils and strong adjuvants out
+        wiltNoHumectant: (r => !r.R.some(x => x.id === 'hum') && r.D.length > 0)(q({ qProd: 'ins_c', qWx: 'wilt' })),
+        dryAirHumectant: q({ qProd: 'ins_c', qWx: 'dry' }).R.some(x => x.id === 'hum'),
+        wiltStressedGrassMso: q({ qProd: 'acc', qWx: 'wilt' }).R.some(x => x.id === 'mso'),
+        hppdCocLabelOnly: (r => r.R.some(x => x.id === 'coc' && x.lab))(q({ qProd: 'hppd' })),
         // the picture shows the same pH cut-offs as the question
         phPicture: (b => chooseRecipe(b, [], []).includes('pH &gt; ' + PH_ALK) || chooseRecipe(b, [], []).includes('pH > ' + PH_ALK))({ ...Object.fromEntries(QUESTIONS.map(([id, , g]) => [id, qOpts(g)[0][0]])), qPh: 'alk' }),
         phOptions: qOpts(QUESTIONS.find(x => x[0] === 'qPh')[2]).some(o => o[1].includes(PH_ACID)) && qOpts(QUESTIONS.find(x => x[0] === 'qPh')[2]).some(o => o[1].includes(PH_ALK)),
@@ -233,6 +239,12 @@ else console.log('SKIP webkit: not installed. Run: npx playwright install --with
       };
     });
     for (const [k, v] of Object.entries(choose)) check(v, `${tag} Choose rule ${k}`);
+    // no text shown in this language fell back to English: a string that only appears on screen (not in a reason
+    // recommend() returns) must be listed in tools/extract.js, or it has no translation. The Choose status box is drawn
+    // first, as it appears only for rain within the hour.
+    if (lang !== 'en') { const miss = await p.evaluate(() => { const e = document.getElementById('qRain');
+        e.value = 'now'; e.dispatchEvent(new Event('change')); e.value = 'no'; e.dispatchEvent(new Event('change')); return [...MISSING]; });
+      check(!miss.length, `${tag} shown untranslated: ${miss.slice(0, 5).map(s => JSON.stringify(s.slice(0, 60))).join(' | ')}`); }
 
     // safety rules that must hold for every combination of the answers that change them (English, once per engine)
     if (lang === 'en' && width === 390) {
@@ -254,7 +266,8 @@ else console.log('SKIP webkit: not installed. Run: npx playwright install --with
             if (r.W.some(w => tips.some(s => w.startsWith(s)))) fail('label says no adjuvant: advice to add one shown', q); }
           if (['oil', 'phos'].includes(q.qProd) && r.R.length) fail('white oil or phosphonate: something listed', q);
           if (kind !== 'herb' && ['flush', 'flower', 'fruit'].includes(q.qStage) && (r.R.some(x => STRONGX.includes(x.id)) || !r.D.length)) fail('young growth: strong adjuvant listed or no burn warning', q);
-          if (kind !== 'herb' && ['dry', 'humid'].includes(q.qWx) && r.R.some(x => STRONGX.includes(x.id))) fail('heat: strong adjuvant listed', q);
+          if (kind !== 'herb' && ['dry', 'wilt', 'humid'].includes(q.qWx) && r.R.some(x => STRONGX.includes(x.id))) fail('heat or stress: strong adjuvant listed', q);
+          if (q.qWx === 'wilt' && r.R.some(x => x.id === 'hum') && q.qApp !== 'uav' && q.qProd !== 'ff') fail('wilting: humectant listed for dry air', q);
           if (kind === 'herb' && q.qForm === 'od' && fits.some(x => [...STRONGX, 'nis'].includes(x.id))) fail('OD herbicide: oil or surfactant under "usually fits"', q);
           if (q.qWx === 'humid' && r.R.some(x => x.id === 'hum') && q.qApp !== 'uav' && q.qProd !== 'ff') fail('humid: humectant listed for drying', q);   // foliar fertilizer always takes one
         });
@@ -266,6 +279,12 @@ else console.log('SKIP webkit: not installed. Run: npx playwright install --with
         if (!b || b.hidden) return 'no button'; const l0 = b.textContent; b.click(); const run = pic.classList.contains('playing') && b.textContent !== l0;
         b.click(); const paused = pic.classList.contains('paused'); b.click(); return run && paused ? 'ok' : `run ${run} paused ${paused}`; });
       check(leaf === 'ok', `${tag} banana leaf Play/Pause: ${leaf}`);
+      // rain within an hour: "Postpone spraying" sits above the picture and the list
+      const stop = await p.evaluate(() => { const set = (id, v) => { const e = document.getElementById(id); e.value = v; e.dispatchEvent(new Event('change')); };
+        set('qRain', 'now'); const box = document.querySelector('#chooseStatus .stopbox'), pic = document.getElementById('choosePic');
+        const ok = !!box && !!(box.compareDocumentPosition(pic) & Node.DOCUMENT_POSITION_FOLLOWING); set('qRain', 'no');
+        return ok && !document.querySelector('#chooseStatus .stopbox'); });
+      check(stop, `${tag} rain within an hour: no "Postpone spraying" above the picture, or it stays after the answer changes`);
       // a new product starts its label answers (formulation, ester/salt) again from "Not sure"
       const reset = await p.evaluate(() => { const set = (id, v) => { const e = document.getElementById(id); e.value = v; e.dispatchEvent(new Event('change')); };
         set('qProd', 'gly'); set('qForm', 'none'); set('qProd', 'cu'); const v = document.getElementById('qForm').value; set('qProd', 'gly'); return v; });

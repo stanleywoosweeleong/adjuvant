@@ -432,7 +432,6 @@
  "Gentler at or below the label rate": "在標籤用量或以下較溫和",
  "Glufosinate-ammonium (GA)": "固殺草（GA）",
  "Herbicides": "除草劑",
- "Hot (above about 32 °C), dry, or plants wilting": "高溫（約 32 °C 以上）、乾燥或植株萎蔫",
  "How many products in the tank?": "桶裡有幾種產品？",
  "Insecticides and miticides": "殺蟲劑和殺蟎劑",
  "Inside a tall or dense canopy": "在高大或茂密的樹冠裡",
@@ -969,7 +968,6 @@
  "Test your water pH before spraying copper: a copper label warns that spray water below pH 6.5 can burn the crop.": "噴銅劑前先測水的 pH：有銅劑標籤警告，pH 低於 6.5 的噴霧用水會燒傷作物。",
  "Within 1 hour": "1 小時內",
  "Spray before rain, not after. Follow the rain-free time on the label; if it gives none, allow at least about 4 hours to dry. About 25 mm of rain washes off roughly half of a protectant fungicide. In frequent rain you can shorten the spray interval, but never below the label's shortest interval or beyond its most sprays per season.": "在下雨前噴，不要在雨後噴。遵守標籤上的降雨間隔時間；標籤沒寫的話，至少留約 4 小時讓藥液乾。約 25 mm 的雨會沖掉保護性殺菌劑的一半左右。常下雨時可以縮短噴藥間隔，但不能短於標籤寫的最短間隔，也不能超過標籤允許的每季最多噴藥次數。",
- "Rain is likely within an hour: wait, and spray after it has passed and the leaves are dry. Spray now only if the label's rain-free time is shorter than that.": "1 小時內可能下雨：先等一等，等雨停、葉子乾了再噴。只有當標籤上的降雨間隔時間比這更短時，才現在噴。",
  "Check the weather forecast before you spray: rain soon after spraying can wash the product off.": "噴藥前先看天氣預報：噴完不久下雨，藥會被沖掉。",
  "Any type, but the label says to add no adjuvant": "任何劑型，但標籤說不要加助劑",
  "Your herbicide already contains a surfactant or oil (the label says so; for example 'fully loaded' glyphosate). Do not add more unless the label asks for it.": "你的除草劑已經含有界面活性劑或油（標籤有寫明，例如「全配方」嘉磷塞）。除非標籤要求，不要再加。",
@@ -1020,5 +1018,11 @@
  "Your water is acidic. A copper label warns that spray water below pH 6.5 can burn the crop. Your label says to add no adjuvant, so do not add a buffer: spray copper only with water you have tested at pH 6.5–7.": "你的水是酸性的。銅製劑標籤警告，pH 低於 6.5 的水會傷害作物。你的標籤說不要加助劑，所以不要加緩衝劑：只用測過、pH 在 6.5–7 的水來噴銅。",
  "A drift agent does not make spraying safe in the wrong weather. Use larger droplets (nozzle and pressure). Spray only within the wind limits on the label: not in strong or gusty wind, and not in still air (often early morning or evening), when a temperature inversion can carry fine droplets far.": "減少飄散劑不能讓你在不適合的天氣裡安全噴藥。用較大的霧滴（靠噴頭和壓力調整）。只在標籤允許的風速範圍內噴：風大或陣風時不噴，完全無風時也不噴（常在清晨或傍晚），因為那時可能有逆溫，細霧滴會飄得很遠。",
  "Your water is acidic. Organosilicone breaks down in acidic water and lasts best at about pH 6–8: do not add an acidifier, and spray the mix soon after mixing. If the water, or the pH your pesticide label asks for, is below about pH 6, choose another adjuvant the label allows instead.": "你的水是酸性的。有機矽在酸性水中會分解，在約 pH 6–8 最穩定：不要加酸化劑，配好後儘快噴。如果水的 pH，或農藥標籤要求的 pH，低於約 6，就改用標籤允許的另一種助劑。",
- "Organosilicone breaks down in acidic water and lasts best at about pH 6–8, so do not add an acidifier for its sake. If your pesticide label asks for a lower pH, follow the label; if that is below about pH 6, choose another adjuvant the label allows instead of organosilicone. Spray the mix promptly.": "有機矽在酸性水中會分解，在約 pH 6–8 最穩定，所以不要為了它加酸化劑。如果農藥標籤要求較低的 pH，就按標籤做；如果那低於約 pH 6，就改用標籤允許的另一種助劑，不用有機矽。配好後儘快噴。"
+ "Organosilicone breaks down in acidic water and lasts best at about pH 6–8, so do not add an acidifier for its sake. If your pesticide label asks for a lower pH, follow the label; if that is below about pH 6, choose another adjuvant the label allows instead of organosilicone. Spray the mix promptly.": "有機矽在酸性水中會分解，在約 pH 6–8 最穩定，所以不要為了它加酸化劑。如果農藥標籤要求較低的 pH，就按標籤做；如果那低於約 pH 6，就改用標籤允許的另一種助劑，不用有機矽。配好後儘快噴。",
+ "Hot (above about 32 °C) with dry air": "高溫（約 32 °C 以上），空氣乾燥",
+ "Plants wilting or drought-stressed": "植株萎蔫或受乾旱",
+ "Postpone spraying": "暫緩噴藥",
+ "Rain is likely within an hour: wait, and spray after it has passed and the leaves are dry. Spray now only if the label's rain-free time is shorter than the time left before the rain starts.": "1 小時內可能下雨：先等一等，等雨停、葉子乾了再噴。只有當標籤上的降雨間隔時間比離下雨剩下的時間更短時，才現在噴。",
+ "The adjuvants below are for your next spraying window.": "下面的助劑是給你下一次可以噴藥時用的。",
+ "10–15 min": "10–15 分鐘"
 }

@@ -33,7 +33,10 @@ const path = require('path'), fs = require('fs');
     // strings shown only after a tap (share box status)
     ['Theme: automatic', 'Theme: light', 'Theme: dark'].forEach(s => t(s));
     shareMsg();
-    ['Play', 'Pause', 'Replay', '15–30 min'].forEach(s => t(s));
+    ['Play', 'Pause', 'Replay', '15–30 min', '10–15 min'].forEach(s => t(s));
+    // Choose status box: shown only when rain is likely within the hour
+    ['Postpone spraying', "Rain is likely within an hour: wait, and spray after it has passed and the leaves are dry. Spray now only if the label's rain-free time is shorter than the time left before the rain starts.",
+     'The adjuvants below are for your next spraying window.'].forEach(s => t(s));
     // Choose recipe captions for every kind of product
     Object.values(PROD_SHORT).concat(['Fungicide', 'Herbicide', 'Weeds', 'No extra adjuvant', 'Water', 'Hard water']).forEach(s => t(s));
     ['Link copied', "Couldn't copy automatically. The link is selected; copy it from there."].forEach(s => t(s));

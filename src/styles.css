@@ -165,6 +165,7 @@ dd{margin:0}
 .note{border-left:4px solid var(--amber);background:var(--amber-soft);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0;font-size:15px}
 .cautionbox{border-left:4px solid var(--warn);background:var(--warn-bg);padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0;font-size:15px}
 .warnbox{border-left:4px solid var(--bad);background:var(--bad-bg);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0;font-size:15px}
+.stopbox{margin:0 0 14px}.stopbox h3{margin:0 0 4px}.stopbox p{margin:4px 0}
 .okbox{border-left:4px solid var(--good);background:var(--good-bg);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0;font-size:15px}
 ol.refs{padding-left:2.4em}
 ol.refs li{margin:0 0 10px;scroll-margin-top:80px}
