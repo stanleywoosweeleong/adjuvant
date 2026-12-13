@@ -80,6 +80,8 @@ function treeSVG(){
   return s+"</svg></div>";
 }
 
+const DROP_R=Math.sqrt(4200/Math.PI);   // a falling drop: a circle with the same area as the drop on the leaf
+const DROP_FALL=-(120-DROP_R)+(-44+DROP_R);   // from the dropper tip (y -44) down to the leaf (y 120)
 function dropSVG(st,fallY=0){   // fallY: the drop is still falling, this far above the leaf
   // map surface tension 72→angle 110°, 20→angle 10°: a drawing aid only, so the label shows no angle
   const shape=st=>{ const a=(10+(st-20)/(72-20)*100)*Math.PI/180, R=Math.sqrt(4200/(a-Math.sin(a)*Math.cos(a)));   // same drop volume (area) at every tension
@@ -100,9 +102,13 @@ function dropSVG(st,fallY=0){   // fallY: the drop is still falling, this far ab
      (no number: the shapes are a teaching sketch, not measurements) */
   const ghost = st<71&&!fallY ? `<path d="${arc(W0,shape(72).R,1)}" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 4" opacity=".55"/>` : "";
   const bar = `<g stroke="${tone}" stroke-width="3" stroke-linecap="round"><line x1="${(cx-w).toFixed(1)}" y1="166" x2="${(cx+w).toFixed(1)}" y2="166"/><line x1="${(cx-w).toFixed(1)}" y1="160" x2="${(cx-w).toFixed(1)}" y2="172"/><line x1="${(cx+w).toFixed(1)}" y1="160" x2="${(cx+w).toFixed(1)}" y2="172"/></g>`;
-  return `<svg class="art" viewBox="0 10 400 225" style="max-width:520px" role="img" aria-label="${t("Droplet on leaf")}">
+  return `<svg class="art" viewBox="0 -75 400 310" style="max-width:520px" role="img" aria-label="${t("Droplet on leaf")}">
+   <g aria-hidden="true"><path d="M186 -74h28v8q0 4-6 6l-4 2v8l-4 6-4-6v-8l-4-2q-6-2-6-6z" fill="var(--line)" stroke="var(--muted)" stroke-width="1.5"/></g>
    <path d="M10 126 L390 126 L390 148 Q200 160 10 148Z" fill="var(--leaf)"/><rect x="10" y="119" width="380" height="7" fill="var(--wax)"/>
-   ${ghost}<g${fallY?` transform="translate(0 ${fallY.toFixed(1)})"`:""}><path d="${path}" fill="var(--drop)" fill-opacity=".75"/>${pins}</g>
+   ${ghost}${fallY
+     /* in the air the drop is round (same volume), its bottom reaching the leaf when fallY is 0 */
+     ? `<circle cx="${cx}" cy="${(base-DROP_R+fallY).toFixed(1)}" r="${DROP_R.toFixed(1)}" fill="var(--drop)" fill-opacity=".75"/>`
+     : `<path d="${path}" fill="var(--drop)" fill-opacity=".75"/>${pins}`}
    ${fallY?"":bar}
    <text x="200" y="194" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">${Math.round(st)} mN/m</text>
    <text x="200" y="216" text-anchor="middle" font-size="14" font-weight="700" fill="${tone}">${label}</text>

@@ -143,9 +143,9 @@ function wireViews(){
   pb.onclick=()=>{
     if(stRaf){ stop(); dv(); return; }
     if(+st.value>=52) st.value=0;
-    const v0=+st.value, FALL=v0===0&&!calm()?900:0, DUR=6000*(52-v0)/52, t0=performance.now();
+    const v0=+st.value, FALL=v0===0&&!calm()?1100:0, DUR=6000*(52-v0)/52, t0=performance.now();
     const step=now=>{ const e=now-t0;
-      if(e<FALL){ dv(0,-80*(1-(e/FALL)**2)); stRaf=requestAnimationFrame(step); return; }
+      if(e<FALL){ dv(0,DROP_FALL*(1-(e/FALL)**2)); /* from the dropper tip down to the leaf */ stRaf=requestAnimationFrame(step); return; }
       const v=v0+(52-v0)*Math.min(1,(e-FALL)/DUR); st.value=Math.round(v); dv(v);
       if(v<52) stRaf=requestAnimationFrame(step); else stop(); };
     stRaf=requestAnimationFrame(step); lab(); };
