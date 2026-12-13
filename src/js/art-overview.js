@@ -82,14 +82,12 @@ function treeSVG(){
 
 function dropSVG(st,fallY=0){   // fallY: the drop is still falling, this far above the leaf
   // map surface tension 72→angle 110°, 20→angle 10°: a drawing aid only, so the label shows no angle
-  const ang = 10 + (st-20)/(72-20)*100;
-  const a = ang*Math.PI/180;
-  const area = 2600; // keep droplet area roughly constant
-  const R = Math.sqrt(area/ (a - Math.sin(a)*Math.cos(a)));
-  const w = R*Math.sin(a);
+  const shape=st=>{ const a=(10+(st-20)/(72-20)*100)*Math.PI/180, R=Math.sqrt(4200/(a-Math.sin(a)*Math.cos(a)));   // same drop volume (area) at every tension
+    return {a,R,w:R*Math.sin(a)}; };
+  const {a,R,w}=shape(st), W0=shape(72).w;
   const cx=200, base=120;
-  const large = ang>90?1:0;
-  const path = `M ${cx-w} ${base} A ${R} ${R} 0 ${large} 1 ${cx+w} ${base} Z`;
+  const arc=(w,R,large)=>`M ${(cx-w).toFixed(1)} ${base} A ${R.toFixed(1)} ${R.toFixed(1)} 0 ${large} 1 ${(cx+w).toFixed(1)} ${base} Z`;
+  const path=arc(w,R,a>Math.PI/2?1:0);
   /* surfactant molecules sit at the drop's surface: round head in the water, tail out in the air */
   const cy=base+R*Math.cos(a), nm=Math.round((72-st)/52*14);
   let pins="";
@@ -97,10 +95,16 @@ function dropSVG(st,fallY=0){   // fallY: the drop is still falling, this far ab
     const hx=cx+(R-3)*sx, hy=cy+(R-3)*cyy;
     pins+=`<line x1="${hx.toFixed(1)}" y1="${hy.toFixed(1)}" x2="${(hx+9*sx).toFixed(1)}" y2="${(hy+9*cyy).toFixed(1)}" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/><circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="2.8" fill="var(--accent)"/>`; }
   const label = st>=60?t("Beads up — poor coverage"):st>=35?t("Spreads a little"):st>=26?t("Spreads well (typical NIS/oil)"):t("Super-spreads (organosilicone)");
-  return `<svg class="art" viewBox="0 10 400 195" style="max-width:520px" role="img" aria-label="${t("Droplet on leaf")}">
+  const tone = st>=60?"var(--bad)":st>=35?"var(--warn)":"var(--good)";
+  /* what to compare: the plain-water bead stays as a dashed outline, and a bar under the leaf shows how wide the drop wets
+     (no number: the shapes are a teaching sketch, not measurements) */
+  const ghost = st<71&&!fallY ? `<path d="${arc(W0,shape(72).R,1)}" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 4" opacity=".55"/>` : "";
+  const bar = `<g stroke="${tone}" stroke-width="3" stroke-linecap="round"><line x1="${(cx-w).toFixed(1)}" y1="166" x2="${(cx+w).toFixed(1)}" y2="166"/><line x1="${(cx-w).toFixed(1)}" y1="160" x2="${(cx-w).toFixed(1)}" y2="172"/><line x1="${(cx+w).toFixed(1)}" y1="160" x2="${(cx+w).toFixed(1)}" y2="172"/></g>`;
+  return `<svg class="art" viewBox="0 10 400 225" style="max-width:520px" role="img" aria-label="${t("Droplet on leaf")}">
    <path d="M10 126 L390 126 L390 148 Q200 160 10 148Z" fill="var(--leaf)"/><rect x="10" y="119" width="380" height="7" fill="var(--wax)"/>
-   <g${fallY?` transform="translate(0 ${fallY.toFixed(1)})"`:""}><path d="${path}" fill="var(--drop)" fill-opacity=".75"/>${pins}</g>
-   <text x="200" y="178" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">${Math.round(st)} mN/m</text>
-   <text x="200" y="198" text-anchor="middle" font-size="13" fill="var(--muted)">${label}</text>
+   ${ghost}<g${fallY?` transform="translate(0 ${fallY.toFixed(1)})"`:""}><path d="${path}" fill="var(--drop)" fill-opacity=".75"/>${pins}</g>
+   ${fallY?"":bar}
+   <text x="200" y="194" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">${Math.round(st)} mN/m</text>
+   <text x="200" y="216" text-anchor="middle" font-size="14" font-weight="700" fill="${tone}">${label}</text>
   </svg>`;
 }
