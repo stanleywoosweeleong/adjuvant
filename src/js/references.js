@@ -98,7 +98,7 @@ const REFS = [
  ["th_psyllid","Sutthiarom, S., Wongnikong, W., Plodkornburee, W., Manasmankong, B. Efficacy of some insecticides for controlling durian psyllid (<i>Allocaridara malayensis</i>). Thai Department of Agriculture, research report (trials 2010–2012), in Thai.","https://www.doa.go.th/plan/wp-content/uploads/2021/04/2141.1.4การคัดสารป้องกันกำจัดเพลี้ยไก่แจ้ทุเรียน-Allocaridara-malayensis.pdf"],
  ["purdue_mix","Purdue University. <i>Tank mixes</i>. Facts for Fancy Fruit, Purdue Horticulture.","https://fff.hort.purdue.edu/article/tank-mixes/"],
  ["reddy1992","Reddy, K.N., Singh, M. (1992). Organosilicone adjuvant effects on glyphosate efficacy and rainfastness. <i>Weed Technology</i> 6(2): 361–365.","https://doi.org/10.1017/S0890037X00034874"],
- ["lu2020","Lu, W., Zhong, L., Woelfle-Gupta, C. (Dow) (2020). Sticker adjuvant development with enhanced performance in rainfastness and efficacy. ASTM STP1627, pp. 162–176 (only the summary is freely available).","https://doi.org/10.1520/STP162720190111"],
+ ["liberty_label","Liberty Crop Protection (2018). <i>Liberty Glufos 280 (glufosinate-ammonium 280 g/L SL) label</i>. US EPA Reg. No. 89168-80, accepted 13 Aug 2018.","https://www3.epa.gov/pesticides/chem_search/ppls/089168-00080-20180813.pdf"],
 ];
 const REFIDX = {}; REFS.forEach((r,i)=>REFIDX[r[0]]=i+1);
 function c(...keys){

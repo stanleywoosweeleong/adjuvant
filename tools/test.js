@@ -191,7 +191,7 @@ else console.log('SKIP webkit: not installed. Run: npx playwright install --with
         // how suggested adjuvants go together: only sourced pairs are "with"; two activators are "pick one"; others say no source
         // rain: a sticker is not offered as rain protection for herbicides; built-in glyphosate still gets the organosilicone study, as a caution
         herbRainSticker: ['gly', 'glu', 'ppo', 'aux'].every(p => (r => !r.R.some(x => x.id === 'dep') && r.W.some(w => w.includes('data-ref="psu_spray"')))(q({ qProd: p, qRain: 'soon' }))),
-        gluRainStickerStudy: q({ qProd: 'glu', qRain: 'soon' }).W.some(w => w.includes('data-ref="lu2020"')) && !q({ qProd: 'gly', qRain: 'soon' }).W.some(w => w.includes('data-ref="lu2020"')),
+        gluRainLabel: q({ qProd: 'glu', qRain: 'soon' }).W.some(w => w.includes('data-ref="liberty_label"')) && !q({ qProd: 'gly', qRain: 'soon' }).W.some(w => w.includes('data-ref="liberty_label"')),
         glyBuiltRainOssInfo: (r => !r.R.some(x => x.id === 'oss') && r.W.some(w => w.includes('data-ref="reddy1992"')))(q({ qProd: 'gly', qForm: 'built', qRain: 'soon' })),
         glyRainOssBothStudies: q({ qProd: 'gly', qRain: 'soon' }).R.some(r => r.id === 'oss' && r.refs.includes('reddy1992')),
         pairHppdWith: (r => pairsOf('hppd', r.R).some(x => x.kind === 'with' && [x.a, x.b].sort().join() === 'coc,uan'))(q({ qProd: 'hppd' })),
