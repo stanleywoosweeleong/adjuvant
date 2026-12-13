@@ -129,17 +129,19 @@ function bananaSVG(){
   for(let x=20;x<380;x+=22) s+=`<path d="M${x} 100l52 -90M${x} 100l52 90"/>`;
   s+=`</g><path d="M14 100H386" stroke="var(--cell)" stroke-width="3"/>`;
   // each pair: a round bead of water, and the mix spread along the side veins (they run at 60° to the midrib)
-  [[0,95,72],[1,205,58],[2,250,138]].forEach(([i,x,y])=>{
+  [[0,95,72],[1,205,58],[2,240,130]].forEach(([i,x,y])=>{
     s+=badge(x-24,y-20,i+1);
     s+=`<circle cx="${x}" cy="${y}" r="10" fill="var(--drop)" stroke="var(--surface)" stroke-width="1.5"/><circle cx="${x-3}" cy="${y-4}" r="3" fill="var(--surface)" opacity=".8"/>`;
     // the mix drop starts as a round bead, then flattens along the vein (an-bead; still, it shows the spread drop); pairs one after another
-    s+=`<g transform="rotate(${y<100?-60:60} ${x+44} ${y})"><ellipse class="an-bead" style="animation-delay:${i*.6}s" cx="${x+44}" cy="${y}" rx="22" ry="8" fill="var(--drop)" fill-opacity=".35" stroke="var(--drop)" stroke-width="1.5"/></g>`;
+    s+=`<g transform="rotate(${y<100?-60:60} ${x+44} ${y})"><ellipse class="an-bead" style="animation-delay:${i*.6}s" cx="${x+44}" cy="${y}" rx="28" ry="11" fill="var(--drop)" fill-opacity=".8" stroke="#fff" stroke-width="2" stroke-opacity=".8"/></g>`;
+    /* while it is still a bead it shines like the water drop; the shine fades as it spreads (hidden when not playing) */
+    s+=`<circle class="an-shine" style="animation-delay:${i*.6}s" cx="${x+41}" cy="${y-4}" r="3" fill="var(--surface)"/>`;
   });
   // key: the same marks as on the leaf
   const lw=textW(t("With the product"),13,700);
   s+=`<circle cx="28" cy="199" r="7" fill="var(--drop)" stroke="var(--surface)" stroke-width="1.5"/><circle cx="26" cy="196" r="2" fill="var(--surface)" opacity=".8"/>
     <text x="42" y="204" font-size="13" font-weight="700" fill="var(--ink)">${t("Plain water")}</text>
-    <ellipse cx="${380-lw-22}" cy="199" rx="14" ry="5" fill="var(--drop)" fill-opacity=".35" stroke="var(--drop)" stroke-width="1.5"/>
+    <ellipse cx="${380-lw-22}" cy="199" rx="15" ry="6" fill="var(--drop)" fill-opacity=".8" stroke="#fff" stroke-width="1.5" stroke-opacity=".8"/>
     <text x="380" y="204" text-anchor="end" font-size="13" font-weight="700" fill="var(--ink)">${t("With the product")}</text>`;
   return s+`</svg>`;
 }

@@ -335,8 +335,9 @@ details.card.fold>summary{min-height:44px}details.card.fold[open]>summary{margin
   .an-spin{animation:anSpin 24s linear infinite;transform-box:fill-box;transform-origin:center}
   .an-glow{animation:anGlow var(--d,5s) ease-in-out infinite}
   .an-flat{animation:anFlat 4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
-  .leafpic.playing .an-bead{animation:anBead 2.4s ease-in-out backwards;transform-box:fill-box;transform-origin:center}
-  .leafpic.paused .an-bead{animation-play-state:paused}
+  .leafpic.playing .an-bead{animation:anBead 3s ease-in-out backwards;transform-box:fill-box;transform-origin:center}
+  .leafpic.playing .an-shine{animation:anShine 3s ease-in-out backwards}
+  .leafpic.paused .an-bead,.leafpic.paused .an-shine{animation-play-state:paused}
   .an-dry{animation:anDry 4s ease-in infinite;transform-box:fill-box;transform-origin:50% 100%}
   .an-wipe{animation:anWipe 4s ease-out infinite;transform-box:fill-box;transform-origin:0 50%}
   .an-fade{animation:anFade 4s ease-in infinite}
@@ -352,7 +353,8 @@ details.card.fold>summary{min-height:44px}details.card.fold[open]>summary{margin
   @keyframes anDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
   .an-show{animation:anShow .9s ease-out both}
   @keyframes anShow{from{opacity:0}to{opacity:1}}
-  @keyframes anBead{0%,20%{transform:scale(.45,1.25)}60%,100%{transform:none}}
+  @keyframes anBead{0%,25%{transform:scale(.36,.91)}75%,100%{transform:none}}
+  @keyframes anShine{0%,25%{opacity:.8}55%,100%{opacity:0}}
   @keyframes anFlat{0%,15%{transform:scale(.45,2)}55%,100%{transform:none}}
   @keyframes anDry{0%,15%{transform:none;opacity:1}75%,100%{transform:scale(.3,.2);opacity:0}}
   @keyframes anWipe{0%{transform:scaleX(0)}60%,100%{transform:none}}
@@ -451,6 +453,7 @@ details.card.fold>summary{min-height:44px}details.card.fold[open]>summary{margin
 .st-ends{display:flex;justify-content:space-between;gap:12px;margin-top:2px}
 .playbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:8px}
 @media print{header nav,#shareBtn,.sheet,.dock,.dk-sheet,.dk-back{display:none!important}body{padding-bottom:0}section.view{display:block!important}}
+.an-shine{opacity:0}   /* the leaf-test shine shows only while playing */
 </style>
 </head>
 <body>
@@ -474,7 +477,7 @@ details.card.fold>summary{min-height:44px}details.card.fold[open]>summary{margin
 <!-- Woo Brothers standard: a plain link in the HTML, no nofollow, link text never translated -->
 <footer class="wb-foot" id="wbFoot"><p class="wb-row"><span class="wb-more">More apps:</span> <a class="wb-link" href="https://woobrothers.my/" translate="no">Woo Brothers · woobrothers.my</a></p>
 <!-- build date (Malaysia time) and release id (start of the content hash): filled in by tools/build.py -->
-<p class="wb-ver"><span id="verLbl">Version</span> <span translate="no" id="verId"><!--BUILD-->2026-12-13 · 8f2f9b8<!--/BUILD--></span></p></footer>
+<p class="wb-ver"><span id="verLbl">Version</span> <span translate="no" id="verId"><!--BUILD-->2026-12-13 · 16ca1c2<!--/BUILD--></span></p></footer>
 <div id="shareDlg" class="sheet" role="dialog" aria-modal="true" aria-labelledby="shareTitle" hidden>
   <div class="sheet-card">
     <button type="button" class="sheet-x" id="shareClose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
@@ -2681,17 +2684,19 @@ function bananaSVG(){
   for(let x=20;x<380;x+=22) s+=`<path d="M${x} 100l52 -90M${x} 100l52 90"/>`;
   s+=`</g><path d="M14 100H386" stroke="var(--cell)" stroke-width="3"/>`;
   // each pair: a round bead of water, and the mix spread along the side veins (they run at 60° to the midrib)
-  [[0,95,72],[1,205,58],[2,250,138]].forEach(([i,x,y])=>{
+  [[0,95,72],[1,205,58],[2,240,130]].forEach(([i,x,y])=>{
     s+=badge(x-24,y-20,i+1);
     s+=`<circle cx="${x}" cy="${y}" r="10" fill="var(--drop)" stroke="var(--surface)" stroke-width="1.5"/><circle cx="${x-3}" cy="${y-4}" r="3" fill="var(--surface)" opacity=".8"/>`;
     // the mix drop starts as a round bead, then flattens along the vein (an-bead; still, it shows the spread drop); pairs one after another
-    s+=`<g transform="rotate(${y<100?-60:60} ${x+44} ${y})"><ellipse class="an-bead" style="animation-delay:${i*.6}s" cx="${x+44}" cy="${y}" rx="22" ry="8" fill="var(--drop)" fill-opacity=".35" stroke="var(--drop)" stroke-width="1.5"/></g>`;
+    s+=`<g transform="rotate(${y<100?-60:60} ${x+44} ${y})"><ellipse class="an-bead" style="animation-delay:${i*.6}s" cx="${x+44}" cy="${y}" rx="28" ry="11" fill="var(--drop)" fill-opacity=".8" stroke="#fff" stroke-width="2" stroke-opacity=".8"/></g>`;
+    /* while it is still a bead it shines like the water drop; the shine fades as it spreads (hidden when not playing) */
+    s+=`<circle class="an-shine" style="animation-delay:${i*.6}s" cx="${x+41}" cy="${y-4}" r="3" fill="var(--surface)"/>`;
   });
   // key: the same marks as on the leaf
   const lw=textW(t("With the product"),13,700);
   s+=`<circle cx="28" cy="199" r="7" fill="var(--drop)" stroke="var(--surface)" stroke-width="1.5"/><circle cx="26" cy="196" r="2" fill="var(--surface)" opacity=".8"/>
     <text x="42" y="204" font-size="13" font-weight="700" fill="var(--ink)">${t("Plain water")}</text>
-    <ellipse cx="${380-lw-22}" cy="199" rx="14" ry="5" fill="var(--drop)" fill-opacity=".35" stroke="var(--drop)" stroke-width="1.5"/>
+    <ellipse cx="${380-lw-22}" cy="199" rx="15" ry="6" fill="var(--drop)" fill-opacity=".8" stroke="#fff" stroke-width="1.5" stroke-opacity=".8"/>
     <text x="380" y="204" text-anchor="end" font-size="13" font-weight="700" fill="var(--ink)">${t("With the product")}</text>`;
   return s+`</svg>`;
 }
