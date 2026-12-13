@@ -175,6 +175,10 @@ else console.log('SKIP webkit: not installed. Run: npx playwright install --with
         gluRainNoOss: !q({ qProd: 'glu', qRain: 'soon' }).R.some(r => r.id === 'oss'),
         ppoRainNoOss: !q({ qProd: 'ppo', qRain: 'soon' }).R.some(r => r.id === 'oss'),
         glyRainOss: q({ qProd: 'gly', qRain: 'soon' }).R.some(r => r.id === 'oss'),
+        // "label says no adjuvant": the acidic-water warning stays, but never tells the farmer to add a buffer
+        copperAcidNoAdj: (r => r.D.some(d => d.includes('data-ref="cu_label"')) && !r.D.some(d => d.includes(t("Your water is acidic. A copper label warns that spray water below pH 6.5 can burn the crop: raise it to about pH 6.5–7 with a buffer, as the label says, before spraying copper."))))(q({ qProd: 'cu', qPh: 'acid', qForm: 'none' })),
+        // organosilicone listed with acidic water carries its pH warning
+        acidOssWarn: (r => r.R.some(x => x.id === 'oss') && r.W.some(w => w.includes('data-ref="knoche1994"')))(q({ qProd: 'gly', qWeed: 'wax', qPh: 'acid' })),
         copperAcidWarn: q({ qProd: 'cu', qPh: 'acid' }).D.length >= 2,          // copper + acidic water: the general and the pH-specific burn warning
         // pH: untested water with copper asks for a test; an acidifier is a caution, never a list item
         copperUnknownPh: q({ qProd: 'cu', qPh: 'unk' }).W.some(w => w.includes('6.5')),
@@ -251,6 +255,11 @@ else console.log('SKIP webkit: not installed. Run: npx playwright install --with
         if (!b || b.hidden) return 'no button'; const l0 = b.textContent; b.click(); const run = pic.classList.contains('playing') && b.textContent !== l0;
         b.click(); const paused = pic.classList.contains('paused'); b.click(); return run && paused ? 'ok' : `run ${run} paused ${paused}`; });
       check(leaf === 'ok', `${tag} banana leaf Play/Pause: ${leaf}`);
+      // a detail link opens its type card even when a category chip had hidden that card's group
+      const seen = await p.evaluate(() => { document.querySelector('#typeFilter [data-f="util"]').click(); openType('nis');
+        const d = document.getElementById('type-nis'); const ok = d.open && d.getClientRects().length > 0;
+        document.querySelector('#typeFilter [data-f="all"]').click(); return ok; });
+      check(seen, `${tag} openType after the Utility filter: card not visible`);
       for (const [k, q] of Object.entries(bad[1])) check(false, `${tag} safety rule broken: ${k}, e.g. ${q}`);
     }
 

@@ -76,7 +76,10 @@ function recommend(q0){
   if(p==="cu"){ add("dep","Copper is a protectant that sits on the leaf: a sticker helps it stay on in rain.",["deputter2016","psu_rain"]);
      burn("Do not add an acidifier, a lecithin blend with acid, or a strong surfactant to copper. Acid water dissolves more copper, and surfactants push it into the leaf: both cause copper burn, worst on young leaves and in slow-drying weather.","johnson2013","mcgrath2022");
      if(q.qPh==="unk") warn("Test your water pH before spraying copper: a copper label warns that spray water below pH 6.5 can burn the crop.","cu_label");
-     if(q.qPh==="acid") burn("Your water is acidic. A copper label warns that spray water below pH 6.5 can burn the crop: raise it to about pH 6.5–7 with a buffer, as the label says, before spraying copper.","cu_label","mcgrath2022"); }
+     /* the label's fix is a buffer, but a buffer is an adjuvant: when the label says to add none, keep the warning and give a fix without one */
+     if(q.qPh==="acid") burn(noAdj
+       ? "Your water is acidic. A copper label warns that spray water below pH 6.5 can burn the crop. Your label says to add no adjuvant, so do not add a buffer: spray copper only with water you have tested at pH 6.5–7."
+       : "Your water is acidic. A copper label warns that spray water below pH 6.5 can burn the crop: raise it to about pH 6.5–7 with a buffer, as the label says, before spraying copper.","cu_label","mcgrath2022"); }
   if(p==="fp"){ add("dep","Mancozeb and chlorothalonil protect as a film on the leaf: a sticker helps the film survive rain.",["deputter2016","psu_rain"]);
      warn("Do not add a super-spreader (organosilicone): it spreads the spray too thin, and more of it runs off the leaf.","ifa2013"); }
   if(p==="fs"){ add("nis","Many systemic fungicides need no extra adjuvant: add a non-ionic surfactant only if the label asks for one.",["quadris_top","pnw_adj"],true);
@@ -158,6 +161,7 @@ function recommend(q0){
   if(young){ burn("Young flush, flowers and young fruit burn easily. Leave out strong adjuvants (organosilicone, oils, penetrant blends), or use the lowest label rate, and try the mix on a few plants first.","johnson2013","mcgrath2022","cu_label","pnw_adj","uconn_oil"); dropStrong(); }
   if(!herb && heat){ burn("Hot weather or wilting plants: oils and strong adjuvants burn leaves more. Do not spray oils above about 32 °C or on drought-stressed plants; spray in the cool part of the day.","uconn_oil","quadris_top","mcgrath2022"); dropStrong(); }
   /* ---------- everything ---------- */
+  if(q.qPh==="acid" && R.some(r=>r.id==="oss")) tip("Your water is acidic. Organosilicone breaks down in acidic water and lasts best at about pH 6–8: do not add an acidifier, and spray the mix soon after mixing.","knoche1994");
   if(q.qPh==="alk" && R.some(r=>r.id==="oss")) tip("Organosilicone breaks down in acidic water and lasts best at about pH 6–8, so do not add an acidifier for its sake. Lower the pH only if your pesticide label asks for it, never below about pH 6, and spray the mix promptly.","knoche1994");
   if((hot || q.qApp==="uav") && p!=="oil") add("hum","Humectants slow droplet drying in hot, dry air or with the fine droplets of low-volume drone spraying.",["hazen2000","wang2019"]);
   if(q.qDrift==="high" && !R.some(r=>r.id==="dra")) add("dra","Increases droplet size and cuts driftable fines; choose a nozzle that works with it.",["hilz2013","epa_drt"]);

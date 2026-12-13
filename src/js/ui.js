@@ -83,6 +83,8 @@ function show(id,opts={}){
 }
 function openType(id){
   show("types",{});
+  /* a category chip (e.g. Utility) hides the other groups: go back to All, or the card would open out of sight */
+  const all=$('#typeFilter [data-f="all"]'); if(all&&all.getAttribute("aria-pressed")!=="true") all.click();
   const q=$("#typeSearch"); if(q&&q.value){ q.value=""; q.dispatchEvent(new Event("input")); $$("#typeList details[open]").forEach(o=>o.open=false); }
   const d=$("#type-"+id); if(!d) return; $$("#typeList details[open]").forEach(o=>{ if(o!==d) o.open=false; }); d.open=true;
   setTimeout(()=>d.scrollIntoView({behavior:"smooth",block:"start"}),50);
