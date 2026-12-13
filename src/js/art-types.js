@@ -135,8 +135,8 @@ function uanSVG(){
 /* Lecithin-based penetrant: three jobs in one bottle (spreads and gets in; lowers pH to 4–5; fewer fine
    droplets), and its main warning */
 function lecSVG(){
-  let s=`<svg class="art" viewBox="0 0 400 168" role="img" aria-label="${t("Lecithin-based penetrant does three jobs: the spray spreads and gets into the leaf, the water's pH drops to about 4–5, and fewer fine droplets drift")}">`;
-  [4,138,272].forEach(x=>{ s+=`<rect x="${x}" y="8" width="124" height="128" rx="12" fill="var(--sunk)"/>`; });
+  let s=`<svg class="art" viewBox="0 0 400 178" role="img" aria-label="${t("Lecithin-based penetrant does three jobs: the spray spreads and gets into the leaf, the water's pH drops to about 4–5, and fewer fine droplets drift")}">`;
+  [4,138,272].forEach(x=>{ s+=`<rect x="${x}" y="8" width="124" height="140" rx="12" fill="var(--sunk)"/>`; });   /* room for a label on two lines (phones, wide fonts), below the leaf cells */
   // 1: spreads and gets in
   s+=`<rect x="10" y="86" width="112" height="5" fill="var(--wax)"/>`+[12,50,88].map(x=>`<rect x="${x}" y="93" width="34" height="22" rx="6" fill="var(--cell)" stroke="var(--leaf)" stroke-width="1.5"/>`).join("");
   s+=`<path d="M22 86Q66 62 110 86Z" fill="var(--drop)" fill-opacity=".55"/><path d="M66 80v24" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 4" class="an-dash"/><path d="M62 100l4 5l4-5" stroke="var(--accent)" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
@@ -150,8 +150,8 @@ function lecSVG(){
   s+=`<rect x="325" y="22" width="18" height="14" rx="3" fill="var(--ink)"/><path d="M329 36h10l-5 7z" fill="var(--ink)"/>`;
   [[310,70],[334,64],[358,70],[318,98],[350,96],[334,112]].forEach(([x,y],k)=>{ s+=`<circle cx="${x}" cy="${y}" r="6" fill="var(--drop)" fill-opacity=".75" class="an-fall" style="--fx:0px;--fy:-20px;--d:2s;animation-delay:${k*.2}s"/>`; });
   [[372,58],[378,74]].forEach(([x,y])=>{ s+=`<circle cx="${x}" cy="${y}" r="2" fill="var(--drop)" opacity=".5"/>`; });
-  [[66,t("Spreads, gets in")],[200,t("pH down to 4–5")],[334,t("Fewer fine drops")]].forEach(([x,l])=>{ s+=`<text x="${x}" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="var(--good)">✓ ${l}</text>`; });
-  s+=`<text x="200" y="158" text-anchor="middle" font-size="13" font-weight="700" fill="var(--bad)">⚠ ${t("Not with copper products")}</text>`;
+  [[66,t("Spreads, gets in")],[200,t("pH down to 4–5")],[334,t("Fewer fine drops")]].forEach(([x,l])=>{ s+=`<text x="${x}" y="134" text-anchor="middle" font-size="12" font-weight="700" fill="var(--good)">✓ ${l}</text>`; });
+  s+=`<text x="200" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="var(--bad)">⚠ ${t("Not with copper products")}</text>`;
   return s+"</svg>";
 }
 const wcLegend=()=>`<div class="lg small"><span><i style="background:var(--accent);border-color:var(--accent)"></i>${t("Herbicide")}</span><span><i style="background:var(--amber-soft);border-color:var(--amber)"></i>Ca²⁺ ${t("calcium")}</span><span><i style="background:transparent;border-color:var(--drop);border-width:3px"></i>${t("Water conditioner")}</span></div>`;

@@ -68,9 +68,15 @@ function fitCaps(svg){
         return `<text x="${x}" y="${y}" text-anchor="middle" font-size="${size}"${fw}${rest}><tspan x="${x}">${two[0]}</tspan><tspan x="${x}" dy="${(size*1.2).toFixed(1)}">${two[1]}</tspan></text>`; }
       return m.replace(`font-size="${fs}"`,`font-size="${size}"`+(textW(txt,size,w)>max?` textLength="${max}" lengthAdjust="spacingAndGlyphs"`:""));
     }
+    /* a little too wide (wider fonts, e.g. DejaVu Sans on Linux): first make it up to 15% smaller on one line */
+    let one=fs; while(one>Math.max(fs*.85,10,mf)&&textW(txt,one,w)>max) one-=.5;
+    if(textW(txt,one,w)<=max) return m.replace(`font-size="${fs}"`,`font-size="${one}"`);
     const two=split2(txt); let size=fs;
     while(size>Math.max(10,mf)&&Math.max(textW(two[0],size,w),textW(two[1],size,w))>max) size-=.5;
-    const d=size*.62; bottom=Math.max(bottom,y-d+size*1.2+size*.32);
+    const d=size*.62;
+    /* two lines would push the first one above the picture's top edge (a heading): squeeze it onto one line instead */
+    if(y-d-size<1) return m.replace(`font-size="${fs}"`,`font-size="${one}" textLength="${max}" lengthAdjust="spacingAndGlyphs"`);
+    bottom=Math.max(bottom,y-d+size*1.2+size*.32);
     return `<text x="${x}" y="${(y-d).toFixed(1)}" text-anchor="middle" font-size="${size}"${fw}${rest}><tspan x="${x}">${two[0]}</tspan><tspan x="${x}" dy="${(size*1.2).toFixed(1)}">${two[1]}</tspan></text>`;
   });
   return vb&&bottom>+vb[1]-1?out.replace(vb[0],`viewBox="0 0 400 ${Math.ceil(bottom+2)}"`):out;

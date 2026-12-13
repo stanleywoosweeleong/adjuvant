@@ -105,6 +105,12 @@ Then check the built app (needs Playwright). It runs every check in two browser 
 node tools/test.js
 ```
 
+Picture labels are fitted to the fonts of the device, and fonts differ between machines. To run the Chromium checks in another Chrome or Chromium (for example the system one), set `CHROMIUM` to its path. To try the wider fonts many Linux machines use, also point `FONTCONFIG_FILE` at a fontconfig file that rejects Inter and prefers DejaVu Sans for `system-ui` and `sans-serif`:
+
+```
+CHROMIUM=/usr/bin/google-chrome node tools/test.js
+```
+
 ```
 src/app.html            Page of the app; includes the files below
 src/styles.css          Styles

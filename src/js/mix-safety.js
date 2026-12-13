@@ -59,7 +59,10 @@ const SAFE_MIX=[
 ];
 /* Mixing safety cards: one picture each */
 const bot=(x,y,sc,f,st,lab="")=>`<g transform="translate(${x} ${y}) scale(${sc})"><path d="${BOTTLE}" fill="var(${f})" stroke="var(${st})" stroke-width="${(2.5/sc).toFixed(1)}"/><rect x="28" y="8" width="24" height="7" rx="2" fill="var(${st})"/>${lab?`<text x="40" y="56" text-anchor="middle" font-size="${lab.length>3?12:15}" font-weight="800" fill="var(${st==="--amber"?"--amber-ink":st})">${lab}</text>`:""}</g>`;
-const hdr=(a,b)=>`<text x="100" y="18" text-anchor="middle" font-size="14" font-weight="700" fill="var(--muted)">${a}</text><text x="300" y="18" text-anchor="middle" font-size="14" font-weight="700" fill="var(--muted)">${b}</text>`;
+/* two column headings, each within its half (186 units): a wide font or a long translation makes it a little
+   smaller (never below the phone minimum), and if it is still too wide it is squeezed onto the one line */
+const hdr=(a,b)=>[[100,a],[300,b]].map(([x,s])=>{ const max=186; let f=14; while(f>Math.max(11.5,MINF())&&textW(s,f,700)>max) f-=.5;
+  return `<text x="${x}" y="18" text-anchor="middle" font-size="${f}" font-weight="700" fill="var(--muted)"${textW(s,f,700)>max?` textLength="${max}" lengthAdjust="spacingAndGlyphs"`:""}>${s}</text>`; }).join("");
 /* a pest the spray has killed: on its back, legs up */
 const bug=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="12" ry="8" fill="var(--ink)"/><circle cx="${x-12}" cy="${y}" r="5" fill="var(--ink)"/><path d="M${x-6} ${y-6}l-3-9M${x} ${y-7}v-10M${x+6} ${y-6}l3-9" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/>`;
 function burnSafeSVG(){

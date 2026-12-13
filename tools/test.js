@@ -35,7 +35,8 @@ else console.log('SKIP webkit: not installed. Run: npx playwright install --with
   FILE = `http://127.0.0.1:${server.address().port}/index.html`;
   for (const [engName, engine] of ENGINES) {
   ENGINE = engName;
-  const b = await engine.launch();
+  // CHROMIUM=/path/to/chrome runs the Chromium checks on that browser (its own fonts and version) instead of Playwright's
+  const b = await engine.launch(engName === 'chromium' && process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
   for (const lang of LANGS) for (const width of [390, 1280]) {
     const tag = `${lang} ${width}:`;
     const p = await b.newPage({ viewport: { width, height: 844 } });
@@ -290,7 +291,9 @@ else console.log('SKIP webkit: not installed. Run: npx playwright install --with
 
     // picture labels: contrast against the pixels behind the letters (drawn once with labels, once without)
     for (const lang of LANGS) {
-      await p.evaluate(l => { localStorage.setItem('adjuvant.lang', l); }, lang); await p.reload();
+      // switch with setLang: this page's init script puts English back on every reload
+      await p.evaluate(l => setLang(l), lang);
+      check(await p.evaluate(() => LANG) === lang, `picture contrast: page is not in ${lang}`);
       await p.evaluate(async () => {
         const items = [];
         Object.values(TYPE_ART).forEach(f => items.push(fitCaps(f())));
