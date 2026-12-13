@@ -80,7 +80,10 @@ function chooseRecipe(q,R,D){
      dashed box, not joined with "+", so the picture does not read as "add all of these" */
   let h=`<h3>${t("Your spray, and adjuvants that may fit")}</h3><div class="recipe"><div class="rrow">`;
   h+=fig(waterIcon(q),water)+op("+")+fig(prodIcon(p),prod);
-  h+=R.length?`<div class="maybe"><span class="mlab"><span aria-hidden="true">+ </span>${t("May fit: check the label")}</span><div class="mrow">`+R.map(r=>{ const T=TYPES.find(x=>x.id===r.id); return fig(adjIcon(T),`<b>${main(t(T.name))}</b>`,"adj"); }).join("")+`</div></div>`
+  /* the same two groups as the list below: "Usually fits", and apart from it, in an amber box, "Only if your
+     label names it" (a farmer reading only the picture must not take those as ordinary choices) */
+  const box=(list,lab,cls)=>list.length?`<div class="maybe ${cls}"><span class="mlab"><span aria-hidden="true">+ </span>${t(lab)}</span><div class="mrow">`+list.map(r=>{ const T=TYPES.find(x=>x.id===r.id); return fig(adjIcon(T),`<b>${main(t(T.name))}</b>`,"adj"); }).join("")+`</div></div>`:"";
+  h+=R.length?`<div class="maybes">`+box(R.filter(r=>!r.lab),"Usually fits","")+box(R.filter(r=>r.lab),"Only if your label names it","labonly")+`</div>`
     :op("+")+fig(`<svg viewBox="0 0 80 80" aria-hidden="true"><path d="${BOTTLE}" fill="none" stroke="var(--muted)" stroke-width="2.5" stroke-dasharray="5 4"/><path d="M20 20L60 70" stroke="var(--muted)" stroke-width="3"/></svg>`,t("No extra adjuvant"));
   h+=`</div><span class="op down" aria-hidden="true">↓</span><div class="rrow">`+fig(sprayerIcon(q),t(q.qApp==="uav"?"Drone (UAV), low volume":"Ground boom / knapsack"));
   h+=op("→")+fig(cropIcon(q,D),cropName+(D.length?`<br><b class="burnt">⚠ ${t("Risk of leaf burn")}</b>`:""),"crop");

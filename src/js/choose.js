@@ -47,9 +47,8 @@ function viewChoose(){
   <div id="chooseOut"></div>`;
 }
 const STRONG=["oss","mso","coc","hsoc","lec"];
-/* advice that suggests adding or adjusting with an additive (tip below): the tests check none of it shows
-   when the label says to add no adjuvant */
-const ADJ_TIPS=new Set();
+/* advice that suggests adding or adjusting with an additive goes through tip() below: it is returned in
+   tips (shown or not), and the tests check none of it shows when the label says to add no adjuvant */
 function recommend(q0){
   const q=visibleQ(q0);
   const R=[], W=[], D=[];
@@ -60,7 +59,7 @@ function recommend(q0){
   const p=q.qProd, kind=prodKind(p), herb=kind==="herb", pest=kind==="pest", fungi=FUNGI.includes(p);
   // the label says to add no adjuvant: nothing is listed, and advice to add one is not shown either
   const noAdj=(pest||herb)&&q.qForm==="none";
-  const tip=(s,...refs)=>{ ADJ_TIPS.add(s); if(!noAdj) warn(s,...refs); };
+  const tips=[], tip=(s,...refs)=>{ tips.push(s); if(!noAdj) warn(s,...refs); };
   const young=!herb&&["flush","flower","fruit"].includes(q.qStage), hot=q.qWx==="dry", heat=hot||q.qWx==="humid";
   /* ---------- insecticides and miticides ---------- */
   if(p==="ins_c") add("nis","Contact insecticides work only where they touch the pest: a spreader helps the spray cover the leaf, where the label allows.",["hazen2000","whitford_adj"]);
@@ -161,8 +160,9 @@ function recommend(q0){
   if(young){ burn("Young flush, flowers and young fruit burn easily. Leave out strong adjuvants (organosilicone, oils, penetrant blends), or use the lowest label rate, and try the mix on a few plants first.","johnson2013","mcgrath2022","cu_label","pnw_adj","uconn_oil"); dropStrong(); }
   if(!herb && heat){ burn("Hot weather or wilting plants: oils and strong adjuvants burn leaves more. Do not spray oils above about 32 °C or on drought-stressed plants; spray in the cool part of the day.","uconn_oil","quadris_top","mcgrath2022"); dropStrong(); }
   /* ---------- everything ---------- */
-  if(q.qPh==="acid" && R.some(r=>r.id==="oss")) tip("Your water is acidic. Organosilicone breaks down in acidic water and lasts best at about pH 6–8: do not add an acidifier, and spray the mix soon after mixing.","knoche1994");
-  if(q.qPh==="alk" && R.some(r=>r.id==="oss")) tip("Organosilicone breaks down in acidic water and lasts best at about pH 6–8, so do not add an acidifier for its sake. Lower the pH only if your pesticide label asks for it, never below about pH 6, and spray the mix promptly.","knoche1994");
+  /* the pesticide label's pH comes first: when it and organosilicone disagree, drop the organosilicone, not the label's pH */
+  if(q.qPh==="acid" && R.some(r=>r.id==="oss")) tip("Your water is acidic. Organosilicone breaks down in acidic water and lasts best at about pH 6–8: do not add an acidifier, and spray the mix soon after mixing. If the water, or the pH your pesticide label asks for, is below about pH 6, choose another adjuvant the label allows instead.","knoche1994");
+  if(q.qPh==="alk" && R.some(r=>r.id==="oss")) tip("Organosilicone breaks down in acidic water and lasts best at about pH 6–8, so do not add an acidifier for its sake. If your pesticide label asks for a lower pH, follow the label; if that is below about pH 6, choose another adjuvant the label allows instead of organosilicone. Spray the mix promptly.","knoche1994");
   if((hot || q.qApp==="uav") && p!=="oil") add("hum","Humectants slow droplet drying in hot, dry air or with the fine droplets of low-volume drone spraying.",["hazen2000","wang2019"]);
   if(q.qDrift==="high" && !R.some(r=>r.id==="dra")) add("dra","Increases droplet size and cuts driftable fines; choose a nozzle that works with it.",["hilz2013","epa_drt"]);
   if(q.qApp==="uav") warn("Drone sprays use very low volumes; deposition depends strongly on volume and droplet size. Use products the label allows for aerial/UAV application.","wang2019");
@@ -175,12 +175,14 @@ function recommend(q0){
      weather and drift rules must not put one back */
   if((pest||herb) && q.qForm==="none"){ R.length=0; if(q.qDrift==="high") warn("To cut drift without an additive, use larger droplets (nozzle and pressure) and keep the nozzles as close to the target as good coverage allows. Spray only within the wind limits on the label: not in strong or gusty wind, and not in still air (often early morning or evening), when a temperature inversion can carry fine droplets far.","ndsu_water","liberty_label","hilz2013"); }
   else if(p==="oil"||p==="phos"){ R.length=0; if(q.qDrift==="high") warn("To cut drift, use larger droplets (nozzle and pressure). Spray only within the wind limits on the label: not in strong or gusty wind, and not in still air (often early morning or evening), when a temperature inversion can carry fine droplets far. Add a drift agent only if the product label allows it.","epa_drt","ndsu_water","liberty_label","hilz2013"); }
+  /* every other high-drift spray: a drift agent helps, but does not make spraying in the wrong weather safe */
+  else if(q.qDrift==="high") warn("A drift agent does not make spraying safe in the wrong weather. Use larger droplets (nozzle and pressure). Spray only within the wind limits on the label: not in strong or gusty wind, and not in still air (often early morning or evening), when a temperature inversion can carry fine droplets far.","ndsu_water","liberty_label","hilz2013","epa_drt");
   /* label-dependent: an OD herbicide is already oil-based (some OD labels still name an oil or NIS); an amine
      2,4-D often takes NIS, an ester usually none: with the form unknown, NIS depends on the label */
   if(herb && q.qForm==="od") R.forEach(r=>{ if([...STRONG,"nis"].includes(r.id)) r.lab=true; });
   if(p==="aux" && q.qEster==="unk") R.forEach(r=>{ if(r.id==="nis") r.lab=true; });
   const seen=new Set(); const uniq=R.filter(r=>!seen.has(r.id)&&seen.add(r.id));
-  return {R:uniq,W,D};
+  return {R:uniq,W,D,tips};
 }
 /* how two suggested adjuvants go together. "with": a cited source names the two together for this product.
    "one": both are activators (surfactant or oil: Hazen 2000), so they do the same job. Any other pair does

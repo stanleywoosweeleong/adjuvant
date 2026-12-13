@@ -179,7 +179,11 @@ function wireViews(){
   $("#typeSearch").oninput=filt;
   const cmp=()=>{ $("#cmpOut").innerHTML=cmpHTML($("#cmpA").value,$("#cmpB").value); annotate($("#cmpOut")); };
   $("#cmpA").onchange=cmp;$("#cmpB").onchange=cmp;cmp();
-  $$("#view-choose select").forEach(s=>s.onchange=renderChoose); renderChoose();
+  $$("#view-choose select").forEach(s=>s.onchange=renderChoose);
+  /* the formulation and ester/salt answers describe one product's label: a new product starts again from
+     "Not sure" (crop, weather, water, drift and sprayer answers stay) */
+  $("#qProd").onchange=()=>{ ["qForm","qEster"].forEach(id=>{ const s=$("#"+id); if(s) s.selectedIndex=0; }); renderChoose(); };
+  renderChoose();
   $$("#view-water input,#view-water select").forEach(s=>s.addEventListener("input",renderWater)); renderWater();
   $("#phReplay").onclick=()=>{ $("#phChart").innerHTML=phChartSVG(); };
   clearInterval(jarTimer); jarTimer=0;

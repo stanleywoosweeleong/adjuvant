@@ -1,5 +1,6 @@
 // Smoke test for the built app. Run after building:
-//   python3 tools/build.py && node tools/extract.js && python3 tools/build.py --strict && node tools/test.js
+//   python3 tools/build.py --draft && node tools/extract.js && python3 tools/build.py && node tools/test.js
+//   (the draft goes to .draft.html; the production build checks keys.json was extracted from the current source)
 // Runs in Chromium and, when installed, WebKit (Safari / iPhone), over a local http server.
 // Checks, in every language at phone (390 px) and desktop (1280 px) width:
 //   no page errors or console errors (missing citations warn in the console),
@@ -183,6 +184,12 @@ else console.log('SKIP webkit: not installed. Run: npx playwright install --with
         copperAcidNoAdj: (r => r.D.some(d => d.includes('data-ref="cu_label"')) && !r.D.some(d => d.includes(t("Your water is acidic. A copper label warns that spray water below pH 6.5 can burn the crop: raise it to about pH 6.5–7 with a buffer, as the label says, before spraying copper."))))(q({ qProd: 'cu', qPh: 'acid', qForm: 'none' })),
         // organosilicone listed with acidic water carries its pH warning
         acidOssWarn: (r => r.R.some(x => x.id === 'oss') && r.W.some(w => w.includes('data-ref="knoche1994"')))(q({ qProd: 'gly', qWeed: 'wax', qPh: 'acid' })),
+        // high drift risk: the wind and inversion advice shows even when a drift agent is listed
+        driftWarnWithAgent: ['ins_c', 'gly', 'ff'].every(pr => (r => r.R.some(x => x.id === 'dra') && r.W.some(w => w.includes('data-ref="ndsu_water"')))(q({ qProd: pr, qDrift: 'high' }))),
+        // the Choose picture keeps "Only if your label names it" apart from "Usually fits"
+        picLabBox: (() => { const base = {}; QUESTIONS.forEach(([id, , g]) => base[id] = qOpts(g)[0][0]); const qq = visibleQ({ ...base, qProd: 'hppd', qForm: 'od' });
+          const r = recommend(qq), h = chooseRecipe(qq, r.R, r.D), lab = r.R.filter(x => x.lab);
+          return lab.length > 0 && /class="maybe labonly"/.test(h) && !/class="maybe labonly"/.test(chooseRecipe(visibleQ({ ...base, qProd: 'gly' }), q({ qProd: 'gly' }).R, [])); })(),
         copperAcidWarn: q({ qProd: 'cu', qPh: 'acid' }).D.length >= 2,          // copper + acidic water: the general and the pH-specific burn warning
         // pH: untested water with copper asks for a test; an acidifier is a caution, never a list item
         copperUnknownPh: q({ qProd: 'cu', qPh: 'unk' }).W.some(w => w.includes('6.5')),
@@ -236,8 +243,8 @@ else console.log('SKIP webkit: not installed. Run: npx playwright install --with
         let n = 0; const walk = (i, q, f) => { if (i === ids.length) { n++; f(q, recommend(q)); return; }
           const who = QUESTIONS.find(x => x[0] === ids[i])[3];
           for (const v of (qShown(who, q.qProd) ? opts(ids[i]) : opts(ids[i]).slice(0, 1))) { q[ids[i]] = v; walk(i + 1, q, f); } };
-        walk(0, { ...base }, () => {});                         // first pass fills ADJ_TIPS
-        const tips = [...ADJ_TIPS].map(s => t(s)); n = 0;
+        const all = new Set(); walk(0, { ...base }, (q, r) => r.tips.forEach(s => all.add(s)));   // first pass: every advice to add something
+        const tips = [...all].map(s => t(s)); n = 0;
         const out = {}; const fail = (k, q) => { if (!out[k]) out[k] = JSON.stringify(q); };
         const STRONGX = [...STRONG];
         walk(0, { ...base }, (q, r) => {
@@ -259,6 +266,10 @@ else console.log('SKIP webkit: not installed. Run: npx playwright install --with
         if (!b || b.hidden) return 'no button'; const l0 = b.textContent; b.click(); const run = pic.classList.contains('playing') && b.textContent !== l0;
         b.click(); const paused = pic.classList.contains('paused'); b.click(); return run && paused ? 'ok' : `run ${run} paused ${paused}`; });
       check(leaf === 'ok', `${tag} banana leaf Play/Pause: ${leaf}`);
+      // a new product starts its label answers (formulation, ester/salt) again from "Not sure"
+      const reset = await p.evaluate(() => { const set = (id, v) => { const e = document.getElementById(id); e.value = v; e.dispatchEvent(new Event('change')); };
+        set('qProd', 'gly'); set('qForm', 'none'); set('qProd', 'cu'); const v = document.getElementById('qForm').value; set('qProd', 'gly'); return v; });
+      check(reset === 'unk', `${tag} changing the product kept the formulation answer (${reset})`);
       // a detail link opens its type card even when a category chip had hidden that card's group
       const seen = await p.evaluate(() => { document.querySelector('#typeFilter [data-f="util"]').click(); openType('nis');
         const d = document.getElementById('type-nis'); const ok = d.open && d.getClientRects().length > 0;
