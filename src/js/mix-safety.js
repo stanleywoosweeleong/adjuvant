@@ -132,9 +132,15 @@ function bananaSVG(){
   [[0,95,72],[1,205,58],[2,250,138]].forEach(([i,x,y])=>{
     s+=badge(x-24,y-20,i+1);
     s+=`<circle cx="${x}" cy="${y}" r="10" fill="var(--drop)" stroke="var(--surface)" stroke-width="1.5"/><circle cx="${x-3}" cy="${y-4}" r="3" fill="var(--surface)" opacity=".8"/>`;
-    s+=`<ellipse cx="${x+44}" cy="${y}" rx="22" ry="8" fill="var(--drop)" fill-opacity=".35" stroke="var(--drop)" stroke-width="1.5" transform="rotate(${y<100?-60:60} ${x+44} ${y})"/>`;
+    // the mix drop starts as a round bead, then flattens along the vein (an-bead; still, it shows the spread drop); pairs one after another
+    s+=`<g transform="rotate(${y<100?-60:60} ${x+44} ${y})"><ellipse class="an-bead" style="animation-delay:${i*.6}s" cx="${x+44}" cy="${y}" rx="22" ry="8" fill="var(--drop)" fill-opacity=".35" stroke="var(--drop)" stroke-width="1.5"/></g>`;
   });
-  s+=`<text x="20" y="204" font-size="13" font-weight="700" fill="var(--ink)">● ${t("Plain water")}</text><text x="380" y="204" text-anchor="end" font-size="13" font-weight="700" fill="var(--ink)">${t("With the product")} ⬮</text>`;
+  // key: the same marks as on the leaf
+  const lw=textW(t("With the product"),13,700);
+  s+=`<circle cx="28" cy="199" r="7" fill="var(--drop)" stroke="var(--surface)" stroke-width="1.5"/><circle cx="26" cy="196" r="2" fill="var(--surface)" opacity=".8"/>
+    <text x="42" y="204" font-size="13" font-weight="700" fill="var(--ink)">${t("Plain water")}</text>
+    <ellipse cx="${380-lw-22}" cy="199" rx="14" ry="5" fill="var(--drop)" fill-opacity=".35" stroke="var(--drop)" stroke-width="1.5"/>
+    <text x="380" y="204" text-anchor="end" font-size="13" font-weight="700" fill="var(--ink)">${t("With the product")}</text>`;
   return s+`</svg>`;
 }
 function jarStepSVG(k){

@@ -317,6 +317,7 @@ details.card.fold>summary{min-height:44px}details.card.fold[open]>summary{margin
   .an-spin{animation:anSpin 24s linear infinite;transform-box:fill-box;transform-origin:center}
   .an-glow{animation:anGlow var(--d,5s) ease-in-out infinite}
   .an-flat{animation:anFlat 4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+  .an-bead{animation:anBead 4s ease-in-out infinite backwards;transform-box:fill-box;transform-origin:center}
   .an-dry{animation:anDry 4s ease-in infinite;transform-box:fill-box;transform-origin:50% 100%}
   .an-wipe{animation:anWipe 4s ease-out infinite;transform-box:fill-box;transform-origin:0 50%}
   .an-fade{animation:anFade 4s ease-in infinite}
@@ -332,6 +333,7 @@ details.card.fold>summary{min-height:44px}details.card.fold[open]>summary{margin
   @keyframes anDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
   .an-show{animation:anShow .9s ease-out both}
   @keyframes anShow{from{opacity:0}to{opacity:1}}
+  @keyframes anBead{0%,20%{transform:scale(.45,1.25)}60%,100%{transform:none}}
   @keyframes anFlat{0%,15%{transform:scale(.45,2)}55%,100%{transform:none}}
   @keyframes anDry{0%,15%{transform:none;opacity:1}75%,100%{transform:scale(.3,.2);opacity:0}}
   @keyframes anWipe{0%{transform:scaleX(0)}60%,100%{transform:none}}
