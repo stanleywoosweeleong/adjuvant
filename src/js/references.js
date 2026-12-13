@@ -99,6 +99,8 @@ const REFS = [
  ["purdue_mix","Purdue University. <i>Tank mixes</i>. Facts for Fancy Fruit, Purdue Horticulture.","https://fff.hort.purdue.edu/article/tank-mixes/"],
  ["reddy1992","Reddy, K.N., Singh, M. (1992). Organosilicone adjuvant effects on glyphosate efficacy and rainfastness. <i>Weed Technology</i> 6(2): 361–365.","https://doi.org/10.1017/S0890037X00034874"],
  ["liberty_label","Liberty Crop Protection (2018). <i>Liberty Glufos 280 (glufosinate-ammonium 280 g/L SL) label</i>. US EPA Reg. No. 89168-80, accepted 13 Aug 2018.","https://www3.epa.gov/pesticides/chem_search/ppls/089168-00080-20180813.pdf"],
+ ["alayan2026","Alayan, A., Boyer, S., Verdeil, J.-L., Gatineau, F., Hermet, P., Bantignies, J.-L., Ligoure, C. (2026). Sustainable treatment of banana leaves for phytosanitary applications: impact, spreading, and impregnation of mineral oil. <i>Pest Management Science</i> 82(6): 5555–5566.","https://doi.org/10.1002/ps.70660"],
+ ["uga_b1319","Czarnota, M., Thomas, P.A. (2013). <i>Using Surfactants, Wetting Agents, and Adjuvants in the Greenhouse</i>. University of Georgia Extension Bulletin 1319.","https://fieldreport.caes.uga.edu/publications/B1319/"],
 ];
 const REFIDX = {}; REFS.forEach((r,i)=>REFIDX[r[0]]=i+1);
 function c(...keys){

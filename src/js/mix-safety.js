@@ -119,6 +119,24 @@ const liquid=(cx,y0,w,h,top,fill="var(--drop)",op=.4)=>`<rect x="${cx-w/2}" y="$
 const tick=(x,y,ok)=>ok==="ok"?`<circle cx="${x}" cy="${y}" r="11" fill="var(--good)"/><path d="M${x-5} ${y}l3.5 4l6-8" stroke="var(--surface)" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
   :ok==="warn"?`<circle cx="${x}" cy="${y}" r="11" fill="var(--warn)"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="15" font-weight="800" fill="var(--surface)">!</text>`
   :`<circle cx="${x}" cy="${y}" r="11" fill="var(--bad)"/><path d="M${x-4.5} ${y-4.5}l9 9M${x+4.5} ${y-4.5}l-9 9" stroke="var(--surface)" stroke-width="2.8" stroke-linecap="round"/>`;
+/* banana leaf drop test: plain water beads on the upper side (about 117°, Alayan 2026); a drop with a
+   spreader flattens and runs further along the side veins. Three pairs: repeat before trusting it. */
+function bananaSVG(){
+  let s=`<svg class="art" viewBox="0 0 400 210" role="img" aria-label="${t("Banana leaf drop test: plain water stays a round bead; with a spreader the drop flattens and spreads along the side veins. Three pairs, to check the result repeats.")}">`;
+  const LEAF="M14 100Q200 -60 386 100Q200 260 14 100z";
+  s+=`<defs><clipPath id="bleaf"><path d="${LEAF}"/></clipPath></defs><path d="${LEAF}" fill="var(--leaf)"/>`;
+  s+=`<g clip-path="url(#bleaf)" stroke="var(--cell)" stroke-width="1" opacity=".55">`;
+  for(let x=20;x<380;x+=22) s+=`<path d="M${x} 100l52 -90M${x} 100l52 90"/>`;
+  s+=`</g><path d="M14 100H386" stroke="var(--cell)" stroke-width="3"/>`;
+  // each pair: a round bead of water, and the mix spread along the side veins (they run at 60° to the midrib)
+  [[0,95,72],[1,205,58],[2,250,138]].forEach(([i,x,y])=>{
+    s+=badge(x-24,y-20,i+1);
+    s+=`<circle cx="${x}" cy="${y}" r="10" fill="var(--drop)" stroke="var(--surface)" stroke-width="1.5"/><circle cx="${x-3}" cy="${y-4}" r="3" fill="var(--surface)" opacity=".8"/>`;
+    s+=`<ellipse cx="${x+44}" cy="${y}" rx="22" ry="8" fill="var(--drop)" fill-opacity=".35" stroke="var(--drop)" stroke-width="1.5" transform="rotate(${y<100?-60:60} ${x+44} ${y})"/>`;
+  });
+  s+=`<text x="20" y="204" font-size="13" font-weight="700" fill="var(--ink)">● ${t("Plain water")}</text><text x="380" y="204" text-anchor="end" font-size="13" font-weight="700" fill="var(--ink)">${t("With the product")} ⬮</text>`;
+  return s+`</svg>`;
+}
 function jarStepSVG(k){
   let s=`<svg class="art" viewBox="0 0 400 170" role="img" aria-label="${t("Jar test, step {n} of 5",{n:k+1})}">`;
   const cx=200,y0=40,w=90,h=120;
@@ -205,6 +223,21 @@ function viewMix(){
    </ol>
    ${jarLooks()}
    <p class="small muted">${c("whitford_adj","dipel2010","vt_bse351","mcmullan2000")}</p>
+  </details>
+  <details class="card fold" id="leafTest"><summary><h3>${t("Banana leaf drop test: does a spreader spread?")}</h3></summary>
+   <p class="small">${t("A product sold as a spreader should make spray spread over a waxy leaf instead of beading. You can check this on a banana leaf: plain water stays a round bead on its upper side.")}${c("alayan2026","uga_b1319")}</p>
+   <div class="tart">${bananaSVG()}</div>
+   <ol class="small jarlist">
+    <li>${t("Pick a clean, healthy, fully opened young banana leaf. Test its upper side, and do not wipe or wash it first.")}</li>
+    <li>${t("In a clean bottle, mix the product with the water you spray with, at the label rate. No pesticide. For a rate per 20 L, divide by 20 for each litre: 5–10 mL per 20 L is 0.25–0.5 mL per litre.")}</li>
+    <li>${t("With the same dropper or straw, put one drop of plain water and one drop of the mix side by side, about a hand apart.")}</li>
+    <li>${t("Watch for one minute. Plain water stays a round bead. A spreader flattens the drop; a strong one, such as an organosilicone, spreads it into a thin film.")}</li>
+    <li>${t("Repeat with at least three pairs, on different parts of the leaf and on a second leaf. Spray spreads faster along the side veins of a banana leaf, so compare every pair in the same direction. Trust the result only if all the pairs agree.")}</li>
+    <li>${t("To see coverage, spray one half of a leaf with plain water and the other half with the mix, with your own sprayer. Water leaves separate beads; a working spreader leaves an even, thin wet film.")}</li>
+   </ol>
+   <div class="okbox">${t("If the mix beads like plain water, the product is not working as a spreader at this rate, whatever the label claims. If it spreads, the product contains something that lowers surface tension.")}${c("uga_b1319")}</div>
+   <div class="cautionbox">${t("This test shows spreading only. It cannot show whether the product helps the pesticide get into the leaf, makes it rainfast, is safe for the crop, or is organic. More spreading is not better: use the label rate. Too much surfactant can injure plants, and organosilicones can damage plants in hot weather.")}${c("uga_b1319")}</div>
+   <p class="small muted">${t("Wash your hands afterwards, and keep the dropper for farm use only.")}</p>
   </details>
   ${safeCards()}
   <a class="card mythlink" href="#overview" data-to="myths"><b>${t("Common myths")}</b><span class="small muted">${t("Organosilicone as fertilizer, dish soap, lecithin as plant food, drone spraying as ULV: see the Overview")}</span><span class="go" aria-hidden="true">›</span></a>
