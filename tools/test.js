@@ -14,8 +14,11 @@ const path = require('path');
 // Each page is a fresh browser profile, so the worker starts clean every time; it is also tested on its own at the end.
 const ROOT = path.resolve(__dirname, '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
+const OVERRIDE = {};   // path → body: lets a test publish a "new release" without touching the files
 const server = require('http').createServer((req, res) => {
-  const f = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname));
+  const pn = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  if (OVERRIDE[pn]) { res.writeHead(200, { 'Content-Type': TYPES[path.extname(pn)] || 'text/html' }); return res.end(OVERRIDE[pn]); }
+  const f = path.join(ROOT, pn);
   if (!f.startsWith(ROOT) || !require('fs').existsSync(f) || require('fs').statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }
   res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); require('fs').createReadStream(f).pipe(res);
 });
@@ -380,6 +383,26 @@ else console.log('SKIP webkit: not installed. Run: npx playwright install --with
     check(!w.nan, 'water: a negative SG shows NaN');
     for (const k of ['negSG', 'emptySG', 'backSG', 'negCa', 'emptyCa', 'optFe']) check(w[k], `water: input check ${k}`);
     await p.close(); }
+  // updates: the page compares its own release stamp with the saved one each time it comes back, so the bar
+  // shows (and shows again after ✕) until a reload, even when the one-off "updated" message was missed (iPhone)
+  { const ctx = await b.newContext(), p = await ctx.newPage(); await p.addInitScript(() => localStorage.setItem('adjuvant.lang', 'en'));
+    const idx = require('fs').readFileSync(path.join(ROOT, 'index.html'), 'utf8'), mine = idx.match(/<!--BUILD-->(.*?)<!--\/BUILD-->/)[1];
+    const back = () => p.evaluate(() => { Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'visible' });
+      document.dispatchEvent(new Event('visibilitychange')); });
+    const bar = async () => { await p.waitForTimeout(600); return p.evaluate(() => !document.getElementById('toast').hidden); };
+    try {
+      await p.goto(FILE); await p.evaluate(() => navigator.serviceWorker.ready); await p.reload();
+      await p.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 5000 });
+      check(!(await bar()), 'update: the bar shows with nothing new');
+      OVERRIDE['/index.html'] = idx.replace(/<!--BUILD-->.*?<!--\/BUILD-->/, '<!--BUILD-->2099-01-01 · abcdef0<!--/BUILD-->');
+      await back(); check(await bar(), 'update: a new release did not show the bar');
+      await p.click('#toastx'); await back();
+      check(await bar(), 'update: after ✕, coming back did not show the bar again (nothing new to download)');
+      await p.reload(); await p.waitForTimeout(300); await back();
+      check(!(await bar()) && (await p.textContent('#verId')).trim() === '2099-01-01 · abcdef0' && mine !== '2099-01-01 · abcdef0',
+        'update: after a reload the new release is not running, or the bar still shows');
+    } catch (e) { check(false, 'update test: ' + e.message); }
+    delete OVERRIDE['/index.html']; await ctx.close(); }
   await b.close();
   }
   ENGINE = '';
@@ -418,7 +441,16 @@ else console.log('SKIP webkit: not installed. Run: npx playwright install --with
       body = '<!doctype html><meta name="app-id" content="woo-adjuvant"><p><!--BUILD-->draft (last release 2026-01-01 · abcdef0)<!--/BUILD--></p></html>\n'; await ask();
       check(S2.get('https://x.io/adjuvant/index.html') === 'OLD', 'worker: a draft build replaced the saved app');
       body = '<!doctype html><meta name="app-id" content="woo-adjuvant"><p>new<!--BUILD-->2026-01-02 · 0123abc<!--/BUILD--></p></html>\n'; await ask();
-      check(S2.get('https://x.io/adjuvant/index.html') === body, 'worker: a complete new index.html was not saved'); }
+      check(S2.get('https://x.io/adjuvant/index.html') === body, 'worker: a complete new index.html was not saved');
+      // a page asking with a reply port gets the saved version, after a check and also with "version" (no download)
+      const reply = async type => { let got, pr; const f0 = fetches;
+        L2.message({ data: { type }, ports: [{ postMessage: m => got = m }], waitUntil: x => pr = x }); await pr; return [got && got.version, fetches - f0]; };
+      let [v, n] = await reply('check'); check(v === '2026-01-02 · 0123abc' && n === 7, `worker: check replied ${v} after ${n} fetches`);
+      [v, n] = await reply('version'); check(v === '2026-01-02 · 0123abc' && n === 0, `worker: version replied ${v} after ${n} fetches, want no download`);
+      // pages from before this change send "check" and listen for "updated": still told when index.html changed
+      const told = []; self2.clients.matchAll = async () => [{ postMessage: m => told.push(m) }];
+      body = body.replace('0123abc', '0123abd'); await ask();
+      check(told.join() === 'updated', 'worker: an old page was not told "updated"'); }
     // first visit, nothing saved: the page from the network is shown, but saved only if it is a whole copy of this app
     for (const [page, keep] of [['<!doctype html><p>login</p></html>', false], ['<!doctype html><meta name="app-id" content="woo-adjuvant"><!--BUILD-->2026-01-02 · 0123abc<!--/BUILD--></html>', true]]) {
       const L3 = {}, S3 = new Map(), waits = [];

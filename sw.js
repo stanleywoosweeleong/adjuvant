@@ -2,8 +2,9 @@
 
    No version number to bump. The app opens instantly from the cache, then the
    page sends "check": every shell file is re-fetched, the cache is refreshed,
-   and if index.html came back different every open window is sent "updated"
-   so it can show its "new version" toast.
+   and the worker answers with the saved version. The page compares it with its
+   own and shows its "new version" toast whenever they differ, on every return
+   to the app, so a missed message (iOS pauses home-screen apps) is not final.
 
    Nothing to bump on deploy: just push. */
 "use strict";
@@ -174,16 +175,34 @@ self.addEventListener("fetch", function(e){
   );
 });
 
-/* "check" from a page: refresh the shell and, if index.html changed, tell
-   every open window so each can offer a reload. */
+/* the release stamp ("2026-12-13 · 4ed96b1") of the saved index.html, or "" if none is saved */
+var STAMP = /<!--BUILD-->(\d{4}-\d{2}-\d{2} · [0-9a-f]{7})<!--\/BUILD-->/;
+function savedVersion(){
+  return cached(INDEX).then(function(hit){ return hit ? hit.arrayBuffer() : null; }).then(function(buf){
+    var m = buf && new TextDecoder().decode(buf).match(STAMP); return m ? m[1] : "";
+  }).catch(function(){ return ""; });
+}
+
+/* Messages from a page:
+   - {type:"check"} with a reply port: refresh the shell, then answer with the saved version. The page compares it
+     with its own and offers a reload whenever they differ, on every return to the app, so a reply lost while iOS
+     paused the app (or a closed bar) is simply asked again next time.
+   - {type:"version"} with a reply port: answer with the saved version only (no network).
+   - "check" (pages from before this change): refresh, and if index.html changed tell every window "updated". */
 self.addEventListener("message", function(e){
-  if (e.data !== "check") return;
+  var d = e.data, port = e.ports && e.ports[0];
+  var type = d === "check" ? "check" : (d && d.type);
+  if (type !== "check" && type !== "version") return;
+  var reply = function(){ return port ? savedVersion().then(function(v){ port.postMessage({ type: "saved", version: v }); }) : null; };
+  if (type === "version") { e.waitUntil(reply()); return; }
   e.waitUntil(
-    refreshShell().then(function(changed){
-      if (!changed) return;
-      return self.clients.matchAll({ type: "window" }).then(function(list){
-        list.forEach(function(c){ c.postMessage("updated"); });
-      });
+    refreshShell().catch(function(){ return false; }).then(function(changed){
+      return Promise.all([
+        changed ? self.clients.matchAll({ type: "window" }).then(function(list){
+          list.forEach(function(c){ c.postMessage("updated"); });
+        }) : null,
+        reply()
+      ]);
     })
   );
 });

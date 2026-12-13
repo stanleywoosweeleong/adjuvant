@@ -226,11 +226,22 @@ if(FIRST_LAUNCH){ showLangPick(true); $("#langpick").focus(); }
    The worker serves the saved app instantly; the page asks it to "check" for a
    newer index.html on launch and on return to the foreground. */
 if("serviceWorker" in navigator && location.protocol!=="file:"){
-  const askForUpdate=()=>{
-    if(navigator.onLine===false) return;
-    navigator.serviceWorker.ready.then(reg=>{ if(reg.active) reg.active.postMessage("check"); }).catch(()=>{});
-  };
-  navigator.serviceWorker.addEventListener("message",e=>{ if(e.data==="updated") $("#toast").hidden=false; });
+  /* An installed app on iPhone is seldom reloaded: iOS keeps the page in memory and resumes it for days, and can
+     pause it (or stop the worker) before a one-off "updated" message arrives. So the page does not wait to be told:
+     each time it opens or comes back, it asks the worker which version is saved and compares it with its own
+     release stamp. If they differ, the bar shows, and shows again on every return until the page is reloaded. */
+  const MINE=(($("#verId")||{}).textContent||"").trim();
+  const ask=type=>navigator.serviceWorker.ready.then(reg=>{ if(!reg.active) return;
+    const ch=new MessageChannel();
+    ch.port1.onmessage=e=>{ const v=e.data&&e.data.version; if(differs(v)) $("#toast").hidden=false; };
+    reg.active.postMessage({type},[ch.port2]); }).catch(()=>{});
+  /* only a release page compares (a dev or draft page has no dated stamp) */
+  const RE=/^\d{4}-\d{2}-\d{2} · [0-9a-f]{7}$/, differs=v=>RE.test(MINE)&&RE.test(v||"")&&v!==MINE;
+  /* offline: no download, but an update saved earlier can still be offered */
+  const askForUpdate=()=>ask(navigator.onLine===false?"version":"check");
+  navigator.serviceWorker.addEventListener("message",e=>{ if(e.data==="updated") ask("version"); });
   window.addEventListener("load",()=>{ navigator.serviceWorker.register("./sw.js").then(askForUpdate).catch(()=>{}); });
   document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") askForUpdate(); });
+  /* iOS can restore a paused page from memory without a visibility change */
+  window.addEventListener("pageshow",e=>{ if(e.persisted) askForUpdate(); });
 }
