@@ -101,15 +101,15 @@ function dropSVG(st){
   const ghost = st<71 ? `<path d="${arc(W0,shape(72).R,1)}" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 4" opacity=".55"/>` : "";
   const bar = `<g stroke="${tone}" stroke-width="3" stroke-linecap="round"><line x1="${(cx-w).toFixed(1)}" y1="166" x2="${(cx+w).toFixed(1)}" y2="166"/><line x1="${(cx-w).toFixed(1)}" y1="160" x2="${(cx-w).toFixed(1)}" y2="172"/><line x1="${(cx+w).toFixed(1)}" y1="160" x2="${(cx+w).toFixed(1)}" y2="172"/></g>`;
   /* top view: a banana-like leaf with parallel side veins; the wet patch grows and stretches along the veins */
-  const VA=73.4, tx=200, ty=88, along=14+(w-W0)*.3, across=14+(w-W0)*.15;
+  const VA=73.4, tx=200, ty=88, along=9+53*k, across=9+33*k;   /* a small bead grows to a patch about 25× its area */
   let veins=""; for(let x=40;x<=440;x+=26) veins+=`M${x} 158L${x-40} 24`;
   const top=`<clipPath id="tleaf"><rect x="14" y="24" width="372" height="134" rx="14"/></clipPath>
    <rect x="14" y="24" width="372" height="134" rx="14" fill="var(--leaf)"/>
    <g clip-path="url(#tleaf)"><path d="${veins}" stroke="var(--cell)" stroke-width="1.5" opacity=".5" fill="none"/>
     <rect x="0" y="150" width="400" height="10" fill="var(--wax)"/>
-    ${st<71?`<circle cx="${tx}" cy="${ty}" r="14" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 4" opacity=".55"/>`:""}
-    <ellipse cx="${tx}" cy="${ty}" rx="${along.toFixed(1)}" ry="${across.toFixed(1)}" transform="rotate(${VA} ${tx} ${ty})" fill="var(--drop)" fill-opacity="${(.85-.4*k).toFixed(2)}" stroke="var(--drop)" stroke-width="2"/>
-    ${k<.6?`<ellipse cx="${tx-5}" cy="${ty-5}" rx="${(4.5*(1-k)**2).toFixed(1)}" ry="${(3*(1-k)**2).toFixed(1)}" fill="#fff" opacity=".85"/>`:""}</g>`;
+    ${st<71?`<circle cx="${tx}" cy="${ty}" r="9" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 4" opacity=".55"/>`:""}
+    <ellipse cx="${tx}" cy="${ty}" rx="${along.toFixed(1)}" ry="${across.toFixed(1)}" transform="rotate(${VA} ${tx} ${ty})" fill="var(--drop)" fill-opacity=".8" stroke="#fff" stroke-width="2.5" stroke-opacity=".8"/>
+    ${k<.6?`<ellipse cx="${tx-3}" cy="${ty-3}" rx="${(3.5*(1-k)**2).toFixed(1)}" ry="${(2.4*(1-k)**2).toFixed(1)}" fill="#fff" opacity=".85"/>`:""}</g>`;
   return `<svg class="art" viewBox="0 0 400 352" style="max-width:520px" role="img" aria-label="${t("A drop on a leaf, seen from above and from the side")}">
    <text x="14" y="17" font-size="15" font-weight="700" fill="var(--muted)">${t("What you see on the leaf")}</text>
    ${top}
