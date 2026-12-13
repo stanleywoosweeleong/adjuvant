@@ -131,11 +131,11 @@ function wireOnce(){
 }
 /* wiring inside the rendered views: redone after every build() */
 function wireViews(){
-  /* droplet: drag the slider, or Play: a drop falls onto the leaf, then the surfactant gets stronger and it flattens.
+  /* droplet: drag the slider, or Play: the surfactant gets stronger and the drop spreads, seen from above and from the side.
      Tap again to pause; at the end the button replays. */
   cancelAnimationFrame(stRaf); stRaf=0;
   const st=$("#stSlider"), pb=$("#stPlay");
-  const dv=(v=+st.value,fy=0)=>{ const m=72-v; st.setAttribute("aria-valuetext",Math.round(m)+" mN/m"); $("#dropViz").innerHTML=dropSVG(m,fy); };
+  const dv=(v=+st.value)=>{ const m=72-v; st.setAttribute("aria-valuetext",Math.round(m)+" mN/m"); $("#dropViz").innerHTML=dropSVG(m); };
   const lab=()=>{ const k=stRaf?"pause":+st.value>=52?"replay":"play";
     pb.innerHTML=`<span aria-hidden="true">${{play:"▶",pause:"❚❚",replay:"↺"}[k]}</span> ${t({play:"Play",pause:"Pause",replay:"Replay"}[k])}`; };
   const stop=()=>{ cancelAnimationFrame(stRaf); stRaf=0; lab(); };
@@ -143,10 +143,8 @@ function wireViews(){
   pb.onclick=()=>{
     if(stRaf){ stop(); dv(); return; }
     if(+st.value>=52) st.value=0;
-    const v0=+st.value, FALL=v0===0&&!calm()?1100:0, DUR=6000*(52-v0)/52, t0=performance.now();
-    const step=now=>{ const e=now-t0;
-      if(e<FALL){ dv(0,DROP_FALL*(1-(e/FALL)**2)); /* from the dropper tip down to the leaf */ stRaf=requestAnimationFrame(step); return; }
-      const v=v0+(52-v0)*Math.min(1,(e-FALL)/DUR); st.value=Math.round(v); dv(v);
+    const v0=+st.value, DUR=6000*(52-v0)/52, t0=performance.now();
+    const step=now=>{ const v=v0+(52-v0)*Math.min(1,(now-t0)/DUR); st.value=Math.round(v); dv(v);
       if(v<52) stRaf=requestAnimationFrame(step); else stop(); };
     stRaf=requestAnimationFrame(step); lab(); };
   lab(); dv();

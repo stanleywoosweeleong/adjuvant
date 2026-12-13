@@ -80,13 +80,11 @@ function treeSVG(){
   return s+"</svg></div>";
 }
 
-const DROP_R=Math.sqrt(4200/Math.PI);   // a falling drop: a circle with the same area as the drop on the leaf
-const DROP_FALL=-(120-DROP_R)+(-44+DROP_R);   // from the dropper tip (y -44) down to the leaf (y 120)
-function dropSVG(st,fallY=0){   // fallY: the drop is still falling, this far above the leaf
+function dropSVG(st){
   // map surface tension 72→angle 110°, 20→angle 10°: a drawing aid only, so the label shows no angle
   const shape=st=>{ const a=(10+(st-20)/(72-20)*100)*Math.PI/180, R=Math.sqrt(4200/(a-Math.sin(a)*Math.cos(a)));   // same drop volume (area) at every tension
     return {a,R,w:R*Math.sin(a)}; };
-  const {a,R,w}=shape(st), W0=shape(72).w;
+  const {a,R,w}=shape(st), W0=shape(72).w, k=Math.max(0,(w-W0)/(shape(20).w-W0));   // k: 0 bead … 1 flat
   const cx=200, base=120;
   const arc=(w,R,large)=>`M ${(cx-w).toFixed(1)} ${base} A ${R.toFixed(1)} ${R.toFixed(1)} 0 ${large} 1 ${(cx+w).toFixed(1)} ${base} Z`;
   const path=arc(w,R,a>Math.PI/2?1:0);
@@ -100,17 +98,27 @@ function dropSVG(st,fallY=0){   // fallY: the drop is still falling, this far ab
   const tone = st>=60?"var(--bad)":st>=35?"var(--warn)":"var(--good)";
   /* what to compare: the plain-water bead stays as a dashed outline, and a bar under the leaf shows how wide the drop wets
      (no number: the shapes are a teaching sketch, not measurements) */
-  const ghost = st<71&&!fallY ? `<path d="${arc(W0,shape(72).R,1)}" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 4" opacity=".55"/>` : "";
+  const ghost = st<71 ? `<path d="${arc(W0,shape(72).R,1)}" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 4" opacity=".55"/>` : "";
   const bar = `<g stroke="${tone}" stroke-width="3" stroke-linecap="round"><line x1="${(cx-w).toFixed(1)}" y1="166" x2="${(cx+w).toFixed(1)}" y2="166"/><line x1="${(cx-w).toFixed(1)}" y1="160" x2="${(cx-w).toFixed(1)}" y2="172"/><line x1="${(cx+w).toFixed(1)}" y1="160" x2="${(cx+w).toFixed(1)}" y2="172"/></g>`;
-  return `<svg class="art" viewBox="0 -75 400 310" style="max-width:520px" role="img" aria-label="${t("Droplet on leaf")}">
-   <g aria-hidden="true"><path d="M186 -74h28v8q0 4-6 6l-4 2v8l-4 6-4-6v-8l-4-2q-6-2-6-6z" fill="var(--line)" stroke="var(--muted)" stroke-width="1.5"/></g>
-   <path d="M10 126 L390 126 L390 148 Q200 160 10 148Z" fill="var(--leaf)"/><rect x="10" y="119" width="380" height="7" fill="var(--wax)"/>
-   ${ghost}${fallY
-     /* in the air the drop is round (same volume), its bottom reaching the leaf when fallY is 0 */
-     ? `<circle cx="${cx}" cy="${(base-DROP_R+fallY).toFixed(1)}" r="${DROP_R.toFixed(1)}" fill="var(--drop)" fill-opacity=".75"/>`
-     : `<path d="${path}" fill="var(--drop)" fill-opacity=".75"/>${pins}`}
-   ${fallY?"":bar}
-   <text x="200" y="194" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">${Math.round(st)} mN/m</text>
-   <text x="200" y="216" text-anchor="middle" font-size="14" font-weight="700" fill="${tone}">${label}</text>
+  /* top view: a banana-like leaf with parallel side veins; the wet patch grows and stretches along the veins */
+  const VA=73.4, tx=200, ty=88, along=14+(w-W0)*.3, across=14+(w-W0)*.15;
+  let veins=""; for(let x=40;x<=440;x+=26) veins+=`M${x} 158L${x-40} 24`;
+  const top=`<clipPath id="tleaf"><rect x="14" y="24" width="372" height="134" rx="14"/></clipPath>
+   <rect x="14" y="24" width="372" height="134" rx="14" fill="var(--leaf)"/>
+   <g clip-path="url(#tleaf)"><path d="${veins}" stroke="var(--cell)" stroke-width="1.5" opacity=".5" fill="none"/>
+    <rect x="0" y="150" width="400" height="10" fill="var(--wax)"/>
+    ${st<71?`<circle cx="${tx}" cy="${ty}" r="14" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 4" opacity=".55"/>`:""}
+    <ellipse cx="${tx}" cy="${ty}" rx="${along.toFixed(1)}" ry="${across.toFixed(1)}" transform="rotate(${VA} ${tx} ${ty})" fill="var(--drop)" fill-opacity="${(.85-.4*k).toFixed(2)}" stroke="var(--drop)" stroke-width="2"/>
+    ${k<.6?`<ellipse cx="${tx-5}" cy="${ty-5}" rx="${(4.5*(1-k)**2).toFixed(1)}" ry="${(3*(1-k)**2).toFixed(1)}" fill="#fff" opacity=".85"/>`:""}</g>`;
+  return `<svg class="art" viewBox="0 0 400 352" style="max-width:520px" role="img" aria-label="${t("A drop on a leaf, seen from above and from the side")}">
+   <text x="14" y="17" font-size="15" font-weight="700" fill="var(--muted)">${t("What you see on the leaf")}</text>
+   ${top}
+   <text x="14" y="184" font-size="15" font-weight="700" fill="var(--muted)">${t("Side view: why")}</text>
+   <g transform="translate(30,149.5) scale(.85)">
+    <path d="M10 126 L390 126 L390 148 Q200 160 10 148Z" fill="var(--leaf)"/><rect x="10" y="119" width="380" height="7" fill="var(--wax)"/>
+    ${ghost}<path d="${path}" fill="var(--drop)" fill-opacity=".75"/>${pins}${bar}
+   </g>
+   <text x="200" y="322" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">${Math.round(st)} mN/m</text>
+   <text x="200" y="344" text-anchor="middle" font-size="14" font-weight="700" fill="${tone}">${label}</text>
   </svg>`;
 }

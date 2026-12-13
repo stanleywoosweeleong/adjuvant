@@ -53,7 +53,7 @@ function viewOverview(){
     <div class="st-ends small muted"><span>${t("Plain water")} · 72</span><span>${t("Organosilicone")} · 20</span></div>
     <button type="button" class="btn playbtn" id="stPlay"></button>
     <div id="dropViz"></div>
-    <p class="small muted">${t("The dashed outline is the plain-water drop, for comparison. The bar under the leaf shows how wide the drop wets it.")}</p>
+    <p class="small muted">${t("Top: the drop as you see it on a leaf. Bottom: the same drop from the side. The dashed outline is plain water, for comparison; the bar shows how wide the drop wets the leaf.")}</p>
     <p class="small muted">${t("Each pin is a surfactant molecule: the round head stays in the water, the tail sticks out into the air. The more there are at the surface, the flatter the drop.")}</p>
   </div>
   <h3 class="myths-h" id="myths">${t("Common myths")}</h3>

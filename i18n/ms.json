@@ -76,7 +76,6 @@
  "Drift risk": "Risiko hanyutan",
  "Drone (UAV), low volume": "Dron (UAV), isi padu rendah",
  "Drone sprays use very low volumes; deposition depends strongly on volume and droplet size. Use products the label allows for aerial/UAV application.": "Semburan dron menggunakan isi padu sangat rendah; pemendapan sangat bergantung pada isi padu dan saiz titisan. Gunakan produk yang dibenarkan label untuk aplikasi udara/UAV.",
- "Droplet on leaf": "Titisan pada daun",
  "Dyes and foam markers to see coverage/passes; cleaners (ammonia, detergents) to remove residues.": "Pewarna dan penanda buih untuk melihat liputan/laluan; pembersih (ammonia, detergen) untuk menanggalkan sisa.",
  "Educational summary of published research, extension guides and regulatory notices as of December 2026. It does not replace a pesticide label, a local agronomist or your national regulator (in Malaysia, the Pesticides Board / Department of Agriculture). Brand names are avoided on purpose.": "Ringkasan pendidikan bagi penyelidikan, panduan pengembangan dan notis kawal selia yang diterbitkan sehingga Disember 2026. Ia tidak menggantikan label racun perosak, ahli agronomi tempatan atau pengawal selia negara anda (di Malaysia, Lembaga Racun Makhluk Perosak / Jabatan Pertanian). Nama jenama sengaja dielakkan.",
  "Enter your water test. Hardness as CaCO₃ = 2.497 × Ca + 4.118 × Mg (mg/L).": "Masukkan keputusan ujian air anda. Kekerasan sebagai CaCO₃ = 2.497 × Ca + 4.118 × Mg (mg/L).",
@@ -1015,5 +1014,8 @@
  "This test shows spreading only. It cannot show whether the product helps the pesticide get into the leaf, makes it rainfast, is safe for the crop, or is organic. More spreading is not better: use the label rate. Too much surfactant can injure plants, and organosilicones can damage plants in hot weather.": "Ujian ini hanya menunjukkan rebakan. Ia tidak dapat menunjukkan sama ada produk membantu racun masuk ke dalam daun, menjadikannya kalis hujan, selamat untuk tanaman, atau organik. Lebih merebak tidak bermakna lebih baik: guna kadar label. Surfaktan yang berlebihan boleh mencederakan tanaman, dan organosilikon boleh merosakkan tanaman dalam cuaca panas.",
  "Wash your hands afterwards, and keep the dropper for farm use only.": "Basuh tangan selepas itu, dan simpan penitis untuk kegunaan ladang sahaja.",
  "With the product": "Dengan produk",
- "The dashed outline is the plain-water drop, for comparison. The bar under the leaf shows how wide the drop wets it.": "Garis putus-putus ialah titisan air biasa, sebagai perbandingan. Bar di bawah daun menunjukkan selebar mana titisan membasahi daun."
+ "A drop on a leaf, seen from above and from the side": "Setitis air di atas daun, dilihat dari atas dan dari tepi",
+ "What you see on the leaf": "Apa yang anda nampak pada daun",
+ "Side view: why": "Pandangan tepi: sebabnya",
+ "Top: the drop as you see it on a leaf. Bottom: the same drop from the side. The dashed outline is plain water, for comparison; the bar shows how wide the drop wets the leaf.": "Atas: titisan seperti yang anda nampak pada daun. Bawah: titisan yang sama dilihat dari tepi. Garis putus-putus ialah air biasa, untuk perbandingan; bar menunjukkan selebar mana titisan membasahi daun."
 }

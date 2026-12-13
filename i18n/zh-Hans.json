@@ -76,7 +76,6 @@
  "Drift risk": "飘移风险",
  "Drone (UAV), low volume": "无人机（UAV），低容量",
  "Drone sprays use very low volumes; deposition depends strongly on volume and droplet size. Use products the label allows for aerial/UAV application.": "无人机喷雾容量极低；沉积在很大程度上取决于喷液量和雾滴大小。使用标签允许用于航空/UAV 施药的产品。",
- "Droplet on leaf": "叶面上的雾滴",
  "Dyes and foam markers to see coverage/passes; cleaners (ammonia, detergents) to remove residues.": "用于显示覆盖/喷幅的染料和泡沫标记剂；用于清除残留的清洗剂（氨水、洗涤剂）。",
  "Educational summary of published research, extension guides and regulatory notices as of December 2026. It does not replace a pesticide label, a local agronomist or your national regulator (in Malaysia, the Pesticides Board / Department of Agriculture). Brand names are avoided on purpose.": "汇总截至 2026 年 12 月已发表的研究、农技推广指南和监管通告，仅供教育用途。不能替代农药标签、当地农艺师或您所在国家的监管机构（在马来西亚为农药局 / 农业部）。本应用有意避免使用品牌名称。",
  "Enter your water test. Hardness as CaCO₃ = 2.497 × Ca + 4.118 × Mg (mg/L).": "输入水质检测结果。以 CaCO₃ 计的硬度 = 2.497 × Ca + 4.118 × Mg（mg/L）。",
@@ -1015,5 +1014,8 @@
  "This test shows spreading only. It cannot show whether the product helps the pesticide get into the leaf, makes it rainfast, is safe for the crop, or is organic. More spreading is not better: use the label rate. Too much surfactant can injure plants, and organosilicones can damage plants in hot weather.": "这个测试只能看出展开效果。它看不出产品是否帮助农药进入叶片、是否防雨、对作物是否安全，也看不出是否有机。展开得越开不代表越好：按标签用量。表面活性剂过量会伤害植物，有机硅在炎热天气可能伤害植物。",
  "Wash your hands afterwards, and keep the dropper for farm use only.": "做完后洗手，滴管只留作农场用途。",
  "With the product": "加了产品",
- "The dashed outline is the plain-water drop, for comparison. The bar under the leaf shows how wide the drop wets it.": "虚线轮廓是清水水滴，用来比较。叶子下方的横条表示水滴湿润叶面的宽度。"
+ "A drop on a leaf, seen from above and from the side": "叶片上的一滴水，从上面和侧面看",
+ "What you see on the leaf": "你在叶片上看到的样子",
+ "Side view: why": "侧面看：原因",
+ "Top: the drop as you see it on a leaf. Bottom: the same drop from the side. The dashed outline is plain water, for comparison; the bar shows how wide the drop wets the leaf.": "上图：你在叶片上看到的水滴。下图：同一滴水的侧面。虚线是清水的水滴，用来比较；横条表示水滴弄湿叶片的宽度。"
 }

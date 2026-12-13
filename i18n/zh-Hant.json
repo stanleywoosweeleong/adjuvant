@@ -76,7 +76,6 @@
  "Drift risk": "飄散風險",
  "Drone (UAV), low volume": "無人機（UAV），低噴量",
  "Drone sprays use very low volumes; deposition depends strongly on volume and droplet size. Use products the label allows for aerial/UAV application.": "無人機噴藥量極低；沉積效果高度取決於噴量與霧滴大小。請使用標示允許航空／UAV 施用的產品。",
- "Droplet on leaf": "葉面上的霧滴",
  "Dyes and foam markers to see coverage/passes; cleaners (ammonia, detergents) to remove residues.": "以染料及泡沫標示劑檢視覆蓋範圍／行次；以清洗劑（氨、清潔劑）去除殘留。",
  "Educational summary of published research, extension guides and regulatory notices as of December 2026. It does not replace a pesticide label, a local agronomist or your national regulator (in Malaysia, the Pesticides Board / Department of Agriculture). Brand names are avoided on purpose.": "本內容為截至 2026 年 12 月已發表研究、推廣指南及法規公告的教育性摘要，不能取代農藥標示、當地農藝專家或您所在國家的主管機關（在馬來西亞為農藥委員會／農業局）。本程式刻意不提及品牌名稱。",
  "Enter your water test. Hardness as CaCO₃ = 2.497 × Ca + 4.118 × Mg (mg/L).": "輸入您的水質檢測值。以 CaCO₃ 計的硬度 = 2.497 × Ca + 4.118 × Mg（mg/L）。",
@@ -1015,5 +1014,8 @@
  "This test shows spreading only. It cannot show whether the product helps the pesticide get into the leaf, makes it rainfast, is safe for the crop, or is organic. More spreading is not better: use the label rate. Too much surfactant can injure plants, and organosilicones can damage plants in hot weather.": "這個測試只能看出展開效果。它看不出產品是否幫助農藥進入葉片、是否防雨、對作物是否安全，也看不出是否有機。展開得越開不代表越好：按標籤用量。界面活性劑過量會傷害植物，有機矽在炎熱天氣可能傷害植物。",
  "Wash your hands afterwards, and keep the dropper for farm use only.": "做完後洗手，滴管只留作農場用途。",
  "With the product": "加了產品",
- "The dashed outline is the plain-water drop, for comparison. The bar under the leaf shows how wide the drop wets it.": "虛線輪廓是清水水滴，用來比較。葉子下方的橫條表示水滴濕潤葉面的寬度。"
+ "A drop on a leaf, seen from above and from the side": "葉片上的一滴水，從上面和側面看",
+ "What you see on the leaf": "你在葉片上看到的樣子",
+ "Side view: why": "側面看：原因",
+ "Top: the drop as you see it on a leaf. Bottom: the same drop from the side. The dashed outline is plain water, for comparison; the bar shows how wide the drop wets the leaf.": "上圖：你在葉片上看到的水滴。下圖：同一滴水的側面。虛線是清水的水滴，用來比較；橫條表示水滴弄濕葉片的寬度。"
 }
