@@ -81,6 +81,13 @@ function show(id,opts={}){
   if(!opts.keepScroll) window.scrollTo({top:0});
   try{ if(!opts.noHash) history.replaceState(null,"","#"+id);}catch(e){}
 }
+/* a source in the list: Sources tab, scrolled to it, briefly highlighted. Used by citation taps, and by a link
+   such as …#ref-knoche1994 opened in a new tab or pasted */
+function goRef(k){
+  const li=$("#ref-"+k); if(!li) return false;
+  show("sources",{noHash:true}); li.scrollIntoView({block:"center"});
+  li.classList.add("flash"); setTimeout(()=>li.classList.remove("flash"),1800); return true;
+}
 function openType(id){
   show("types",{});
   /* a category chip (e.g. Utility) hides the other groups: go back to All, or the card would open out of sight */
@@ -116,8 +123,7 @@ function wireOnce(){
   document.addEventListener("keydown",e=>{ if(e.key==="Escape") dkSheet(false); });
   document.addEventListener("click",e=>{
     const a=e.target.closest("a[data-ref]");
-    if(a){ e.preventDefault(); const k=a.dataset.ref; show("sources",{noHash:true}); const li=$("#ref-"+k);
-      if(li){ li.scrollIntoView({block:"center"}); li.classList.add("flash"); setTimeout(()=>li.classList.remove("flash"),1800);} return; }
+    if(a){ e.preventDefault(); goRef(a.dataset.ref); return; }
     const to=e.target.closest("[data-to]"); if(to){ e.preventDefault(); const el=$("#"+to.dataset.to), sec=el&&el.closest("section.view"); if(!el||!sec) return;
       show(sec.id.slice(5),{}); if(el.tagName==="DETAILS") el.open=true; setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"start"}),50); return; }
     const g=e.target.closest("[data-go]"); if(g){ e.preventDefault(); openType(g.dataset.go); return; }
@@ -129,7 +135,7 @@ function wireOnce(){
   $("#langpick").onclick=e=>{ if(setLang(e.target.getAttribute("data-lang"))){ showLangPick(false); window.scrollTo(0,0); } };
   $("#toastgo").onclick=()=>location.reload();
   $("#toastx").onclick=()=>{ $("#toast").hidden=true; };
-  window.addEventListener("hashchange",()=>{const h=location.hash.slice(1); if(VIEWS.some(v=>v.id===h)) show(h,{noHash:true});});
+  window.addEventListener("hashchange",()=>{const h=location.hash.slice(1); if(h.startsWith("ref-")) goRef(h.slice(4)); else if(VIEWS.some(v=>v.id===h)) show(h,{noHash:true});});
 }
 /* wiring inside the rendered views: redone after every build() */
 function wireViews(){
@@ -213,6 +219,7 @@ const start=(location.hash||"").slice(1);
 if(VIEWS.some(v=>v.id===start)) cur=VIEWS.findIndex(v=>v.id===start);
 wireOnce();
 build();
+if(start.startsWith("ref-")) goRef(start.slice(4));
 if(FIRST_LAUNCH){ showLangPick(true); $("#langpick").focus(); }
 
 /* ============================== PWA ==============================

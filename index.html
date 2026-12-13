@@ -477,7 +477,7 @@ details.card.fold>summary{min-height:44px}details.card.fold[open]>summary{margin
 <!-- Woo Brothers standard: a plain link in the HTML, no nofollow, link text never translated -->
 <footer class="wb-foot" id="wbFoot"><p class="wb-row"><span class="wb-more">More apps:</span> <a class="wb-link" href="https://woobrothers.my/" translate="no">Woo Brothers · woobrothers.my</a></p>
 <!-- build date (Malaysia time) and release id (start of the content hash): filled in by tools/build.py -->
-<p class="wb-ver"><span id="verLbl">Version</span> <span translate="no" id="verId"><!--BUILD-->2026-12-13 · 5926777<!--/BUILD--></span></p></footer>
+<p class="wb-ver"><span id="verLbl">Version</span> <span translate="no" id="verId"><!--BUILD-->2026-12-13 · f1c35c0<!--/BUILD--></span></p></footer>
 <div id="shareDlg" class="sheet" role="dialog" aria-modal="true" aria-labelledby="shareTitle" hidden>
   <div class="sheet-card">
     <button type="button" class="sheet-x" id="shareClose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
@@ -2729,7 +2729,8 @@ function jarStepSVG(k){
   }
   if(k===2){   // one product at a time, in tank order; cap and turn over 10 times after each
     s+=`<g class="an-tip">${jarBody(cx,y0,w,h,liquid(cx,y0,w,h,y0+44,"var(--accent)",.3),true)}</g>`;
-    s+=`<text x="${cx}" y="${y0-22}" text-anchor="middle" font-size="18" font-weight="800" fill="var(--ink)">↻</text>`;
+    /* turn the jar over: a drawn clockwise arrow, not the ↻ character, which some devices lack or draw much larger */
+    { const yc=y0-29; s+=`<g stroke="var(--ink)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M${cx+7} ${yc}A7 7 0 1 1 ${cx} ${yc-7}"/><path d="M${cx-2} ${yc-11}l4 4l-4 4"/></g>`; }
     [[40,"--amber-soft","--amber"],[78,"--accent-soft","--accent"],[116,"--drop-soft","--drop"]].forEach(([x,f,st],i)=>{
       s+=bot(x-20,70,.5,f,st)+`<text x="${x}" y="${70+54}" text-anchor="middle" font-size="14" font-weight="800" fill="var(--ink)">${i+1}</text>`;
       s+=`<circle cx="${x}" cy="62" r="5" fill="var(--accent)" class="an-pop" style="animation-delay:${i*.5}s"/>`; });
@@ -2964,6 +2965,13 @@ function show(id,opts={}){
   if(!opts.keepScroll) window.scrollTo({top:0});
   try{ if(!opts.noHash) history.replaceState(null,"","#"+id);}catch(e){}
 }
+/* a source in the list: Sources tab, scrolled to it, briefly highlighted. Used by citation taps, and by a link
+   such as …#ref-knoche1994 opened in a new tab or pasted */
+function goRef(k){
+  const li=$("#ref-"+k); if(!li) return false;
+  show("sources",{noHash:true}); li.scrollIntoView({block:"center"});
+  li.classList.add("flash"); setTimeout(()=>li.classList.remove("flash"),1800); return true;
+}
 function openType(id){
   show("types",{});
   /* a category chip (e.g. Utility) hides the other groups: go back to All, or the card would open out of sight */
@@ -2999,8 +3007,7 @@ function wireOnce(){
   document.addEventListener("keydown",e=>{ if(e.key==="Escape") dkSheet(false); });
   document.addEventListener("click",e=>{
     const a=e.target.closest("a[data-ref]");
-    if(a){ e.preventDefault(); const k=a.dataset.ref; show("sources",{noHash:true}); const li=$("#ref-"+k);
-      if(li){ li.scrollIntoView({block:"center"}); li.classList.add("flash"); setTimeout(()=>li.classList.remove("flash"),1800);} return; }
+    if(a){ e.preventDefault(); goRef(a.dataset.ref); return; }
     const to=e.target.closest("[data-to]"); if(to){ e.preventDefault(); const el=$("#"+to.dataset.to), sec=el&&el.closest("section.view"); if(!el||!sec) return;
       show(sec.id.slice(5),{}); if(el.tagName==="DETAILS") el.open=true; setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"start"}),50); return; }
     const g=e.target.closest("[data-go]"); if(g){ e.preventDefault(); openType(g.dataset.go); return; }
@@ -3012,7 +3019,7 @@ function wireOnce(){
   $("#langpick").onclick=e=>{ if(setLang(e.target.getAttribute("data-lang"))){ showLangPick(false); window.scrollTo(0,0); } };
   $("#toastgo").onclick=()=>location.reload();
   $("#toastx").onclick=()=>{ $("#toast").hidden=true; };
-  window.addEventListener("hashchange",()=>{const h=location.hash.slice(1); if(VIEWS.some(v=>v.id===h)) show(h,{noHash:true});});
+  window.addEventListener("hashchange",()=>{const h=location.hash.slice(1); if(h.startsWith("ref-")) goRef(h.slice(4)); else if(VIEWS.some(v=>v.id===h)) show(h,{noHash:true});});
 }
 /* wiring inside the rendered views: redone after every build() */
 function wireViews(){
@@ -3096,6 +3103,7 @@ const start=(location.hash||"").slice(1);
 if(VIEWS.some(v=>v.id===start)) cur=VIEWS.findIndex(v=>v.id===start);
 wireOnce();
 build();
+if(start.startsWith("ref-")) goRef(start.slice(4));
 if(FIRST_LAUNCH){ showLangPick(true); $("#langpick").focus(); }
 
 /* ============================== PWA ==============================

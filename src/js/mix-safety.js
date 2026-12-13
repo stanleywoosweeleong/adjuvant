@@ -164,7 +164,8 @@ function jarStepSVG(k){
   }
   if(k===2){   // one product at a time, in tank order; cap and turn over 10 times after each
     s+=`<g class="an-tip">${jarBody(cx,y0,w,h,liquid(cx,y0,w,h,y0+44,"var(--accent)",.3),true)}</g>`;
-    s+=`<text x="${cx}" y="${y0-22}" text-anchor="middle" font-size="18" font-weight="800" fill="var(--ink)">↻</text>`;
+    /* turn the jar over: a drawn clockwise arrow, not the ↻ character, which some devices lack or draw much larger */
+    { const yc=y0-29; s+=`<g stroke="var(--ink)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M${cx+7} ${yc}A7 7 0 1 1 ${cx} ${yc-7}"/><path d="M${cx-2} ${yc-11}l4 4l-4 4"/></g>`; }
     [[40,"--amber-soft","--amber"],[78,"--accent-soft","--accent"],[116,"--drop-soft","--drop"]].forEach(([x,f,st],i)=>{
       s+=bot(x-20,70,.5,f,st)+`<text x="${x}" y="${70+54}" text-anchor="middle" font-size="14" font-weight="800" fill="var(--ink)">${i+1}</text>`;
       s+=`<circle cx="${x}" cy="62" r="5" fill="var(--accent)" class="an-pop" style="animation-delay:${i*.5}s"/>`; });

@@ -2,13 +2,13 @@
 Run after every edit:
   python3 tools/build.py --draft && node tools/extract.js && python3 tools/build.py && node tools/test.js
 The plain build is the production build: it stops, and leaves every file as it was (index.html and the
-translation files), if i18n/keys.json is missing or empty or any translation is missing or broken. --draft writes
+translation files), if i18n/keys.json is missing or empty, was extracted from older source, or any translation is missing or broken. --draft writes
 .draft.html (git-ignored, never index.html), a page extract.js can read even with translations missing, so a
 draft can never be published: only a production build writes index.html, always with a dated release stamp.
 src/app.html is the page; each line /*@include <file>*/ in it is replaced by src/<file> (src/styles.css, src/js/*.js),
 in order, so the app still ships as one self-contained index.html with one <script>.
 Keys are the English strings passed to t() in the source. tools/extract.js lists them."""
-import json, os, re, sys
+import hashlib, json, os, re, sys
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 src = open(os.path.join(ROOT, 'src', 'app.html'), encoding='utf-8').read()
 def include(m):
@@ -24,8 +24,16 @@ for f in have:
     if INC.count(f) != 1: sys.exit(f'src/{f} is included {INC.count(f)} times in src/app.html (must be once)')
 src = re.sub(r'^[ \t]*/\*@include (\S+)\*/\n', include, src, flags=re.M)
 DRAFT = '--draft' in sys.argv          # --strict is still accepted: it is the default now
-keys = json.load(open(os.path.join(ROOT, 'i18n', 'keys.json'), encoding='utf-8')) if os.path.exists(os.path.join(ROOT, 'i18n', 'keys.json')) else []
+# a fingerprint of the whole source: the draft carries it, extract.js copies it into keys.json, and the production
+# build refuses keys extracted from other source (an edit after extract.js ran could add an untranslated string)
+SRC_HASH = hashlib.sha256(src.encode('utf-8')).hexdigest()[:16]
+KJ = os.path.join(ROOT, 'i18n', 'keys.json')
+kj = json.load(open(KJ, encoding='utf-8')) if os.path.exists(KJ) else {}
+keys = kj.get('keys', []) if isinstance(kj, dict) else []
 if not keys and not DRAFT: sys.exit('i18n/keys.json is missing or empty: run python3 tools/build.py --draft, then node tools/extract.js')
+if not DRAFT and kj.get('src') != SRC_HASH:
+    sys.exit('index.html NOT written: the source changed after node tools/extract.js ran, so new text may be missing\n'
+             '  from i18n/keys.json. Run python3 tools/build.py --draft, then node tools/extract.js, then build again.')
 data, problems = {}, []
 for lang in ['zh-Hans', 'zh-Hant', 'ms']:
     p = os.path.join(ROOT, 'i18n', lang + '.json')
@@ -79,6 +87,7 @@ if keys and not DRAFT:
         if len(kept) != len(d):
             open(p, 'w', encoding='utf-8').write(json.dumps(kept, ensure_ascii=False, indent=1) + '\n')
             print(f'{lang}: removed {len(d) - len(kept)} unused translations')
+if DRAFT: out += f'<!--draft-src:{SRC_HASH}-->\n'
 open(os.path.join(ROOT, '.draft.html' if DRAFT else 'index.html'), 'w', encoding='utf-8').write(out)
 print(('DRAFT .draft.html' if DRAFT else 'index.html') + f' built: {len(keys)} keys, ' + ', '.join(f'{l} {len(v)}' for l, v in data.items()))
 for p in problems[:40]: print('  WARN', p)

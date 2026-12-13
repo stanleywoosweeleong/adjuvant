@@ -346,6 +346,15 @@ else console.log('SKIP webkit: not installed. Run: npx playwright install --with
     check(!bad.length, `zh-Hant uses 幹 where 乾 (dry) is meant: ${bad.slice(0, 3).join(' | ')}`); }
 
   // water calculators: known inputs give known answers
+  // a citation link opened in a new tab (or pasted): Sources, scrolled to that reference; also on a later hash change
+  { const p = await b.newPage(); await p.addInitScript(() => localStorage.setItem('adjuvant.lang', 'en'));
+    const at = k => p.evaluate(k => { const li = document.getElementById('ref-' + k), r = li && li.getBoundingClientRect();
+      return !!li && document.getElementById('view-sources').classList.contains('on') && r.top >= 0 && r.bottom <= innerHeight; }, k);
+    await p.goto(FILE + '#ref-knoche1994'); await p.waitForTimeout(100);
+    check(await at('knoche1994'), 'a #ref- link opened in a new tab does not show that reference');
+    await p.evaluate(() => { show('overview'); location.hash = 'ref-cu_label'; }); await p.waitForTimeout(100);
+    check(await at('cu_label'), 'a #ref- hash change does not show that reference');
+    await p.close(); }
   { const p = await b.newPage(); await p.addInitScript(() => localStorage.setItem('adjuvant.lang', 'en')); await p.goto(FILE);
     const w = await p.evaluate(() => { show('water');
       const set = (id, v) => { const e = document.getElementById(id); e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); };
@@ -435,10 +444,18 @@ else console.log('SKIP webkit: not installed. Run: npx playwright install --with
     fs.writeFileSync(ms, JSON.stringify(d, null, 1) + '\n');
     const files = ['index.html', 'i18n/ms.json', 'i18n/zh-Hans.json', 'i18n/zh-Hant.json', 'i18n/keys.json'];
     const hash = () => files.map(f => crypto.createHash('sha256').update(fs.readFileSync(path.join(tmp, f))).digest('hex')).join();
-    const before = hash(); let code = 0;
-    try { cp.execFileSync('python3', [path.join(tmp, 'tools', 'build.py')], { stdio: 'pipe' }); } catch (e) { code = e.status; }
-    check(code !== 0, 'build: a missing translation did not stop the production build');
+    const run = () => { try { cp.execFileSync('python3', [path.join(tmp, 'tools', 'build.py')], { stdio: 'pipe' }); return [0, '']; }
+      catch (e) { return [e.status, String(e.stdout) + String(e.stderr)]; } };
+    const before = hash(); let [code, msg] = run();
+    check(code !== 0 && /missing/.test(msg), 'build: a missing translation did not stop the production build');
     check(hash() === before, 'build: a failed production build changed a file');
+    // new text added after extract.js ran (keys.json is stale): the production build must stop, not ship it untranslated
+    fs.writeFileSync(ms, JSON.stringify(JSON.parse(fs.readFileSync(path.join(root, 'i18n', 'ms.json'), 'utf8')), null, 1) + '\n');
+    const vf = path.join(tmp, 'src', 'js', 'views.js');
+    fs.appendFileSync(vf, '\nconst NEW_TEXT_TEST = () => t("A sentence nobody has translated yet");\n');
+    const before2 = hash(); [code, msg] = run();
+    check(code !== 0 && /source changed/.test(msg), 'build: text added after extract.js ran did not stop the production build');
+    check(hash() === before2, 'build: a build stopped for stale keys changed a file');
     fs.rmSync(tmp, { recursive: true, force: true }); }
 
   server.close();

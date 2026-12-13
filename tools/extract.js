@@ -10,6 +10,9 @@ const path = require('path'), fs = require('fs');
   // the draft build's page (python3 tools/build.py --draft): it has every string, even untranslated ones
   const draft = path.join(root, '.draft.html');
   if (!fs.existsSync(draft)) { console.error('.draft.html missing: run python3 tools/build.py --draft first'); process.exit(1); }
+  // the draft's source fingerprint goes into keys.json, so the production build can tell if the source changed since
+  const src = (fs.readFileSync(draft, 'utf-8').match(/<!--draft-src:([0-9a-f]+)-->/) || [])[1];
+  if (!src) { console.error('.draft.html has no source fingerprint: run python3 tools/build.py --draft again'); process.exit(1); }
   await p.goto('file://' + draft);
   const keys = await p.evaluate(() => {
     // every Choose combination (reasons, warnings)
@@ -42,7 +45,7 @@ const path = require('path'), fs = require('fs');
     return [...KEYS];
   });
   keys.sort();
-  fs.writeFileSync(path.join(root, 'i18n', 'keys.json'), JSON.stringify(keys, null, 1) + '\n');
+  fs.writeFileSync(path.join(root, 'i18n', 'keys.json'), JSON.stringify({ src, keys }, null, 1) + '\n');
   console.log(keys.length, 'keys');
   await b.close();
 })();
