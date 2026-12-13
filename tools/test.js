@@ -219,6 +219,36 @@ else console.log('SKIP webkit: not installed. Run: npx playwright install --with
     });
     for (const [k, v] of Object.entries(choose)) check(v, `${tag} Choose rule ${k}`);
 
+    // safety rules that must hold for every combination of the answers that change them (English, once per engine)
+    if (lang === 'en' && width === 390) {
+      const bad = await p.evaluate(() => {
+        const ids = ['qProd', 'qForm', 'qStage', 'qWx', 'qRain', 'qDrift', 'qApp', 'qPh', 'qHard', 'qEster', 'qWhere'];
+        const opts = id => qOpts(QUESTIONS.find(x => x[0] === id)[2]).map(o => o[0]);
+        const base = {}; QUESTIONS.forEach(([id, , g]) => base[id] = qOpts(g)[0][0]);
+        let n = 0; const walk = (i, q, f) => { if (i === ids.length) { n++; f(q, recommend(q)); return; }
+          const who = QUESTIONS.find(x => x[0] === ids[i])[3];
+          for (const v of (qShown(who, q.qProd) ? opts(ids[i]) : opts(ids[i]).slice(0, 1))) { q[ids[i]] = v; walk(i + 1, q, f); } };
+        walk(0, { ...base }, () => {});                         // first pass fills ADJ_TIPS
+        const tips = [...ADJ_TIPS].map(s => t(s)); n = 0;
+        const out = {}; const fail = (k, q) => { if (!out[k]) out[k] = JSON.stringify(q); };
+        const STRONGX = [...STRONG];
+        walk(0, { ...base }, (q, r) => {
+          const kind = prodKind(q.qProd), fits = r.R.filter(x => !x.lab);
+          if ((kind === 'pest' || kind === 'herb') && q.qForm === 'none') {
+            if (r.R.length) fail('label says no adjuvant: something listed', q);
+            if (r.W.some(w => tips.some(s => w.startsWith(s)))) fail('label says no adjuvant: advice to add one shown', q); }
+          if (['oil', 'phos'].includes(q.qProd) && r.R.length) fail('white oil or phosphonate: something listed', q);
+          if (kind !== 'herb' && ['flush', 'flower', 'fruit'].includes(q.qStage) && (r.R.some(x => STRONGX.includes(x.id)) || !r.D.length)) fail('young growth: strong adjuvant listed or no burn warning', q);
+          if (kind !== 'herb' && ['dry', 'humid'].includes(q.qWx) && r.R.some(x => STRONGX.includes(x.id))) fail('heat: strong adjuvant listed', q);
+          if (kind === 'herb' && q.qForm === 'od' && fits.some(x => [...STRONGX, 'nis'].includes(x.id))) fail('OD herbicide: oil or surfactant under "usually fits"', q);
+          if (q.qWx === 'humid' && r.R.some(x => x.id === 'hum') && q.qApp !== 'uav' && q.qProd !== 'ff') fail('humid: humectant listed for drying', q);   // foliar fertilizer always takes one
+        });
+        return [n, out];
+      });
+      check(bad[0] > 10000, `${tag} safety combinations: only ${bad[0]} walked`);
+      for (const [k, q] of Object.entries(bad[1])) check(false, `${tag} safety rule broken: ${k}, e.g. ${q}`);
+    }
+
     // release stamp in the footer: date and 7-digit id from the build, label in this language
     { const v = await p.evaluate(() => [document.getElementById('verId').textContent, document.getElementById('verLbl').textContent]);
       check(/^\d{4}-\d{2}-\d{2} · [0-9a-f]{7}$/.test(v[0]), `${tag} release stamp is "${v[0]}"`);
@@ -358,10 +388,13 @@ else console.log('SKIP webkit: not installed. Run: npx playwright install --with
       // another app's page (same release stamp, answering with 200) must not replace this app either
       body = '<!doctype html><meta name="app-id" content="woo-other"><p><!--BUILD-->x<!--/BUILD--></p></html>\n'; await ask();
       check(S2.get('https://x.io/adjuvant/index.html') === 'OLD', 'worker: another app\'s page replaced the saved app');
-      body = '<!doctype html><meta name="app-id" content="woo-adjuvant"><p>new<!--BUILD-->x<!--/BUILD--></p></html>\n'; await ask();
+      // a draft (no dated release stamp) is never saved, even with this app's id
+      body = '<!doctype html><meta name="app-id" content="woo-adjuvant"><p><!--BUILD-->draft (last release 2026-01-01 · abcdef0)<!--/BUILD--></p></html>\n'; await ask();
+      check(S2.get('https://x.io/adjuvant/index.html') === 'OLD', 'worker: a draft build replaced the saved app');
+      body = '<!doctype html><meta name="app-id" content="woo-adjuvant"><p>new<!--BUILD-->2026-01-02 · 0123abc<!--/BUILD--></p></html>\n'; await ask();
       check(S2.get('https://x.io/adjuvant/index.html') === body, 'worker: a complete new index.html was not saved'); }
     // first visit, nothing saved: the page from the network is shown, but saved only if it is a whole copy of this app
-    for (const [page, keep] of [['<!doctype html><p>login</p></html>', false], ['<!doctype html><meta name="app-id" content="woo-adjuvant"><!--BUILD-->x<!--/BUILD--></html>', true]]) {
+    for (const [page, keep] of [['<!doctype html><p>login</p></html>', false], ['<!doctype html><meta name="app-id" content="woo-adjuvant"><!--BUILD-->2026-01-02 · 0123abc<!--/BUILD--></html>', true]]) {
       const L3 = {}, S3 = new Map(), waits = [];
       const self3 = { location: self.location, addEventListener: (t, f) => L3[t] = f, clients: { claim() {} } };
       const res = { ok: true, body: page, clone() { return { arrayBuffer: async () => new TextEncoder().encode(page).buffer }; } };
@@ -375,6 +408,21 @@ else console.log('SKIP webkit: not installed. Run: npx playwright install --with
     // another app on the same origin is not ours: the worker must not answer it
     { let answered = false; L.fetch({ request: { method: 'GET', url: 'https://x.io/otherapp/index.html', mode: 'navigate' }, respondWith: () => answered = true });
       check(!answered, 'worker answers a request for another app on the same origin'); } }
+
+  // a failed production build leaves every file as it was: run it on a copy with one translation removed
+  { const os = require('os'), fs = require('fs'), cp = require('child_process'), crypto = require('crypto');
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'adjbuild-')), root = path.resolve(__dirname, '..');
+    for (const f of ['src', 'tools', 'i18n', 'index.html']) fs.cpSync(path.join(root, f), path.join(tmp, f), { recursive: true });
+    const ms = path.join(tmp, 'i18n', 'ms.json'), d = JSON.parse(fs.readFileSync(ms, 'utf8'));
+    delete d[Object.keys(d)[0]]; d['an unused key'] = 'x';     // one missing, one the build would prune
+    fs.writeFileSync(ms, JSON.stringify(d, null, 1) + '\n');
+    const files = ['index.html', 'i18n/ms.json', 'i18n/zh-Hans.json', 'i18n/zh-Hant.json', 'i18n/keys.json'];
+    const hash = () => files.map(f => crypto.createHash('sha256').update(fs.readFileSync(path.join(tmp, f))).digest('hex')).join();
+    const before = hash(); let code = 0;
+    try { cp.execFileSync('python3', [path.join(tmp, 'tools', 'build.py')], { stdio: 'pipe' }); } catch (e) { code = e.status; }
+    check(code !== 0, 'build: a missing translation did not stop the production build');
+    check(hash() === before, 'build: a failed production build changed a file');
+    fs.rmSync(tmp, { recursive: true, force: true }); }
 
   server.close();
   console.log(fails ? `${fails} failed` : 'all passed');

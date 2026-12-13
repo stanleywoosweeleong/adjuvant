@@ -1,13 +1,16 @@
 // Lists every English string passed to t() by rendering all views and every
 // "Choose" combination in a headless browser. Writes i18n/keys.json.
-// Usage: python3 tools/build.py && node tools/extract.js
+// Usage: python3 tools/build.py --draft && node tools/extract.js (reads .draft.html)
 const { chromium } = require('playwright');
 const path = require('path'), fs = require('fs');
 (async () => {
   const root = path.resolve(__dirname, '..');
   const b = await chromium.launch(); const p = await b.newPage();
   await p.addInitScript(() => localStorage.setItem('adjuvant.lang', 'en'));
-  await p.goto('file://' + path.join(root, 'index.html'));
+  // the draft build's page (python3 tools/build.py --draft): it has every string, even untranslated ones
+  const draft = path.join(root, '.draft.html');
+  if (!fs.existsSync(draft)) { console.error('.draft.html missing: run python3 tools/build.py --draft first'); process.exit(1); }
+  await p.goto('file://' + draft);
   const keys = await p.evaluate(() => {
     // every Choose combination (reasons, warnings)
     // walk every combination one at a time (there are too many to hold in a list)
@@ -21,7 +24,7 @@ const path = require('path'), fs = require('fs');
     // all hardness classes, mix messages, water outputs
     ['Soft', 'Moderately hard', 'Hard', 'Very hard', 'Rows with ↺ are out of the usual order.', 'Well done!', '{ok} of {n} in the usual position.', '{p}% more than the water table'].forEach(s => t(s));
     // Choose: shown only when a warning or an empty list appears
-    ['Risk of leaf burn', 'Why strong adjuvants burn leaves', 'No extra adjuvant: use the product as its label says.', 'Use each of these only if your product label allows it. You do not have to add them all.', 'Your spray, and adjuvants that may fit', 'May fit: check the label', 'How these go together'].forEach(s => t(s));
+    ['Risk of leaf burn', 'Why strong adjuvants burn leaves', 'No extra adjuvant: use the product as its label says.', 'Use each of these only if your product label allows it. You do not have to add them all.', 'Your spray, and adjuvants that may fit', 'May fit: check the label', 'How these go together', 'Only if your label names it', 'None fits without your label naming it: see below.'].forEach(s => t(s));
     Object.values(PAIR_TEXT).forEach(([a, b]) => { t(a); t(b); });
     t('Each line above compares only two adjuvants: it does not show that the whole tank mix is safe. A jar test shows whether the products mix without sludge, gel or separation; it cannot show whether the mix is safe for the crop or still works. Try a new mix on a few plants first.');
     // strings shown only after a tap (share box status)

@@ -79,7 +79,7 @@ Edit the files in **`src/`**, never `index.html`. The build joins them into the 
 
 All the files share one script, in the order `src/app.html` lists them, so a name defined in one is used freely in the others. Every file in `src/js/` must be listed in `src/app.html` exactly once, or the build stops. To add a file, create it and add its `/*@include js/<name>.js*/` line where it belongs in the order. Cite with `c("refkey")`. Wrap every piece of visible English text in `t("...")`; placeholders look like `t("{n} kinds", {n: 20})`.
 
-Then build. First a draft, so the key list can be read from it:
+Then build. First a draft (`.draft.html`), so the key list can be read from it:
 
 ```
 python3 tools/build.py --draft
@@ -97,7 +97,7 @@ Then the real build:
 python3 tools/build.py
 ```
 
-`extract.js` writes `i18n/keys.json`. The real build stops, and leaves `index.html` as it was, if `i18n/keys.json` is missing or empty, or if any key is missing from `i18n/zh-Hans.json`, `i18n/zh-Hant.json` or `i18n/ms.json`, or its translation lost a `{placeholder}` or has its `<b>`/`<i>` tags missing or in a different order. Add or fix those, then build again. It also removes translations the app no longer uses. A draft writes `index.html` even with translations missing, but its footer says "draft" and the tests refuse it, so a draft cannot pass as a release.
+`extract.js` writes `i18n/keys.json`. The real build stops, and leaves every file as it was (`index.html` and the translation files), if `i18n/keys.json` is missing or empty, or if any key is missing from `i18n/zh-Hans.json`, `i18n/zh-Hant.json` or `i18n/ms.json`, or its translation lost a `{placeholder}` or has its `<b>`/`<i>` tags missing or in a different order. Add or fix those, then build again. Only when every check passes does it remove translations the app no longer uses and write `index.html`. A draft writes `.draft.html` instead (git-ignored), even with translations missing, so a draft never reaches `index.html` or GitHub Pages; the offline worker also refuses to save any page without a dated release stamp.
 
 Then check the built app (needs Playwright). It runs every check in two browser engines: Chromium (Chrome, Android) and WebKit (Safari, and every browser on iPhone and iPad), serving the app over a local web server as on the real site. If WebKit is not installed it prints `SKIP webkit` and tests Chromium only; install it once per machine with `npx playwright install --with-deps webkit`. It opens every section in all four languages at phone and desktop width and fails on page errors, sideways scrolling, broken links or citations, folded cards that do not open, or a change in a few key Choose answers. It also checks text contrast (at least 4.5:1) in light and dark mode, including every picture label measured against the pixels behind its letters in all four languages at phone and desktop width, the water calculators' numbers, that on a phone no picture label is smaller than 12 units or runs into another or off the edge, that the offline worker serves the saved app with no network, shares one refresh between windows that ask at once, and never replaces the saved app with a cut-off page:
 

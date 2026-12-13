@@ -47,13 +47,20 @@ function viewChoose(){
   <div id="chooseOut"></div>`;
 }
 const STRONG=["oss","mso","coc","hsoc","lec"];
+/* advice that suggests adding or adjusting with an additive (tip below): the tests check none of it shows
+   when the label says to add no adjuvant */
+const ADJ_TIPS=new Set();
 function recommend(q0){
   const q=visibleQ(q0);
   const R=[], W=[], D=[];
-  const add=(id,why,refs)=>R.push({id,why,refs});
+  // lab: listed under "Only if your label names it", not "Usually fits"
+  const add=(id,why,refs,lab)=>R.push({id,why,refs,lab:!!lab});
   const warn=(s,...refs)=>W.push(t(s)+(refs.length?c(...refs):""));
   const burn=(s,...refs)=>D.push(t(s)+c(...refs));
   const p=q.qProd, kind=prodKind(p), herb=kind==="herb", pest=kind==="pest", fungi=FUNGI.includes(p);
+  // the label says to add no adjuvant: nothing is listed, and advice to add one is not shown either
+  const noAdj=(pest||herb)&&q.qForm==="none";
+  const tip=(s,...refs)=>{ ADJ_TIPS.add(s); if(!noAdj) warn(s,...refs); };
   const young=!herb&&["flush","flower","fruit"].includes(q.qStage), hot=q.qWx==="dry", heat=hot||q.qWx==="humid";
   /* ---------- insecticides and miticides ---------- */
   if(p==="ins_c") add("nis","Contact insecticides work only where they touch the pest: a spreader helps the spray cover the leaf, where the label allows.",["hazen2000","whitford_adj"]);
@@ -72,7 +79,7 @@ function recommend(q0){
      if(q.qPh==="acid") burn("Your water is acidic. A copper label warns that spray water below pH 6.5 can burn the crop: raise it to about pH 6.5–7 with a buffer, as the label says, before spraying copper.","cu_label","mcgrath2022"); }
   if(p==="fp"){ add("dep","Mancozeb and chlorothalonil protect as a film on the leaf: a sticker helps the film survive rain.",["deputter2016","psu_rain"]);
      warn("Do not add a super-spreader (organosilicone): it spreads the spray too thin, and more of it runs off the leaf.","ifa2013"); }
-  if(p==="fs"){ add("nis","Many systemic fungicides need no extra adjuvant: add a non-ionic surfactant only if the label asks for one.",["quadris_top","pnw_adj"]);
+  if(p==="fs"){ add("nis","Many systemic fungicides need no extra adjuvant: add a non-ionic surfactant only if the label asks for one.",["quadris_top","pnw_adj"],true);
      burn("Some systemic fungicide labels (for example Quadris Top, with azoxystrobin) warn that high rates of silicone or oil adjuvants can injure the crop, especially in high temperatures, and limit the adjuvant rate. Do not add organosilicone or oil unless the label allows it.","quadris_top"); }
   if(p==="phos"){ burn("Phosphonate is acidic: do not add an acidifier, and test any other adjuvant first. Sprayed on leaves, phosphonate burned leaf tips from about 0.2–0.4% in some plants: keep to the label rate, and do not spray above about 35 °C or on stressed trees.","agrifos_label","pilbeam2000");
      warn("Phosphonate with copper or foliar fertilizer is not always compatible and can burn: jar-test, spray a few plants and check them 3 days later before mixing in the tank.","agrifos_label");
@@ -93,7 +100,7 @@ function recommend(q0){
   if(p==="glu"){ add("ams","AMS is widely recommended with glufosinate and helps in hard water.",["ndsu_water","unl_ams","whitford_water"]); warn("Glufosinate kills only where it touches: use medium droplets and cover the weeds well.","ndsu_water"); }
   if(p==="acc"){ if(hot) add("mso","An oil adjuvant goes with ACCase grass herbicides. MSO gives better uptake through the thick cuticles of drought-stressed grasses.",["ndsu_water","penner2000"]);
      else add("coc","An oil adjuvant (COC or MSO) is the usual partner for ACCase grass herbicides; COC is the milder one.",["ndsu_water","penner2000"]);
-     if(q.qHard==="hard") add("ams","In hard water, some grass herbicide labels also allow AMS or UAN: add it only if your label says so.",["whitford_water"]); }
+     if(q.qHard==="hard") add("ams","In hard water, some grass herbicide labels also allow AMS or UAN: add it only if your label says so.",["whitford_water"],true); }
   if(p==="als"){ if(q.qWeed==="wax"||hot) add("mso","Oil adjuvants (MSO/COC) increase uptake on tough or stressed weeds where the label allows.",["ndsu_water","penner2000"]);
      else add("nis","Many sulfonylureas are labelled with NIS, often with UAN or AMS.",["ndsu_water"]);
      add("uan","Ammonium nitrogen (UAN or AMS) commonly improves ALS herbicide activity where allowed.",["ndsu_water","penner2000"]);
@@ -114,22 +121,22 @@ function recommend(q0){
     // what the product already carries: a built-in surfactant or oil replaces the activator; AMS, UAN, water conditioner and drift agent stay
     if(q.qForm==="built"){ for(let i=R.length-1;i>=0;i--) if([...STRONG,"nis"].includes(R[i].id)) R.splice(i,1); warn("Your herbicide already contains a surfactant or oil (the label says so; for example 'fully loaded' glyphosate). Do not add more unless the label asks for it.","ndsu_water"); }
     // a sticker holds spray on the leaf surface (protectants); a herbicide must get into the leaf
-    if(["soon","unk"].includes(q.qRain)) warn("No adjuvant makes a herbicide rainproof. Stickers are made mainly for fungicides and insecticides that stay on the leaf surface; a herbicide works only after it gets into the leaf, and some stickers can slow that. Herbicide labels seldom mention stickers: if you try one, choose a sticker whose own label says it can be used with herbicides, and try it on a small area first.","psu_spray","mcmullan2000");
+    if(["soon","unk"].includes(q.qRain)) tip("No adjuvant makes a herbicide rainproof. Stickers are made mainly for fungicides and insecticides that stay on the leaf surface; a herbicide works only after it gets into the leaf, and some stickers can slow that. Herbicide labels seldom mention stickers: if you try one, choose a sticker whose own label says it can be used with herbicides, and try it on a small area first.","psu_spray","mcmullan2000");
     if(["soon","unk"].includes(q.qRain) && p==="glu") warn("Glufosinate: one glufosinate label (Liberty 280 SL, USA) says it is rainfast 4 hours after spraying on most weeds; rain sooner may mean spraying again. It also says weed control may be weaker on leaves wet with heavy dew, fog or mist. That label names AMS as an additive and says no extra surfactant is needed; it does not mention a sticker, and we found no university study of a sticker with glufosinate in rain. That is one US product: your product's label may differ. If rain washes a spray off, respray only as your own label allows (its interval and its most sprays per season).","liberty_label");
     // the organosilicone rain studies, for a glyphosate that already carries its own surfactant
-    if(q.qRain==="soon" && p==="gly" && q.qForm==="built") warn("Organosilicone and rain: in studies, organosilicone added to glyphosate shortened its rain-free time on several weeds (in one, to 2 hours or less, from up to 10 hours), but it did not help on barnyardgrass. Your glyphosate already contains a surfactant: add organosilicone only if its label allows it, at the label rate.","field1988","reddy1992");
+    if(q.qRain==="soon" && p==="gly" && q.qForm==="built") tip("Organosilicone and rain: in studies, organosilicone added to glyphosate shortened its rain-free time on several weeds (in one, to 2 hours or less, from up to 10 hours), but it did not help on barnyardgrass. Your glyphosate already contains a surfactant: add organosilicone only if its label allows it, at the label rate.","field1988","reddy1992");
     if(p==="aux" && q.qEster==="ester"){ for(let i=R.length-1;i>=0;i--) if(R[i].id==="nis") R.splice(i,1); warn("Ester formulations of hormone-type herbicides usually need no added surfactant: follow the label.","ndsu_water"); }
-    if(p==="aux" && q.qEster==="unk") warn("Look on the label for the word after the active ingredient (for example 2,4-D amine or 2,4-D ester). Amine and other salt forms are often used with a non-ionic surfactant; esters usually need none.","ndsu_water");
+    if(p==="aux" && q.qEster==="unk") tip("Look on the label for the word after the active ingredient (for example 2,4-D amine or 2,4-D ester). Amine and other salt forms are often used with a non-ionic surfactant; esters usually need none.","ndsu_water");
     // an OD herbicide is already oil-based, but some OD herbicide labels still name an oil or NIS (Katagon OD: COC or MSO; Everest OD: NIS)
-    if(q.qForm==="od") warn("Your herbicide is an OD, so it is already oil-based. Some OD herbicide labels still ask for an oil adjuvant or a surfactant, and others do not: add one only if your label names it.","ndsu_water","cipac_codes");
+    if(q.qForm==="od") tip("Your herbicide is an OD, so it is already oil-based. Some OD herbicide labels still ask for an oil adjuvant or a surfactant, and others do not: add one only if your label names it.","ndsu_water","cipac_codes");
     // hardness not tested: hard water weakens weak-acid herbicides such as glyphosate
-    if(q.qHard==="unk" && p!=="aux") warn("Water hardness not tested: hard water makes some herbicides weaker (for example glyphosate). Test your water (see the Water & density tab) to know whether you need AMS or a water conditioner.","whitford_water","thelen1995");
+    if(q.qHard==="unk" && p!=="aux") tip("Water hardness not tested: hard water makes some herbicides weaker (for example glyphosate). Test your water (see the Water & density tab) to know whether you need AMS or a water conditioner.","whitford_water","thelen1995");
   }
   /* ---------- insecticides, fungicides and nutrition: water, coverage, crop ---------- */
   if(!herb){
     // a pH adjuster depends on the active ingredient and the label, so it is a caution here, never a list item
-    if(q.qPh==="alk" && ["ins_c","ins_s","mite"].includes(p)) warn("Alkaline water breaks down some insecticides, especially organophosphates and carbamates: at pH 8, malathion loses half its strength in about 19 hours and carbaryl in 2–3 days. Many others are stable. Adjust the pH only if your product is one of these or its label gives a pH range, and then only into that range.","missouri_ph","whitford_water");
-    if(q.qPh==="alk" && ["fp","fs"].includes(p)) warn("If the label gives a pH range, buffer alkaline water into it, to slow alkaline hydrolysis. If it gives none, leave the pH alone.","whitford_water","mcmullan2000");
+    if(q.qPh==="alk" && ["ins_c","ins_s","mite"].includes(p)) tip("Alkaline water breaks down some insecticides, especially organophosphates and carbamates: at pH 8, malathion loses half its strength in about 19 hours and carbaryl in 2–3 days. Many others are stable. Adjust the pH only if your product is one of these or its label gives a pH range, and then only into that range.","missouri_ph","whitford_water");
+    if(q.qPh==="alk" && ["fp","fs"].includes(p)) tip("If the label gives a pH range, buffer alkaline water into it, to slow alkaline hydrolysis. If it gives none, leave the pH alone.","whitford_water","mcmullan2000");
     if(pest && q.qWhere==="under") warn("Pests and disease under the leaves are hit only where spray lands: aim the spray at the undersides and use enough water. An adjuvant does not replace coverage.","whitford_adj");
     if(pest && (q.qWhere==="canopy"||["durian","palm"].includes(q.qCrop))) warn("Tall trees and dense canopies: coverage depends on the sprayer, the nozzle and the water volume. An adjuvant cannot fix poor coverage.","whitford_adj");
     if(q.qRain==="soon" && (fungi||INSECT.includes(p))){ if(fungi && p!=="fs" && p!=="phos") add("dep","A sticker helps a protectant stay on the leaf in rain.",["deputter2016","psu_rain"]);
@@ -151,7 +158,7 @@ function recommend(q0){
   if(young){ burn("Young flush, flowers and young fruit burn easily. Leave out strong adjuvants (organosilicone, oils, penetrant blends), or use the lowest label rate, and try the mix on a few plants first.","johnson2013","mcgrath2022","cu_label","pnw_adj","uconn_oil"); dropStrong(); }
   if(!herb && heat){ burn("Hot weather or wilting plants: oils and strong adjuvants burn leaves more. Do not spray oils above about 32 °C or on drought-stressed plants; spray in the cool part of the day.","uconn_oil","quadris_top","mcgrath2022"); dropStrong(); }
   /* ---------- everything ---------- */
-  if(q.qPh==="alk" && R.some(r=>r.id==="oss")) warn("An acidifier and organosilicone work against each other: organosilicone breaks down in acidic water and lasts best at about pH 6–8. Bring the water only to about pH 6–7, then mix and spray promptly.","knoche1994");
+  if(q.qPh==="alk" && R.some(r=>r.id==="oss")) tip("Organosilicone breaks down in acidic water and lasts best at about pH 6–8, so do not add an acidifier for its sake. Lower the pH only if your pesticide label asks for it, never below about pH 6, and spray the mix promptly.","knoche1994");
   if((hot || q.qApp==="uav") && p!=="oil") add("hum","Humectants slow droplet drying in hot, dry air or with the fine droplets of low-volume drone spraying.",["hazen2000","wang2019"]);
   if(q.qDrift==="high" && !R.some(r=>r.id==="dra")) add("dra","Increases droplet size and cuts driftable fines; choose a nozzle that works with it.",["hilz2013","epa_drt"]);
   if(q.qApp==="uav") warn("Drone sprays use very low volumes; deposition depends strongly on volume and droplet size. Use products the label allows for aerial/UAV application.","wang2019");
@@ -162,8 +169,12 @@ function recommend(q0){
   /* final safety filter, after every rule above has added what it adds: white oil and phosphonate take no
      extra adjuvant (white oil is itself a spreader-penetrant; phosphonate: test any adjuvant first), so the
      weather and drift rules must not put one back */
-  if((pest||herb) && q.qForm==="none"){ R.length=0; if(q.qDrift==="high") warn("To cut drift without an additive, use larger droplets (nozzle and pressure), keep the nozzles as close to the target as good coverage allows, and spray in calm weather.","ndsu_water","hilz2013"); }
-  else if(p==="oil"||p==="phos"){ R.length=0; if(q.qDrift==="high") warn("To cut drift, use larger droplets (nozzle and pressure) and spray in calm weather. Add a drift agent only if the product label allows it.","epa_drt","hilz2013"); }
+  if((pest||herb) && q.qForm==="none"){ R.length=0; if(q.qDrift==="high") warn("To cut drift without an additive, use larger droplets (nozzle and pressure) and keep the nozzles as close to the target as good coverage allows. Spray only within the wind limits on the label: not in strong or gusty wind, and not in still air (often early morning or evening), when a temperature inversion can carry fine droplets far.","ndsu_water","liberty_label","hilz2013"); }
+  else if(p==="oil"||p==="phos"){ R.length=0; if(q.qDrift==="high") warn("To cut drift, use larger droplets (nozzle and pressure). Spray only within the wind limits on the label: not in strong or gusty wind, and not in still air (often early morning or evening), when a temperature inversion can carry fine droplets far. Add a drift agent only if the product label allows it.","epa_drt","ndsu_water","liberty_label","hilz2013"); }
+  /* label-dependent: an OD herbicide is already oil-based (some OD labels still name an oil or NIS); an amine
+     2,4-D often takes NIS, an ester usually none: with the form unknown, NIS depends on the label */
+  if(herb && q.qForm==="od") R.forEach(r=>{ if([...STRONG,"nis"].includes(r.id)) r.lab=true; });
+  if(p==="aux" && q.qEster==="unk") R.forEach(r=>{ if(r.id==="nis") r.lab=true; });
   const seen=new Set(); const uniq=R.filter(r=>!seen.has(r.id)&&seen.add(r.id));
   return {R:uniq,W,D};
 }
@@ -203,13 +214,17 @@ function renderChoose(){
   $("#choosePic").innerHTML=chooseRecipe(visibleQ(q),R,D);
   const T=id=>TYPES.find(x=>x.id===id);
   const go=(id,lab)=>`<a class="more" href="#mix" data-to="${id}">${t(lab)} ›</a>`;
+  const card=(r,i)=>`<div class="rec"><h4>${i+1}. ${t(T(r.id).name)}</h4><div class="small">${t(r.why)} ${c(...r.refs)}</div>
+    <div class="small muted">${t("Typical rate")}: ${t(T(r.id).rate)} · <a href="#" data-go="${r.id}">${t("details")}</a></div></div>`;
+  const F=R.filter(r=>!r.lab), Lb=R.filter(r=>r.lab);
   $("#chooseOut").innerHTML =
       (D.length?`<h3>${t("Risk of leaf burn")}</h3>`+D.map(w=>`<div class="warnbox">${w}</div>`).join("")+go("burn","Why strong adjuvants burn leaves"):"")
     + `<h3${D.length?' style="margin-top:14px"':""}>${t("Usually fits")}</h3>`
-    + (R.length>1?`<p class="small muted">${t("Use each of these only if your product label allows it. You do not have to add them all.")}</p>`:"")
-    + (R.length?R.map((r,i)=>`<div class="rec"><h4>${i+1}. ${t(T(r.id).name)}</h4><div class="small">${t(r.why)} ${c(...r.refs)}</div>
-    <div class="small muted">${t("Typical rate")}: ${t(T(r.id).rate)} · <a href="#" data-go="${r.id}">${t("details")}</a></div></div>`).join("")+pairsHTML(q.qProd,R)
+    + (F.length>1?`<p class="small muted">${t("Use each of these only if your product label allows it. You do not have to add them all.")}</p>`:"")
+    + (F.length?F.map(card).join(""):Lb.length?`<p class="small muted">${t("None fits without your label naming it: see below.")}</p>`
       :`<div class="okbox">${t("No extra adjuvant: use the product as its label says.")}</div>`)
+    + (Lb.length?`<h3 style="margin-top:14px">${t("Only if your label names it")}</h3>`+Lb.map((r,i)=>card(r,F.length+i)).join(""):"")
+    + pairsHTML(q.qProd,R)
     + (W.length?`<h3 style="margin-top:14px">${t("Watch out")}</h3>`+W.map(w=>`<div class="cautionbox">${w}</div>`).join(""):"")
     + (q.qProd==="oil"?go("whiteoil","White oil with other adjuvants"):"")
     + ((prodKind(q.qProd)==="pest"&&["ec","od","built"].includes(q.qForm))||(prodKind(q.qProd)==="herb"&&q.qForm==="built")?go("builtin","When the product already contains an adjuvant"):"")

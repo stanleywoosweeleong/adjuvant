@@ -1,9 +1,10 @@
 """Build index.html from src/app.html, inlining translations from i18n/<lang>.json.
 Run after every edit:
   python3 tools/build.py --draft && node tools/extract.js && python3 tools/build.py && node tools/test.js
-The plain build is the production build: it stops, and leaves index.html as it was, if i18n/keys.json is missing
-or empty or any translation is missing or broken. --draft writes a page that extract.js can read even with
-translations missing; its footer says "draft", which tools/test.js refuses, so a draft cannot pass as a release.
+The plain build is the production build: it stops, and leaves every file as it was (index.html and the
+translation files), if i18n/keys.json is missing or empty or any translation is missing or broken. --draft writes
+.draft.html (git-ignored, never index.html), a page extract.js can read even with translations missing, so a
+draft can never be published: only a production build writes index.html, always with a dated release stamp.
 src/app.html is the page; each line /*@include <file>*/ in it is replaced by src/<file> (src/styles.css, src/js/*.js),
 in order, so the app still ships as one self-contained index.html with one <script>.
 Keys are the English strings passed to t() in the source. tools/extract.js lists them."""
@@ -40,15 +41,6 @@ for lang in ['zh-Hans', 'zh-Hant', 'ms']:
         if re.findall(r'</?[a-z]+>', k) != re.findall(r'</?[a-z]+>', d[k]):
             problems.append(f'{lang}: HTML tags missing, extra or out of order in {k[:70]!r}')
     data[lang] = {k: d[k] for k in keys if d.get(k)} if keys else d
-# the production build runs after tools/extract.js, so keys.json is current: drop translations the app no longer uses
-if keys and not DRAFT:
-    for lang in data:
-        p = os.path.join(ROOT, 'i18n', lang + '.json')
-        d = json.load(open(p, encoding='utf-8'))
-        kept = {k: v for k, v in d.items() if k in set(keys)}
-        if len(kept) != len(d):
-            open(p, 'w', encoding='utf-8').write(json.dumps(kept, ensure_ascii=False, indent=1) + '\n')
-            print(f'{lang}: removed {len(d) - len(kept)} unused translations')
 blob = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 out, n = re.subn(r'/\*I18N\*/.*?/\*/I18N\*/', lambda m: '/*I18N*/' + blob + '/*/I18N*/', src, flags=re.S)
 assert n == 1, 'I18N marker not found'
@@ -78,8 +70,17 @@ if problems and not DRAFT:
     for p in problems[:40]: print('  ERROR', p)
     if len(problems) > 40: print(f'  … {len(problems) - 40} more')
     sys.exit('index.html NOT written: fix the translations above')
-open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(out)
-print(('DRAFT ' if DRAFT else '') + f'index.html built: {len(keys)} keys, ' + ', '.join(f'{l} {len(v)}' for l, v in data.items()))
+# the production build runs after tools/extract.js, so keys.json is current: drop translations the app no longer uses
+if keys and not DRAFT:
+    for lang in data:
+        p = os.path.join(ROOT, 'i18n', lang + '.json')
+        d = json.load(open(p, encoding='utf-8'))
+        kept = {k: v for k, v in d.items() if k in set(keys)}
+        if len(kept) != len(d):
+            open(p, 'w', encoding='utf-8').write(json.dumps(kept, ensure_ascii=False, indent=1) + '\n')
+            print(f'{lang}: removed {len(d) - len(kept)} unused translations')
+open(os.path.join(ROOT, '.draft.html' if DRAFT else 'index.html'), 'w', encoding='utf-8').write(out)
+print(('DRAFT .draft.html' if DRAFT else 'index.html') + f' built: {len(keys)} keys, ' + ', '.join(f'{l} {len(v)}' for l, v in data.items()))
 for p in problems[:40]: print('  WARN', p)
 if len(problems) > 40: print(f'  … {len(problems) - 40} more')
-if DRAFT: print('  This is a draft (footer says "draft"). Next: node tools/extract.js, then python3 tools/build.py')
+if DRAFT: print('  This is a draft in .draft.html (index.html untouched). Next: node tools/extract.js, then python3 tools/build.py')

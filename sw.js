@@ -57,12 +57,14 @@ function refresh(url){
 }
 
 /* a complete copy of THIS app's page: starts as an HTML document, ends with </html>, carries a release
-   stamp and this app's own id (other Woo Brothers apps on the same origin share the stamp, not the id) */
+   stamp (not a draft's) and this app's own id (other Woo Brothers apps on the same origin share the stamp, not the id) */
 var APP_ID = '<meta name="app-id" content="woo-adjuvant">';
+/* a release build's stamp (date and id): a draft or dev page ("draft …", "dev") is never saved */
+var RELEASE = /<!--BUILD-->\d{4}-\d{2}-\d{2} · [0-9a-f]{7}<!--\/BUILD-->/;
 function wholePage(buf){
   var s = new TextDecoder().decode(buf);
   return /^\s*<!doctype html>/i.test(s) && /<\/html>\s*$/i.test(s) &&
-         s.indexOf("<!--BUILD-->") >= 0 && s.indexOf(APP_ID) >= 0;
+         RELEASE.test(s) && s.indexOf(APP_ID) >= 0;
 }
 
 /* One refresh at a time: several open windows can each ask to "check" at once; they share the refresh
