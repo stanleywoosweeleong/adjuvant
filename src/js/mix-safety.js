@@ -232,7 +232,8 @@ function viewMix(){
   </details>
   <details class="card fold" id="leafTest"><summary><h3>${t("Banana leaf drop test: does a spreader spread?")}</h3></summary>
    <p class="small">${t("A product sold as a spreader should make spray spread over a waxy leaf instead of beading. You can check this on a banana leaf: plain water stays a round bead on its upper side.")}${c("alayan2026","uga_b1319")}</p>
-   <div class="tart">${bananaSVG()}</div>
+   <div class="tart leafpic" id="leafPic">${bananaSVG()}</div>
+   <div class="jarctl"><button type="button" class="btn playbtn" id="leafPlay"></button></div>
    <ol class="small jarlist">
     <li>${t("Pick a clean, healthy, fully opened young banana leaf. Test its upper side, and do not wipe or wash it first.")}</li>
     <li>${t("In a clean bottle, mix the product with the water you spray with, at the label rate. No pesticide. For a rate per 20 L, divide by 20 for each litre: 5–10 mL per 20 L is 0.25–0.5 mL per litre.")}</li>

@@ -189,6 +189,20 @@ function wireViews(){
   $("#jarCard .jarsteps").onclick=e=>{ const b=e.target.closest("[data-j]"); if(!b) return; jarStop(); jarGo(+b.dataset.j); };
   $("#jarCard").addEventListener("toggle",()=>{ if(!$("#jarCard").open) jarStop(); });
   jarGo(jarStep);
+  // banana leaf test: one pass of the drops spreading, like the jar test's Play / Pause / Replay
+  const lp=$("#leafPlay"), lpic=$("#leafPic"); let leafRun=false, leafDone=false;
+  const leafLab=()=>{ const k=leafRun&&!lpic.classList.contains("paused")?"pause":leafDone?"replay":"play";
+    lp.innerHTML=`<span aria-hidden="true">${{play:"▶",pause:"❚❚",replay:"↺"}[k]}</span> ${t({play:"Play",pause:"Pause",replay:"Replay"}[k])}`; };
+  const leafStop=()=>{ leafRun=false; lpic.classList.remove("playing","paused"); leafLab(); };
+  lp.hidden=calm();                       // reduced motion: the still picture, no button
+  lp.onclick=()=>{
+    if(leafRun){ lpic.classList.toggle("paused"); leafLab(); return; }
+    lpic.classList.remove("playing","paused"); void lpic.getBoundingClientRect(); lpic.classList.add("playing");
+    leafRun=true; leafDone=false; leafLab(); };
+  lpic.addEventListener("animationend",e=>{ const all=$$("#leafPic .an-bead"); if(e.target!==all[all.length-1]) return;
+    leafRun=false; leafDone=true; lpic.classList.remove("paused"); leafLab(); });
+  $("#leafTest").addEventListener("toggle",()=>{ if(!$("#leafTest").open) leafStop(); });
+  leafLab();
   $("#pool").onclick=e=>{const b=e.target.closest("[data-i]");if(!b)return;picked.push(+b.dataset.i);renderMix();};
   $("#mixReset").onclick=()=>{picked=[];shuffled=null;renderMix();};
   $("#mixShow").onclick=()=>{picked=[...ORDER.keys()];renderMix();};

@@ -246,6 +246,11 @@ else console.log('SKIP webkit: not installed. Run: npx playwright install --with
         return [n, out];
       });
       check(bad[0] > 10000, `${tag} safety combinations: only ${bad[0]} walked`);
+      // banana leaf test: Play starts the drops, a second tap pauses them
+      const leaf = await p.evaluate(() => { const b = document.getElementById('leafPlay'), pic = document.getElementById('leafPic');
+        if (!b || b.hidden) return 'no button'; const l0 = b.textContent; b.click(); const run = pic.classList.contains('playing') && b.textContent !== l0;
+        b.click(); const paused = pic.classList.contains('paused'); b.click(); return run && paused ? 'ok' : `run ${run} paused ${paused}`; });
+      check(leaf === 'ok', `${tag} banana leaf Play/Pause: ${leaf}`);
       for (const [k, q] of Object.entries(bad[1])) check(false, `${tag} safety rule broken: ${k}, e.g. ${q}`);
     }
 

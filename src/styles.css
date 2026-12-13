@@ -317,7 +317,8 @@ details.card.fold>summary{min-height:44px}details.card.fold[open]>summary{margin
   .an-spin{animation:anSpin 24s linear infinite;transform-box:fill-box;transform-origin:center}
   .an-glow{animation:anGlow var(--d,5s) ease-in-out infinite}
   .an-flat{animation:anFlat 4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
-  .an-bead{animation:anBead 4s ease-in-out infinite backwards;transform-box:fill-box;transform-origin:center}
+  .leafpic.playing .an-bead{animation:anBead 2.4s ease-in-out backwards;transform-box:fill-box;transform-origin:center}
+  .leafpic.paused .an-bead{animation-play-state:paused}
   .an-dry{animation:anDry 4s ease-in infinite;transform-box:fill-box;transform-origin:50% 100%}
   .an-wipe{animation:anWipe 4s ease-out infinite;transform-box:fill-box;transform-origin:0 50%}
   .an-fade{animation:anFade 4s ease-in infinite}

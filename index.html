@@ -335,7 +335,8 @@ details.card.fold>summary{min-height:44px}details.card.fold[open]>summary{margin
   .an-spin{animation:anSpin 24s linear infinite;transform-box:fill-box;transform-origin:center}
   .an-glow{animation:anGlow var(--d,5s) ease-in-out infinite}
   .an-flat{animation:anFlat 4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
-  .an-bead{animation:anBead 4s ease-in-out infinite backwards;transform-box:fill-box;transform-origin:center}
+  .leafpic.playing .an-bead{animation:anBead 2.4s ease-in-out backwards;transform-box:fill-box;transform-origin:center}
+  .leafpic.paused .an-bead{animation-play-state:paused}
   .an-dry{animation:anDry 4s ease-in infinite;transform-box:fill-box;transform-origin:50% 100%}
   .an-wipe{animation:anWipe 4s ease-out infinite;transform-box:fill-box;transform-origin:0 50%}
   .an-fade{animation:anFade 4s ease-in infinite}
@@ -473,7 +474,7 @@ details.card.fold>summary{min-height:44px}details.card.fold[open]>summary{margin
 <!-- Woo Brothers standard: a plain link in the HTML, no nofollow, link text never translated -->
 <footer class="wb-foot" id="wbFoot"><p class="wb-row"><span class="wb-more">More apps:</span> <a class="wb-link" href="https://woobrothers.my/" translate="no">Woo Brothers · woobrothers.my</a></p>
 <!-- build date (Malaysia time) and release id (start of the content hash): filled in by tools/build.py -->
-<p class="wb-ver"><span id="verLbl">Version</span> <span translate="no" id="verId"><!--BUILD-->2026-12-13 · a2fac9e<!--/BUILD--></span></p></footer>
+<p class="wb-ver"><span id="verLbl">Version</span> <span translate="no" id="verId"><!--BUILD-->2026-12-13 · 4ed96b1<!--/BUILD--></span></p></footer>
 <div id="shareDlg" class="sheet" role="dialog" aria-modal="true" aria-labelledby="shareTitle" hidden>
   <div class="sheet-card">
     <button type="button" class="sheet-x" id="shareClose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
@@ -2764,7 +2765,8 @@ function viewMix(){
   </details>
   <details class="card fold" id="leafTest"><summary><h3>${t("Banana leaf drop test: does a spreader spread?")}</h3></summary>
    <p class="small">${t("A product sold as a spreader should make spray spread over a waxy leaf instead of beading. You can check this on a banana leaf: plain water stays a round bead on its upper side.")}${c("alayan2026","uga_b1319")}</p>
-   <div class="tart">${bananaSVG()}</div>
+   <div class="tart leafpic" id="leafPic">${bananaSVG()}</div>
+   <div class="jarctl"><button type="button" class="btn playbtn" id="leafPlay"></button></div>
    <ol class="small jarlist">
     <li>${t("Pick a clean, healthy, fully opened young banana leaf. Test its upper side, and do not wipe or wash it first.")}</li>
     <li>${t("In a clean bottle, mix the product with the water you spray with, at the label rate. No pesticide. For a rate per 20 L, divide by 20 for each litre: 5–10 mL per 20 L is 0.25–0.5 mL per litre.")}</li>
@@ -3033,6 +3035,20 @@ function wireViews(){
   $("#jarCard .jarsteps").onclick=e=>{ const b=e.target.closest("[data-j]"); if(!b) return; jarStop(); jarGo(+b.dataset.j); };
   $("#jarCard").addEventListener("toggle",()=>{ if(!$("#jarCard").open) jarStop(); });
   jarGo(jarStep);
+  // banana leaf test: one pass of the drops spreading, like the jar test's Play / Pause / Replay
+  const lp=$("#leafPlay"), lpic=$("#leafPic"); let leafRun=false, leafDone=false;
+  const leafLab=()=>{ const k=leafRun&&!lpic.classList.contains("paused")?"pause":leafDone?"replay":"play";
+    lp.innerHTML=`<span aria-hidden="true">${{play:"▶",pause:"❚❚",replay:"↺"}[k]}</span> ${t({play:"Play",pause:"Pause",replay:"Replay"}[k])}`; };
+  const leafStop=()=>{ leafRun=false; lpic.classList.remove("playing","paused"); leafLab(); };
+  lp.hidden=calm();                       // reduced motion: the still picture, no button
+  lp.onclick=()=>{
+    if(leafRun){ lpic.classList.toggle("paused"); leafLab(); return; }
+    lpic.classList.remove("playing","paused"); void lpic.getBoundingClientRect(); lpic.classList.add("playing");
+    leafRun=true; leafDone=false; leafLab(); };
+  lpic.addEventListener("animationend",e=>{ const all=$$("#leafPic .an-bead"); if(e.target!==all[all.length-1]) return;
+    leafRun=false; leafDone=true; lpic.classList.remove("paused"); leafLab(); });
+  $("#leafTest").addEventListener("toggle",()=>{ if(!$("#leafTest").open) leafStop(); });
+  leafLab();
   $("#pool").onclick=e=>{const b=e.target.closest("[data-i]");if(!b)return;picked.push(+b.dataset.i);renderMix();};
   $("#mixReset").onclick=()=>{picked=[];shuffled=null;renderMix();};
   $("#mixShow").onclick=()=>{picked=[...ORDER.keys()];renderMix();};
