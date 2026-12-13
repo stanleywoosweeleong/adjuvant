@@ -182,7 +182,6 @@ else console.log('SKIP webkit: not installed. Run: npx playwright install --with
         // herbicides: a built-in surfactant or oil replaces the activator; "label says no adjuvant" means none at all
         glyBuiltNoNis: (r => !r.R.some(x => ['nis', 'oss', 'mso', 'coc'].includes(x.id)) && r.R.some(x => x.id === 'ams'))(q({ qProd: 'gly', qForm: 'built', qWeed: 'wax' })),
         labelNoneEmpty: ['gly', 'ins_c', 'cu', 'aux'].every(p => q({ qProd: p, qForm: 'none', qApp: 'uav', qDrift: 'high', qWx: 'dry' }).R.length === 0),
-        auxEsterNoNis: !q({ qProd: 'aux', qForm: 'ec' }).R.some(x => x.id === 'nis'),
         // rain within the hour: wait; no rain-fastness adjuvant is offered instead
         rainNowWait: (r => !r.R.some(x => x.id === 'oss') && r.W.length > 0)(q({ qProd: 'gly', qRain: 'now' })),
         // the picture shows the same pH cut-offs as the question
@@ -194,6 +193,23 @@ else console.log('SKIP webkit: not installed. Run: npx playwright install --with
         gluRainLabel: q({ qProd: 'glu', qRain: 'soon' }).W.some(w => w.includes('data-ref="liberty_label"')) && !q({ qProd: 'gly', qRain: 'soon' }).W.some(w => w.includes('data-ref="liberty_label"')),
         glyBuiltRainOssInfo: (r => !r.R.some(x => x.id === 'oss') && r.W.some(w => w.includes('data-ref="reddy1992"')))(q({ qProd: 'gly', qForm: 'built', qRain: 'soon' })),
         glyRainOssBothStudies: q({ qProd: 'gly', qRain: 'soon' }).R.some(r => r.id === 'oss' && r.refs.includes('reddy1992')),
+        // third review: hidden answers, heat, drift with "no adjuvant", hardness, ester/salt, OD, whole-tank note
+        hiddenFormIgnored: q({ qProd: 'ff', qForm: 'none' }).R.length > 0 && q({ qProd: 'ff', qForm: 'none' }).R.some(r => r.id === 'hum'),
+        hiddenEsterIgnored: q({ qProd: 'gly', qEster: 'ester' }).R.some(r => r.id === 'nis'),
+        labelNoneDriftNoAdditive: (r => r.R.length === 0 && r.W.some(w => w.includes('data-ref="ndsu_water"')) && !r.W.some(w => w.includes('data-ref="epa_drt"')))(q({ qProd: 'gly', qForm: 'none', qDrift: 'high' })),
+        oilDriftLabelAllows: q({ qProd: 'oil', qDrift: 'high' }).W.some(w => w.includes('data-ref="epa_drt"')),
+        miteHumidNoOss: (r => !r.R.some(x => x.id === 'oss') && r.D.length > 0)(q({ qProd: 'mite', qWhere: 'under', qWx: 'humid' })),
+        miteGoodOss: q({ qProd: 'mite', qWhere: 'under', qWx: 'ok' }).R.some(x => x.id === 'oss'),
+        humidNoHumectant: !q({ qProd: 'ins_c', qWx: 'humid' }).R.some(x => x.id === 'hum'),
+        hardUnknownNotSoft: (r => !r.R.some(x => x.id === 'wc') && r.W.some(w => w.includes('data-ref="thelen1995"')))(q({ qProd: 'ppo', qHard: 'unk' })),
+        hardOptionsCover120: qOpts(QUESTIONS.find(x => x[0] === 'qHard')[2]).map(o => o[0]).join() === 'unk,soft,hard',
+        auxEsterNoNis: !q({ qProd: 'aux', qEster: 'ester' }).R.some(x => x.id === 'nis'),
+        auxSaltNis: q({ qProd: 'aux', qEster: 'salt', qForm: 'ec' }).R.some(x => x.id === 'nis'),
+        herbOdCaution: q({ qProd: 'hppd', qForm: 'od' }).W.some(w => w.includes('data-ref="cipac_codes"')),
+        wholeTankNote: (h => h.includes('data-ref="vt_bse351"'))(pairsHTML('als', q({ qProd: 'als', qWeed: 'wax' }).R)),
+        // any order of answering: a hidden question's answer never changes the result, for every product
+        hiddenNeverCounts: qOpts(QUESTIONS[0][2]).every(([prod]) => QUESTIONS.filter(([, , , who]) => !qShown(who, prod)).every(([id, , g]) =>
+          qOpts(g).every(([v]) => JSON.stringify(q({ qProd: prod, [id]: v })) === JSON.stringify(q({ qProd: prod }))))),
         pairHppdWith: (r => pairsOf('hppd', r.R).some(x => x.kind === 'with' && [x.a, x.b].sort().join() === 'coc,uan'))(q({ qProd: 'hppd' })),
         pairAlsOne: (r => pairsOf('als', r.R).some(x => x.kind === 'one' && [x.a, x.b].sort().join() === 'mso,oss'))(q({ qProd: 'als', qWeed: 'wax' })),
         pairDiffNoSource: (r => pairsOf('glu', r.R).some(x => x.kind === 'diff' && [x.a, x.b].sort().join() === 'ams,oss'))(q({ qProd: 'glu', qWeed: 'wax' })),
@@ -339,8 +355,23 @@ else console.log('SKIP webkit: not installed. Run: npx playwright install --with
       await Promise.all([ask(), ask()]);
       check(fetches === 7, `worker: two checks at once fetched ${fetches} files, want 7 (one refresh)`);
       check(S2.get('https://x.io/adjuvant/index.html') === 'OLD', 'worker: a cut-off index.html replaced the saved app');
-      body = '<!doctype html><p>new<!--BUILD-->x<!--/BUILD--></p></html>\n'; await ask();
+      // another app's page (same release stamp, answering with 200) must not replace this app either
+      body = '<!doctype html><meta name="app-id" content="woo-other"><p><!--BUILD-->x<!--/BUILD--></p></html>\n'; await ask();
+      check(S2.get('https://x.io/adjuvant/index.html') === 'OLD', 'worker: another app\'s page replaced the saved app');
+      body = '<!doctype html><meta name="app-id" content="woo-adjuvant"><p>new<!--BUILD-->x<!--/BUILD--></p></html>\n'; await ask();
       check(S2.get('https://x.io/adjuvant/index.html') === body, 'worker: a complete new index.html was not saved'); }
+    // first visit, nothing saved: the page from the network is shown, but saved only if it is a whole copy of this app
+    for (const [page, keep] of [['<!doctype html><p>login</p></html>', false], ['<!doctype html><meta name="app-id" content="woo-adjuvant"><!--BUILD-->x<!--/BUILD--></html>', true]]) {
+      const L3 = {}, S3 = new Map(), waits = [];
+      const self3 = { location: self.location, addEventListener: (t, f) => L3[t] = f, clients: { claim() {} } };
+      const res = { ok: true, body: page, clone() { return { arrayBuffer: async () => new TextEncoder().encode(page).buffer }; } };
+      vm.runInNewContext(fs.readFileSync(path.resolve(__dirname, '..', 'sw.js'), 'utf8'),
+        { self: self3, caches: { open: async () => ({ match: async () => undefined, put: async (u, r) => S3.set(key(u), r) }) }, URL, Uint8Array, TextDecoder, Promise,
+          Response: class { constructor(b) { this.body = b; } }, fetch: async () => res });
+      let pr; L3.fetch({ request: { method: 'GET', url: 'https://x.io/adjuvant/', mode: 'navigate' }, respondWith: x => pr = x, waitUntil: x => waits.push(x) });
+      const shown = await pr; await Promise.all(waits);
+      check(shown.body === page, 'worker first visit: the network page was not shown');
+      check(S3.has('https://x.io/adjuvant/index.html') === keep, `worker first visit: ${keep ? 'the app was not saved' : 'a page that is not this app was saved'}`); }
     // another app on the same origin is not ours: the worker must not answer it
     { let answered = false; L.fetch({ request: { method: 'GET', url: 'https://x.io/otherapp/index.html', mode: 'navigate' }, respondWith: () => answered = true });
       check(!answered, 'worker answers a request for another app on the same origin'); } }

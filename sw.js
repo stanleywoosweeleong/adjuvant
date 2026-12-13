@@ -56,10 +56,13 @@ function refresh(url){
   }).catch(function(){ return false; });
 }
 
-/* a complete copy of this app's page: starts as an HTML document and ends with </html> */
+/* a complete copy of THIS app's page: starts as an HTML document, ends with </html>, carries a release
+   stamp and this app's own id (other Woo Brothers apps on the same origin share the stamp, not the id) */
+var APP_ID = '<meta name="app-id" content="woo-adjuvant">';
 function wholePage(buf){
   var s = new TextDecoder().decode(buf);
-  return /^\s*<!doctype html>/i.test(s) && /<\/html>\s*$/i.test(s) && s.indexOf("<!--BUILD-->") >= 0;
+  return /^\s*<!doctype html>/i.test(s) && /<\/html>\s*$/i.test(s) &&
+         s.indexOf("<!--BUILD-->") >= 0 && s.indexOf(APP_ID) >= 0;
 }
 
 /* One refresh at a time: several open windows can each ask to "check" at once; they share the refresh
@@ -139,8 +142,14 @@ self.addEventListener("fetch", function(e){
         return fetch(req).then(function(res){
           if (res.ok){
             var copy = res.clone();
-            /* keep the worker alive until the copy is saved; a failed save is not an error for the page */
-            e.waitUntil(caches.open(CACHE).then(function(c){ return c.put(INDEX, copy); }).catch(function(){}));
+            /* keep the worker alive until the copy is saved; save it only if it is a whole copy of this app
+               (not a cut-off page or a login page); a failed save is not an error for the page */
+            e.waitUntil(copy.arrayBuffer().then(function(buf){
+              if (!wholePage(buf)) return;
+              return caches.open(CACHE).then(function(c){
+                return c.put(INDEX, new Response(buf, { status: 200, headers: { "Content-Type": "text/html; charset=utf-8" } }));
+              });
+            }).catch(function(){}));
           }
           return res;
         });

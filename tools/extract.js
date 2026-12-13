@@ -13,8 +13,9 @@ const path = require('path'), fs = require('fs');
     // walk every combination one at a time (there are too many to hold in a list)
     const walk = (i, q) => {
       if (i === QUESTIONS.length) { const { R } = recommend(q); R.forEach(r => t(r.why)); return; }
-      const [id, , groups] = QUESTIONS[i];
-      for (const o of qOpts(groups)) { q[id] = o[0]; walk(i + 1, q); }
+      const [id, , groups, who] = QUESTIONS[i];
+      // a question hidden for this product cannot change the answer (recommend resets it), so walk only its first option
+      for (const o of (qShown(who, q.qProd) ? qOpts(groups) : qOpts(groups).slice(0, 1))) { q[id] = o[0]; walk(i + 1, q); }
     };
     walk(0, {});
     // all hardness classes, mix messages, water outputs
@@ -22,6 +23,7 @@ const path = require('path'), fs = require('fs');
     // Choose: shown only when a warning or an empty list appears
     ['Risk of leaf burn', 'Why strong adjuvants burn leaves', 'No extra adjuvant: use the product as its label says.', 'Use each of these only if your product label allows it. You do not have to add them all.', 'Your spray, and adjuvants that may fit', 'May fit: check the label', 'How these go together'].forEach(s => t(s));
     Object.values(PAIR_TEXT).forEach(([a, b]) => { t(a); t(b); });
+    t('Each line above compares only two adjuvants: it does not show that the whole tank mix is safe. A jar test shows whether the products mix without sludge, gel or separation; it cannot show whether the mix is safe for the crop or still works. Try a new mix on a few plants first.');
     // strings shown only after a tap (share box status)
     ['Theme: automatic', 'Theme: light', 'Theme: dark'].forEach(s => t(s));
     shareMsg();
