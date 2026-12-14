@@ -16,7 +16,7 @@ function viewWater(){
   <div class="card">
    <h3>${t("1 · Hard water and the AMS you need")}</h3>
    ${sceneBox("hard",{card:false,tag:"h4",extra:hardLegend()})}
-   <p class="small">${t("Enter your water test. Hardness as CaCO₃ = 2.497 × Ca + 4.118 × Mg (mg/L).")}${c("usgs")} ${t("The AMS rate uses the NDSU equation (it includes iron).")}${c("ndsu_water","purdue_ams")}</p>
+   <p class="small">${t("Enter your water test. Hardness as CaCO₃ = 2.497 × Ca + 4.118 × Mg (mg/L).")}${c("sm2340b","usgs")} ${t("The AMS rate uses the NDSU equation (it includes iron).")}${c("ndsu_water","purdue_ams")}</p>
    <div class="row">
     ${num("wCa","Calcium (ppm)",1,0)}${num("wMg","Magnesium (ppm)",1,0)}${num("wNa","Sodium (ppm)",1,0)}
     ${num("wK","Potassium (ppm)",1,0)}${num("wFe","Iron (ppm, optional)",0.1,0)}

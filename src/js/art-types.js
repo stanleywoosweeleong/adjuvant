@@ -317,7 +317,7 @@ function compSVG(){
   return s+"</svg>";
 }
 function uvSVG(){
-  let s=svgOpen(t("Sunlight kills a biological such as Bt on the leaf; a UV protectant shields it so it lasts longer"))+hdr(t("Without"),t("With"))+panels2();
+  let s=svgOpen(t("Sunlight can weaken a biological such as Bt on the leaf; a UV protectant shields it so it lasts longer"))+hdr(t("Without"),t("With"))+panels2();
   s+=sunAt(200,58,12);
   [[60,108],[100,108],[140,108]].forEach(([x,y])=>{ s+=`<path d="M186 66L${x} ${y-6}" stroke="var(--amber)" stroke-width="2" stroke-dasharray="5 4" class="an-dash"/>`; });
   [[260,96],[300,92],[340,96]].forEach(([x,y])=>{ s+=`<path d="M214 66L${x} ${y-8}" stroke="var(--amber)" stroke-width="2" stroke-dasharray="5 4" class="an-dash"/>`; });
@@ -326,7 +326,7 @@ function uvSVG(){
   [[40,108],[76,108],[118,108],[156,108]].forEach(([x,y])=>{ s+=spore(x,y,true); });
   [[246,108],[282,108],[322,108],[358,108]].forEach(([x,y])=>{ s+=spore(x,y,false); });
   s+=`<path d="M232 104Q300 80 372 104" stroke="var(--amber)" stroke-width="4" fill="none" stroke-linecap="round"/>`;
-  s+=capL(100,"✗ "+t("Sunlight kills it"),"--bad")+capL(300,"✓ "+t("Lasts longer on the leaf"),"--good");
+  s+=capL(100,"✗ "+t("Sunlight weakens it"),"--bad")+capL(300,"✓ "+t("Lasts longer on the leaf"),"--good");
   s+=footer(t("For biologicals such as Bt: check it does not harm them"));
   return s+"</svg>";
 }

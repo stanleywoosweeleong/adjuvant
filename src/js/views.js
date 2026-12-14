@@ -18,7 +18,7 @@ const clsName = cls => cls==="act" ? t("Activator") : t("Utility");
 function viewOverview(){
   return `
   <h2>${t("What is an adjuvant?")}</h2>
-  <p class="lede">${t("An adjuvant is anything added to a pesticide spray — in the formulation or in the tank — to make it work better or to make it easier to apply. Adjuvants are not pesticides themselves and are usually not registered as pesticides.")}${c("hazen2000","penner2000","astm","psu_spray")}</p>
+  <p class="lede">${t("An adjuvant is anything added to a pesticide spray — in the formulation or in the tank — to make it work better or to make it easier to apply. Adjuvants are not pesticides themselves and are usually not registered as pesticides.")}${c("hazen2000","penner2000","astm","psu_spray","my_act149")}</p>
   <div class="kpis">
     <div class="kpi"><b>72 → 20</b><span>${t("mN/m: surface tension of water vs. with an organosilicone")}${c("knoche1994")}</span></div>
     <div class="kpi"><b>${t("2 classes")}</b><span>${t("activators and utility (special-purpose) adjuvants")}${c("hazen2000")}</span></div>
@@ -44,7 +44,7 @@ function viewOverview(){
       <div class="okbox"><b>${t("Tank-mix adjuvant")}</b> · ${t("is an adjuvant")}<br>${t("Bought separately and added to the spray tank: AMS, NIS, MSO, buffers, drift agents and so on.")}${c("hazen2000","astm")}</div>
       <div class="note"><b>${t("Other formulants")}</b> · ${t("not adjuvants")}<br>${t("Solvents, carriers, fillers, dyes, fragrances and propellants are there mainly to make the product a stable liquid or powder that is easy to mix.")}${c("epa_inert","hazen2000")}</div>
     </div>
-    <p class="small">${t("Read the “other ingredients” and directions before adding a tank-mix adjuvant. If the product already contains a surfactant and the label does not call for more, an extra one wastes money and can raise the risk of crop injury.")}${c("curran1999","penner2000","psu_spray")}</p>
+    <p class="small">${t("Read the “other ingredients” and directions before adding a tank-mix adjuvant. If the product already contains a surfactant and the label does not call for more, an extra one wastes money and can raise the risk of crop injury.")}${c("isu_adj","penner2000","psu_spray")}</p>
   </details>
   <div class="card">
     <h3>${t("Why droplets need help — try it")}</h3>
@@ -65,7 +65,7 @@ ${mythUlv()}
     <dl class="small terms">
       <dt>${t("Surfactant")}</dt><dd>${t("\"Surface-active agent\": lowers surface tension between water and leaf, oil or air.")}${c("hazen2000")}</dd>
       <dt>${t("Spreader / wetter")}</dt><dd>${t("Makes droplets cover more leaf area.")}</dd>
-      <dt>${t("Penetrant")}</dt><dd>${t("Helps the active move through the waxy cuticle (oils, some surfactants).")}${c("stock1993")}</dd>
+      <dt>${t("Penetrant")}</dt><dd>${t("Helps the active move through the waxy cuticle (oils, some surfactants).")}${c("stock1993","pnw_adj","psu_spray")}</dd>
       <dt>${t("Sticker")}</dt><dd>${t("Helps residues stay on the leaf and resist rain.")}</dd>
       <dt>${t("Humectant")}</dt><dd>${t("Slows drying of droplets.")}</dd>
       <dt>${t("Antagonism")}</dt><dd>${t("When something in the tank (e.g. Ca²⁺ in hard water) lowers pesticide activity.")}${c("thelen1995")}</dd>

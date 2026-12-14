@@ -27,7 +27,7 @@ const SAFE_MIX=[
     ["<b>Crop oil concentrate (COC)</b> is already oil plus about 15–20% surfactant, and <b>white oil</b> is itself a spreader and penetrant.",["pnw_adj","agnello2002"]],
     ["<b>Ready-made blends</b>, such as organosilicone + methylated seed oil, are already two activators in one bottle.",["pnw_adj"]],
     ["<b>Some foliar fertilizers and biostimulant blends</b> already contain surfactants, lecithin or humectants.",["ifa2013"]],
-    ["<b>Glyphosate with a built-in surfactant</b> ('fully loaded') already has surfactant. Add more only if the label says so.",["curran1999","ndsu_water"]]]},
+    ["<b>Glyphosate with a built-in surfactant</b> ('fully loaded') already has surfactant. Add more only if the label says so.",["isu_adj","ndsu_water"]]]},
    {kind:"ok",h:"What to do",items:[
     ["Read the label. If it says no adjuvant is needed, or names one, follow it.",["pnw_adj"]],
     ["If the label is silent, it is safest to start with no extra activator, or the mildest one at the lowest rate, and to test the mix on a small area first.",["whitford_adj"]]]}]},
@@ -43,7 +43,7 @@ const SAFE_MIX=[
    {kind:"ok",h:"Using it",items:[
     ["Use the label rate, and check the pesticide's own label: some fungicide labels warn against high rates of oil or silicone adjuvants.",["quadris_top"]]]}]},
  {id:"cocktail",h:"Mixing many products in one tank",
-  lede:["Many farmers put several products in one tank. In a survey of 20 rice farmers in Kelantan, each used 4–12 liquid products in a season, often several on the same day. In Southeast Asia, farmers advised by pesticide shops used far more pesticide than others.",["wong2025","schreinemachers2017"]],
+  lede:["Many farmers put several products in one tank. In a survey of 20 rice farmers in Kelantan, each used 4–11 liquid products in a season, often several on the same day. In Southeast Asia, farmers advised by pesticide shops used far more pesticide than others.",["wong2025","schreinemachers2017"]],
   more:[
    {kind:"warn",h:"What goes wrong",items:[
     ["<b>Physical:</b> sludge, gel, layers and blocked nozzles. The more products, the more chance of trouble.",["vt_bse351","purdue_mix"]],
@@ -55,7 +55,7 @@ const SAFE_MIX=[
     ["Mix only what you will spray the same day.",["dipel2010"]]]},
    {kind:"myth",h:"Pairs that do not go together",items:[
     ["<b>Each oil-based product adds oil and solvent:</b> an EC, an OD, white oil or crop oil. Combine them only if the labels allow it, and test on a few plants first.",["agnello2002","whitford_adj"]],
-    ["<b>An acidifier and organosilicone</b> work against each other: organosilicone breaks down in acidic water.",["knoche1994"]]]}]},
+    ["<b>An acidifier and organosilicone</b> work against each other: organosilicone breaks down in acidic water.",["silwet_label","policello2020","knoche1994"]]]}]},
 ];
 /* Mixing safety cards: one picture each */
 const bot=(x,y,sc,f,st,lab="")=>`<g transform="translate(${x} ${y}) scale(${sc})"><path d="${BOTTLE}" fill="var(${f})" stroke="var(${st})" stroke-width="${(2.5/sc).toFixed(1)}"/><rect x="28" y="8" width="24" height="7" rx="2" fill="var(${st})"/>${lab?`<text x="40" y="56" text-anchor="middle" font-size="${lab.length>3?12:15}" font-weight="800" fill="var(${st==="--amber"?"--amber-ink":st})">${lab}</text>`:""}</g>`;
@@ -231,7 +231,7 @@ function viewMix(){
     <li>${t("Fill the jar about half full (about 500 mL) with the carrier. Scale every product to this amount, in the same ratio as in the tank.")}</li>
     <li>${t("Add each product in proportion, in the tank order above; cap and turn the jar over several times after each.")}</li>
     <li>${t("Let stand 10–15 minutes. Look for flakes, gel, oily layers, sludge or heat.")}</li>
-    <li>${t("If it separates, clumps or gels, start again with a compatibility agent, or do not mix these products.")}</li>
+    <li>${t("If it separates but mixes again easily when shaken, you can spray it with the agitator running the whole time. If it separates again within about 30 seconds of shaking, or it clumps or gels, start again with a compatibility agent, or do not mix these products.")}${c("uaex_fsa2166","grdc_jar")}</li>
    </ol>
    ${jarLooks()}
    <p class="small muted">${c("whitford_adj","dipel2010","vt_bse351","mcmullan2000")}</p>

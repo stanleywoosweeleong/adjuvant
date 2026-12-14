@@ -20,7 +20,7 @@ const SOAP_MORE=[
     ["<b>Foam.</b> Soap foams a lot, which makes mixing and spraying hard and can upset the sprayer.",["jordan_ws7"]],
     ["<b>Extra ingredients.</b> Detergents also contain things such as salt, fragrance and dye, which can react with the herbicide and reduce weed control.",["jordan_ws7"]],
     ["<b>It can injure the crop.</b> Using the wrong surfactant can raise the risk of crop injury.",["psu_spray"]],
-    ["<b>Charge clash.</b> Negatively charged surfactants can pair with positively charged herbicides such as diquat and reduce their activity.",["hazen2000"]],
+    ["<b>Charge clash.</b> Negatively charged surfactants can react with positively charged herbicides such as diquat. Diquat labels ask for a non-ionic surfactant.",["hazen2000","smithfoy1967","diquat_label"]],
     ["<b>Off-label.</b> When a label names the adjuvant type and quality, dish soap does not meet it. Using it goes against the label, and a failed spray or crop injury is your loss.",["jordan_ws7","psu_spray"]]]},
    {kind:"warn",h:"Dishwasher (machine) detergent is worse",items:[
     ["Machine dishwasher detergent is strongly alkaline. Alkaline water breaks down some insecticides and fungicides (alkaline hydrolysis). Never use it.",["whitford_water"]]]},
@@ -35,6 +35,6 @@ function mythSoap(){ const [why,...rest]=SOAP_MORE; return `<details class="card
 /* the ULV myth card (Overview only: one copy of each myth) */
 function mythUlv(){ return `<details class="card myth">
     <summary><h3>${t("Myth: “drone spraying is ULV, so any pesticide works with less water”")}</h3></summary>
-    <p>${t("No. Most farm drones spray about 4–11 L per acre: very low volume, not ultra-low volume. True ULV products are special products sprayed undiluted; cutting the water for an ordinary product makes it evaporate and drift.")}${c("wang2019","matthews2014","fao_ulv")}</p>
+    <p>${t("No. In a wheat trial, drones sprayed about 4–11 L per acre. That is low volume, but for field crops ULV means below about 2 L per acre. True ULV products are special products sprayed undiluted; cutting the water for an ordinary product makes it evaporate and drift.")}${c("wang2019","matthews2014","fao_ulv")}</p>
     <a class="more" href="#types" data-go="ulv">${t("More: ULV and drone adjuvants")} ›</a>
   </details>`; }
